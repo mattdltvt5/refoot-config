@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T20:56:40.719347Z",
+  "generated_at": "2026-11-28T21:51:26.197341Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 108,
+        "name": "FC Internazionale Milano",
+        "shortName": "Inter",
+        "tla": "INT",
+        "crest": "https://crests.football-data.org/108.png"
+      },
+      "playedGames": 13,
+      "form": "W,D,W,L,W",
+      "won": 10,
+      "draw": 2,
+      "lost": 1,
+      "points": 32,
+      "goalsFor": 36,
+      "goalsAgainst": 17,
+      "goalDifference": 19
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 100,
         "name": "AS Roma",
         "shortName": "Roma",
@@ -41,25 +60,6 @@
       "goalsFor": 36,
       "goalsAgainst": 11,
       "goalDifference": 25
-    },
-    {
-      "position": 3,
-      "team": {
-        "id": 108,
-        "name": "FC Internazionale Milano",
-        "shortName": "Inter",
-        "tla": "INT",
-        "crest": "https://crests.football-data.org/108.png"
-      },
-      "playedGames": 12,
-      "form": "D,W,L,W,W",
-      "won": 9,
-      "draw": 2,
-      "lost": 1,
-      "points": 29,
-      "goalsFor": 32,
-      "goalsAgainst": 17,
-      "goalDifference": 15
     },
     {
       "position": 4,
@@ -184,15 +184,15 @@
         "tla": "GEN",
         "crest": "https://crests.football-data.org/107.png"
       },
-      "playedGames": 12,
-      "form": "W,L,W,W,W",
+      "playedGames": 13,
+      "form": "L,W,L,W,W",
       "won": 5,
       "draw": 1,
-      "lost": 6,
+      "lost": 7,
       "points": 16,
       "goalsFor": 13,
-      "goalsAgainst": 16,
-      "goalDifference": -3
+      "goalsAgainst": 20,
+      "goalDifference": -7
     },
     {
       "position": 11,

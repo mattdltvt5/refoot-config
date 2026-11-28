@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:46:08Z",
+  "generated_at": "2026-11-28T21:51:17Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2896,7 +2896,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 3,
+          "total": 4,
           "covered": 3,
           "matches": [
             {
@@ -2919,6 +2919,14 @@
               "away": "SS Lazio",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 558518,
+              "home": "FC Internazionale Milano",
+              "away": "Genoa CFC",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
@@ -4480,7 +4488,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 3,
+          "total": 5,
           "covered": 2,
           "matches": [
             {
@@ -4501,6 +4509,22 @@
               "match_id": 559614,
               "home": "Paris Saint-Germain FC",
               "away": "FC Lorient",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 559617,
+              "home": "Le Mans FC",
+              "away": "Lille OSC",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 559620,
+              "home": "OGC Nice",
+              "away": "ES Troyes AC",
               "date": "2026-11-28",
               "covered": false,
               "pending": true
