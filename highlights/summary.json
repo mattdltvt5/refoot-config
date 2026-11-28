@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:06:11Z",
+  "generated_at": "2026-11-28T19:11:14Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2881,7 +2881,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 2,
+          "total": 3,
           "covered": 2,
           "matches": [
             {
@@ -2897,6 +2897,14 @@
               "away": "Parma Calcio 1913",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 558514,
+              "home": "Torino FC",
+              "away": "SS Lazio",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
