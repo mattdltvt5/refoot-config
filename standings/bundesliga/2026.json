@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27T23:26:56.308643Z",
+  "generated_at": "2026-11-28T16:32:38.444300Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -32,12 +32,12 @@
         "tla": "FCB",
         "crest": "https://crests.football-data.org/5.png"
       },
-      "playedGames": 10,
-      "form": "D,W,D,W,W",
+      "playedGames": 11,
+      "form": "D,D,W,D,W",
       "won": 6,
-      "draw": 4,
+      "draw": 5,
       "lost": 0,
-      "points": 22,
+      "points": 23,
       "goalsFor": 30,
       "goalsAgainst": 10,
       "goalDifference": 20
@@ -140,6 +140,44 @@
     {
       "position": 8,
       "team": {
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
+      },
+      "playedGames": 11,
+      "form": "W,D,L,D,D",
+      "won": 3,
+      "draw": 4,
+      "lost": 4,
+      "points": 13,
+      "goalsFor": 16,
+      "goalsAgainst": 15,
+      "goalDifference": 1
+    },
+    {
+      "position": 9,
+      "team": {
+        "id": 29,
+        "name": "SC Paderborn 07",
+        "shortName": "SC Paderborn",
+        "tla": "SCP",
+        "crest": "https://crests.football-data.org/29.png"
+      },
+      "playedGames": 11,
+      "form": "W,L,D,D,W",
+      "won": 3,
+      "draw": 4,
+      "lost": 4,
+      "points": 13,
+      "goalsFor": 16,
+      "goalsAgainst": 16,
+      "goalDifference": 0
+    },
+    {
+      "position": 10,
+      "team": {
         "id": 10,
         "name": "VfB Stuttgart",
         "shortName": "Stuttgart",
@@ -157,7 +195,26 @@
       "goalDifference": 0
     },
     {
-      "position": 9,
+      "position": 11,
+      "team": {
+        "id": 15,
+        "name": "1. FSV Mainz 05",
+        "shortName": "Mainz",
+        "tla": "M05",
+        "crest": "https://crests.football-data.org/15.png"
+      },
+      "playedGames": 11,
+      "form": "W,L,L,L,L",
+      "won": 4,
+      "draw": 1,
+      "lost": 6,
+      "points": 13,
+      "goalsFor": 21,
+      "goalsAgainst": 23,
+      "goalDifference": -2
+    },
+    {
+      "position": 12,
       "team": {
         "id": 719,
         "name": "SV 07 Elversberg",
@@ -165,18 +222,37 @@
         "tla": "ELV",
         "crest": "https://crests.football-data.org/719.png"
       },
-      "playedGames": 10,
-      "form": "L,L,W,L,W",
+      "playedGames": 11,
+      "form": "L,L,L,W,L",
       "won": 4,
       "draw": 1,
-      "lost": 5,
+      "lost": 6,
       "points": 13,
       "goalsFor": 17,
-      "goalsAgainst": 19,
-      "goalDifference": -2
+      "goalsAgainst": 24,
+      "goalDifference": -7
     },
     {
-      "position": 10,
+      "position": 13,
+      "team": {
+        "id": 7,
+        "name": "Hamburger SV",
+        "shortName": "HSV",
+        "tla": "HSV",
+        "crest": "https://crests.football-data.org/7.png"
+      },
+      "playedGames": 11,
+      "form": "D,L,W,L,L",
+      "won": 4,
+      "draw": 1,
+      "lost": 6,
+      "points": 13,
+      "goalsFor": 10,
+      "goalsAgainst": 24,
+      "goalDifference": -14
+    },
+    {
+      "position": 14,
       "team": {
         "id": 16,
         "name": "FC Augsburg",
@@ -195,7 +271,7 @@
       "goalDifference": 2
     },
     {
-      "position": 11,
+      "position": 15,
       "team": {
         "id": 2,
         "name": "TSG 1899 Hoffenheim",
@@ -214,82 +290,6 @@
       "goalDifference": -2
     },
     {
-      "position": 12,
-      "team": {
-        "id": 7,
-        "name": "Hamburger SV",
-        "shortName": "HSV",
-        "tla": "HSV",
-        "crest": "https://crests.football-data.org/7.png"
-      },
-      "playedGames": 10,
-      "form": "L,W,L,L,W",
-      "won": 4,
-      "draw": 0,
-      "lost": 6,
-      "points": 12,
-      "goalsFor": 10,
-      "goalsAgainst": 24,
-      "goalDifference": -14
-    },
-    {
-      "position": 13,
-      "team": {
-        "id": 15,
-        "name": "1. FSV Mainz 05",
-        "shortName": "Mainz",
-        "tla": "M05",
-        "crest": "https://crests.football-data.org/15.png"
-      },
-      "playedGames": 10,
-      "form": "L,L,L,L,W",
-      "won": 3,
-      "draw": 1,
-      "lost": 6,
-      "points": 10,
-      "goalsFor": 19,
-      "goalsAgainst": 22,
-      "goalDifference": -3
-    },
-    {
-      "position": 14,
-      "team": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
-      },
-      "playedGames": 10,
-      "form": "D,L,D,D,L",
-      "won": 2,
-      "draw": 4,
-      "lost": 4,
-      "points": 10,
-      "goalsFor": 11,
-      "goalsAgainst": 15,
-      "goalDifference": -4
-    },
-    {
-      "position": 15,
-      "team": {
-        "id": 29,
-        "name": "SC Paderborn 07",
-        "shortName": "SC Paderborn",
-        "tla": "SCP",
-        "crest": "https://crests.football-data.org/29.png"
-      },
-      "playedGames": 10,
-      "form": "L,D,D,W,D",
-      "won": 2,
-      "draw": 4,
-      "lost": 4,
-      "points": 10,
-      "goalsFor": 8,
-      "goalsAgainst": 15,
-      "goalDifference": -7
-    },
-    {
       "position": 16,
       "team": {
         "id": 6,
@@ -298,15 +298,15 @@
         "tla": "S04",
         "crest": "https://crests.football-data.org/6.png"
       },
-      "playedGames": 10,
-      "form": "D,L,L,D,L",
+      "playedGames": 11,
+      "form": "L,D,L,L,D",
       "won": 1,
       "draw": 4,
-      "lost": 5,
+      "lost": 6,
       "points": 7,
-      "goalsFor": 5,
-      "goalsAgainst": 11,
-      "goalDifference": -6
+      "goalsFor": 6,
+      "goalsAgainst": 19,
+      "goalDifference": -13
     },
     {
       "position": 17,
@@ -317,15 +317,15 @@
         "tla": "UNB",
         "crest": "https://crests.football-data.org/28.png"
       },
-      "playedGames": 10,
-      "form": "L,L,D,D,D",
+      "playedGames": 11,
+      "form": "L,L,L,D,D",
       "won": 1,
       "draw": 4,
-      "lost": 5,
+      "lost": 6,
       "points": 7,
-      "goalsFor": 8,
-      "goalsAgainst": 26,
-      "goalDifference": -18
+      "goalsFor": 9,
+      "goalsAgainst": 28,
+      "goalDifference": -19
     },
     {
       "position": 18,
