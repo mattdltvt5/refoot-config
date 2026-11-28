@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-11-28T19:36:05Z",
+  "generated_at": "2026-11-28T19:41:10Z",
   "matches": [
     {
       "match_id": 564765,
@@ -201,7 +201,29 @@
       "home_team": "Elche CF",
       "away_team": "Club Atlético de Madrid",
       "date": "2026-11-28",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "UPe82zLmDYQ",
+          "title": "A FLYING START! 🚀 Elche vs. Atletico Madrid | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-11-28",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-28T19:41:12Z",
+        "sources": "66c00f3ad8",
+        "covered": [
+          "US"
+        ]
+      }
     }
   ]
 }
