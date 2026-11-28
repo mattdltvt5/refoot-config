@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:51:17Z",
+  "generated_at": "2026-11-28T21:56:14Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4488,7 +4488,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 5,
+          "total": 6,
           "covered": 2,
           "matches": [
             {
@@ -4525,6 +4525,14 @@
               "match_id": 559620,
               "home": "OGC Nice",
               "away": "ES Troyes AC",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 559613,
+              "home": "Le Havre AC",
+              "away": "RC Strasbourg Alsace",
               "date": "2026-11-28",
               "covered": false,
               "pending": true
