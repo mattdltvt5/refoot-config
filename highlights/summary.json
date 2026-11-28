@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T17:01:14Z",
+  "generated_at": "2026-11-28T17:06:02Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -866,7 +866,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 1,
+          "total": 3,
           "covered": 1,
           "matches": [
             {
@@ -875,6 +875,22 @@
               "away": "Chelsea FC",
               "date": "2026-11-27",
               "covered": true
+            },
+            {
+              "match_id": 560652,
+              "home": "Leeds United FC",
+              "away": "Coventry City FC",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560655,
+              "home": "Manchester United FC",
+              "away": "Brentford FC",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
