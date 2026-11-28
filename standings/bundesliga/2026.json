@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T18:27:30.495807Z",
+  "generated_at": "2026-11-28T19:36:39.531621Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -127,18 +127,37 @@
         "tla": "SGE",
         "crest": "https://crests.football-data.org/19.png"
       },
-      "playedGames": 10,
-      "form": "W,D,W,L,W",
+      "playedGames": 11,
+      "form": "D,W,D,W,L",
       "won": 4,
-      "draw": 3,
+      "draw": 4,
       "lost": 3,
-      "points": 15,
-      "goalsFor": 16,
-      "goalsAgainst": 20,
+      "points": 16,
+      "goalsFor": 18,
+      "goalsAgainst": 22,
       "goalDifference": -4
     },
     {
       "position": 8,
+      "team": {
+        "id": 10,
+        "name": "VfB Stuttgart",
+        "shortName": "Stuttgart",
+        "tla": "VFB",
+        "crest": "https://crests.football-data.org/10.png"
+      },
+      "playedGames": 11,
+      "form": "D,D,W,W,L",
+      "won": 4,
+      "draw": 2,
+      "lost": 5,
+      "points": 14,
+      "goalsFor": 17,
+      "goalsAgainst": 17,
+      "goalDifference": 0
+    },
+    {
+      "position": 9,
       "team": {
         "id": 1,
         "name": "1. FC Köln",
@@ -157,7 +176,7 @@
       "goalDifference": 1
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 29,
         "name": "SC Paderborn 07",
@@ -173,25 +192,6 @@
       "points": 13,
       "goalsFor": 16,
       "goalsAgainst": 16,
-      "goalDifference": 0
-    },
-    {
-      "position": 10,
-      "team": {
-        "id": 10,
-        "name": "VfB Stuttgart",
-        "shortName": "Stuttgart",
-        "tla": "VFB",
-        "crest": "https://crests.football-data.org/10.png"
-      },
-      "playedGames": 10,
-      "form": "D,W,W,L,L",
-      "won": 4,
-      "draw": 1,
-      "lost": 5,
-      "points": 13,
-      "goalsFor": 15,
-      "goalsAgainst": 15,
       "goalDifference": 0
     },
     {

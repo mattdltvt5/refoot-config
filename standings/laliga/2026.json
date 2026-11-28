@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:11:22.022856Z",
+  "generated_at": "2026-11-28T19:36:24.778292Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 78,
+        "name": "Club Atlético de Madrid",
+        "shortName": "Atleti",
+        "tla": "ATL",
+        "crest": "https://crests.football-data.org/78.png"
+      },
+      "playedGames": 14,
+      "form": "W,W,L,W,W",
+      "won": 11,
+      "draw": 1,
+      "lost": 2,
+      "points": 34,
+      "goalsFor": 29,
+      "goalsAgainst": 12,
+      "goalDifference": 17
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 86,
         "name": "Real Madrid CF",
         "shortName": "Real Madrid",
@@ -41,25 +60,6 @@
       "goalsFor": 33,
       "goalsAgainst": 11,
       "goalDifference": 22
-    },
-    {
-      "position": 3,
-      "team": {
-        "id": 78,
-        "name": "Club Atlético de Madrid",
-        "shortName": "Atleti",
-        "tla": "ATL",
-        "crest": "https://crests.football-data.org/78.png"
-      },
-      "playedGames": 13,
-      "form": "W,L,W,W,W",
-      "won": 10,
-      "draw": 1,
-      "lost": 2,
-      "points": 31,
-      "goalsFor": 26,
-      "goalsAgainst": 10,
-      "goalDifference": 16
     },
     {
       "position": 4,
@@ -355,15 +355,15 @@
         "tla": "ELC",
         "crest": "https://crests.football-data.org/285.png"
       },
-      "playedGames": 13,
-      "form": "D,L,L,W,D",
+      "playedGames": 14,
+      "form": "L,D,L,L,W",
       "won": 2,
       "draw": 5,
-      "lost": 6,
+      "lost": 7,
       "points": 11,
-      "goalsFor": 15,
-      "goalsAgainst": 21,
-      "goalDifference": -6
+      "goalsFor": 17,
+      "goalsAgainst": 24,
+      "goalDifference": -7
     },
     {
       "position": 20,

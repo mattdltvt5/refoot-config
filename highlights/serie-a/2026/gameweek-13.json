@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW13",
   "stem": "gameweek-13",
-  "generated_at": "2026-11-28T19:11:14Z",
+  "generated_at": "2026-11-28T19:36:07Z",
   "matches": [
     {
       "match_id": 558515,
@@ -93,7 +93,27 @@
       "home_team": "Torino FC",
       "away_team": "SS Lazio",
       "date": "2026-11-28",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "pz-ulFS4v88",
+          "title": "Torino vs. Lazio: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-11-28",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-28T19:36:07Z",
+        "sources": "764689f215",
+        "covered": [
+          "US"
+        ]
+      }
     }
   ]
 }

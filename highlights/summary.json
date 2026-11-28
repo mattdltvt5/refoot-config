@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:31:10Z",
+  "generated_at": "2026-11-28T19:36:09Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1918,7 +1918,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 3,
+          "total": 4,
           "covered": 3,
           "matches": [
             {
@@ -1941,6 +1941,14 @@
               "away": "Athletic Club",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 564759,
+              "home": "Elche CF",
+              "away": "Club Atlético de Madrid",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
@@ -2890,7 +2898,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 3,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 558515,
@@ -2911,8 +2919,7 @@
               "home": "Torino FC",
               "away": "SS Lazio",
               "date": "2026-11-28",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
@@ -3635,7 +3642,7 @@
         {
           "gameweek": "GW11",
           "stem": "gameweek-11",
-          "total": 5,
+          "total": 6,
           "covered": 3,
           "matches": [
             {
@@ -3674,6 +3681,14 @@
               "away": "FC Schalke 04",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 565870,
+              "home": "VfB Stuttgart",
+              "away": "Eintracht Frankfurt",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
@@ -4468,7 +4483,7 @@
           "gameweek": "GW12",
           "stem": "gameweek-12",
           "total": 2,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 559616,
@@ -4482,8 +4497,7 @@
               "home": "Angers SCO",
               "away": "Racing Club de Lens",
               "date": "2026-11-28",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
