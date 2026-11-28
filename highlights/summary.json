@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:01:10Z",
+  "generated_at": "2026-11-28T16:06:05Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2858,7 +2858,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -2867,6 +2867,14 @@
               "away": "Bologna FC 1909",
               "date": "2026-11-27",
               "covered": true
+            },
+            {
+              "match_id": 558513,
+              "home": "Frosinone Calcio",
+              "away": "Parma Calcio 1913",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
