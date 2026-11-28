@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-11-28T15:21:08Z",
+  "generated_at": "2026-11-28T17:21:19Z",
   "matches": [
     {
       "match_id": 564765,
@@ -96,17 +96,38 @@
               "VE"
             ]
           }
+        },
+        {
+          "video_id": "VnXx1oFjLv4",
+          "title": "Real Betis vs. Rayo Vallecano | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-11-28",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-28T15:21:08Z",
+        "checks": 2,
+        "last": "2026-11-28T17:21:15Z",
         "sources": "66c00f3ad8",
         "covered": [
+          "US",
           "GB",
           "IE"
         ]
       }
+    },
+    {
+      "match_id": 564767,
+      "home_team": "Málaga CF",
+      "away_team": "Athletic Club",
+      "date": "2026-11-28",
+      "videos": []
     }
   ]
 }

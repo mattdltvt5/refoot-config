@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T17:16:05Z",
+  "generated_at": "2026-11-28T17:21:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1910,7 +1910,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 2,
+          "total": 3,
           "covered": 2,
           "matches": [
             {
@@ -1926,6 +1926,14 @@
               "away": "Rayo Vallecano de Madrid",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 564767,
+              "home": "Málaga CF",
+              "away": "Athletic Club",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
