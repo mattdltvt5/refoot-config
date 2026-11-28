@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW13",
   "stem": "gameweek-13",
-  "generated_at": "2026-11-28T16:06:05Z",
+  "generated_at": "2026-11-28T16:36:07Z",
   "matches": [
     {
       "match_id": 558515,
@@ -51,7 +51,27 @@
       "home_team": "Frosinone Calcio",
       "away_team": "Parma Calcio 1913",
       "date": "2026-11-28",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "EtQFUiGYPeM",
+          "title": "Frosinone vs. Parma: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-11-28",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-28T16:36:07Z",
+        "sources": "764689f215",
+        "covered": [
+          "US"
+        ]
+      }
     }
   ]
 }

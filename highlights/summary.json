@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:31:14Z",
+  "generated_at": "2026-11-28T16:36:07Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2859,7 +2859,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 2,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 558515,
@@ -2873,8 +2873,7 @@
               "home": "Frosinone Calcio",
               "away": "Parma Calcio 1913",
               "date": "2026-11-28",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
@@ -3597,7 +3596,7 @@
         {
           "gameweek": "GW11",
           "stem": "gameweek-11",
-          "total": 4,
+          "total": 5,
           "covered": 1,
           "matches": [
             {
@@ -3627,6 +3626,14 @@
               "match_id": 565874,
               "home": "Hamburger SV",
               "away": "FC Bayern München",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 565868,
+              "home": "SC Paderborn 07",
+              "away": "FC Schalke 04",
               "date": "2026-11-28",
               "covered": false,
               "pending": true
