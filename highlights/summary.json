@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:41:08Z",
+  "generated_at": "2026-11-28T21:46:08Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4480,7 +4480,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 2,
+          "total": 3,
           "covered": 2,
           "matches": [
             {
@@ -4496,6 +4496,14 @@
               "away": "Racing Club de Lens",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 559614,
+              "home": "Paris Saint-Germain FC",
+              "away": "FC Lorient",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T20:12:50.848710Z",
+  "generated_at": "2026-11-28T21:47:16.997130Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -13,15 +13,15 @@
         "tla": "PSG",
         "crest": "https://crests.football-data.org/524.png"
       },
-      "playedGames": 11,
+      "playedGames": 12,
       "form": "W,W,W,W,W",
-      "won": 8,
+      "won": 9,
       "draw": 2,
       "lost": 1,
-      "points": 26,
-      "goalsFor": 25,
+      "points": 29,
+      "goalsFor": 27,
       "goalsAgainst": 12,
-      "goalDifference": 13
+      "goalDifference": 15
     },
     {
       "position": 2,
@@ -70,15 +70,15 @@
         "tla": "LIL",
         "crest": "https://crests.football-data.org/521.png"
       },
-      "playedGames": 11,
-      "form": "L,W,W,D,D",
+      "playedGames": 12,
+      "form": "L,L,W,W,D",
       "won": 6,
       "draw": 3,
-      "lost": 2,
+      "lost": 3,
       "points": 21,
-      "goalsFor": 14,
-      "goalsAgainst": 8,
-      "goalDifference": 6
+      "goalsFor": 15,
+      "goalsAgainst": 10,
+      "goalDifference": 5
     },
     {
       "position": 5,
@@ -102,6 +102,25 @@
     {
       "position": 6,
       "team": {
+        "id": 522,
+        "name": "OGC Nice",
+        "shortName": "Nice",
+        "tla": "NIC",
+        "crest": "https://crests.football-data.org/522.png"
+      },
+      "playedGames": 12,
+      "form": "W,L,W,W,W",
+      "won": 6,
+      "draw": 2,
+      "lost": 4,
+      "points": 20,
+      "goalsFor": 21,
+      "goalsAgainst": 16,
+      "goalDifference": 5
+    },
+    {
+      "position": 7,
+      "team": {
         "id": 516,
         "name": "Olympique de Marseille",
         "shortName": "Marseille",
@@ -119,7 +138,7 @@
       "goalDifference": 7
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 546,
         "name": "Racing Club de Lens",
@@ -136,25 +155,6 @@
       "goalsFor": 23,
       "goalsAgainst": 18,
       "goalDifference": 5
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 522,
-        "name": "OGC Nice",
-        "shortName": "Nice",
-        "tla": "NIC",
-        "crest": "https://crests.football-data.org/522.png"
-      },
-      "playedGames": 11,
-      "form": "L,W,W,W,L",
-      "won": 5,
-      "draw": 2,
-      "lost": 4,
-      "points": 17,
-      "goalsFor": 17,
-      "goalsAgainst": 15,
-      "goalDifference": 2
     },
     {
       "position": 9,
@@ -203,15 +203,15 @@
         "tla": "FCL",
         "crest": "https://crests.football-data.org/525.png"
       },
-      "playedGames": 11,
-      "form": "D,W,L,D,W",
+      "playedGames": 12,
+      "form": "L,D,W,L,D",
       "won": 4,
       "draw": 4,
-      "lost": 3,
+      "lost": 4,
       "points": 16,
       "goalsFor": 10,
-      "goalsAgainst": 9,
-      "goalDifference": 1
+      "goalsAgainst": 11,
+      "goalDifference": -1
     },
     {
       "position": 12,
@@ -241,37 +241,18 @@
         "tla": "LMF",
         "crest": "https://upload.wikimedia.org/wikipedia/en/thumb/5/57/Le_Mans_FC_logo.svg/330px-Le_Mans_FC_logo.svg.png"
       },
-      "playedGames": 11,
-      "form": "W,D,L,D,L",
-      "won": 2,
+      "playedGames": 12,
+      "form": "W,W,D,L,D",
+      "won": 3,
       "draw": 5,
       "lost": 4,
-      "points": 11,
-      "goalsFor": 15,
-      "goalsAgainst": 21,
-      "goalDifference": -6
+      "points": 14,
+      "goalsFor": 17,
+      "goalsAgainst": 22,
+      "goalDifference": -5
     },
     {
       "position": 14,
-      "team": {
-        "id": 531,
-        "name": "ES Troyes AC",
-        "shortName": "Troyes",
-        "tla": "ETR",
-        "crest": "https://crests.football-data.org/531.png"
-      },
-      "playedGames": 11,
-      "form": "W,L,W,D,L",
-      "won": 3,
-      "draw": 2,
-      "lost": 6,
-      "points": 11,
-      "goalsFor": 10,
-      "goalsAgainst": 18,
-      "goalDifference": -8
-    },
-    {
-      "position": 15,
       "team": {
         "id": 519,
         "name": "AJ Auxerre",
@@ -287,6 +268,25 @@
       "points": 11,
       "goalsFor": 14,
       "goalsAgainst": 25,
+      "goalDifference": -11
+    },
+    {
+      "position": 15,
+      "team": {
+        "id": 531,
+        "name": "ES Troyes AC",
+        "shortName": "Troyes",
+        "tla": "ETR",
+        "crest": "https://crests.football-data.org/531.png"
+      },
+      "playedGames": 12,
+      "form": "L,W,L,W,D",
+      "won": 3,
+      "draw": 2,
+      "lost": 7,
+      "points": 11,
+      "goalsFor": 11,
+      "goalsAgainst": 22,
       "goalDifference": -11
     },
     {
