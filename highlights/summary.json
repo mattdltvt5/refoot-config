@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T18:16:14Z",
+  "generated_at": "2026-11-28T18:21:12Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4451,7 +4451,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -4460,6 +4460,14 @@
               "away": "Paris FC",
               "date": "2026-11-27",
               "covered": true
+            },
+            {
+              "match_id": 559612,
+              "home": "Angers SCO",
+              "away": "Racing Club de Lens",
+              "date": "2026-11-28",
+              "covered": false,
+              "pending": true
             }
           ]
         }
