@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-11-28T21:46:08Z",
+  "generated_at": "2026-11-28T22:11:04Z",
   "matches": [
     {
       "match_id": 564765,
@@ -231,6 +231,70 @@
           "US",
           "GB",
           "CA",
+          "IE",
+          "ES"
+        ]
+      }
+    },
+    {
+      "match_id": 564762,
+      "home_team": "Real Madrid CF",
+      "away_team": "Deportivo Alavés",
+      "date": "2026-11-28",
+      "videos": [
+        {
+          "video_id": "QLSuj3IriN8",
+          "title": "REAL MADRID 1 - 2 DEPORTIVO ALAVÉS | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-11-28",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-28T22:11:10Z",
+        "sources": "66c00f3ad8",
+        "covered": [
+          "GB",
           "IE",
           "ES"
         ]
