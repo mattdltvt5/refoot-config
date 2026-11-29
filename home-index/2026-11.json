@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:35:59Z",
+  "generated_at": "2026-11-29T16:41:53Z",
   "month": "2026-11",
   "dates": {
     "2026-11-01": [
@@ -7309,9 +7309,9 @@
               "tla": "MCI",
               "crest": "https://crests.football-data.org/65.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-11-29T16:30:00Z"
           }
         ]
@@ -7588,7 +7588,22 @@
             "homeScore": 2,
             "awayScore": 2,
             "status": "FINISHED",
-            "utcDate": "2026-11-29T14:30:00Z"
+            "utcDate": "2026-11-29T14:30:00Z",
+            "videoId": "8nyJeEVu42g",
+            "videoOptions": [
+              {
+                "videoId": "8nyJeEVu42g",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565871,
@@ -7606,9 +7621,9 @@
               "tla": "FCA",
               "crest": "https://crests.football-data.org/16.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-11-29T16:30:00Z"
           },
           {
