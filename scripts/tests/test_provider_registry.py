@@ -5,8 +5,8 @@ sync_tournaments) take their competitions from highlights_common.COMPETITION_CON
 and their data through fixture_providers' registry. These tests pin that the
 refactor changed nothing observable: same competitions per script, same output
 paths and shapes, API-Sports never constructed by the generic jobs, the merge
-guard intact. Since PR 2 the Europa League is a dormant TheSportsDB entry: no job
-requests it (it used to be requested from football-data and refused with 403).
+guard intact. Since PR 2 the Europa League is a TheSportsDB entry (switched on in
+PR 4): football-data is never asked for it (it used to refuse it with 403).
 
 All HTTP is mocked: nothing here reaches football-data.org, API-Sports,
 TheSportsDB or YouTube.
@@ -31,7 +31,7 @@ import sync_tournaments  # noqa: E402
 # ── The pre-refactor hardcoded lists ("before" sets) ──────────────────────────
 
 # highlights_common.COMPETITION_CODE_MAP as it was (fetch + backfill loops),
-# minus the Europa League: it moved to TheSportsDB (dormant) in PR 2, so
+# minus the Europa League: it moved to TheSportsDB in PR 2, so
 # football-data is no longer asked for it.
 BEFORE_HIGHLIGHTS = [
     ("PL", "Premier League"), ("PD", "LaLiga"), ("SA", "Serie A"),
@@ -50,6 +50,18 @@ BEFORE_TOURNAMENTS = [
     (2001, "Champions League", "ucl"),
 ]
 DOMESTIC = {"Premier League", "LaLiga", "Serie A", "Bundesliga", "Ligue 1"}
+# Since PR 4 each job also runs the Europa League (TheSportsDB, no football-data
+# code or id), right after the Champions League in table order.
+UEL = "Europa League"
+
+
+def _with_uel_after(before, entry, after_name="Champions League"):
+    i = next(i for i, e in enumerate(before) if after_name in e) + 1
+    return before[:i] + [entry] + before[i:]
+
+
+def _uel_fixtures(self, comp_name, comp_cfg, season):
+    return {"matchday-1": [{"match_id": "EL"}]}
 
 
 @pytest.fixture(autouse=True)
@@ -74,22 +86,23 @@ def _names(job, capability):
 
 
 def test_highlights_jobs_process_the_same_competitions_in_the_same_order():
-    got = [(c["fd_code"], n) for n, c in _names(hc.JOB_HIGHLIGHTS, fp.CAP_FIXTURES)]
-    assert got == BEFORE_HIGHLIGHTS
+    got = [(c.get("fd_code"), n) for n, c in _names(hc.JOB_HIGHLIGHTS, fp.CAP_FIXTURES)]
+    assert got == _with_uel_after(BEFORE_HIGHLIGHTS, (None, UEL))
     # The derived map other callers use is byte-for-byte the old one.
     assert list(hc.COMPETITION_CODE_MAP.items()) == BEFORE_HIGHLIGHTS
 
 
 def test_standings_job_processes_the_same_competitions():
-    got = [(c["fd_id"], n, c["slug"]) for n, c, _ in sync_standings.standings_providers("k")]
-    assert got == BEFORE_STANDINGS
+    got = [(c.get("fd_id"), n, c["slug"]) for n, c, _ in sync_standings.standings_providers("k")]
+    assert got == BEFORE_STANDINGS + [(None, UEL, "uel")]
 
 
 def test_tournament_job_processes_the_same_competitions_in_the_same_order():
     # Order matters here: the UCL cache must come last, after the pauses free
     # football-data's rate limit (first, it hit HTTP 429 on every run).
-    got = [(c["fd_id"], n, c["slug"]) for n, c, _ in sync_tournaments.tournament_providers("k")]
-    assert got == BEFORE_TOURNAMENTS
+    # The Europa League (TheSportsDB, its own rate limit) runs after them.
+    got = [(c.get("fd_id"), n, c["slug"]) for n, c, _ in sync_tournaments.tournament_providers("k")]
+    assert got == BEFORE_TOURNAMENTS + [(None, UEL, "uel")]
 
 
 def test_job_order_ranks_first_then_table_order():
@@ -109,12 +122,12 @@ def test_config_slugs_match_the_output_slug_map():
         fp.provider_class(cfg["provider"], name)  # every value is registered
 
 
-def test_copa_keeps_apisports_and_europa_is_a_dormant_thesportsdb_entry():
+def test_copa_keeps_apisports_and_europa_is_an_enabled_thesportsdb_entry():
     assert hc.COMPETITION_CONFIG["Copa America"]["provider"] == hc.PROVIDER_APISPORTS
     uel = hc.COMPETITION_CONFIG["Europa League"]
     assert uel["provider"] == hc.PROVIDER_THESPORTSDB
     assert uel["tsdb_league_id"] == 4481
-    assert uel["enabled"] is False
+    assert uel.get("enabled", True) is True
 
 
 def test_fetch_all_fixtures_calls_each_competition_and_full_season_for_leagues_only():
@@ -130,11 +143,12 @@ def test_fetch_all_fixtures_calls_each_competition_and_full_season_for_leagues_o
         return [{"match_id": code}]
 
     with patch.object(fp.FootballDataProvider, "get_fixtures", fake_fixtures), \
-         patch.object(fp.FootballDataProvider, "get_full_season", fake_full):
+         patch.object(fp.FootballDataProvider, "get_full_season", fake_full), \
+         patch.object(fp.TheSportsDBProvider, "competition_fixtures", _uel_fixtures):
         highlights, artifacts = fh.fetch_all_fixtures("k")
     assert fixtures_calls == [code for code, _ in BEFORE_HIGHLIGHTS]
     assert set(season_calls) == DOMESTIC
-    assert set(highlights) == {n for _, n in BEFORE_HIGHLIGHTS}
+    assert set(highlights) == {n for _, n in BEFORE_HIGHLIGHTS} | {UEL}
     assert set(artifacts) == DOMESTIC
 
 
@@ -178,18 +192,19 @@ def test_fetch_all_fixtures_never_constructs_apisports():
     with patch.object(fp.ApiSportsProvider, "__init__",
                       side_effect=AssertionError("ApiSportsProvider constructed")), \
          patch.object(fp.FootballDataProvider, "get_fixtures", lambda *a: {}), \
-         patch.object(fp.FootballDataProvider, "get_full_season", lambda *a: []):
+         patch.object(fp.FootballDataProvider, "get_full_season", lambda *a: []), \
+         patch.object(fp.TheSportsDBProvider, "competition_fixtures", _uel_fixtures):
         fh.fetch_all_fixtures("k")
 
 
-# ── Europa League: dormant, so no job requests it ─────────────────────────────
+# ── Europa League: every job, from TheSportsDB, never from football-data ──────
 
 
-def test_dormant_europa_league_is_requested_by_no_job():
+def test_europa_league_runs_in_every_job_through_thesportsdb_only():
     import fetch_highlights as fh
     for job in (hc.JOB_HIGHLIGHTS, hc.JOB_STANDINGS, hc.JOB_TOURNAMENT_GROUPS):
-        assert "Europa League" not in [n for n, _ in hc.competitions_for_job(job)]
-    urls = []
+        assert "Europa League" in [n for n, _ in hc.competitions_for_job(job)]
+    urls, tsdb = [], []
 
     def fake_fd_get(url, key, params=None):
         urls.append(url)
@@ -201,10 +216,13 @@ def test_dormant_europa_league_is_requested_by_no_job():
             "homeTeam": {"name": "A"}, "awayTeam": {"name": "B"}, "score": {}}]}
         return resp
 
-    with patch.object(fp, "fd_get", fake_fd_get),          patch.object(fp.TheSportsDBProvider, "__init__",
-                      side_effect=AssertionError("TheSportsDBProvider constructed")):
+    def fake_tsdb_fixtures(self, comp_name, comp_cfg, season):
+        tsdb.append(comp_name)
+        return {}
+
+    with patch.object(fp, "fd_get", fake_fd_get),          patch.object(fp.TheSportsDBProvider, "competition_fixtures", fake_tsdb_fixtures):
         highlights, _ = fh.fetch_all_fixtures("k")
-    assert "Europa League" not in highlights
+    assert tsdb == ["Europa League"]
     assert "Premier League" in highlights
     assert not any("/competitions/EL/" in u for u in urls)
 

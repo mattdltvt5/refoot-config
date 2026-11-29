@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League switched on (2026-11-29)
+
+The Europa League entry in `COMPETITION_CONFIG` loses `enabled: False`, so every run now fetches it from
+TheSportsDB and writes `standings/uel.json` (+ `standings/uel/{season}.json`), `tournament-groups/uel.json`
+(+ the season archive), `highlights/uel/{season}/` and its matches in `home-index/`, together with the
+round cache `highlights/thesportsdb-rounds.json`. Filling the season takes two runs (8 TheSportsDB
+requests per run at most); after that a run needs 1-3. Only the current season (2026/27) is fetched.
+The app's Europa League screens and the `/tsdblogo` badge proxy ship in refoot_flutter at the same time.
+
+- Tests: `scripts/tests/conftest.py` keeps every test away from TheSportsDB (the round cache goes to a
+  temporary folder; a real thesportsdb.com request fails the test). A job-level test would otherwise
+  now reach it and write the cache into the repo.
+
 ### Europa League highlight sources: TUDN (US), TNT Sports (GB/IE) (2026-11-29)
 
 Highlight sources for the (still dormant) Europa League, so it has clips the day it is switched on.
@@ -1134,11 +1147,10 @@ error):
   generic jobs, including the incremental fetch-highlights run, never construct or call it;
 - a provider without the capability the job needs.
 
-Per job today: highlights = the 8 football-data competitions (Copa América is listed and
-skipped as API-Sports); standings = the 5 domestic leagues + Champions League; tournament
-groups = Euro, World Cup, Champions League (in that order, via `job_order`). The Europa League
-(TheSportsDB) is in highlights, standings and tournament groups but `enabled: false`, so no job
-runs it yet.
+Per job today: highlights = the 8 football-data competitions + the Europa League (TheSportsDB,
+after the Champions League; Copa América is listed and skipped as API-Sports); standings = the 5
+domestic leagues + Champions League + Europa League; tournament groups = Euro, World Cup,
+Champions League (in that order, via `job_order`), then the Europa League.
 
 **Adding a competition that uses a new provider:**
 1. Write a `FixtureProvider` subclass in `scripts/fixture_providers.py`: set `CAPABILITIES`,
