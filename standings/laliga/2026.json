@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:27:12.544648Z",
+  "generated_at": "2026-11-29T22:11:26.438370Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -83,24 +83,43 @@
     {
       "position": 5,
       "team": {
+        "id": 559,
+        "name": "Sevilla FC",
+        "shortName": "Sevilla FC",
+        "tla": "SEV",
+        "crest": "https://crests.football-data.org/559.png"
+      },
+      "playedGames": 14,
+      "form": "W,D,D,L,W",
+      "won": 6,
+      "draw": 4,
+      "lost": 4,
+      "points": 22,
+      "goalsFor": 22,
+      "goalsAgainst": 22,
+      "goalDifference": 0
+    },
+    {
+      "position": 6,
+      "team": {
         "id": 92,
         "name": "Real Sociedad de Fútbol",
         "shortName": "Real Sociedad",
         "tla": "RSO",
         "crest": "https://crests.football-data.org/92.png"
       },
-      "playedGames": 13,
-      "form": "L,W,L,W,W",
+      "playedGames": 14,
+      "form": "L,L,W,L,W",
       "won": 7,
       "draw": 1,
-      "lost": 5,
+      "lost": 6,
       "points": 22,
-      "goalsFor": 23,
-      "goalsAgainst": 23,
-      "goalDifference": 0
+      "goalsFor": 25,
+      "goalsAgainst": 27,
+      "goalDifference": -2
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 5335,
         "name": "Real Racing Club de Santander",
@@ -119,7 +138,7 @@
       "goalDifference": -10
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 77,
         "name": "Athletic Club",
@@ -138,7 +157,7 @@
       "goalDifference": 4
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 263,
         "name": "Deportivo Alavés",
@@ -155,25 +174,6 @@
       "goalsFor": 20,
       "goalsAgainst": 19,
       "goalDifference": 1
-    },
-    {
-      "position": 9,
-      "team": {
-        "id": 559,
-        "name": "Sevilla FC",
-        "shortName": "Sevilla FC",
-        "tla": "SEV",
-        "crest": "https://crests.football-data.org/559.png"
-      },
-      "playedGames": 13,
-      "form": "D,D,L,W,L",
-      "won": 5,
-      "draw": 4,
-      "lost": 4,
-      "points": 19,
-      "goalsFor": 18,
-      "goalsAgainst": 20,
-      "goalDifference": -2
     },
     {
       "position": 10,

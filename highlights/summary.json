@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:06:08Z",
+  "generated_at": "2026-11-29T22:11:18Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1957,7 +1957,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -2015,6 +2015,14 @@
               "away": "Villarreal CF",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 564764,
+              "home": "Real Sociedad de Fútbol",
+              "away": "Sevilla FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
