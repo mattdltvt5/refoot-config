@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:21:15Z",
+  "generated_at": "2026-11-29T18:26:07Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4563,7 +4563,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 7,
+          "total": 8,
           "covered": 6,
           "matches": [
             {
@@ -4614,6 +4614,14 @@
               "away": "Olympique de Marseille",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 559618,
+              "home": "Toulouse FC",
+              "away": "Stade Rennais FC 1901",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
