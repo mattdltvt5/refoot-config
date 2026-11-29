@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:56:08Z",
+  "generated_at": "2026-11-29T16:01:17Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2915,7 +2915,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 5,
+          "total": 6,
           "covered": 5,
           "matches": [
             {
@@ -2952,6 +2952,14 @@
               "away": "ACF Fiorentina",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 558509,
+              "home": "US Sassuolo Calcio",
+              "away": "SSC Napoli",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }

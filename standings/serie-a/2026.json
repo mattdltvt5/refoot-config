@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:26:29.501335Z",
+  "generated_at": "2026-11-29T16:01:33.849747Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -140,6 +140,25 @@
     {
       "position": 8,
       "team": {
+        "id": 113,
+        "name": "SSC Napoli",
+        "shortName": "Napoli",
+        "tla": "NAP",
+        "crest": "https://crests.football-data.org/113.png"
+      },
+      "playedGames": 13,
+      "form": "D,W,D,L,W",
+      "won": 5,
+      "draw": 4,
+      "lost": 4,
+      "points": 19,
+      "goalsFor": 19,
+      "goalsAgainst": 14,
+      "goalDifference": 5
+    },
+    {
+      "position": 9,
+      "team": {
         "id": 103,
         "name": "Bologna FC 1909",
         "shortName": "Bologna",
@@ -155,25 +174,6 @@
       "goalsFor": 17,
       "goalsAgainst": 15,
       "goalDifference": 2
-    },
-    {
-      "position": 9,
-      "team": {
-        "id": 113,
-        "name": "SSC Napoli",
-        "shortName": "Napoli",
-        "tla": "NAP",
-        "crest": "https://crests.football-data.org/113.png"
-      },
-      "playedGames": 12,
-      "form": "W,D,L,W,D",
-      "won": 5,
-      "draw": 3,
-      "lost": 4,
-      "points": 18,
-      "goalsFor": 19,
-      "goalsAgainst": 14,
-      "goalDifference": 5
     },
     {
       "position": 10,
@@ -336,12 +336,12 @@
         "tla": "SAS",
         "crest": "https://crests.football-data.org/471.png"
       },
-      "playedGames": 12,
-      "form": "L,L,L,L,L",
+      "playedGames": 13,
+      "form": "D,L,L,L,L",
       "won": 2,
-      "draw": 2,
+      "draw": 3,
       "lost": 8,
-      "points": 8,
+      "points": 9,
       "goalsFor": 16,
       "goalsAgainst": 31,
       "goalDifference": -15
