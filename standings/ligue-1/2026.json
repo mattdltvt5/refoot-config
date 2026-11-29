@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T23:41:32.791594Z",
+  "generated_at": "2026-11-29T16:04:09.628086Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -45,6 +45,25 @@
     {
       "position": 3,
       "team": {
+        "id": 516,
+        "name": "Olympique de Marseille",
+        "shortName": "Marseille",
+        "tla": "MAR",
+        "crest": "https://crests.football-data.org/516.png"
+      },
+      "playedGames": 12,
+      "form": "W,L,W,W,W",
+      "won": 7,
+      "draw": 0,
+      "lost": 5,
+      "points": 21,
+      "goalsFor": 26,
+      "goalsAgainst": 17,
+      "goalDifference": 9
+    },
+    {
+      "position": 4,
+      "team": {
         "id": 512,
         "name": "Stade Brestois 29",
         "shortName": "Brest",
@@ -62,7 +81,7 @@
       "goalDifference": 8
     },
     {
-      "position": 4,
+      "position": 5,
       "team": {
         "id": 521,
         "name": "Lille OSC",
@@ -81,7 +100,7 @@
       "goalDifference": 5
     },
     {
-      "position": 5,
+      "position": 6,
       "team": {
         "id": 523,
         "name": "Olympique Lyonnais",
@@ -100,7 +119,7 @@
       "goalDifference": 7
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 522,
         "name": "OGC Nice",
@@ -117,25 +136,6 @@
       "goalsFor": 21,
       "goalsAgainst": 16,
       "goalDifference": 5
-    },
-    {
-      "position": 7,
-      "team": {
-        "id": 516,
-        "name": "Olympique de Marseille",
-        "shortName": "Marseille",
-        "tla": "MAR",
-        "crest": "https://crests.football-data.org/516.png"
-      },
-      "playedGames": 11,
-      "form": "L,W,W,W,W",
-      "won": 6,
-      "draw": 0,
-      "lost": 5,
-      "points": 18,
-      "goalsFor": 24,
-      "goalsAgainst": 17,
-      "goalDifference": 7
     },
     {
       "position": 8,
@@ -273,25 +273,6 @@
     {
       "position": 15,
       "team": {
-        "id": 519,
-        "name": "AJ Auxerre",
-        "shortName": "Auxerre",
-        "tla": "AJA",
-        "crest": "https://crests.football-data.org/519.png"
-      },
-      "playedGames": 11,
-      "form": "D,L,L,D,W",
-      "won": 3,
-      "draw": 2,
-      "lost": 6,
-      "points": 11,
-      "goalsFor": 14,
-      "goalsAgainst": 25,
-      "goalDifference": -11
-    },
-    {
-      "position": 16,
-      "team": {
         "id": 531,
         "name": "ES Troyes AC",
         "shortName": "Troyes",
@@ -307,6 +288,25 @@
       "goalsFor": 11,
       "goalsAgainst": 22,
       "goalDifference": -11
+    },
+    {
+      "position": 16,
+      "team": {
+        "id": 519,
+        "name": "AJ Auxerre",
+        "shortName": "Auxerre",
+        "tla": "AJA",
+        "crest": "https://crests.football-data.org/519.png"
+      },
+      "playedGames": 12,
+      "form": "L,D,L,L,D",
+      "won": 3,
+      "draw": 2,
+      "lost": 7,
+      "points": 11,
+      "goalsFor": 14,
+      "goalsAgainst": 27,
+      "goalDifference": -13
     },
     {
       "position": 17,
