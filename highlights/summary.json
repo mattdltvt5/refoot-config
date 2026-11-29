@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:36:12Z",
+  "generated_at": "2026-11-29T18:41:14Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3727,7 +3727,7 @@
         {
           "gameweek": "GW11",
           "stem": "gameweek-11",
-          "total": 7,
+          "total": 8,
           "covered": 5,
           "matches": [
             {
@@ -3778,6 +3778,14 @@
               "away": "RB Leipzig",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 565871,
+              "home": "TSG 1899 Hoffenheim",
+              "away": "FC Augsburg",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
@@ -4572,7 +4580,7 @@
           "gameweek": "GW12",
           "stem": "gameweek-12",
           "total": 8,
-          "covered": 6,
+          "covered": 7,
           "matches": [
             {
               "match_id": 559616,
@@ -4607,7 +4615,7 @@
               "home": "OGC Nice",
               "away": "ES Troyes AC",
               "date": "2026-11-28",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 559613,
