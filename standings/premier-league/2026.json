@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:03:38.994699Z",
+  "generated_at": "2026-11-29T16:11:24.059458Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -83,6 +83,25 @@
     {
       "position": 5,
       "team": {
+        "id": 1044,
+        "name": "AFC Bournemouth",
+        "shortName": "Bournemouth",
+        "tla": "BOU",
+        "crest": "https://crests.football-data.org/bournemouth.png"
+      },
+      "playedGames": 12,
+      "form": "W,W,W,W,W",
+      "won": 6,
+      "draw": 3,
+      "lost": 3,
+      "points": 21,
+      "goalsFor": 20,
+      "goalsAgainst": 15,
+      "goalDifference": 5
+    },
+    {
+      "position": 6,
+      "team": {
         "id": 402,
         "name": "Brentford FC",
         "shortName": "Brentford",
@@ -100,7 +119,7 @@
       "goalDifference": 13
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 341,
         "name": "Leeds United FC",
@@ -117,25 +136,6 @@
       "goalsFor": 17,
       "goalsAgainst": 9,
       "goalDifference": 8
-    },
-    {
-      "position": 7,
-      "team": {
-        "id": 1044,
-        "name": "AFC Bournemouth",
-        "shortName": "Bournemouth",
-        "tla": "BOU",
-        "crest": "https://crests.football-data.org/bournemouth.png"
-      },
-      "playedGames": 11,
-      "form": "W,W,W,W,W",
-      "won": 5,
-      "draw": 3,
-      "lost": 3,
-      "points": 18,
-      "goalsFor": 18,
-      "goalsAgainst": 14,
-      "goalDifference": 4
     },
     {
       "position": 8,
@@ -317,15 +317,15 @@
         "tla": "FUL",
         "crest": "https://crests.football-data.org/63.png"
       },
-      "playedGames": 11,
-      "form": "D,D,D,W,W",
+      "playedGames": 12,
+      "form": "L,D,D,D,W",
       "won": 2,
       "draw": 5,
-      "lost": 4,
+      "lost": 5,
       "points": 11,
-      "goalsFor": 11,
-      "goalsAgainst": 13,
-      "goalDifference": -2
+      "goalsFor": 12,
+      "goalsAgainst": 15,
+      "goalDifference": -3
     },
     {
       "position": 18,

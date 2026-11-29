@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:06:07Z",
+  "generated_at": "2026-11-29T16:11:15Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -866,7 +866,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 5,
+          "total": 8,
           "covered": 4,
           "matches": [
             {
@@ -901,6 +901,30 @@
               "match_id": 560656,
               "home": "Everton FC",
               "away": "Liverpool FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560659,
+              "home": "Brighton & Hove Albion FC",
+              "away": "Newcastle United FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560660,
+              "home": "Sunderland AFC",
+              "away": "Tottenham Hotspur FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560661,
+              "home": "Crystal Palace FC",
+              "away": "Hull City AFC",
               "date": "2026-11-29",
               "covered": false,
               "pending": true
@@ -4519,7 +4543,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 6,
+          "total": 7,
           "covered": 5,
           "matches": [
             {
@@ -4563,6 +4587,14 @@
               "away": "RC Strasbourg Alsace",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 559619,
+              "home": "AJ Auxerre",
+              "away": "Olympique de Marseille",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
