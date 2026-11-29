@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:41:12Z",
+  "generated_at": "2026-11-29T21:46:26Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2968,7 +2968,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 7,
+          "total": 8,
           "covered": 7,
           "matches": [
             {
@@ -3019,6 +3019,14 @@
               "away": "AC Monza",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 558511,
+              "home": "Como 1907",
+              "away": "Juventus FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
