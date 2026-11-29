@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:31:25Z",
+  "generated_at": "2026-11-29T19:36:12Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1962,7 +1962,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 7,
+          "total": 8,
           "covered": 7,
           "matches": [
             {
@@ -2013,6 +2013,14 @@
               "away": "FC Barcelona",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 564758,
+              "home": "RC Celta de Vigo",
+              "away": "Villarreal CF",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }

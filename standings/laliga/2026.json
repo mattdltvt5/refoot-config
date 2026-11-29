@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:11:29.845061Z",
+  "generated_at": "2026-11-29T19:36:27.885610Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -178,6 +178,25 @@
     {
       "position": 10,
       "team": {
+        "id": 94,
+        "name": "Villarreal CF",
+        "shortName": "Villarreal",
+        "tla": "VIL",
+        "crest": "https://crests.football-data.org/94.png"
+      },
+      "playedGames": 14,
+      "form": "W,L,W,L,W",
+      "won": 5,
+      "draw": 3,
+      "lost": 6,
+      "points": 18,
+      "goalsFor": 21,
+      "goalsAgainst": 19,
+      "goalDifference": 2
+    },
+    {
+      "position": 11,
+      "team": {
         "id": 79,
         "name": "CA Osasuna",
         "shortName": "Osasuna",
@@ -193,25 +212,6 @@
       "goalsFor": 14,
       "goalsAgainst": 24,
       "goalDifference": -10
-    },
-    {
-      "position": 11,
-      "team": {
-        "id": 94,
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "playedGames": 13,
-      "form": "L,W,L,W,D",
-      "won": 4,
-      "draw": 3,
-      "lost": 6,
-      "points": 15,
-      "goalsFor": 19,
-      "goalsAgainst": 18,
-      "goalDifference": 1
     },
     {
       "position": 12,
@@ -279,15 +279,15 @@
         "tla": "CEL",
         "crest": "https://crests.football-data.org/558.png"
       },
-      "playedGames": 13,
-      "form": "L,D,L,D,W",
+      "playedGames": 14,
+      "form": "L,L,D,L,D",
       "won": 2,
       "draw": 7,
-      "lost": 4,
+      "lost": 5,
       "points": 13,
-      "goalsFor": 11,
-      "goalsAgainst": 12,
-      "goalDifference": -1
+      "goalsFor": 12,
+      "goalsAgainst": 14,
+      "goalDifference": -2
     },
     {
       "position": 16,
