@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:11:51.300578Z",
+  "generated_at": "2026-11-29T22:01:42.747663Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -102,25 +102,6 @@
     {
       "position": 6,
       "team": {
-        "id": 523,
-        "name": "Olympique Lyonnais",
-        "shortName": "Olympique Lyon",
-        "tla": "LYO",
-        "crest": "https://crests.football-data.org/523.png"
-      },
-      "playedGames": 11,
-      "form": "W,L,W,L,W",
-      "won": 6,
-      "draw": 2,
-      "lost": 3,
-      "points": 20,
-      "goalsFor": 16,
-      "goalsAgainst": 9,
-      "goalDifference": 7
-    },
-    {
-      "position": 7,
-      "team": {
         "id": 522,
         "name": "OGC Nice",
         "shortName": "Nice",
@@ -138,7 +119,45 @@
       "goalDifference": 5
     },
     {
+      "position": 7,
+      "team": {
+        "id": 523,
+        "name": "Olympique Lyonnais",
+        "shortName": "Olympique Lyon",
+        "tla": "LYO",
+        "crest": "https://crests.football-data.org/523.png"
+      },
+      "playedGames": 12,
+      "form": "L,W,L,W,L",
+      "won": 6,
+      "draw": 2,
+      "lost": 4,
+      "points": 20,
+      "goalsFor": 17,
+      "goalsAgainst": 12,
+      "goalDifference": 5
+    },
+    {
       "position": 8,
+      "team": {
+        "id": 548,
+        "name": "AS Monaco FC",
+        "shortName": "Monaco",
+        "tla": "ASM",
+        "crest": "https://crests.football-data.org/548.png"
+      },
+      "playedGames": 12,
+      "form": "W,D,D,L,D",
+      "won": 5,
+      "draw": 5,
+      "lost": 2,
+      "points": 20,
+      "goalsFor": 17,
+      "goalsAgainst": 13,
+      "goalDifference": 4
+    },
+    {
+      "position": 9,
       "team": {
         "id": 546,
         "name": "Racing Club de Lens",
@@ -157,7 +176,7 @@
       "goalDifference": 5
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 511,
         "name": "Toulouse FC",
@@ -173,25 +192,6 @@
       "points": 17,
       "goalsFor": 19,
       "goalsAgainst": 17,
-      "goalDifference": 2
-    },
-    {
-      "position": 10,
-      "team": {
-        "id": 548,
-        "name": "AS Monaco FC",
-        "shortName": "Monaco",
-        "tla": "ASM",
-        "crest": "https://crests.football-data.org/548.png"
-      },
-      "playedGames": 11,
-      "form": "D,D,L,D,L",
-      "won": 4,
-      "draw": 5,
-      "lost": 2,
-      "points": 17,
-      "goalsFor": 14,
-      "goalsAgainst": 12,
       "goalDifference": 2
     },
     {

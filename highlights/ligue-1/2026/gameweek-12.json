@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW12",
   "stem": "gameweek-12",
-  "generated_at": "2026-11-29T20:01:18Z",
+  "generated_at": "2026-11-29T22:01:17Z",
   "matches": [
     {
       "match_id": 559616,
@@ -226,6 +226,36 @@
       "alternatives": {
         "checks": 1,
         "last": "2026-11-29T20:01:23Z",
+        "sources": "2aca95cb9a",
+        "covered": [
+          "US",
+          "CA"
+        ]
+      }
+    },
+    {
+      "match_id": 559615,
+      "home_team": "Olympique Lyonnais",
+      "away_team": "AS Monaco FC",
+      "date": "2026-11-29",
+      "videos": [
+        {
+          "video_id": "jO49ygaBpMI",
+          "title": "Lyon vs AS Monaco | HIGHLIGHTS Ligue 1 | 11/29/2026 | beIN SPORTS USA",
+          "published_at": "2026-11-29",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-29T22:01:18Z",
         "sources": "2aca95cb9a",
         "covered": [
           "US",

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:56:12Z",
+  "generated_at": "2026-11-29T22:01:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -867,7 +867,7 @@
           "gameweek": "GW12",
           "stem": "gameweek-12",
           "total": 10,
-          "covered": 5,
+          "covered": 10,
           "matches": [
             {
               "match_id": 560658,
@@ -902,32 +902,28 @@
               "home": "Everton FC",
               "away": "Liverpool FC",
               "date": "2026-11-29",
-              "covered": false,
-              "pending": true
+              "covered": true
             },
             {
               "match_id": 560659,
               "home": "Brighton & Hove Albion FC",
               "away": "Newcastle United FC",
               "date": "2026-11-29",
-              "covered": false,
-              "pending": true
+              "covered": true
             },
             {
               "match_id": 560660,
               "home": "Sunderland AFC",
               "away": "Tottenham Hotspur FC",
               "date": "2026-11-29",
-              "covered": false,
-              "pending": true
+              "covered": true
             },
             {
               "match_id": 560661,
               "home": "Crystal Palace FC",
               "away": "Hull City AFC",
               "date": "2026-11-29",
-              "covered": false,
-              "pending": true
+              "covered": true
             },
             {
               "match_id": 560657,
@@ -941,8 +937,7 @@
               "home": "Arsenal FC",
               "away": "Manchester City FC",
               "date": "2026-11-29",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
@@ -4606,8 +4601,8 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 8,
-          "covered": 8,
+          "total": 9,
+          "covered": 9,
           "matches": [
             {
               "match_id": 559616,
@@ -4662,6 +4657,13 @@
               "match_id": 559618,
               "home": "Toulouse FC",
               "away": "Stade Rennais FC 1901",
+              "date": "2026-11-29",
+              "covered": true
+            },
+            {
+              "match_id": 559615,
+              "home": "Olympique Lyonnais",
+              "away": "AS Monaco FC",
               "date": "2026-11-29",
               "covered": true
             }
