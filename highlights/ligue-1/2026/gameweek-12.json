@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW12",
   "stem": "gameweek-12",
-  "generated_at": "2026-11-29T18:41:09Z",
+  "generated_at": "2026-11-29T20:01:18Z",
   "matches": [
     {
       "match_id": 559616,
@@ -208,7 +208,30 @@
       "home_team": "Toulouse FC",
       "away_team": "Stade Rennais FC 1901",
       "date": "2026-11-29",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "BCXzlpnggZs",
+          "title": "Toulouse vs Stade Rennes | HIGHLIGHTS Ligue 1 | 11/29/2026 | beIN SPORTS USA",
+          "published_at": "2026-11-29",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-29T20:01:23Z",
+        "sources": "2aca95cb9a",
+        "covered": [
+          "US",
+          "CA"
+        ]
+      }
     }
   ]
 }
