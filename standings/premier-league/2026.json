@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:27:14.682744Z",
+  "generated_at": "2026-11-29T14:01:27.157859Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -70,14 +70,14 @@
         "tla": "LIV",
         "crest": "https://crests.football-data.org/64.png"
       },
-      "playedGames": 11,
-      "form": "W,W,L,W,W",
+      "playedGames": 12,
+      "form": "D,W,W,L,W",
       "won": 6,
-      "draw": 3,
+      "draw": 4,
       "lost": 2,
-      "points": 21,
-      "goalsFor": 18,
-      "goalsAgainst": 10,
+      "points": 22,
+      "goalsFor": 19,
+      "goalsAgainst": 11,
       "goalDifference": 8
     },
     {
@@ -140,6 +140,25 @@
     {
       "position": 8,
       "team": {
+        "id": 62,
+        "name": "Everton FC",
+        "shortName": "Everton",
+        "tla": "EVE",
+        "crest": "https://crests.football-data.org/62.png"
+      },
+      "playedGames": 12,
+      "form": "D,L,W,W,L",
+      "won": 4,
+      "draw": 5,
+      "lost": 3,
+      "points": 17,
+      "goalsFor": 13,
+      "goalsAgainst": 15,
+      "goalDifference": -2
+    },
+    {
+      "position": 9,
+      "team": {
         "id": 61,
         "name": "Chelsea FC",
         "shortName": "Chelsea",
@@ -155,25 +174,6 @@
       "goalsFor": 22,
       "goalsAgainst": 23,
       "goalDifference": -1
-    },
-    {
-      "position": 9,
-      "team": {
-        "id": 62,
-        "name": "Everton FC",
-        "shortName": "Everton",
-        "tla": "EVE",
-        "crest": "https://crests.football-data.org/62.png"
-      },
-      "playedGames": 11,
-      "form": "L,W,W,L,L",
-      "won": 4,
-      "draw": 4,
-      "lost": 3,
-      "points": 16,
-      "goalsFor": 12,
-      "goalsAgainst": 14,
-      "goalDifference": -2
     },
     {
       "position": 10,
