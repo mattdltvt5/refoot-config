@@ -359,6 +359,26 @@ def _normalize(s: str) -> str:
     ).casefold()
 
 
+# Team tokens this short (after _normalize) match only as a whole word: as a
+# substring, "ol" (Lyon) is inside "Solid", "Olympiacos" and "goals", and "om"
+# (Marseille) inside "Comeback", "Roma" and "Omonia". Longer tokens keep plain
+# substring matching (it is what lets "real madrid" match "realmadrid" hashtags
+# and partial forms like "atletico" match "atletico de madrid").
+_SHORT_TOKEN_MAX_LEN: int = 3
+
+
+def title_has_token(norm_title: str, token: str) -> bool:
+    """True when the _normalize()d [token] appears in the _normalize()d
+    [norm_title]: as a substring, or - for a token of _SHORT_TOKEN_MAX_LEN
+    characters or fewer - as a whole word (not touching a letter or digit, so
+    "PSG", "#PSG" and "(OM)" match but "Solid" doesn't contain "ol")."""
+    if not token:
+        return False
+    if len(token) > _SHORT_TOKEN_MAX_LEN:
+        return token in norm_title
+    return re.search(r"(?<![^\W_])" + re.escape(token) + r"(?![^\W_])", norm_title) is not None
+
+
 # Titles for YOUTH / RESERVE / ACADEMY fixtures — never the senior competition,
 # even when they name both senior clubs (e.g. "Leeds United U21 2-2 Brighton U21",
 # "Fulham 1-2 Nottingham Forest B-Team", "Monaco 3-5 Man City - Youth League").
@@ -2601,8 +2621,8 @@ def search_playlist(
                 _rec(video_id, title, norm_title, "no-comp-keyword")
                 continue
 
-            home_hit = any(tok in norm_title for tok in home_tokens)
-            away_hit = any(tok in norm_title for tok in away_tokens)
+            home_hit = any(title_has_token(norm_title, tok) for tok in home_tokens)
+            away_hit = any(title_has_token(norm_title, tok) for tok in away_tokens)
 
             if requires_both_teams:
                 # Report which team is missing to distinguish cross-match-guard
