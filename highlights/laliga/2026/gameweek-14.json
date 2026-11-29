@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-11-29T17:11:10Z",
+  "generated_at": "2026-11-29T17:21:14Z",
   "matches": [
     {
       "match_id": 564765,
@@ -404,6 +404,70 @@
         "sources": "66c00f3ad8",
         "covered": [
           "US",
+          "GB",
+          "IE"
+        ]
+      }
+    },
+    {
+      "match_id": 564766,
+      "home_team": "RC Deportivo La Coruña",
+      "away_team": "FC Barcelona",
+      "date": "2026-11-29",
+      "videos": [
+        {
+          "video_id": "vs2MdiqjJkM",
+          "title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-11-29",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-29T17:21:20Z",
+        "sources": "66c00f3ad8",
+        "covered": [
           "GB",
           "IE"
         ]

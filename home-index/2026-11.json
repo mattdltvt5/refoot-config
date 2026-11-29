@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T17:16:01Z",
+  "generated_at": "2026-11-29T17:22:02Z",
   "month": "2026-11",
   "dates": {
     "2026-11-01": [
@@ -7310,7 +7310,7 @@
               "tla": "MCI",
               "crest": "https://crests.football-data.org/65.png"
             },
-            "homeScore": 0,
+            "homeScore": 1,
             "awayScore": 1,
             "status": "IN_PLAY",
             "utcDate": "2026-11-29T16:30:00Z"
@@ -7416,9 +7416,56 @@
               "crest": "https://crests.football-data.org/81.png"
             },
             "homeScore": 1,
-            "awayScore": 4,
-            "status": "IN_PLAY",
-            "utcDate": "2026-11-29T15:15:00Z"
+            "awayScore": 5,
+            "status": "FINISHED",
+            "utcDate": "2026-11-29T15:15:00Z",
+            "videoId": "vs2MdiqjJkM",
+            "videoOptions": [
+              {
+                "videoId": "vs2MdiqjJkM",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564758,
@@ -7548,7 +7595,7 @@
               "tla": "MON",
               "crest": "https://crests.football-data.org/5911.png"
             },
-            "homeScore": 0,
+            "homeScore": 1,
             "awayScore": 0,
             "status": "IN_PLAY",
             "utcDate": "2026-11-29T17:00:00Z"
