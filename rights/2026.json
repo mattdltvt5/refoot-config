@@ -407,6 +407,55 @@
       "status": "unverified"
     },
     {
+      "competition": "uel",
+      "country": "US",
+      "holder": "TUDN",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCSo19KhHogXxu3sFsOpqrcQ",
+          "playlist_ids": [
+            "PLbjpW6CPW-cY",
+            "PLcE9NeEBOTA8"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-11-29 (videos.list sample, 82 highlights): TUDN USA's 'UEFA Europa League 2026/27' and 'Resúmenes UEFA Europa League 2026/27' playlists hold full match highlights ('HIGHLIGHTS - A vs B | UEFA Europa League - Jornada N'), allowed US/PR, embeddable. They also carry MINI RESUMEN shorts and single-goal clips, so Europa League playlist titles must contain 'highlights' (BROADCASTER_PLAYLIST_REQUIRED_TERMS). Spanish-language; ~45 of 90 league-phase matches to date. Configured as sources.json playlists."
+    },
+    {
+      "competition": "uel",
+      "country": "GB",
+      "holder": "TNT Sports",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UC4i_9WvfPRTuRWEaWyfKuFw",
+          "playlist_ids": [
+            "PLRlbVVd4wIDU"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-11-29 (videos.list sample, 38 highlights): TNT Sports Football's 'UEL & UECL Match Highlights 2026/27' playlist holds full match highlights ('... | A 1-2 B | UEFA Europa League Highlights'), allowed GB/IE (+GG, GI, IM, JE), embeddable; mostly British clubs' matches and Juventus/Milan (~25 of 90 to date). Also holds Conference League clips, previews and FULL round-ups, which the both-teams rule skips. Configured as sources.json playlists."
+    },
+    {
+      "competition": "uel",
+      "country": "IE",
+      "holder": "TNT Sports",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UC4i_9WvfPRTuRWEaWyfKuFw",
+          "playlist_ids": [
+            "PLRlbVVd4wIDU"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-11-29 (videos.list sample, 38 highlights): TNT Sports Football's 'UEL & UECL Match Highlights 2026/27' playlist holds full match highlights ('... | A 1-2 B | UEFA Europa League Highlights'), allowed GB/IE (+GG, GI, IM, JE), embeddable; mostly British clubs' matches and Juventus/Milan (~25 of 90 to date). Also holds Conference League clips, previews and FULL round-ups, which the both-teams rule skips. Configured as sources.json playlists."
+    },
+    {
       "competition": "ucl",
       "country": "CA",
       "holder": "DAZN",

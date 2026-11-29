@@ -4,6 +4,33 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League highlight sources: TUDN (US), TNT Sports (GB/IE) (2026-11-29)
+
+Highlight sources for the (still dormant) Europa League, so it has clips the day it is switched on.
+Nothing changes in production until then: no job runs the Europa League while `enabled` is false.
+
+- **`sources.json` playlists:** TUDN USA's two 2026/27 playlists ("UEFA Europa League 2026/27",
+  "Resúmenes UEFA Europa League 2026/27"; US/PR only) ahead of its 2025/26 one, then TNT Sports
+  Football's "UEL & UECL Match Highlights 2026/27" (GB/IE only). All embeddable. The rights registry
+  (`rights/2026.json`) records both as approved highlights sources.
+- **`BROADCASTER_PLAYLIST_REQUIRED_TERMS`** (`highlights_common`): Europa League broadcaster playlists
+  need "highlights" in the title. TUDN's playlists also carry single-goal clips naming both teams
+  ("¡GOLAZO DE PULISIC! - Olympiacos vs AC Milan | UEFA Europa League"), which the curated-playlist
+  allowlist bypass would otherwise accept. Applied at search time, to cached clips (`title_gate_guard`,
+  tier 4) and in the weekly source-health scan. "mini resumen" (TUDN's shorts, some titled
+  "... - Game Highlights") joins the title blocklist; no cached clip carries it.
+- **Title spellings** in `TEAM_TITLE_ALIASES`: TUDN's Spanish names (Marsella, Friburgo, Bolonia,
+  Estrella Roja) and typos (Fenecvaros, Fenerbache, FSCB, Nothingham, Ultrecht, Torrense, Sounderland),
+  plus keys for TheSportsDB-only clubs (Lillestrøm, NEC Nijmegen / N.E.C, Hapoel Be'er Sheva, Ararat,
+  AZ / Alkmaar, Crvena Zvezda, Utrecht, Torreense). The keys are the names the TheSportsDB provider
+  already gives these clubs, so none is renamed.
+- **Alternatives pass** covers the Europa League (current season only): a match whose TUDN clip plays
+  only in the US gets TNT Sports' clip for GB/IE.
+- **Measured offline** against the real playlists and fixtures (2026-11-29): 2026/27 league phase so
+  far, 54 of 90 played matches have a US clip and 25 a GB/IE clip (67 have at least one); 2025/26 (TUDN
+  only), 75 of 189. CA has no source (DAZN Football's clips, 96% coverage, are CA/NZ-only and Canada
+  isn't a live country).
+
 ### TheSportsDB provider for the Europa League, dormant (2026-11-28)
 
 `fixture_providers.TheSportsDBProvider` (registered as `thesportsdb`) supplies the Europa League,

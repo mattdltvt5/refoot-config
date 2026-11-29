@@ -53,6 +53,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).parent))
 from highlights_common import (  # noqa: E402
+    BROADCASTER_PLAYLIST_REQUIRED_TERMS,
     COMP_CHANNEL_REQUIRED_TERMS,
     COMP_CHANNEL_TITLE_TERMS,
     COMP_EXCLUSION_KEYWORDS,
@@ -241,7 +242,12 @@ def title_passes(source_kind: str, comp: str, title: str,
             return False
         extra = TIER2_EXTRA_GATES.get(comp)
         return extra(title) if extra else True
-    if source_kind in ("broadcaster_playlist", "team_playlist"):
+    if source_kind == "broadcaster_playlist":
+        # Curated highlights playlists: the matcher skips the allowlist, but
+        # applies the competition's required terms (Europa League: "highlights").
+        return is_highlight_title(title, require_allowlist=False,
+                                  required_terms=BROADCASTER_PLAYLIST_REQUIRED_TERMS.get(comp, ()))
+    if source_kind == "team_playlist":
         # Curated highlights playlists: the matcher skips the allowlist.
         return is_highlight_title(title, require_allowlist=False)
     # Club channel uploads (and unconfigured proposal sources): full gate plus the
@@ -260,6 +266,9 @@ def _fail_reason(source_kind: str, comp: str, title: str) -> str:
         return f"blocked:{blocked}"
     if source_kind == "competition_channel" and not has_required_term(
             title, COMP_CHANNEL_REQUIRED_TERMS.get(comp, ())):
+        return "missing-required-term"
+    if source_kind == "broadcaster_playlist" and not has_required_term(
+            title, BROADCASTER_PLAYLIST_REQUIRED_TERMS.get(comp, ())):
         return "missing-required-term"
     return "no-allowlist-match"
 

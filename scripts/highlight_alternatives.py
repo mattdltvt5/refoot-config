@@ -8,10 +8,12 @@ in the US, while the competition and club channels - tried earlier or never -
 publish clips that play almost everywhere. On 2026-11-22, 878 matches had no
 clip playable in GB/IE (877 in ES, 624 in CA, 13 in the US).
 
-What it does, for current-season domestic league, Champions League and
-summer-tournament matches (ALT_COMPS). Country sources beyond the competition and
-club channels: UCL - TNT Sports Football's uploads (GB/IE, a broadcasterChannels
-source) and DAZN Football's season playlist (CA); World Cup - FIFA's Match
+What it does, for current-season domestic league, Champions League, Europa
+League and summer-tournament matches (ALT_COMPS). Country sources beyond the
+competition and club channels: UCL - TNT Sports Football's uploads (GB/IE, a
+broadcasterChannels source) and DAZN Football's season playlist (CA); Europa
+League - TNT Sports Football's season playlist (GB/IE; TUDN's, US, comes first);
+World Cup - FIFA's Match
 Highlights playlist (everywhere); Euro 2024 - ITV (GB), RTE (IE), TSN (CA);
 Copa America 2024 - TSN (CA). See rights/{season}.json.
 
@@ -78,13 +80,15 @@ from highlights_common import (
 
 log = logging.getLogger(__name__)
 
-ALT_COMPS = set(DOMESTIC_LEAGUE_COMPS) | {"Champions League"} | set(SUMMER_TOURNAMENT_COMPS)
+ALT_COMPS = (set(DOMESTIC_LEAGUE_COMPS) | {"Champions League", "Europa League"}
+             | set(SUMMER_TOURNAMENT_COMPS))
 TOURNAMENT_GROUPS_DIR = REPO_ROOT / "tournament-groups"
 ALT_PAST_SEASONS = 1                 # catch-up also covers last season
 # Not worth a past-season check: UCL's only non-US source is TNT Sports Football's
 # uploads, which the 10-page uploads search can't reach a season back. Measured
 # 2026-11-23: 32 UCL 2025 matches checked, none gained a TNT clip.
-ALT_CURRENT_SEASON_ONLY = {"Champions League"} | set(SUMMER_TOURNAMENT_COMPS)
+# Europa League: TNT Sports' playlist starts with 2026/27; 2025/26 had no GB source.
+ALT_CURRENT_SEASON_ONLY = {"Champions League", "Europa League"} | set(SUMMER_TOURNAMENT_COMPS)
 # Unstamped records (checked before source fingerprints existed) of these
 # competitions are re-checked once: their sources changed on 2026-11-23 (UCL:
 # DAZN Football for Canada; "Feyenoord Rotterdam" titles now match).

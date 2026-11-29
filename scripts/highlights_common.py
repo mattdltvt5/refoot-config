@@ -599,8 +599,9 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Manchester City FC":          ["Manchester City FC", "Manchester City", "Man City"],
     "Manchester United FC":        ["Manchester United FC", "Manchester United", "Man United", "Man Utd"],
     "Newcastle United FC":         ["Newcastle United FC", "Newcastle United", "Newcastle"],
-    "Nottingham Forest FC":        ["Nottingham Forest FC", "Nottingham Forest", "Nottm Forest", "Nott'm Forest"],
-    "Sunderland AFC":              ["Sunderland AFC", "Sunderland"],
+    "Nottingham Forest FC":        ["Nottingham Forest FC", "Nottingham Forest", "Nottm Forest", "Nott'm Forest",
+                                    "Nottingham", "Nothingham", "Notthingham"],   # last two: TUDN spellings
+    "Sunderland AFC":              ["Sunderland AFC", "Sunderland", "Sounderland"],   # TUDN spelling
     "Tottenham Hotspur FC":        ["Tottenham Hotspur FC", "Tottenham Hotspur", "Tottenham", "Spurs"],
     "West Ham United FC":          ["West Ham United FC", "West Ham United", "West Ham"],
     "Wolverhampton Wanderers FC":  ["Wolverhampton Wanderers FC", "Wolverhampton Wanderers", "Wolverhampton", "Wolves"],
@@ -636,7 +637,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "ACF Fiorentina":              ["ACF Fiorentina", "Fiorentina"],
     "AS Roma":                     ["AS Roma", "Roma"],
     "Atalanta BC":                 ["Atalanta BC", "Atalanta"],
-    "Bologna FC 1909":             ["Bologna FC 1909", "Bologna FC", "Bologna"],
+    "Bologna FC 1909":             ["Bologna FC 1909", "Bologna FC", "Bologna", "Bolonia"],   # Spanish (TUDN)
     "Cagliari Calcio":             ["Cagliari Calcio", "Cagliari"],
     "Como 1907":                   ["Como 1907", "Como"],
     "FC Internazionale Milano":    ["FC Internazionale Milano", "Internazionale Milano",
@@ -669,7 +670,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "FC St. Pauli 1910":           ["FC St. Pauli 1910", "FC St. Pauli", "St. Pauli"],
     "Hamburger SV":                ["Hamburger SV", "HSV", "Hamburg"],
     "RB Leipzig":                  ["RB Leipzig", "Leipzig"],
-    "SC Freiburg":                 ["SC Freiburg", "Freiburg"],
+    "SC Freiburg":                 ["SC Freiburg", "Freiburg", "Friburgo"],   # Spanish (TUDN)
     "SV Werder Bremen":            ["SV Werder Bremen", "Werder Bremen", "Werder"],
     "TSG 1899 Hoffenheim":         ["TSG 1899 Hoffenheim", "TSG Hoffenheim", "1899 Hoffenheim", "Hoffenheim"],
     "VfB Stuttgart":               ["VfB Stuttgart", "Stuttgart"],
@@ -686,7 +687,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Lille OSC":                   ["LOSC", "Lille LOSC", "Lille OSC", "Lille"],
     "OGC Nice":                    ["OGC Nice", "Nice"],
     "Olympique Lyonnais":          ["Olympique Lyonnais", "Lyon", "OL"],
-    "Olympique de Marseille":      ["Olympique de Marseille", "Olympique Marseille", "Marseille", "OM"],
+    "Olympique de Marseille":      ["Olympique de Marseille", "Olympique Marseille", "Marseille", "OM",
+                                    "Marsella"],   # Spanish (TUDN)
     "Paris FC":                    ["Paris FC", "PFC"],   # must NOT include bare "Paris" — see above
     "Paris Saint-Germain FC":      ["Paris Saint-Germain", "Paris Saint Germain", "PSG", "Paris SG"],
     "RC Strasbourg Alsace":        ["RC Strasbourg Alsace", "RC Strasbourg", "Strasbourg", "RCSA"],
@@ -709,15 +711,16 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "FC København":                ["FC København", "FC Kobenhavn", "Copenhagen", "FC Copenhagen"],
     "FC Porto":                    ["FC Porto", "Porto"],
     "FC Red Bull Salzburg":        ["FC Red Bull Salzburg", "Red Bull Salzburg", "RB Salzburg", "Salzburg"],
-    "FCSB":                        ["FCSB", "Steaua Bucharest", "Steaua"],
+    "FCSB":                        ["FCSB", "Steaua Bucharest", "Steaua", "FSCB"],   # FSCB: TUDN spelling
     "FK Bodø/Glimt":               ["FK Bodø/Glimt", "FK Bodo/Glimt", "Bodø/Glimt",
                                     "Bodo/Glimt", "Bodo Glimt"],
     "FK Kairat":                   ["FK Kairat", "Kairat", "Kairat Almaty"],
-    "Fenerbahçe SK":               ["Fenerbahçe SK", "Fenerbahçe", "Fenerbahce"],
-    "Ferencváros TC":              ["Ferencváros TC", "Ferencváros", "Ferencvaros", "Fradi"],
+    "Fenerbahçe SK":               ["Fenerbahçe SK", "Fenerbahçe", "Fenerbahce", "Fenerbache"],   # last: TUDN spelling
+    "Ferencváros TC":              ["Ferencváros TC", "Ferencváros", "Ferencvaros", "Fradi",
+                                    "Fenecvaros"],   # TUDN spelling
     "Feyenoord":                   ["Feyenoord"],
     "Feyenoord Rotterdam":         ["Feyenoord Rotterdam", "Feyenoord"],   # UCL fixture name
-    "GNK Dinamo Zagreb":           ["GNK Dinamo Zagreb", "Dinamo Zagreb"],
+    "GNK Dinamo Zagreb":           ["GNK Dinamo Zagreb", "Dinamo Zagreb", "GNK Dinamo"],
     "Galatasaray SK":              ["Galatasaray SK", "Galatasaray"],
     "Malmö FF":                    ["Malmö FF", "Malmo FF", "Malmö", "Malmo"],
     "PAE AEK":                     ["PAE AEK", "AEK Athens", "AEK"],
@@ -735,6 +738,17 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "FK Shakhtar Donetsk":         ["FK Shakhtar Donetsk", "Shakhtar Donetsk", "Shakhtar"],
     "Sport Lisboa e Benfica":      ["Sport Lisboa e Benfica", "SL Benfica", "Benfica"],
     "Sporting Clube de Portugal":  ["Sporting Clube de Portugal", "Sporting CP", "Sporting"],
+    # Europa League clubs known only to TheSportsDB (keys = the fixture names it
+    # produces); extra forms are how TUDN / TNT Sports title them.
+    "AZ Alkmaar":                  ["AZ Alkmaar", "Alkmaar"],
+    "Ararat-Armenia":              ["Ararat-Armenia", "Ararat Armenia", "Ararat"],
+    "Crvena Zvezda":               ["Crvena Zvezda", "Crvena", "Red Star Belgrade", "Estrella Roja"],
+    "Hapoel Be'er Sheva":          ["Hapoel Be'er Sheva", "Hapoel Beer Sheva", "Hapoel", "Be'er Sheva",
+                                    "Beer Sheva", "Beer-Sheva"],
+    "Lillestrøm":                  ["Lillestrøm", "Lillestrom"],
+    "NEC Nijmegen":                ["NEC Nijmegen", "N.E.C", "NEC"],
+    "Torreense":                   ["Torreense", "Torrense"],   # second: TUDN spelling
+    "Utrecht":                     ["Utrecht", "FC Utrecht", "Ultrecht"],   # last: TUDN spelling
 
     # ── LaLiga additional ────────────────────────────────────────────────────
     "CD Leganés":                  ["CD Leganés", "CD Leganes", "Leganés", "Leganes"],
@@ -1008,6 +1022,7 @@ TITLE_BLOCKLIST: list[str] = [
     "análisis táctico",      # tactical analysis
     "previa",                # preview
     "reacción",              # reaction
+    "mini resumen",          # TUDN's one-minute shorts ("MINI RESUMEN: A vs. B - Game Highlights")
 
     # ── French ──
     "conférence de presse",  # press conference
@@ -1207,6 +1222,18 @@ COMP_CHANNEL_REQUIRED_TERMS: dict[str, list[str]] = {
     # non-embeddable). Its highlights cuts always carry "| Highlights |" or the
     # short "| HL |" marker ("... | HL | MD 11 – Bundesliga").
     "Bundesliga": ["highlights", "| hl |"],
+}
+
+# Per-competition REQUIRED title terms for configured broadcaster PLAYLISTS
+# (tier 4, sources.json playlists). Those playlists skip the title allowlist
+# (they're curated highlights playlists), which is fine when they hold only
+# highlights. TUDN's Europa League playlists also carry "MINI RESUMEN" shorts and
+# single-goal clips that name both teams ("¡GOLAZO DE PULISIC! - Olympiacos vs
+# AC Milan | UEFA Europa League - J5"); its packages are always titled
+# "HIGHLIGHTS - A vs B" / "SUPER EXTENDED HIGHLIGHTS - ...", and TNT Sports'
+# "... | UEFA Europa League Highlights". Case-insensitive substring match.
+BROADCASTER_PLAYLIST_REQUIRED_TERMS: dict[str, list[str]] = {
+    "Europa League": ["highlights"],
 }
 
 
@@ -2380,7 +2407,8 @@ def title_gate_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | 
 
     - Blocklist (terms + patterns) applies to every source, as at search time.
     - COMP_CHANNEL_REQUIRED_TERMS applies only to competition-channel entries
-      (``tier_used == 2``), exactly as at search time.
+      (``tier_used == 2``), exactly as at search time; likewise
+      BROADCASTER_PLAYLIST_REQUIRED_TERMS to broadcaster entries (``tier_used == 4``).
     - The allowlist is NOT re-checked: curated playlists may legitimately have
       bypassed it, and the cached entry doesn't record whether they did. A
       social post (looks_like_social_post) is dropped, as the bypass no
@@ -2395,6 +2423,10 @@ def title_gate_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | 
         return "title_gate_blocked"
     if video.get("tier_used") == 2 and not has_required_term(
         title, COMP_CHANNEL_REQUIRED_TERMS.get(comp_name, ())
+    ):
+        return "title_gate_missing_required_term"
+    if video.get("tier_used") == 4 and not has_required_term(
+        title, BROADCASTER_PLAYLIST_REQUIRED_TERMS.get(comp_name, ())
     ):
         return "title_gate_missing_required_term"
     # A social post (emoji, no highlights word) only ever got in through a
@@ -3033,7 +3065,8 @@ def resolve_videos_for_fixture(
     # playlists, so the per-video title need not also contain "highlights".
     for _broadcaster, pl_ids in ({} if skip_broadcasters else comp_pl.get(comp_name, {})).items():
         for pl_id in pl_ids:
-            result = _try(pl_id, tier=4, both_teams=True, date_window=_CURATED_PLAYLIST_WINDOW, highlight_playlist=True)
+            result = _try(pl_id, tier=4, both_teams=True, date_window=_CURATED_PLAYLIST_WINDOW, highlight_playlist=True,
+                          required_terms=BROADCASTER_PLAYLIST_REQUIRED_TERMS.get(comp_name, ()))
             if result:
                 return result
 
