@@ -166,13 +166,11 @@ COMPETITION_CONFIG: dict[str, dict] = {
                          "jobs": [JOB_HIGHLIGHTS, JOB_STANDINGS, JOB_TOURNAMENT_GROUPS],
                          "job_order": {JOB_TOURNAMENT_GROUPS: 2}},
     # TheSportsDB (football-data's free tier answers 403 for the Europa League).
-    # DORMANT (enabled False) while the Europa League is hidden in the app: no job
-    # requests it or writes uel files until it is switched on together with its
-    # highlight sources and the app's Europa League screens.
+    # Switched on 2026-11-29 with its highlight sources (TUDN US, TNT Sports GB/IE)
+    # and the app's Europa League screens.
     "Europa League":    {"slug": "uel", "provider": PROVIDER_THESPORTSDB,
                          "tsdb_league_id": 4481,
-                         "jobs": [JOB_HIGHLIGHTS, JOB_STANDINGS, JOB_TOURNAMENT_GROUPS],
-                         "enabled": False},
+                         "jobs": [JOB_HIGHLIGHTS, JOB_STANDINGS, JOB_TOURNAMENT_GROUPS]},
     "Euro Cup":         {"slug": "euro-cup", "provider": PROVIDER_FOOTBALLDATA,
                          "fd_code": "EC",  "fd_id": 2018,
                          "jobs": [JOB_HIGHLIGHTS, JOB_TOURNAMENT_GROUPS],
