@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:11:14Z",
+  "generated_at": "2026-11-29T19:16:23Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2961,8 +2961,8 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 6,
-          "covered": 6,
+          "total": 7,
+          "covered": 7,
           "matches": [
             {
               "match_id": 558515,
@@ -3003,6 +3003,13 @@
               "match_id": 558509,
               "home": "US Sassuolo Calcio",
               "away": "SSC Napoli",
+              "date": "2026-11-29",
+              "covered": true
+            },
+            {
+              "match_id": 558512,
+              "home": "AS Roma",
+              "away": "AC Monza",
               "date": "2026-11-29",
               "covered": true
             }

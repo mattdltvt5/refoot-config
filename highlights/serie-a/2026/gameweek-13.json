@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW13",
   "stem": "gameweek-13",
-  "generated_at": "2026-11-29T18:31:16Z",
+  "generated_at": "2026-11-29T19:16:22Z",
   "matches": [
     {
       "match_id": 558515,
@@ -230,6 +230,33 @@
           "CA",
           "IE",
           "ES"
+        ]
+      }
+    },
+    {
+      "match_id": 558512,
+      "home_team": "AS Roma",
+      "away_team": "AC Monza",
+      "date": "2026-11-29",
+      "videos": [
+        {
+          "video_id": "m7VQjYM16DI",
+          "title": "Roma vs. Monza: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-11-29",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-29T19:16:22Z",
+        "sources": "764689f215",
+        "covered": [
+          "US"
         ]
       }
     }
