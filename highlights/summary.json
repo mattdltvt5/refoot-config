@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:41:13Z",
+  "generated_at": "2026-11-29T20:46:11Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3741,8 +3741,8 @@
         {
           "gameweek": "GW11",
           "stem": "gameweek-11",
-          "total": 8,
-          "covered": 6,
+          "total": 9,
+          "covered": 7,
           "matches": [
             {
               "match_id": 565869,
@@ -3797,6 +3797,13 @@
               "match_id": 565871,
               "home": "TSG 1899 Hoffenheim",
               "away": "FC Augsburg",
+              "date": "2026-11-29",
+              "covered": true
+            },
+            {
+              "match_id": 565872,
+              "home": "Borussia Dortmund",
+              "away": "Bayer 04 Leverkusen",
               "date": "2026-11-29",
               "covered": true
             }
