@@ -168,8 +168,20 @@ def test_shootout_full_time_includes_the_penalties_like_football_data():
            intHomeScoreExtra="4", intAwayScoreExtra="3")
     s = fp.tsdb_score(e, "FINISHED")
     assert s["fullTime"] == {"home": 5, "away": 3}
+    assert s["regularTime"] == {"home": 1, "away": 0}   # the result the app shows
     assert s["penalties"] == {"home": 4, "away": 3}
     assert (s["duration"], s["winner"]) == ("PENALTY_SHOOTOUT", "HOME_TEAM")
+
+
+def test_shootout_without_a_shootout_score_still_has_its_result():
+    """Midtjylland 1-2 Nottingham Forest (2026-03-19): penalties on aggregate,
+    no shootout score from TheSportsDB. The app shows a shootout's regularTime;
+    without it the match read as unplayed (no score, round marked in progress)."""
+    e = ev(1, 16, "2026-03-19T20:00:00", FER, BEN, "PEN", 1, 2)
+    s = fp.tsdb_score(e, "FINISHED")
+    assert s["duration"] == "PENALTY_SHOOTOUT"
+    assert s["regularTime"] == s["fullTime"] == {"home": 1, "away": 2}
+    assert "penalties" not in s
 
 
 def test_extra_time_and_unplayed_scores():

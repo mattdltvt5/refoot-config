@@ -1086,9 +1086,13 @@ def tsdb_status(event: dict) -> str:
 
 def tsdb_score(event: dict, status: str) -> dict:
     """football-data-shaped score. As football-data does, a shootout's fullTime
-    includes the shootout goals (penalties holds them on their own); TheSportsDB's
-    intHome/AwayScore is the result after extra time and intHome/AwayScoreExtra the
-    shootout."""
+    includes the shootout goals (penalties holds them on their own) and its
+    regularTime holds the score before the shootout - the one the app shows as
+    the result; TheSportsDB's intHome/AwayScore is the result after extra time and
+    intHome/AwayScoreExtra the shootout. In a two-legged tie that score needn't be
+    level (Midtjylland 1-2 Nottingham Forest, 2026-03-19, went to penalties on
+    aggregate), and TheSportsDB sometimes has no shootout score at all; regularTime
+    is set either way, so the match never reads as unplayed."""
     home, away = _tsdb_int(event.get("intHomeScore")), _tsdb_int(event.get("intAwayScore"))
     empty = {"home": None, "away": None}
     score = {"winner": None, "duration": "REGULAR", "fullTime": dict(empty),
@@ -1098,6 +1102,7 @@ def tsdb_score(event: dict, status: str) -> dict:
     raw = (event.get("strStatus") or "").strip()
     if raw in ("PEN", "AP"):
         score["duration"] = "PENALTY_SHOOTOUT"
+        score["regularTime"] = {"home": home, "away": away}
         ph = _tsdb_int(event.get("intHomeScoreExtra"))
         pa = _tsdb_int(event.get("intAwayScoreExtra"))
         if ph is not None and pa is not None:
