@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW12",
   "stem": "gameweek-12",
-  "generated_at": "2026-11-28T23:31:17Z",
+  "generated_at": "2026-11-29T01:06:07Z",
   "matches": [
     {
       "match_id": 559616,
@@ -136,7 +136,30 @@
       "home_team": "Le Havre AC",
       "away_team": "RC Strasbourg Alsace",
       "date": "2026-11-28",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "RNjJQUEaP4E",
+          "title": "Le Havre vs Strasbourg | HIGHLIGHTS | Ligue 1 | 11/28/2026 | beIN SPORTS USA",
+          "published_at": "2026-11-29",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-29T01:06:07Z",
+        "sources": "2aca95cb9a",
+        "covered": [
+          "US",
+          "CA"
+        ]
+      }
     }
   ]
 }
