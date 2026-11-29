@@ -28,6 +28,7 @@ from highlights_common import (
     TEAM_TITLE_ALIASES,
     _normalize,
     team_tokens,
+    title_has_token,
 )
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -55,8 +56,8 @@ def new_match(
     t = _normalize(title)
     ht = team_tokens(home_team, home_short)
     at = team_tokens(away_team, away_short)
-    home_hit = any(tok in t for tok in ht)
-    away_hit = any(tok in t for tok in at)
+    home_hit = any(title_has_token(t, tok) for tok in ht)
+    away_hit = any(title_has_token(t, tok) for tok in at)
     if both_teams:
         return home_hit and away_hit
     return home_hit or away_hit

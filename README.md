@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Short team names match only as whole words (2026-11-29)
+
+`highlights_common.title_has_token`: a team token of 3 characters or fewer (OL, OM, PSG, NEC, YB, AEK,
+BVB, ...) now matches a title only as a whole word; longer tokens keep plain substring matching. As
+substrings, "ol" (Lyon) sat inside "Solid", "Olympiacos" and "goals", and "om" (Marseille) inside
+"Comeback", "Roma" and "Omonia", so a Lyon or Marseille fixture could take another match's clip when
+the other team also appeared (a TNT title "Solid Draw | Besiktas 2-2 Crystal Palace" was offered for
+Lyon v Crystal Palace and only the scoreline guard refused it; TUDN titles carry no score). Used by
+`search_playlist` and `debug_match.py`. Measured on the cache: 2 of 4,028 cached clips matched only
+that way (a "#HACPSG" player clip and a TUDN "Olympique vs Lillestrøm" title); cached clips are kept.
+
 ### Europa League switched on (2026-11-29)
 
 The Europa League entry in `COMPETITION_CONFIG` loses `enabled: False`, so every run now fetches it from
