@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:11:15Z",
+  "generated_at": "2026-11-29T16:16:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -866,7 +866,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 8,
+          "total": 9,
           "covered": 4,
           "matches": [
             {
@@ -925,6 +925,14 @@
               "match_id": 560661,
               "home": "Crystal Palace FC",
               "away": "Hull City AFC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560657,
+              "home": "Fulham FC",
+              "away": "AFC Bournemouth",
               "date": "2026-11-29",
               "covered": false,
               "pending": true
