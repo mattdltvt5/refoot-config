@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:31:16Z",
+  "generated_at": "2026-11-29T18:36:12Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -866,7 +866,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 9,
+          "total": 10,
           "covered": 5,
           "matches": [
             {
@@ -935,6 +935,14 @@
               "away": "AFC Bournemouth",
               "date": "2026-11-29",
               "covered": true
+            },
+            {
+              "match_id": 560654,
+              "home": "Arsenal FC",
+              "away": "Manchester City FC",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }

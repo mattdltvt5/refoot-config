@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:01:30.752971Z",
+  "generated_at": "2026-11-29T18:36:20.505711Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -13,18 +13,37 @@
         "tla": "ARS",
         "crest": "https://crests.football-data.org/57.png"
       },
-      "playedGames": 11,
-      "form": "D,W,W,W,W",
+      "playedGames": 12,
+      "form": "D,D,W,W,W",
       "won": 9,
-      "draw": 1,
+      "draw": 2,
       "lost": 1,
-      "points": 28,
-      "goalsFor": 17,
-      "goalsAgainst": 7,
+      "points": 29,
+      "goalsFor": 19,
+      "goalsAgainst": 9,
       "goalDifference": 10
     },
     {
       "position": 2,
+      "team": {
+        "id": 65,
+        "name": "Manchester City FC",
+        "shortName": "Man City",
+        "tla": "MCI",
+        "crest": "https://crests.football-data.org/65.png"
+      },
+      "playedGames": 12,
+      "form": "D,D,L,L,L",
+      "won": 7,
+      "draw": 2,
+      "lost": 3,
+      "points": 23,
+      "goalsFor": 24,
+      "goalsAgainst": 16,
+      "goalDifference": 8
+    },
+    {
+      "position": 3,
       "team": {
         "id": 397,
         "name": "Brighton & Hove Albion FC",
@@ -41,25 +60,6 @@
       "goalsFor": 26,
       "goalsAgainst": 10,
       "goalDifference": 16
-    },
-    {
-      "position": 3,
-      "team": {
-        "id": 65,
-        "name": "Manchester City FC",
-        "shortName": "Man City",
-        "tla": "MCI",
-        "crest": "https://crests.football-data.org/65.png"
-      },
-      "playedGames": 11,
-      "form": "D,L,L,L,W",
-      "won": 7,
-      "draw": 1,
-      "lost": 3,
-      "points": 22,
-      "goalsFor": 22,
-      "goalsAgainst": 14,
-      "goalDifference": 8
     },
     {
       "position": 4,
