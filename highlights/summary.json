@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T15:01:18Z",
+  "generated_at": "2026-11-29T15:06:09Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1923,7 +1923,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 5,
+          "total": 6,
           "covered": 5,
           "matches": [
             {
@@ -1960,6 +1960,14 @@
               "away": "Deportivo Alavés",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 564761,
+              "home": "Valencia CF",
+              "away": "CA Osasuna",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
