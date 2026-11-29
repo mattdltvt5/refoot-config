@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T23:41:25.106480Z",
+  "generated_at": "2026-11-29T13:37:17.246479Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -298,18 +298,37 @@
         "tla": "FIO",
         "crest": "https://crests.football-data.org/99.png"
       },
-      "playedGames": 12,
-      "form": "L,D,W,D,L",
+      "playedGames": 13,
+      "form": "L,L,D,W,D",
       "won": 2,
       "draw": 3,
-      "lost": 7,
+      "lost": 8,
       "points": 9,
       "goalsFor": 17,
-      "goalsAgainst": 28,
-      "goalDifference": -11
+      "goalsAgainst": 29,
+      "goalDifference": -12
     },
     {
       "position": 17,
+      "team": {
+        "id": 115,
+        "name": "Udinese Calcio",
+        "shortName": "Udinese",
+        "tla": "UDI",
+        "crest": "https://crests.football-data.org/115.png"
+      },
+      "playedGames": 13,
+      "form": "W,D,L,L,D",
+      "won": 2,
+      "draw": 3,
+      "lost": 8,
+      "points": 9,
+      "goalsFor": 14,
+      "goalsAgainst": 26,
+      "goalDifference": -12
+    },
+    {
+      "position": 18,
       "team": {
         "id": 471,
         "name": "US Sassuolo Calcio",
@@ -328,7 +347,7 @@
       "goalDifference": -15
     },
     {
-      "position": 18,
+      "position": 19,
       "team": {
         "id": 112,
         "name": "Parma Calcio 1913",
@@ -347,7 +366,7 @@
       "goalDifference": -15
     },
     {
-      "position": 19,
+      "position": 20,
       "team": {
         "id": 454,
         "name": "Venezia FC",
@@ -364,25 +383,6 @@
       "goalsFor": 8,
       "goalsAgainst": 25,
       "goalDifference": -17
-    },
-    {
-      "position": 20,
-      "team": {
-        "id": 115,
-        "name": "Udinese Calcio",
-        "shortName": "Udinese",
-        "tla": "UDI",
-        "crest": "https://crests.football-data.org/115.png"
-      },
-      "playedGames": 12,
-      "form": "D,L,L,D,L",
-      "won": 1,
-      "draw": 3,
-      "lost": 8,
-      "points": 6,
-      "goalsFor": 13,
-      "goalsAgainst": 26,
-      "goalDifference": -13
     }
   ]
 }
