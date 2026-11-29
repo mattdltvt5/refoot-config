@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:31:19Z",
+  "generated_at": "2026-11-29T16:36:12Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3713,7 +3713,7 @@
         {
           "gameweek": "GW11",
           "stem": "gameweek-11",
-          "total": 6,
+          "total": 7,
           "covered": 4,
           "matches": [
             {
@@ -3757,6 +3757,14 @@
               "away": "Eintracht Frankfurt",
               "date": "2026-11-28",
               "covered": true
+            },
+            {
+              "match_id": 565873,
+              "home": "SC Freiburg",
+              "away": "RB Leipzig",
+              "date": "2026-11-29",
+              "covered": false,
+              "pending": true
             }
           ]
         }
