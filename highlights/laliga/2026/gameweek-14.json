@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-11-30T22:06:26Z",
+  "generated_at": "2026-11-30T22:11:15Z",
   "matches": [
     {
       "match_id": 564765,
@@ -670,7 +670,86 @@
       "home_team": "RCD Espanyol de Barcelona",
       "away_team": "Getafe CF",
       "date": "2026-11-30",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "r7LqscBwV0Y",
+          "title": "RCD ESPANYOL 0 - 0 GETAFE CF | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-11-30",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        },
+        {
+          "video_id": "gITYsFiu7ZM",
+          "title": "Espanyol vs. Getafe | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-11-30",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "IE",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "owJfHYSC6ik",
+          "title": "⚽ RCD ESPANYOL 0-0 GETAFE CF | RESUMEN JORNADA 14 | LALIGA EA SPORTS",
+          "published_at": "2026-11-30",
+          "tier_used": 1,
+          "region": {}
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-30T22:11:13Z",
+        "sources": "66c00f3ad8",
+        "covered": [
+          "US",
+          "GB",
+          "CA",
+          "IE",
+          "ES"
+        ]
+      }
     }
   ]
 }
