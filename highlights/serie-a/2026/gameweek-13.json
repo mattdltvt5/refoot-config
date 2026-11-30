@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW13",
   "stem": "gameweek-13",
-  "generated_at": "2026-11-30T19:41:14Z",
+  "generated_at": "2026-11-30T19:56:11Z",
   "matches": [
     {
       "match_id": 558515,
@@ -322,7 +322,27 @@
       "home_team": "US Lecce",
       "away_team": "Atalanta BC",
       "date": "2026-11-30",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "SbjYTCrU3PU",
+          "title": "Lecce vs. Atalanta: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-11-30",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-11-30T19:56:11Z",
+        "sources": "764689f215",
+        "covered": [
+          "US"
+        ]
+      }
     }
   ]
 }

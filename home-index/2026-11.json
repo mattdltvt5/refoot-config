@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T19:41:08Z",
+  "generated_at": "2026-11-30T19:56:26Z",
   "month": "2026-11",
   "dates": {
     "2026-11-01": [
@@ -9511,7 +9511,18 @@
             "homeScore": 1,
             "awayScore": 2,
             "status": "FINISHED",
-            "utcDate": "2026-11-30T17:30:00Z"
+            "utcDate": "2026-11-30T17:30:00Z",
+            "videoId": "SbjYTCrU3PU",
+            "videoOptions": [
+              {
+                "videoId": "SbjYTCrU3PU",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558510,
@@ -9529,9 +9540,9 @@
               "tla": "MIL",
               "crest": "https://crests.football-data.org/98.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-11-30T19:45:00Z"
           }
         ]
