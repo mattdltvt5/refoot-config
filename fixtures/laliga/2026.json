@@ -1,7 +1,7 @@
 {
   "competition": "LaLiga",
   "season": 2026,
-  "generated_at": "2026-11-30T22:56:09Z",
+  "generated_at": "2026-11-30T23:01:21Z",
   "fixtures": [
     {
       "match_id": 564634,
@@ -4644,23 +4644,23 @@
       "lastUpdated": "2026-11-30T00:20:29Z"
     },
     {
-      "match_id": 564797,
+      "match_id": 564788,
       "group": "",
       "matchday": 17,
       "sourceRound": "Gameweek 17",
       "homeTeam": {
-        "id": 559,
-        "name": "Sevilla FC",
-        "shortName": "Sevilla FC",
-        "tla": "SEV",
-        "crest": "https://crests.football-data.org/559.png"
+        "id": 77,
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
       },
       "awayTeam": {
-        "id": 5335,
-        "name": "Real Racing Club de Santander",
-        "shortName": "Santander",
-        "tla": "SAN",
-        "crest": "https://crests.football-data.org/5335.png"
+        "id": 90,
+        "name": "Real Betis Balompié",
+        "shortName": "Real Betis",
+        "tla": "BET",
+        "crest": "https://crests.football-data.org/90.png"
       },
       "score": {
         "fullTime": {
@@ -4669,7 +4669,65 @@
         }
       },
       "status": "TIMED",
-      "utcDate": "2026-12-19T13:00:00Z",
+      "utcDate": "2026-12-21T20:00:00Z",
+      "lastUpdated": "2026-11-30T14:25:10Z"
+    },
+    {
+      "match_id": 564789,
+      "group": "",
+      "matchday": 17,
+      "sourceRound": "Gameweek 17",
+      "homeTeam": {
+        "id": 82,
+        "name": "Getafe CF",
+        "shortName": "Getafe",
+        "tla": "GET",
+        "crest": "https://crests.football-data.org/82.png"
+      },
+      "awayTeam": {
+        "id": 88,
+        "name": "Levante UD",
+        "shortName": "Levante",
+        "tla": "LEV",
+        "crest": "https://crests.football-data.org/88.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "SCHEDULED",
+      "utcDate": "2026-12-20T00:00:00Z",
+      "lastUpdated": "2026-11-30T00:20:29Z"
+    },
+    {
+      "match_id": 564790,
+      "group": "",
+      "matchday": 17,
+      "sourceRound": "Gameweek 17",
+      "homeTeam": {
+        "id": 263,
+        "name": "Deportivo Alavés",
+        "shortName": "Alavés",
+        "tla": "ALA",
+        "crest": "https://crests.football-data.org/263.png"
+      },
+      "awayTeam": {
+        "id": 285,
+        "name": "Elche CF",
+        "shortName": "Elche",
+        "tla": "ELC",
+        "crest": "https://crests.football-data.org/285.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "utcDate": "2026-12-20T17:30:00Z",
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
@@ -4760,64 +4818,6 @@
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
-      "match_id": 564789,
-      "group": "",
-      "matchday": 17,
-      "sourceRound": "Gameweek 17",
-      "homeTeam": {
-        "id": 82,
-        "name": "Getafe CF",
-        "shortName": "Getafe",
-        "tla": "GET",
-        "crest": "https://crests.football-data.org/82.png"
-      },
-      "awayTeam": {
-        "id": 88,
-        "name": "Levante UD",
-        "shortName": "Levante",
-        "tla": "LEV",
-        "crest": "https://crests.football-data.org/88.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "SCHEDULED",
-      "utcDate": "2026-12-20T00:00:00Z",
-      "lastUpdated": "2026-11-30T00:20:29Z"
-    },
-    {
-      "match_id": 564795,
-      "group": "",
-      "matchday": 17,
-      "sourceRound": "Gameweek 17",
-      "homeTeam": {
-        "id": 87,
-        "name": "Rayo Vallecano de Madrid",
-        "shortName": "Rayo Vallecano",
-        "tla": "RAY",
-        "crest": "https://crests.football-data.org/87.png"
-      },
-      "awayTeam": {
-        "id": 84,
-        "name": "Málaga CF",
-        "shortName": "Málaga",
-        "tla": "MAL",
-        "crest": "https://crests.football-data.org/84.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "utcDate": "2026-12-20T13:00:00Z",
-      "lastUpdated": "2026-11-30T14:25:10Z"
-    },
-    {
       "match_id": 564794,
       "group": "",
       "matchday": 17,
@@ -4847,23 +4847,23 @@
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
-      "match_id": 564790,
+      "match_id": 564795,
       "group": "",
       "matchday": 17,
       "sourceRound": "Gameweek 17",
       "homeTeam": {
-        "id": 263,
-        "name": "Deportivo Alavés",
-        "shortName": "Alavés",
-        "tla": "ALA",
-        "crest": "https://crests.football-data.org/263.png"
+        "id": 87,
+        "name": "Rayo Vallecano de Madrid",
+        "shortName": "Rayo Vallecano",
+        "tla": "RAY",
+        "crest": "https://crests.football-data.org/87.png"
       },
       "awayTeam": {
-        "id": 285,
-        "name": "Elche CF",
-        "shortName": "Elche",
-        "tla": "ELC",
-        "crest": "https://crests.football-data.org/285.png"
+        "id": 84,
+        "name": "Málaga CF",
+        "shortName": "Málaga",
+        "tla": "MAL",
+        "crest": "https://crests.football-data.org/84.png"
       },
       "score": {
         "fullTime": {
@@ -4872,7 +4872,7 @@
         }
       },
       "status": "TIMED",
-      "utcDate": "2026-12-20T17:30:00Z",
+      "utcDate": "2026-12-20T13:00:00Z",
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
@@ -4905,23 +4905,23 @@
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
-      "match_id": 564788,
+      "match_id": 564797,
       "group": "",
       "matchday": 17,
       "sourceRound": "Gameweek 17",
       "homeTeam": {
-        "id": 77,
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "tla": "ATH",
-        "crest": "https://crests.football-data.org/77.png"
+        "id": 559,
+        "name": "Sevilla FC",
+        "shortName": "Sevilla FC",
+        "tla": "SEV",
+        "crest": "https://crests.football-data.org/559.png"
       },
       "awayTeam": {
-        "id": 90,
-        "name": "Real Betis Balompié",
-        "shortName": "Real Betis",
-        "tla": "BET",
-        "crest": "https://crests.football-data.org/90.png"
+        "id": 5335,
+        "name": "Real Racing Club de Santander",
+        "shortName": "Santander",
+        "tla": "SAN",
+        "crest": "https://crests.football-data.org/5335.png"
       },
       "score": {
         "fullTime": {
@@ -4930,7 +4930,7 @@
         }
       },
       "status": "TIMED",
-      "utcDate": "2026-12-21T20:00:00Z",
+      "utcDate": "2026-12-19T13:00:00Z",
       "lastUpdated": "2026-11-30T14:25:10Z"
     },
     {
