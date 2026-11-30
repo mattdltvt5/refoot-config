@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:41:13Z",
+  "generated_at": "2026-11-30T21:46:17Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2970,7 +2970,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -3035,6 +3035,14 @@
               "away": "Atalanta BC",
               "date": "2026-11-30",
               "covered": true
+            },
+            {
+              "match_id": 558510,
+              "home": "Cagliari Calcio",
+              "away": "AC Milan",
+              "date": "2026-11-30",
+              "covered": false,
+              "pending": true
             }
           ]
         }

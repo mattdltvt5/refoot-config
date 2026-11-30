@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:26:27.384076Z",
+  "generated_at": "2026-11-30T21:46:32.206584Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -64,6 +64,25 @@
     {
       "position": 4,
       "team": {
+        "id": 98,
+        "name": "AC Milan",
+        "shortName": "Milan",
+        "tla": "MIL",
+        "crest": "https://crests.football-data.org/98.png"
+      },
+      "playedGames": 13,
+      "form": "W,W,W,W,L",
+      "won": 9,
+      "draw": 3,
+      "lost": 1,
+      "points": 30,
+      "goalsFor": 29,
+      "goalsAgainst": 14,
+      "goalDifference": 15
+    },
+    {
+      "position": 5,
+      "team": {
         "id": 7397,
         "name": "Como 1907",
         "shortName": "Como 1907",
@@ -79,25 +98,6 @@
       "goalsFor": 23,
       "goalsAgainst": 10,
       "goalDifference": 13
-    },
-    {
-      "position": 5,
-      "team": {
-        "id": 98,
-        "name": "AC Milan",
-        "shortName": "Milan",
-        "tla": "MIL",
-        "crest": "https://crests.football-data.org/98.png"
-      },
-      "playedGames": 12,
-      "form": "W,W,W,L,W",
-      "won": 8,
-      "draw": 3,
-      "lost": 1,
-      "points": 27,
-      "goalsFor": 28,
-      "goalsAgainst": 14,
-      "goalDifference": 14
     },
     {
       "position": 6,
@@ -222,15 +222,15 @@
         "tla": "CAG",
         "crest": "https://crests.football-data.org/104.png"
       },
-      "playedGames": 12,
-      "form": "L,W,L,L,L",
+      "playedGames": 13,
+      "form": "L,L,W,L,L",
       "won": 5,
       "draw": 1,
-      "lost": 6,
+      "lost": 7,
       "points": 16,
       "goalsFor": 10,
-      "goalsAgainst": 17,
-      "goalDifference": -7
+      "goalsAgainst": 18,
+      "goalDifference": -8
     },
     {
       "position": 13,
