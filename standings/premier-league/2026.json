@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:01:13.643818Z",
+  "generated_at": "2026-12-01T22:01:41.103577Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -254,6 +254,25 @@
     {
       "position": 14,
       "team": {
+        "id": 1076,
+        "name": "Coventry City FC",
+        "shortName": "Coventry City",
+        "tla": "COV",
+        "crest": "https://crests.football-data.org/1076.png"
+      },
+      "playedGames": 13,
+      "form": "W,L,W,L,W",
+      "won": 5,
+      "draw": 0,
+      "lost": 8,
+      "points": 15,
+      "goalsFor": 15,
+      "goalsAgainst": 24,
+      "goalDifference": -9
+    },
+    {
+      "position": 15,
+      "team": {
         "id": 351,
         "name": "Nottingham Forest FC",
         "shortName": "Nottingham",
@@ -271,7 +290,7 @@
       "goalDifference": -5
     },
     {
-      "position": 15,
+      "position": 16,
       "team": {
         "id": 349,
         "name": "Ipswich Town FC",
@@ -279,34 +298,15 @@
         "tla": "IPS",
         "crest": "https://crests.football-data.org/349.png"
       },
-      "playedGames": 12,
-      "form": "D,L,L,D,D",
+      "playedGames": 13,
+      "form": "L,D,L,L,D",
       "won": 3,
       "draw": 3,
-      "lost": 6,
+      "lost": 7,
       "points": 12,
       "goalsFor": 17,
-      "goalsAgainst": 24,
-      "goalDifference": -7
-    },
-    {
-      "position": 16,
-      "team": {
-        "id": 1076,
-        "name": "Coventry City FC",
-        "shortName": "Coventry City",
-        "tla": "COV",
-        "crest": "https://crests.football-data.org/1076.png"
-      },
-      "playedGames": 12,
-      "form": "L,W,L,W,L",
-      "won": 4,
-      "draw": 0,
-      "lost": 8,
-      "points": 12,
-      "goalsFor": 13,
-      "goalsAgainst": 24,
-      "goalDifference": -11
+      "goalsAgainst": 26,
+      "goalDifference": -9
     },
     {
       "position": 17,
