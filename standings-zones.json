@@ -1,0 +1,52 @@
+{
+  "_comment": "Standings zones per competition, read by the app's season chart (shaded bands and team-picker shortcuts). Positions are inclusive. kind: top (Europe / knockout places), middle (play-offs on the good side), playoff (relegation play-off), bottom (relegation / out). An optional seasons.<year> list replaces zones for that season (e.g. an extra Champions League place).",
+  "competitions": {
+    "premier-league": {
+      "zones": [
+        {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
+        {"key": "relegation", "label": "Relegation", "from": 18, "to": 20, "kind": "bottom"}
+      ]
+    },
+    "laliga": {
+      "zones": [
+        {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
+        {"key": "relegation", "label": "Relegation", "from": 18, "to": 20, "kind": "bottom"}
+      ]
+    },
+    "serie-a": {
+      "zones": [
+        {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
+        {"key": "relegation", "label": "Relegation", "from": 18, "to": 20, "kind": "bottom"}
+      ]
+    },
+    "bundesliga": {
+      "zones": [
+        {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
+        {"key": "relegation-playoff", "label": "Relegation play-off", "from": 16, "to": 16, "kind": "playoff"},
+        {"key": "relegation", "label": "Relegation", "from": 17, "to": 18, "kind": "bottom"}
+      ]
+    },
+    "ligue-1": {
+      "zones": [
+        {"key": "champions-league", "label": "Champions League", "from": 1, "to": 3, "kind": "top"},
+        {"key": "champions-league-qualifying", "label": "Champions League qualifying", "from": 4, "to": 4, "kind": "middle"},
+        {"key": "relegation-playoff", "label": "Relegation play-off", "from": 16, "to": 16, "kind": "playoff"},
+        {"key": "relegation", "label": "Relegation", "from": 17, "to": 18, "kind": "bottom"}
+      ]
+    },
+    "ucl": {
+      "zones": [
+        {"key": "round-of-16", "label": "Round of 16", "from": 1, "to": 8, "kind": "top"},
+        {"key": "knockout-playoffs", "label": "Knockout play-offs", "from": 9, "to": 24, "kind": "middle"},
+        {"key": "eliminated", "label": "Eliminated", "from": 25, "to": 36, "kind": "bottom"}
+      ]
+    },
+    "uel": {
+      "zones": [
+        {"key": "round-of-16", "label": "Round of 16", "from": 1, "to": 8, "kind": "top"},
+        {"key": "knockout-playoffs", "label": "Knockout play-offs", "from": 9, "to": 24, "kind": "middle"},
+        {"key": "eliminated", "label": "Eliminated", "from": 25, "to": 36, "kind": "bottom"}
+      ]
+    }
+  }
+}

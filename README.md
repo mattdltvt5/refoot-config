@@ -400,6 +400,24 @@ Each team gets `short`:
 The Cloud Function (refoot_flutter #157, deployed first) builds "⚽ Leverkusen score!" with the body
 "Mainz 2-4 Leverkusen · Bundesliga". Player names and minutes aren't in our feed. Tests: `GoalScorerTests`.
 
+### Standings zones: `standings-zones.json` (2026-12-01)
+
+The app's season chart (Standings) shades each league's zones and offers them as team-picker shortcuts
+("Champions League", "Relegation"). `standings-zones.json` (repo root) holds them per competition slug:
+
+```json
+{ "competitions": { "bundesliga": { "zones": [
+  {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
+  {"key": "relegation-playoff", "label": "Relegation play-off", "from": 16, "to": 16, "kind": "playoff"},
+  {"key": "relegation", "label": "Relegation", "from": 17, "to": 18, "kind": "bottom"} ] } } }
+```
+
+- Positions are inclusive; `kind` is `top`, `middle`, `playoff` or `bottom` (how the app shades it).
+- An optional `seasons: {"2027": [...]}` list replaces `zones` for one season, e.g. a fifth Champions League place.
+- Read by the app only (cached on the device, refreshed at launch); edits need no app release.
+  `scripts/tests/test_standings_zones.py` checks every listed competition, kinds, ranges and that zones don't
+  overlap.
+
 ### Team display names: `team-display-names.json` (2026-10-10)
 
 Official football-data names such as "TSG 1899 Hoffenheim", "1. FSV Mainz 05" and "SV 07 Elversberg" read badly next
