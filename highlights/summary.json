@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:31:22Z",
+  "generated_at": "2026-12-02T21:36:16Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -944,7 +944,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 2,
+          "total": 4,
           "covered": 1,
           "matches": [
             {
@@ -958,6 +958,22 @@
               "match_id": 560669,
               "home": "Manchester City FC",
               "away": "Leeds United FC",
+              "date": "2026-12-02",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560663,
+              "home": "Liverpool FC",
+              "away": "Sunderland AFC",
+              "date": "2026-12-02",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560665,
+              "home": "Chelsea FC",
+              "away": "Crystal Palace FC",
               "date": "2026-12-02",
               "covered": false,
               "pending": true
