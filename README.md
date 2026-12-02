@@ -494,6 +494,10 @@ Added two self-contained static pages served by GitHub Pages alongside `admin.ht
 
 Purpose: they are the reachable **"Application privacy policy link"** and **"Application terms of service link"** for the **Google OAuth consent screen branding** submission (so the Google sign-in screen shows the ReFoot name instead of the raw `firebaseapp.com` domain), and they double as the app's user-facing legal pages. Content: a free, non-commercial highlights aggregator with no analytics and on-device-only preferences; contact `refoot.highlights.app@gmail.com`. Each page follows the established web-surface pattern — **inline CSS/markup, no build step, no external fetches** — and its `:root` uses **`admin.html`'s real design tokens** (`--blue`, `--text`, `--muted`, `--bg`, `--border`, `--blue-bg`, `--white`, `--warning-soft`) so all three surfaces share one palette. (`admin.html` is light-only — no OS/toggle dark mode — so these match it.) **Files:** `privacy.html`, `terms.html`.
 
+### `teamPalettes`: every league and UEFA club (2026-12-02)
+
+Added the 119 clubs that had no palette, so every team in the five leagues and the Champions League / Europa League tables now has one (220 total). The app's season chart draws each team's line in its club colour, and the clubs also become choosable for App colours. Hand-picked kit colours; a few smaller UEFA clubs are best guesses (see the PR). Pure data edit.
+
 ### Curated team/nation color palettes in `sources.json` (`teamPalettes`) (2026-09-18)
 
 Added a new top-level **`teamPalettes`** map to `sources.json` — curated brand colors for the app's upcoming
