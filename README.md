@@ -1068,6 +1068,8 @@ Group-stage matches in every `tournament-groups/*.json` now carry `video_id` (th
 
 ### League fixtures carry match_id (2026-07-06)
 
+A FINISHED fixture in `fixtures/{slug}/{season}.json` also keeps football-data.org's `score.winner` (`HOME_TEAM` / `AWAY_TEAM` / `DRAW`; 2026-12-02, `finished_winner` in `scripts/fixture_providers.py`), carried through the results ledger too. The app's `resultForTeam` (team page W / D / L badges and Form) prefers it to the goals. Unfinished matches and unknown values never carry it; existing files pick it up on the next league sync (an equal-`lastUpdated` copy replaces the cached record).
+
 Each fixture in `fixtures/{slug}/{season}.json` now carries `"match_id"` — the Football-Data.org fixture ID (`m["id"]`). This is the same integer the highlights artifact (`highlights/{slug}/{season}/gameweek-N.json`) already stores as `match_id`. The app can now join a gameweek fixture to its highlight with an integer equality check (`fixture.matchId == highlight.matchId`) rather than a three-field string comparison, mirroring the knockout pattern where the match object carries its highlight reference directly.
 
 **Why:** The audit confirmed that `_normalize_artifact()` had `m["id"]` in scope but omitted it from the output dict. Adding it is a pure mapping addition — no new API calls, no new workflow, no change to which fixtures are written or when. A match with a missing FD `id` field emits `match_id: null` (treated by the app as not-joinable, no play button) rather than crashing the artifact.

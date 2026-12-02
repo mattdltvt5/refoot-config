@@ -128,6 +128,26 @@ def sanitize_status(status, full_time: dict, match_id=None) -> tuple[str, dict]:
     return "SCHEDULED", {"home": None, "away": None}
 
 
+# football-data.org's score.winner values. Kept only on a FINISHED match (the
+# app reads it from the team's side, right for a game the score alone can't
+# settle); anything else is dropped.
+FD_WINNERS = frozenset({"HOME_TEAM", "AWAY_TEAM", "DRAW"})
+
+
+def finished_winner(status: str, score: dict) -> str | None:
+    """score.winner when [status] is FINISHED and it is a known value, else None."""
+    winner = (score or {}).get("winner")
+    return winner if status == FINISHED_STATUS and winner in FD_WINNERS else None
+
+
+def _score_out(full_time: dict, winner: str | None) -> dict:
+    """The published score: fullTime, plus winner when known."""
+    out = {"fullTime": {"home": full_time.get("home"), "away": full_time.get("away")}}
+    if winner:
+        out["winner"] = winner
+    return out
+
+
 def _has_resolved_score(record: dict) -> bool:
     """True when both full-time goal fields are genuinely present.
 
@@ -337,11 +357,12 @@ def update_results_ledger(ledger: dict, fixtures: list[dict]) -> dict:
             continue
         key = str(mid)
         if fx.get("status") == FINISHED_STATUS and _has_resolved_score(fx):
-            ft = (fx.get("score") or {}).get("fullTime") or {}
+            score = fx.get("score") or {}
+            ft = score.get("fullTime") or {}
             prev = out.get(key) or {}
             out[key] = {
                 "status":            FINISHED_STATUS,
-                "score":             {"fullTime": {"home": ft.get("home"), "away": ft.get("away")}},
+                "score":             _score_out(ft, finished_winner(FINISHED_STATUS, score)),
                 "utcDate":           fx.get("utcDate", prev.get("utcDate", "")),
                 "first_finished_at": prev.get("first_finished_at") or utc_now_iso(),
             }
@@ -371,9 +392,10 @@ def apply_results_ledger(fixtures: list[dict], ledger: dict) -> list[dict]:
                 and fx.get("status") != FINISHED_STATUS
                 and not _is_terminal_unplayed(fx)):
             healed = dict(fx)
-            ft = (rec.get("score") or {}).get("fullTime") or {}
+            rec_score = rec.get("score") or {}
+            ft = rec_score.get("fullTime") or {}
             healed["status"] = FINISHED_STATUS
-            healed["score"]  = {"fullTime": {"home": ft.get("home"), "away": ft.get("away")}}
+            healed["score"]  = _score_out(ft, finished_winner(FINISHED_STATUS, rec_score))
             out.append(healed)
         else:
             out.append(fx)
@@ -660,7 +682,10 @@ class FootballDataProvider(FixtureProvider):
 
         Shape matches tournament-groups/ groupMatches:
             {group, matchday, sourceRound, homeTeam{id,name,shortName,tla,crest},
-             awayTeam{...}, score{fullTime{home,away}}, status, utcDate}
+             awayTeam{...}, score{fullTime{home,away}, winner?}, status, utcDate}
+
+        score.winner (HOME_TEAM / AWAY_TEAM / DRAW) is kept only on a FINISHED
+        match; the app's resultForTeam prefers it to the goals.
 
         The Flutter app's GroupMatch.fromJson reads homeTeam['crest'] and
         score['fullTime']['home'/'away'], so this shape is consumed unchanged.
@@ -707,12 +732,9 @@ class FootballDataProvider(FixtureProvider):
                     "tla":       away.get("tla", ""),
                     "crest":     override_crest(away.get("id"), away.get("crest", "")),
                 },
-                "score": {
-                    "fullTime": {
-                        "home": ft.get("home"),   # None when unplayed
-                        "away": ft.get("away"),
-                    }
-                },
+                # fullTime (None when unplayed), plus football-data's winner on
+                # a FINISHED match.
+                "score":   _score_out(ft, finished_winner(status, score)),
                 "status":  status,
                 "utcDate": utc_str,
                 # football-data.org's own "last changed" time: the merge never
