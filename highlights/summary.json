@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:26:16Z",
+  "generated_at": "2026-12-02T21:31:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -944,7 +944,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -953,6 +953,14 @@
               "away": "Ipswich Town FC",
               "date": "2026-12-01",
               "covered": true
+            },
+            {
+              "match_id": 560669,
+              "home": "Manchester City FC",
+              "away": "Leeds United FC",
+              "date": "2026-12-02",
+              "covered": false,
+              "pending": true
             }
           ]
         }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T04:06:54.778884Z",
+  "generated_at": "2026-12-02T21:31:37.360011Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -32,18 +32,37 @@
         "tla": "MCI",
         "crest": "https://crests.football-data.org/65.png"
       },
-      "playedGames": 12,
-      "form": "D,D,L,L,L",
-      "won": 7,
+      "playedGames": 13,
+      "form": "W,D,D,L,L",
+      "won": 8,
       "draw": 2,
       "lost": 3,
-      "points": 23,
-      "goalsFor": 24,
+      "points": 26,
+      "goalsFor": 26,
       "goalsAgainst": 16,
-      "goalDifference": 8
+      "goalDifference": 10
     },
     {
       "position": 3,
+      "team": {
+        "id": 64,
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "tla": "LIV",
+        "crest": "https://crests.football-data.org/64.png"
+      },
+      "playedGames": 13,
+      "form": "W,D,W,W,L",
+      "won": 7,
+      "draw": 4,
+      "lost": 2,
+      "points": 25,
+      "goalsFor": 21,
+      "goalsAgainst": 12,
+      "goalDifference": 9
+    },
+    {
+      "position": 4,
       "team": {
         "id": 397,
         "name": "Brighton & Hove Albion FC",
@@ -60,25 +79,6 @@
       "goalsFor": 26,
       "goalsAgainst": 10,
       "goalDifference": 16
-    },
-    {
-      "position": 4,
-      "team": {
-        "id": 64,
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "tla": "LIV",
-        "crest": "https://crests.football-data.org/64.png"
-      },
-      "playedGames": 12,
-      "form": "D,W,W,L,W",
-      "won": 6,
-      "draw": 4,
-      "lost": 2,
-      "points": 22,
-      "goalsFor": 19,
-      "goalsAgainst": 11,
-      "goalDifference": 8
     },
     {
       "position": 5,
@@ -127,18 +127,37 @@
         "tla": "LEE",
         "crest": "https://crests.football-data.org/341.png"
       },
-      "playedGames": 12,
-      "form": "W,W,W,L,D",
+      "playedGames": 13,
+      "form": "L,W,W,W,L",
       "won": 5,
       "draw": 5,
-      "lost": 2,
+      "lost": 3,
       "points": 20,
       "goalsFor": 17,
-      "goalsAgainst": 9,
-      "goalDifference": 8
+      "goalsAgainst": 11,
+      "goalDifference": 6
     },
     {
       "position": 8,
+      "team": {
+        "id": 61,
+        "name": "Chelsea FC",
+        "shortName": "Chelsea",
+        "tla": "CHE",
+        "crest": "https://crests.football-data.org/61.png"
+      },
+      "playedGames": 13,
+      "form": "W,L,L,L,W",
+      "won": 6,
+      "draw": 1,
+      "lost": 6,
+      "points": 19,
+      "goalsFor": 24,
+      "goalsAgainst": 24,
+      "goalDifference": 0
+    },
+    {
+      "position": 9,
       "team": {
         "id": 73,
         "name": "Tottenham Hotspur FC",
@@ -157,7 +176,7 @@
       "goalDifference": 3
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 322,
         "name": "Hull City AFC",
@@ -176,7 +195,7 @@
       "goalDifference": 3
     },
     {
-      "position": 10,
+      "position": 11,
       "team": {
         "id": 62,
         "name": "Everton FC",
@@ -193,25 +212,6 @@
       "goalsFor": 13,
       "goalsAgainst": 15,
       "goalDifference": -2
-    },
-    {
-      "position": 11,
-      "team": {
-        "id": 61,
-        "name": "Chelsea FC",
-        "shortName": "Chelsea",
-        "tla": "CHE",
-        "crest": "https://crests.football-data.org/61.png"
-      },
-      "playedGames": 12,
-      "form": "L,L,L,W,L",
-      "won": 5,
-      "draw": 1,
-      "lost": 6,
-      "points": 16,
-      "goalsFor": 22,
-      "goalsAgainst": 23,
-      "goalDifference": -1
     },
     {
       "position": 12,
@@ -336,15 +336,15 @@
         "tla": "SUN",
         "crest": "https://crests.football-data.org/71.png"
       },
-      "playedGames": 12,
-      "form": "L,D,W,L,D",
+      "playedGames": 13,
+      "form": "L,L,D,W,L",
       "won": 2,
       "draw": 3,
-      "lost": 7,
+      "lost": 8,
       "points": 9,
-      "goalsFor": 8,
-      "goalsAgainst": 19,
-      "goalDifference": -11
+      "goalsFor": 9,
+      "goalsAgainst": 21,
+      "goalDifference": -12
     },
     {
       "position": 19,
@@ -374,15 +374,15 @@
         "tla": "CRY",
         "crest": "https://crests.football-data.org/354.png"
       },
-      "playedGames": 12,
+      "playedGames": 13,
       "form": "L,L,L,L,L",
       "won": 2,
       "draw": 1,
-      "lost": 9,
+      "lost": 10,
       "points": 7,
-      "goalsFor": 14,
-      "goalsAgainst": 30,
-      "goalDifference": -16
+      "goalsFor": 15,
+      "goalsAgainst": 32,
+      "goalDifference": -17
     }
   ]
 }
