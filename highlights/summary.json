@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:16:24Z",
+  "generated_at": "2026-12-02T22:21:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -944,7 +944,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 8,
+          "total": 9,
           "covered": 1,
           "matches": [
             {
@@ -1006,6 +1006,14 @@
               "match_id": 560671,
               "home": "AFC Bournemouth",
               "away": "Brighton & Hove Albion FC",
+              "date": "2026-12-02",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560666,
+              "home": "Aston Villa FC",
+              "away": "Everton FC",
               "date": "2026-12-02",
               "covered": false,
               "pending": true
