@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:51:24Z",
+  "generated_at": "2026-12-02T00:56:13Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -945,15 +945,14 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 560668,
               "home": "Coventry City FC",
               "away": "Ipswich Town FC",
               "date": "2026-12-01",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
