@@ -30,8 +30,8 @@ from highlights_common import (
 )
 
 
-def _rec(match_id, status, home=None, away=None, matchday=1, crest="x.png"):
-    return {
+def _rec(match_id, status, home=None, away=None, matchday=1, crest="x.png", winner=None):
+    rec = {
         "match_id":    match_id,
         "group":       "",
         "matchday":    matchday,
@@ -42,9 +42,26 @@ def _rec(match_id, status, home=None, away=None, matchday=1, crest="x.png"):
         "status":      status,
         "utcDate":     "2026-08-29T14:00:00Z",
     }
+    if winner is not None:
+        rec["score"]["winner"] = winner
+    return rec
 
 
 # ── update_results_ledger ─────────────────────────────────────────────────────
+
+class TestLedgerWinner:
+    def test_winner_recorded_and_restored(self):
+        ledger = update_results_ledger({}, [_rec(7, "FINISHED", 2, 1, winner="HOME_TEAM")])
+        assert ledger["7"]["score"]["winner"] == "HOME_TEAM"
+        healed = apply_results_ledger([_rec(7, "TIMED")], ledger)
+        assert healed[0]["score"] == {"fullTime": {"home": 2, "away": 1}, "winner": "HOME_TEAM"}
+
+    def test_no_winner_in_old_ledger_entries(self):
+        ledger = update_results_ledger({}, [_rec(8, "FINISHED", 0, 0)])
+        assert "winner" not in ledger["8"]["score"]
+        healed = apply_results_ledger([_rec(8, "TIMED")], ledger)
+        assert healed[0]["score"] == {"fullTime": {"home": 0, "away": 0}}
+
 
 class TestUpdateLedger:
     def test_records_finished_with_score(self):

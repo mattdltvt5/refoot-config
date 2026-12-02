@@ -41,6 +41,7 @@ def _make_match(
     home_crest: str = "https://crests.football-data.org/home.png",
     away_crest: str = "https://crests.football-data.org/away.png",
     stage:      str = "REGULAR_SEASON",
+    winner:     str | None = None,
 ) -> dict:
     return {
         "id":       match_id,
@@ -58,6 +59,7 @@ def _make_match(
         },
         "score": {
             "fullTime": {"home": ft_home, "away": ft_away},
+            **({"winner": winner} if winner is not None else {}),
         },
     }
 
@@ -77,6 +79,24 @@ class TestNormalizeArtifact:
         ft = result[0]["score"]["fullTime"]
         assert ft["home"] == 2
         assert ft["away"] == 1
+
+    def test_finished_match_keeps_winner(self):
+        matches = [
+            _make_match(1, "FINISHED", ft_home=2, ft_away=1, winner="HOME_TEAM"),
+            _make_match(2, "FINISHED", ft_home=1, ft_away=1, winner="DRAW", matchday=2),
+        ]
+        result = self.provider._normalize_artifact(matches, "Premier League", 2024)
+        assert [r["score"].get("winner") for r in result] == ["HOME_TEAM", "DRAW"]
+
+    def test_winner_dropped_unless_finished_and_known(self):
+        matches = [
+            _make_match(1, "IN_PLAY", ft_home=1, ft_away=0, winner="HOME_TEAM"),
+            _make_match(2, "TIMED", winner="AWAY_TEAM", matchday=2),
+            _make_match(3, "FINISHED", ft_home=1, ft_away=0, winner="SOMEONE", matchday=3),
+            _make_match(4, "FINISHED", ft_home=1, ft_away=0, matchday=4),
+        ]
+        result = self.provider._normalize_artifact(matches, "Premier League", 2024)
+        assert all("winner" not in r["score"] for r in result)
 
     def test_scheduled_match_has_null_score(self):
         matches = [_make_match(2, "SCHEDULED")]
