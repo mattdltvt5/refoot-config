@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:06:32.285425Z",
+  "generated_at": "2026-12-02T22:11:37.665095Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -13,14 +13,14 @@
         "tla": "ARS",
         "crest": "https://crests.football-data.org/57.png"
       },
-      "playedGames": 12,
-      "form": "D,D,W,W,W",
+      "playedGames": 13,
+      "form": "D,D,D,W,W",
       "won": 9,
-      "draw": 2,
+      "draw": 3,
       "lost": 1,
-      "points": 29,
-      "goalsFor": 19,
-      "goalsAgainst": 9,
+      "points": 30,
+      "goalsFor": 20,
+      "goalsAgainst": 10,
       "goalDifference": 10
     },
     {
@@ -70,12 +70,12 @@
         "tla": "BHA",
         "crest": "https://crests.football-data.org/397.png"
       },
-      "playedGames": 12,
-      "form": "L,L,W,W,L",
+      "playedGames": 13,
+      "form": "D,L,L,W,W",
       "won": 7,
-      "draw": 1,
+      "draw": 2,
       "lost": 4,
-      "points": 22,
+      "points": 23,
       "goalsFor": 26,
       "goalsAgainst": 10,
       "goalDifference": 16
@@ -89,12 +89,12 @@
         "tla": "BOU",
         "crest": "https://crests.football-data.org/bournemouth.png"
       },
-      "playedGames": 12,
-      "form": "W,W,W,W,W",
+      "playedGames": 13,
+      "form": "D,W,W,W,W",
       "won": 6,
-      "draw": 3,
+      "draw": 4,
       "lost": 3,
-      "points": 21,
+      "points": 22,
       "goalsFor": 20,
       "goalsAgainst": 15,
       "goalDifference": 5
@@ -108,14 +108,14 @@
         "tla": "BRE",
         "crest": "https://crests.football-data.org/402.png"
       },
-      "playedGames": 12,
-      "form": "W,W,L,W,D",
+      "playedGames": 13,
+      "form": "D,W,W,L,W",
       "won": 5,
-      "draw": 5,
+      "draw": 6,
       "lost": 2,
-      "points": 20,
-      "goalsFor": 24,
-      "goalsAgainst": 11,
+      "points": 21,
+      "goalsFor": 25,
+      "goalsAgainst": 12,
       "goalDifference": 13
     },
     {
@@ -159,6 +159,25 @@
     {
       "position": 9,
       "team": {
+        "id": 67,
+        "name": "Newcastle United FC",
+        "shortName": "Newcastle",
+        "tla": "NEW",
+        "crest": "https://crests.football-data.org/67.png"
+      },
+      "playedGames": 13,
+      "form": "W,W,D,D,L",
+      "won": 5,
+      "draw": 4,
+      "lost": 4,
+      "points": 19,
+      "goalsFor": 18,
+      "goalsAgainst": 19,
+      "goalDifference": -1
+    },
+    {
+      "position": 10,
+      "team": {
         "id": 322,
         "name": "Hull City AFC",
         "shortName": "Hull City",
@@ -176,7 +195,7 @@
       "goalDifference": 3
     },
     {
-      "position": 10,
+      "position": 11,
       "team": {
         "id": 73,
         "name": "Tottenham Hotspur FC",
@@ -195,7 +214,7 @@
       "goalDifference": 3
     },
     {
-      "position": 11,
+      "position": 12,
       "team": {
         "id": 62,
         "name": "Everton FC",
@@ -211,25 +230,6 @@
       "points": 17,
       "goalsFor": 13,
       "goalsAgainst": 15,
-      "goalDifference": -2
-    },
-    {
-      "position": 12,
-      "team": {
-        "id": 67,
-        "name": "Newcastle United FC",
-        "shortName": "Newcastle",
-        "tla": "NEW",
-        "crest": "https://crests.football-data.org/67.png"
-      },
-      "playedGames": 12,
-      "form": "W,D,D,L,W",
-      "won": 4,
-      "draw": 4,
-      "lost": 4,
-      "points": 16,
-      "goalsFor": 16,
-      "goalsAgainst": 18,
       "goalDifference": -2
     },
     {
@@ -355,15 +355,15 @@
         "tla": "MUN",
         "crest": "https://crests.football-data.org/66.png"
       },
-      "playedGames": 12,
-      "form": "L,L,D,L,L",
+      "playedGames": 13,
+      "form": "L,L,L,D,L",
       "won": 1,
       "draw": 5,
-      "lost": 6,
+      "lost": 7,
       "points": 8,
-      "goalsFor": 14,
-      "goalsAgainst": 27,
-      "goalDifference": -13
+      "goalsFor": 15,
+      "goalsAgainst": 29,
+      "goalDifference": -14
     },
     {
       "position": 20,
