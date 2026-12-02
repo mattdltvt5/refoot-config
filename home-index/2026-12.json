@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:01:17Z",
+  "generated_at": "2026-12-02T20:06:27Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -116,7 +116,7 @@
               "tla": "LEE",
               "crest": "https://crests.football-data.org/341.png"
             },
-            "homeScore": 0,
+            "homeScore": 1,
             "awayScore": 0,
             "status": "IN_PLAY",
             "utcDate": "2026-12-02T19:30:00Z"
@@ -230,7 +230,64 @@
             "homeScore": 0,
             "awayScore": 4,
             "status": "FINISHED",
-            "utcDate": "2026-12-02T18:00:00Z"
+            "utcDate": "2026-12-02T18:00:00Z",
+            "videoId": "11YDVphjAog",
+            "videoOptions": [
+              {
+                "videoId": "11YDVphjAog",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              },
+              {
+                "videoId": "EWWhyCE_KFk",
+                "region": {
+                  "allowed": [
+                    "UM",
+                    "US",
+                    "VI"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564857,

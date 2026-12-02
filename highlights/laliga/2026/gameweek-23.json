@@ -2,14 +2,85 @@
   "competition": "LaLiga",
   "gameweek": "GW23",
   "stem": "gameweek-23",
-  "generated_at": "2026-12-02T20:01:25Z",
+  "generated_at": "2026-12-02T20:06:13Z",
   "matches": [
     {
       "match_id": 564855,
       "home_team": "Real Sociedad de Fútbol",
       "away_team": "Real Madrid CF",
       "date": "2026-12-02",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "11YDVphjAog",
+          "title": "REAL SOCIEDAD 0 - 4 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-02",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        },
+        {
+          "video_id": "EWWhyCE_KFk",
+          "title": "VINI JR. RETURNS 🚨 Real Sociedad vs. Real Madrid | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-02",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-02T20:06:12Z",
+        "sources": "66c00f3ad8",
+        "covered": [
+          "US",
+          "GB",
+          "IE"
+        ]
+      }
     }
   ]
 }
