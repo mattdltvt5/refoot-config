@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:31:30Z",
+  "generated_at": "2026-12-02T22:36:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2114,7 +2114,7 @@
         {
           "gameweek": "GW23",
           "stem": "gameweek-23",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -2123,6 +2123,14 @@
               "away": "Real Madrid CF",
               "date": "2026-12-02",
               "covered": true
+            },
+            {
+              "match_id": 564857,
+              "home": "FC Barcelona",
+              "away": "Club Atlético de Madrid",
+              "date": "2026-12-02",
+              "covered": false,
+              "pending": true
             }
           ]
         }
