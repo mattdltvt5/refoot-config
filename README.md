@@ -4,6 +4,25 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Country coverage: countries.json drives the pipeline, France in testing, three gap fixes (2026-12-03)
+
+- `LAUNCH_COUNTRIES` (`highlights_common.load_launch_countries`) is read from `countries.json`: live +
+  testing, falling back to US/GB/CA/IE/ES. Switching a status in the Web Admin's Countries tab now changes
+  what the alternatives pass and the rights checks work on, with no code change (tests pin their own list
+  in `conftest.py`). France moves hidden -> testing; `rights/2026.json` gains its entries.
+- Alternatives: each check records the countries it looked for (`countries`); a country joining re-opens
+  one check per match it can't play (`new_countries`). `ACCEPT_VERSION` (in the sources fingerprint)
+  re-opens every check once because of the next fix.
+- `make_accept` no longer re-checks club / competition clips (tiers 1-2) against the generic
+  highlight-title allowlist - that refused every Ligue 1 channel clip ("LORIENT - RENNES (1-1) | Week 11"
+  blocked in France, and its French "11ème journée" twin that plays only in France). Broadcaster clips
+  (tier 4) are still checked. The matcher now passes `tier_used` to `accept`.
+- `apply_discovered_overrides` keeps a broadcaster's playlists when the rights registry approved one of
+  them for that season (`approved_playlists`): discovery had replaced FIFA's World Cup 2026 highlights
+  (plays everywhere) with its U-17 World Cup playlist, and cut TUDN's approved Europa League playlists to one.
+- `reports/country-coverage.json` adds `finished` (matches played, from the fixture data) per competition
+  and in total; the admin divides by it, so matches with no clip at all count as gaps.
+
 ### Short team names match only as whole words (2026-11-29)
 
 `highlights_common.title_has_token`: a team token of 3 characters or fewer (OL, OM, PSG, NEC, YB, AEK,

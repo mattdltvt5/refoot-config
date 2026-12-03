@@ -2,6 +2,12 @@
 in each competition's latest season have at least one highlight clip that plays
 there (from the cached per-video `region`, see video_regions.py).
 
+Per competition: ``matches`` = matches with at least one clip, ``finished`` =
+matches played (from the fixture data, so matches with no clip at all count
+against every country; absent when no fixture data is found), ``playable`` =
+matches with a clip that plays in each country. The Web Admin divides
+``playable`` by ``finished`` when present.
+
 Read-only toward the cache; no API calls. Writes reports/country-coverage.json,
 but only when the numbers change (generated_at alone never triggers a write).
 The Web Admin's Countries tab shows it next to each country's status and its
@@ -26,6 +32,9 @@ from highlights_common import (
 
 log = logging.getLogger(__name__)
 
+FIXTURES_DIR = REPO_ROOT / "fixtures"
+TOURNAMENT_GROUPS_DIR = REPO_ROOT / "tournament-groups"
+
 COUNTRIES_JSON = REPO_ROOT / "countries.json"
 REPORT_PATH = REPO_ROOT / "reports" / "country-coverage.json"
 STATUSES = ("live", "testing", "hidden")
@@ -47,7 +56,20 @@ def _latest_season_dir(slug_dir: Path) -> "Path | None":
     return max(seasons, key=lambda p: int(p.name)) if seasons else None
 
 
-def build(countries: list[str], root: Path = HIGHLIGHTS_DIR) -> dict:
+def finished_ids(slug: str, season: int, fixtures_dir: Path = FIXTURES_DIR,
+                 groups_dir: Path = TOURNAMENT_GROUPS_DIR) -> "set[str] | None":
+    """IDs of the season's FINISHED matches, from the fixture data the
+    alternatives pass reads; None when there is none."""
+    from highlight_alternatives import _raw_fixtures
+    rows = _raw_fixtures(slug, season, fixtures_dir, groups_dir)
+    if not rows:
+        return None
+    return {str(f.get("match_id")) for f in rows
+            if f.get("status") == "FINISHED" and f.get("match_id") is not None}
+
+
+def build(countries: list[str], root: Path = HIGHLIGHTS_DIR,
+          fixtures_dir: Path = FIXTURES_DIR, groups_dir: Path = TOURNAMENT_GROUPS_DIR) -> dict:
     """The report body (without generated_at)."""
     comps: dict[str, dict] = {}
     for comp_name, slug in COMPETITION_SLUG_MAP.items():
@@ -55,6 +77,7 @@ def build(countries: list[str], root: Path = HIGHLIGHTS_DIR) -> dict:
         if season_dir is None or slug in comps:
             continue
         matches = 0
+        with_clip: set[str] = set()
         playable = {cc: 0 for cc in countries}
         for path in sorted(season_dir.glob("*.json")):
             data = load_json_file(path)
@@ -65,15 +88,23 @@ def build(countries: list[str], root: Path = HIGHLIGHTS_DIR) -> dict:
                 if not vids:
                     continue
                 matches += 1
+                with_clip.add(str(m.get("match_id")))
                 for cc in countries:
                     if any(region_is_playable_in(v.get("region") or None, cc) for v in vids):
                         playable[cc] += 1
         if matches:
-            comps[slug] = {"competition": comp_name, "season": int(season_dir.name),
-                           "matches": matches, "playable": playable}
+            entry = {"competition": comp_name, "season": int(season_dir.name),
+                     "matches": matches, "playable": playable}
+            done = finished_ids(slug, int(season_dir.name), fixtures_dir, groups_dir)
+            if done is not None:
+                # Clips of matches the fixture data doesn't list still count.
+                entry["finished"] = len(done | with_clip)
+            comps[slug] = entry
     total = sum(c["matches"] for c in comps.values())
+    finished = sum(c.get("finished", c["matches"]) for c in comps.values())
     totals = {cc: sum(c["playable"][cc] for c in comps.values()) for cc in countries}
-    return {"countries": countries, "matches": total, "playable": totals, "competitions": comps}
+    return {"countries": countries, "matches": total, "finished": finished,
+            "playable": totals, "competitions": comps}
 
 
 def write_report(countries_path: Path = COUNTRIES_JSON, root: Path = HIGHLIGHTS_DIR,

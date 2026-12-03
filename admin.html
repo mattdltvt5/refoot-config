@@ -2204,8 +2204,10 @@ function renderCountries() {
         td(sel);
 
         const pct = (n, d) => { const s = document.createElement('span'); if (!d) { s.textContent = '-'; return s; } const p = Math.round(100 * n / d); s.className = 'ctry-pct ' + pctClass(p); s.textContent = p + '%'; s.title = n + ' / ' + d + ' matches'; return s; };
-        td(pct(countryReport ? (countryReport.playable || {})[c.code] || 0 : 0, countryReport ? countryReport.matches : 0));
-        slugs.forEach(s => td(pct((comps[s].playable || {})[c.code] || 0, comps[s].matches)));
+        // Out of the matches played (finished), so a match with no clip at all
+        // counts as a gap; older reports only had matches with a clip.
+        td(pct(countryReport ? (countryReport.playable || {})[c.code] || 0 : 0, countryReport ? (countryReport.finished || countryReport.matches) : 0));
+        slugs.forEach(s => td(pct((comps[s].playable || {})[c.code] || 0, comps[s].finished || comps[s].matches)));
 
         const reg = countryRights.filter(e => e.country === c.code);
         const ok = reg.filter(e => e.status === 'approved').length;

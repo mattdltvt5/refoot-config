@@ -26,6 +26,7 @@ and is fully unit-tested without any network key. The network-backed pieces
 from __future__ import annotations
 
 import json
+import logging
 import re
 import unicodedata
 from pathlib import Path
@@ -46,6 +47,8 @@ from highlights_common import (
     write_json_atomic,
 )
 from season_utils import current_season
+
+log = logging.getLogger(__name__)
 
 # Where the resolved current-season playlists + flags are persisted.
 DISCOVERED_PATH = HIGHLIGHTS_DIR / "discovered-playlists.json"
@@ -579,8 +582,19 @@ def leaf_playlist_id(leaf) -> "str | None":
 # ── Override loader (used by the fetch path) ────────────────────────────────────
 
 
+def approved_playlists(comp: str, season: int, rights_dir: "Path | None" = None) -> set[str]:
+    """Playlist IDs that rights/{season}.json lists in an ``approved`` entry for
+    [comp] (any country): checked by hand, so discovery never replaces them."""
+    from rights_registry import competition_slug, load_registry
+    slug = competition_slug(comp)
+    return {p for e in load_registry(season, rights_dir)
+            if e.get("competition") == slug and e.get("status") == "approved"
+            for ch in e.get("channels") or [] for p in ch.get("playlist_ids") or [] if p}
+
+
 def apply_discovered_overrides(config: dict, *, path: Path = DISCOVERED_PATH,
-                               season: "int | None" = None, now=None) -> dict:
+                               season: "int | None" = None, now=None,
+                               rights_dir: "Path | None" = None) -> dict:
     """Override sources.json rotating playlists with auto-discovered current ones.
 
     Season-aware: for each competition it looks up the resolution under the season
@@ -591,6 +605,12 @@ def apply_discovered_overrides(config: dict, *, path: Path = DISCOVERED_PATH,
     sources.json last-known-good ID is left untouched — a different season's ID is
     never cross-applied. Tolerates the OLD flat file shape (migrated on read) and a
     missing/corrupt file (no-op).
+
+    A broadcaster whose sources.json playlists include one the rights registry
+    approved for that season keeps them (see approved_playlists): discovery picks
+    by title and once replaced FIFA's World Cup 2026 highlights (plays everywhere)
+    with its U-17 World Cup playlist, and TUDN's two approved Europa League
+    playlists with one of them.
     """
     data = load_json_file(path)
     if not isinstance(data, dict):
@@ -608,10 +628,17 @@ def apply_discovered_overrides(config: dict, *, path: Path = DISCOVERED_PATH,
         if not isinstance(bmap, dict) or not bmap:
             continue  # no entry for this comp's target season → last-known-good
         dest = comp_pl.setdefault(comp, {})
+        approved = approved_playlists(comp, int(_target_season(comp)), rights_dir)
         for broadcaster, leaf in bmap.items():
             pid = leaf_playlist_id(leaf)   # None for gameweek-only leaves → skip
-            if pid:
-                dest[broadcaster] = [pid]
+            if not pid:
+                continue
+            if approved & set(dest.get(broadcaster) or []):
+                if pid not in dest[broadcaster]:
+                    log.info(f"Discovery: kept approved {comp} {broadcaster} playlist(s) "
+                             f"{dest[broadcaster]} over discovered {pid}")
+                continue
+            dest[broadcaster] = [pid]
 
     # TEAM overrides apply ONLY when the file was written by the current team
     # matcher. A file from the old greedy matcher (no/old version stamp) is
