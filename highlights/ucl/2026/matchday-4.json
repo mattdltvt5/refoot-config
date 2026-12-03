@@ -801,14 +801,22 @@
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-11-23T16:21:21Z",
-        "sources": "48af5e53cc",
+        "checks": 3,
+        "last": "2026-12-03T23:06:15Z",
+        "sources": "7c0c2d4085",
         "covered": [
           "US",
           "GB",
+          "IE",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
           "CA",
-          "IE"
+          "ES",
+          "FR"
         ]
       }
     },
