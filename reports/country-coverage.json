@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:01:22Z",
+  "generated_at": "2026-12-03T22:41:25Z",
   "countries": [
     "US",
     "GB",
@@ -20,24 +20,25 @@
     "AU"
   ],
   "matches": 961,
+  "finished": 974,
   "playable": {
     "US": 955,
-    "GB": 771,
-    "IE": 764,
+    "GB": 775,
+    "IE": 768,
     "CA": 788,
-    "ES": 690,
-    "FR": 626,
-    "DE": 594,
-    "IT": 615,
-    "PT": 689,
-    "NL": 689,
-    "BE": 690,
-    "CH": 593,
-    "AT": 593,
-    "MX": 687,
-    "BR": 687,
-    "AR": 687,
-    "AU": 687
+    "ES": 694,
+    "FR": 630,
+    "DE": 598,
+    "IT": 619,
+    "PT": 693,
+    "NL": 693,
+    "BE": 694,
+    "CH": 597,
+    "AT": 597,
+    "MX": 691,
+    "BR": 691,
+    "AR": 691,
+    "AU": 691
   },
   "competitions": {
     "premier-league": {
@@ -62,7 +63,8 @@
         "BR": 129,
         "AR": 129,
         "AU": 129
-      }
+      },
+      "finished": 130
     },
     "laliga": {
       "competition": "LaLiga",
@@ -86,7 +88,8 @@
         "BR": 141,
         "AR": 141,
         "AU": 141
-      }
+      },
+      "finished": 141
     },
     "serie-a": {
       "competition": "Serie A",
@@ -110,7 +113,8 @@
         "BR": 130,
         "AR": 130,
         "AU": 130
-      }
+      },
+      "finished": 130
     },
     "bundesliga": {
       "competition": "Bundesliga",
@@ -134,7 +138,8 @@
         "BR": 99,
         "AR": 99,
         "AU": 99
-      }
+      },
+      "finished": 99
     },
     "ligue-1": {
       "competition": "Ligue 1",
@@ -142,23 +147,24 @@
       "matches": 108,
       "playable": {
         "US": 108,
-        "GB": 103,
-        "IE": 103,
+        "GB": 107,
+        "IE": 107,
         "CA": 108,
-        "ES": 103,
-        "FR": 39,
-        "DE": 103,
-        "IT": 103,
-        "PT": 103,
-        "NL": 103,
-        "BE": 103,
-        "CH": 103,
-        "AT": 103,
-        "MX": 103,
-        "BR": 103,
-        "AR": 103,
-        "AU": 103
-      }
+        "ES": 107,
+        "FR": 43,
+        "DE": 107,
+        "IT": 107,
+        "PT": 107,
+        "NL": 107,
+        "BE": 107,
+        "CH": 107,
+        "AT": 107,
+        "MX": 107,
+        "BR": 107,
+        "AR": 107,
+        "AU": 107
+      },
+      "finished": 108
     },
     "ucl": {
       "competition": "Champions League",
@@ -182,7 +188,8 @@
         "BR": 62,
         "AR": 62,
         "AU": 62
-      }
+      },
+      "finished": 90
     },
     "uel": {
       "competition": "Europa League",
@@ -206,7 +213,8 @@
         "BR": 23,
         "AR": 23,
         "AU": 23
-      }
+      },
+      "finished": 90
     },
     "euro-cup": {
       "competition": "Euro Cup",
@@ -230,7 +238,8 @@
         "BR": 0,
         "AR": 0,
         "AU": 0
-      }
+      },
+      "finished": 51
     },
     "world-cup": {
       "competition": "World Cup",
@@ -254,7 +263,8 @@
         "BR": 0,
         "AR": 0,
         "AU": 0
-      }
+      },
+      "finished": 104
     },
     "copa-america": {
       "competition": "Copa America",
