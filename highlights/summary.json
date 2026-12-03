@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T23:46:23Z",
+  "generated_at": "2026-12-03T23:51:23Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -945,7 +945,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 10,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 560668,
@@ -1015,8 +1015,7 @@
               "home": "Tottenham Hotspur FC",
               "away": "Fulham FC",
               "date": "2026-12-03",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
