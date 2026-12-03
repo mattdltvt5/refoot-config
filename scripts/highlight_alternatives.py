@@ -46,8 +46,12 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     uncovered (the matcher stops at the first source with a clip).
   * A clip that stops playing (deleted, re-restricted) re-opens the check: a
     country covered at the last check (``covered``) that no longer is.
+  * A country joining LAUNCH_COUNTRIES (countries.json: hidden -> testing) re-opens
+    the check once for every match it can't play: each check records the countries
+    it looked for (``countries``; records from before then looked for
+    LEGACY_COUNTRIES).
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
-    "sources": fingerprint, "covered": [countries]}``.
+    "sources": fingerprint, "covered": [countries], "countries": [looked for]}``.
 
 Never touches a match with full coverage, a match without clips, or anything
 outside the current season's domestic league files.
@@ -93,6 +97,12 @@ ALT_CURRENT_SEASON_ONLY = {"Champions League", "Europa League"} | set(SUMMER_TOU
 # competitions are re-checked once: their sources changed on 2026-11-23 (UCL:
 # DAZN Football for Canada; "Feyenoord Rotterdam" titles now match).
 SOURCES_CHANGED_UNSTAMPED = {"Champions League"}
+# Bumped when make_accept's rules change, so every checked match is looked at once
+# more (it is part of sources_fingerprint). 2: club / competition clips no longer
+# re-checked against the generic highlight-title allowlist (2026-12-03).
+ACCEPT_VERSION = 2
+# What checks looked for before they recorded ``countries`` (2026-12-03).
+LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 ALT_RECENT_DAYS = 7
 ALT_MAX_RECENT_CHECKS = 6            # 2+4+8+16+32+64 h ~= 5 days of re-checks
 ALT_CATCHUP_UNITS_PER_RUN = 20
@@ -139,6 +149,7 @@ def sources_fingerprint(config: dict, comp: str) -> str:
     broadcaster playlists and broadcaster channel feeds (club sources are left
     out - they change often and rarely add a country)."""
     body = {
+        "accept": ACCEPT_VERSION,
         "channel": (config.get("competition_channels") or {}).get(comp, ""),
         "playlists": {k: sorted(v) for k, v in
                       sorted(((config.get("competition_playlists") or {}).get(comp) or {}).items())},
@@ -174,6 +185,14 @@ def lost_coverage(match: dict) -> bool:
     return not now_covered
 
 
+def new_countries(match: dict) -> bool:
+    """A country this match can't play in wasn't looked for at the last check
+    (it joined LAUNCH_COUNTRIES since)."""
+    state = match.get("alternatives") or {}
+    looked = set(state.get("countries") or LEGACY_COUNTRIES)
+    return bool(set(uncovered(match.get("videos") or [])) - looked)
+
+
 def due(match: dict, now: datetime, comp: "str | None" = None,
         fingerprint: "str | None" = None) -> bool:
     """Whether to check this match for alternatives now (see module doc)."""
@@ -185,6 +204,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         return True                              # new sources: one more check
     if checks and lost_coverage(match):
         return True                              # a clip stopped playing: look again
+    if checks and new_countries(match):
+        return True                              # a country joined: look for it once
     if not is_recent(match, now):
         return checks == 0                       # catch-up: once
     if checks >= ALT_MAX_RECENT_CHECKS:
@@ -196,7 +217,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
 def make_accept(videos: list[dict]):
     """accept(video) for the matcher: a new clip that plays in a still-uncovered
     launch country (a candidate without region info is refused - it can't be
-    shown to help - and so is one whose title doesn't read as highlights)."""
+    shown to help - and so is a broadcaster clip whose title doesn't read as
+    highlights)."""
     need = uncovered(videos)
     ids = {v.get("video_id") for v in videos}
     # Same-title guard against re-listing a clip, but only for clips that still
@@ -212,10 +234,15 @@ def make_accept(videos: list[dict]):
             return False
         if "region" not in video:
             return False
-        # Broadcaster playlists skip the matcher's highlight-title allowlist, and
-        # some mix in other clips (TSN's Euro 2024 playlist: "FULL EURO2024 TROPHY
-        # PRESENTATION | SPAIN VS. ENGLAND"). An added clip must read as highlights.
-        if not is_highlight_title(video.get("title") or ""):
+        # Broadcaster playlists (tier 4) skip the matcher's highlight-title
+        # allowlist, and some mix in other clips (TSN's Euro 2024 playlist: "FULL
+        # EURO2024 TROPHY PRESENTATION | SPAIN VS. ENGLAND"): such a clip must read
+        # as highlights. Club and competition clips already passed the matcher's
+        # own title rules for their tier - re-checking without that tier's extra
+        # terms refused every Ligue 1 channel clip ("LORIENT - RENNES (1-1) | Week
+        # 11 - Ligue 1 McDonald's 26/27", and its French "11ème journée" version
+        # that plays only in France).
+        if video.get("tier_used", 4) == 4 and not is_highlight_title(video.get("title") or ""):
             return False
         return any(plays(video["region"], cc) for cc in need)
     return accept
@@ -373,7 +400,8 @@ def find_alternatives(
         finally:
             match["alternatives"] = {"checks": int(state.get("checks", 0)) + 1, "last": stamp,
                                      "sources": fingerprints.get(comp),
-                                     "covered": covered(match.get("videos") or [])}
+                                     "covered": covered(match.get("videos") or []),
+                                     "countries": list(LAUNCH_COUNTRIES)}
             if added:
                 found += added
                 data["generated_at"] = utc_now_iso()

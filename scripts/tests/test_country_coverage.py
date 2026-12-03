@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import country_coverage as cc
-from highlights_common import LAUNCH_COUNTRIES
+import highlights_common as hc
 
 ROOT = Path(cc.__file__).resolve().parents[1]
 
@@ -23,15 +23,29 @@ def test_repo_countries_json_is_valid():
     for c in raw["countries"]:
         assert len(c["code"]) == 2 and c["code"].isupper() and c["name"]
         assert c["status"] in cc.STATUSES, c
-    live = {c["code"] for c in raw["countries"] if c["status"] == "live"}
-    assert {"US", "GB", "IE"} <= live
+    # Any country can be switched off in the Web Admin; the app needs one live
+    # (with none it keeps its built-in US/GB/IE list).
+    assert any(c["status"] == "live" for c in raw["countries"])
 
 
 def test_launch_countries_are_the_live_and_testing_ones():
-    """The alternatives pass and the rights registry work on LAUNCH_COUNTRIES;
-    keep it equal to what countries.json says is live or being tested."""
-    worked_on = {c["code"] for c in cc.load_countries() if c["status"] in ("live", "testing")}
-    assert worked_on == set(LAUNCH_COUNTRIES)
+    """The alternatives pass and the rights registry work on LAUNCH_COUNTRIES,
+    read from countries.json: whatever is live or being tested."""
+    worked_on = [c["code"] for c in cc.load_countries() if c["status"] in ("live", "testing")]
+    assert hc.load_launch_countries() == worked_on
+
+
+def test_load_launch_countries_falls_back(tmp_path):
+    p = tmp_path / "countries.json"
+    assert hc.load_launch_countries(p) == ["US", "GB", "CA", "IE", "ES"]      # missing
+    p.write_text("{not json", encoding="utf-8")
+    assert hc.load_launch_countries(p) == ["US", "GB", "CA", "IE", "ES"]      # malformed
+    _write(p, {"countries": [{"code": "fr", "status": "testing"}, {"code": "US", "status": "live"},
+                             {"code": "DE", "status": "hidden"}, {"code": "FR", "status": "live"},
+                             {"code": "XYZ", "status": "live"}]})
+    assert hc.load_launch_countries(p) == ["FR", "US"]                         # order kept, dupes dropped
+    _write(p, {"countries": [{"code": "DE", "status": "hidden"}]})
+    assert hc.load_launch_countries(p) == ["US", "GB", "CA", "IE", "ES"]      # none worked on
 
 
 def test_load_countries_drops_bad_entries(tmp_path):
@@ -62,6 +76,27 @@ def test_build_counts_matches_with_a_playable_clip(tmp_path):
     assert (sa["season"], sa["matches"]) == (2026, 3)
     assert sa["playable"] == {"US": 3, "GB": 2, "IT": 1}
     assert body["matches"] == 3 and body["playable"] == {"US": 3, "GB": 2, "IT": 1}
+
+
+def test_build_counts_finished_matches_without_a_clip(tmp_path):
+    hl = _cache(tmp_path)
+    fx = tmp_path / "fixtures"
+    _write(fx / "serie-a" / "2026.json", {"fixtures": [
+        {"match_id": i, "status": "FINISHED"} for i in (1, 2, 3, 4, 6)] + [
+        {"match_id": 7, "status": "TIMED"}]})
+    body = cc.build(["US", "GB"], hl, fx, tmp_path / "tournament-groups")
+    sa = body["competitions"]["serie-a"]
+    assert (sa["matches"], sa["finished"]) == (3, 5)          # 4 and 6 played, no clip
+    assert body["finished"] == 5 and body["playable"] == {"US": 3, "GB": 2}
+    # No fixture data: no "finished" for that competition, the total uses matches.
+    body = cc.build(["US"], hl, tmp_path / "none", tmp_path / "none")
+    assert "finished" not in body["competitions"]["serie-a"] and body["finished"] == 3
+
+
+def test_admin_divides_by_finished():
+    admin = (ROOT / "admin.html").read_text(encoding="utf-8")
+    assert "comps[s].finished || comps[s].matches" in admin
+    assert "countryReport.finished || countryReport.matches" in admin
 
 
 def test_write_report_only_when_numbers_change(tmp_path):

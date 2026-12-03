@@ -240,6 +240,30 @@ def test_apply_discovered_overrides_season_correct(tmp_path):
     assert out["team_playlists"]["Premier League"]["Arsenal FC"] == "NEW_ARS"
     assert out["team_playlists"]["Premier League"]["Chelsea FC"] == "KEEP2"
 
+def test_apply_discovered_overrides_keeps_registry_approved_playlists(tmp_path):
+    # Discovery once swapped FIFA's World Cup 2026 highlights (approved, plays
+    # everywhere) for its U-17 World Cup playlist. An approved playlist stays.
+    path = tmp_path / "discovered-playlists.json"
+    path.write_text(json.dumps({"resolved": {"2026": {"World Cup": {"FIFA": "U17", "FOX sports": "NEW_FOX"},
+                                                      "Europa League": {"TUDN USA": "ONE"}}}, "team": {}}),
+                    encoding="utf-8")
+    rights = tmp_path / "rights"
+    rights.mkdir()
+    entry = lambda comp, pls, status: {"competition": comp, "country": "US", "holder": "x", "role": "highlights",
+                                       "channels": [{"channel_id": "UCx", "playlist_ids": pls}], "status": status}
+    (rights / "2026.json").write_text(json.dumps({"season": 2026, "entries": [
+        entry("world-cup", ["FIFA_WC"], "approved"),
+        entry("world-cup", ["OLD_FOX"], "unverified"),
+        entry("uel", ["ONE", "TWO"], "approved")]}), encoding="utf-8")
+    config = {"competition_playlists": {"World Cup": {"FIFA": ["FIFA_WC"], "FOX sports": ["OLD_FOX"]},
+                                        "Europa League": {"TUDN USA": ["ONE", "TWO", "THREE"]}},
+              "team_playlists": {}}
+    out = apply_discovered_overrides(config, path=path, now=NOW, rights_dir=rights)["competition_playlists"]
+    assert out["World Cup"]["FIFA"] == ["FIFA_WC"]                  # approved: kept
+    assert out["World Cup"]["FOX sports"] == ["NEW_FOX"]            # unverified: discovery wins
+    assert out["Europa League"]["TUDN USA"] == ["ONE", "TWO", "THREE"]   # not cut to one
+
+
 def test_apply_discovered_overrides_absent_season_keeps_last_known_good(tmp_path):
     # Only a PRIOR-season (2025) entry exists; target season 2026 has none →
     # no override, sources.json last-known-good retained.

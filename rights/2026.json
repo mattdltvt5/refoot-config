@@ -614,6 +614,81 @@
       ],
       "status": "approved",
       "notes": "Verified 2026-11-23 (videos.list regionRestriction sample): 'Copa Mundial de la FIFA 2026' (79) incl. ~35 'Resumen', allowed AD/ES. Backup; not configured (FIFA covers ES)."
+    },
+    {
+      "competition": "ligue-1",
+      "country": "FR",
+      "holder": "Ligue 1+",
+      "role": "live",
+      "channels": [],
+      "status": "unverified"
+    },
+    {
+      "competition": "ligue-1",
+      "country": "FR",
+      "holder": "Ligue 1 (LFP)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCQsH5XtIc9hONE1BQjucM0g",
+          "playlist_ids": []
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-12-03 from cached regionRestriction: the Ligue 1 McDonald's channel posts each match twice - an English 'A - B (1-1) | Week N' clip blocked in FR and a French '... | Nème journée' clip allowed only in FR (11 cached). Per-journée playlists '{N}ème journée - Ligue 1 McDonald's (saison 2026-2027)'. Already the competition channel in sources.json; the alternatives pass collects the French version once FR is a launch country."
+    },
+    {
+      "competition": "ucl",
+      "country": "FR",
+      "holder": "Canal+",
+      "role": "live",
+      "channels": [],
+      "status": "unverified",
+      "notes": "Checked 2026-12-03 (YouTube search): no Canal+ UCL match highlights found on YouTube; club and UEFA-channel clips that play everywhere cover ~72%."
+    },
+    {
+      "competition": "uel",
+      "country": "FR",
+      "holder": "Canal+",
+      "role": "live",
+      "channels": [],
+      "status": "unverified"
+    },
+    {
+      "competition": "premier-league",
+      "country": "FR",
+      "holder": null,
+      "role": "live",
+      "channels": [],
+      "status": "unverified",
+      "notes": "Holder to confirm (France, 2026/27)."
+    },
+    {
+      "competition": "laliga",
+      "country": "FR",
+      "holder": null,
+      "role": "live",
+      "channels": [],
+      "status": "unverified",
+      "notes": "Holder to confirm (France, 2026/27)."
+    },
+    {
+      "competition": "serie-a",
+      "country": "FR",
+      "holder": null,
+      "role": "live",
+      "channels": [],
+      "status": "unverified",
+      "notes": "Holder to confirm (France, 2026/27)."
+    },
+    {
+      "competition": "bundesliga",
+      "country": "FR",
+      "holder": null,
+      "role": "live",
+      "channels": [],
+      "status": "unverified",
+      "notes": "Holder to confirm (France, 2026/27)."
     }
   ]
 }

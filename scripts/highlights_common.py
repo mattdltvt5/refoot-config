@@ -225,10 +225,28 @@ COMPETITION_SLUG_MAP: dict[str, str] = {
     "Copa America":     "copa-america",
 }
 
-# Launch countries (ISO 3166-1 alpha-2; "GB", never "UK"). Drives the rights
-# registry checks and per-country region availability in source_health_scan.py.
-# Adding a country is a config change here (plus its rights/{season}.json entries).
-LAUNCH_COUNTRIES: list[str] = ["US", "GB", "CA", "IE", "ES"]
+# Launch countries (ISO 3166-1 alpha-2; "GB", never "UK"): the ones countries.json
+# marks "live" (offered in the app) or "testing" (worked on, not offered yet). Drives
+# the alternatives pass (highlight_alternatives.py), the rights registry checks and
+# per-country region availability in source_health_scan.py. Switching a country's
+# status in the Web Admin's Countries tab changes this list on the next run.
+_LAUNCH_FALLBACK = ["US", "GB", "CA", "IE", "ES"]
+
+
+def load_launch_countries(path: "Path | None" = None) -> list[str]:
+    """live + testing codes from countries.json, in file order; the fallback when
+    the file is missing, malformed or lists none."""
+    try:
+        raw = json.loads((path or REPO_ROOT / "countries.json").read_text(encoding="utf-8"))
+        codes = [str(c.get("code", "")).upper() for c in raw.get("countries") or []
+                 if c.get("status") in ("live", "testing")]
+        codes = [c for i, c in enumerate(codes) if len(c) == 2 and c not in codes[:i]]
+    except (OSError, ValueError, AttributeError):
+        codes = []
+    return codes or list(_LAUNCH_FALLBACK)
+
+
+LAUNCH_COUNTRIES: list[str] = load_launch_countries()
 
 # UCL/UEL use "matchday-N.json"; domestic leagues use "gameweek-N.json"
 UCL_UEL: set[str] = {"Champions League", "Europa League"}
@@ -2955,8 +2973,9 @@ def resolve_videos_for_fixture(
         if accept is not None:
             filtered = [
                 v for v in filtered
-                if accept({**v, **({"region": compact_region(details[v["video_id"]].get("region_restriction"))}
-                                   if v["video_id"] in details else {})})
+                if accept({**v, "tier_used": tier,
+                           **({"region": compact_region(details[v["video_id"]].get("region_restriction"))}
+                              if v["video_id"] in details else {})})
             ]
             if not filtered:
                 return None

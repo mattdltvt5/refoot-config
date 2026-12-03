@@ -12,6 +12,11 @@ import urllib.request
 import pytest
 
 import fixture_providers as fp
+import highlights_common as hc
+
+# LAUNCH_COUNTRIES follows countries.json, which the Web Admin edits: tests use a
+# fixed list so switching a country on or off never breaks them.
+TEST_LAUNCH_COUNTRIES = ["US", "GB", "CA", "IE", "ES"]
 
 _real_urlopen = urllib.request.urlopen
 
@@ -27,3 +32,13 @@ def _guarded_urlopen(req, *args, **kwargs):
 def _isolate_thesportsdb(tmp_path, monkeypatch):
     monkeypatch.setattr(fp, "TSDB_ROUNDS_CACHE", tmp_path / "thesportsdb-rounds.json")
     monkeypatch.setattr(urllib.request, "urlopen", _guarded_urlopen)
+
+
+@pytest.fixture(autouse=True)
+def _fixed_launch_countries():
+    """Every module imported LAUNCH_COUNTRIES by name: change the shared list in
+    place, then put the real one back."""
+    real = list(hc.LAUNCH_COUNTRIES)
+    hc.LAUNCH_COUNTRIES[:] = TEST_LAUNCH_COUNTRIES
+    yield
+    hc.LAUNCH_COUNTRIES[:] = real

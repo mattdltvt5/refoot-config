@@ -21,6 +21,9 @@ import pytest
 import rights_registry as rr
 from highlights_common import COMPETITION_SLUG_MAP, LAUNCH_COUNTRIES, REPO_ROOT
 
+# Any country countries.json lists (its status is switched in the Web Admin).
+KNOWN_COUNTRIES = {c["code"] for c in json.loads((REPO_ROOT / "countries.json").read_text(encoding="utf-8"))["countries"]}
+
 RIGHTS = REPO_ROOT / "rights"
 SCHEMA = json.loads((RIGHTS / "rights.schema.json").read_text(encoding="utf-8"))
 SEED_SEASONS = (2024, 2026, 2027)
@@ -55,7 +58,7 @@ def test_seed_entries_unverified_without_channels(season):
             assert e["status"] == "unverified", e
             assert e["channels"] == [], e
         assert e["competition"] in COMPETITION_SLUG_MAP.values(), e
-        assert e["country"] in LAUNCH_COUNTRIES and e["country"] != "UK", e
+        assert e["country"] in KNOWN_COUNTRIES and e["country"] != "UK", e
 
 
 @pytest.mark.parametrize("season", SEED_SEASONS)
@@ -83,13 +86,14 @@ def test_seed_2026_covers_every_pair_and_keeps_roles_explicit():
     entries = _load(2026)["entries"]
     comps = ["premier-league", "laliga", "serie-a", "bundesliga", "ligue-1", "ucl", "uel"]
     pairs = {(e["competition"], e["country"]) for e in entries if e["competition"] in comps}
-    assert pairs == {(c, cc) for c in comps for cc in LAUNCH_COUNTRIES}
+    assert pairs >= {(c, cc) for c in comps for cc in LAUNCH_COUNTRIES}   # FR and later countries add theirs
     gb_laliga = {(e["holder"], e["role"]) for e in entries
                  if e["competition"] == "laliga" and e["country"] == "GB"}
     assert gb_laliga == {("Premier Sports", "live"), ("Disney+", "live"),
                          ("BBC", "highlights"), ("DAZN", "highlights")}
     tbc = {(e["competition"], e["country"]) for e in entries if e["holder"] is None}
-    assert tbc == {("premier-league", "IE"), ("bundesliga", "IE"), ("uel", "IE")}
+    assert tbc == {("premier-league", "IE"), ("bundesliga", "IE"), ("uel", "IE"),
+                   ("premier-league", "FR"), ("laliga", "FR"), ("serie-a", "FR"), ("bundesliga", "FR")}
 
 
 # ── Season resolution (reuses season_for_competition) ─────────────────────────

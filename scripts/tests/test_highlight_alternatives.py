@@ -72,6 +72,18 @@ def test_accept_only_new_clips_that_add_a_country():
     assert not accept(vid("n", None))                       # can't show it helps
 
 
+def test_accept_title_check_is_for_broadcaster_clips_only():
+    """Ligue 1's channel posts each match twice: English (blocked in France) and
+    French (France only). Neither title reads as highlights to the generic
+    check, but the matcher already passed them for their tier."""
+    hc.LAUNCH_COUNTRIES.append("FR")
+    accept = ha.make_accept([vid("l1", {"blocked": ["FR"]}, "LORIENT - RENNES (1-1) | Week 11")])
+    fr = vid("fr", {"allowed": ["FR"]}, "Talbi IMITE Dia, Lorient FRUSTRE Rennes | 11ème journée - Ligue 1 McDonald's 26/27")
+    assert accept({**fr, "tier_used": 2})
+    assert not accept({**fr, "tier_used": 4})                # a broadcaster's: must read as highlights
+    assert not accept({k: v for k, v in fr.items() if k != "tier_used"})   # unknown tier: checked
+
+
 # ── matcher alternatives mode ─────────────────────────────────────────────────
 
 FIX = {"date": "2026-11-21", "home_team": "Arsenal FC", "home_short": "Arsenal", "home_tla": "ARS",
@@ -170,7 +182,8 @@ def test_pass_appends_found_clip_and_books_the_check(tmp_path, monkeypatch):
     assert [v["video_id"] for v in m["videos"]] == ["cbs", "seriea"]   # existing stays first
     assert m["alternatives"] == {"checks": 1, "last": "2026-11-22T12:00:00Z",
                                  "sources": ha.sources_fingerprint({}, "Serie A"),
-                                 "covered": hc.LAUNCH_COUNTRIES}
+                                 "covered": hc.LAUNCH_COUNTRIES,
+                                 "countries": hc.LAUNCH_COUNTRIES}
     assert ha.uncovered(m["videos"]) == []
     # Covered now: never checked again.
     assert ha.find_alternatives("k", _Quota(), 10**9, {}, now=NOW + timedelta(days=1),
@@ -436,3 +449,32 @@ def test_lost_coverage_reopens_the_check():
     assert ha.due(m, NOW, "Serie A", "fp")
     m["alternatives"]["covered"] = ["CA"]
     assert not ha.due(m, NOW, "Serie A", "fp")
+
+
+def test_new_launch_country_reopens_the_check_once():
+    """FR joins (countries.json: hidden -> testing): a match checked for the
+    legacy five countries is due once more if it can't play in France."""
+    blocked_fr = {"match_id": 3, "date": "2026-10-01",
+                  "videos": [vid("l1", {"blocked": ["FR"]})],
+                  "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
+                                   "covered": ["US", "GB", "CA", "IE", "ES"]}}
+    assert not ha.due(blocked_fr, NOW, "Ligue 1", "fp")            # FR not worked on yet
+    hc.LAUNCH_COUNTRIES.append("FR")
+    assert ha.due(blocked_fr, NOW, "Ligue 1", "fp")                # legacy record: looked for 5
+    blocked_fr["alternatives"]["countries"] = list(hc.LAUNCH_COUNTRIES)
+    assert not ha.due(blocked_fr, NOW, "Ligue 1", "fp")            # checked for FR: done
+    plays_fr = {"match_id": 4, "date": "2026-10-01", "videos": [vid("g", GLOBAL), vid("a")],
+                "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp"}}
+    assert not ha.due(plays_fr, NOW, "Ligue 1", "fp")              # FR already plays
+
+
+def test_check_records_the_countries_it_looked_for(tmp_path, monkeypatch):
+    hc.LAUNCH_COUNTRIES.append("FR")
+    p = _setup(tmp_path, [{"match_id": 1, "home_team": "Lazio", "away_team": "Lecce",
+                           "date": "2026-11-21", "videos": [vid("cbs")]}], [_fx(1, "2026-11-21")])
+    _only_serie_a(monkeypatch)
+    monkeypatch.setattr(ha, "resolve_videos_for_fixture", lambda *a, **kw: [])
+    ha.find_alternatives("k", _Quota(), 10**9, {}, now=NOW,
+                         root=tmp_path / "highlights", fixtures_dir=tmp_path / "fixtures")
+    state = json.loads(p.read_text())["matches"][0]["alternatives"]
+    assert state["countries"] == ["US", "GB", "CA", "IE", "ES", "FR"]
