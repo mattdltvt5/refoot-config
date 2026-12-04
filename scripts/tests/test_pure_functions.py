@@ -271,3 +271,11 @@ def test_de_la_saison_blocks_only_a_season_year():
     assert title_block_reason("Le doublé de Pauleta de la saison 2003/04") is not None
     assert title_block_reason("Les 10 plus beaux buts de la saison | Ligue 1") is not None
     assert title_block_reason("Le but de la saison ? | Ligue 1") is not None
+
+
+def test_czech_sestrih_reads_as_highlights():
+    """AC Sparta Praha's channel labels its match highlights "SESTŘIH" (Czech);
+    representative title, not copied verbatim."""
+    t = "Sparta 1:1 Lillestrøm | Bod v závěru | SESTŘIH"
+    assert is_highlight_title(t)
+    assert _names_both(t, "AC Sparta Praha", "Lillestrøm")

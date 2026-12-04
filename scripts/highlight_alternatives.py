@@ -130,6 +130,9 @@ CLUBS_CHANGED_UNSTAMPED = frozenset({
     "CD Leganés", "Club Atlético de Madrid", "Deportivo Alavés", "Girona FC", "RCD Mallorca",
     "Real Valladolid CF", "UD Las Palmas", "Parma Calcio 1913", "AS Saint-Étienne",
     "Feyenoord Rotterdam", "SK Slavia Praha",
+    # 2026-12-04, Europa League: channels added (Sparta's "SESTŘIH" highlights,
+    # Celtic's "Match Highlights"), both playable everywhere.
+    "AC Sparta Praha", "Celtic FC",
 })
 # Teams whose TEAM_TITLE_ALIASES gained a form, with when: their matches checked
 # before then are checked once more. Cape Verde Islands: FIFA's World Cup 2026
