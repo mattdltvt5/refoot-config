@@ -54,6 +54,9 @@ def test_seed_entries_unverified_without_channels(season):
         if e["status"] == "approved":
             assert e["channels"] and e["channels"][0]["channel_id"].startswith("UC"), e
             assert "verified" in e.get("notes", "").lower(), e
+        elif e["status"] == "rejected":
+            # Checked and found unusable: say how it was checked, like an approval.
+            assert "checked" in e.get("notes", "").lower(), e
         else:
             assert e["status"] == "unverified", e
             assert e["channels"] == [], e
