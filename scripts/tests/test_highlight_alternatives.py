@@ -183,7 +183,8 @@ def test_pass_appends_found_clip_and_books_the_check(tmp_path, monkeypatch):
     assert m["alternatives"] == {"checks": 1, "last": "2026-11-22T12:00:00Z",
                                  "sources": ha.sources_fingerprint({}, "Serie A"),
                                  "covered": hc.LAUNCH_COUNTRIES,
-                                 "countries": hc.LAUNCH_COUNTRIES}
+                                 "countries": hc.LAUNCH_COUNTRIES,
+                                 "clubs": []}
     assert ha.uncovered(m["videos"]) == []
     # Covered now: never checked again.
     assert ha.find_alternatives("k", _Quota(), 10**9, {}, now=NOW + timedelta(days=1),
@@ -478,3 +479,30 @@ def test_check_records_the_countries_it_looked_for(tmp_path, monkeypatch):
                          root=tmp_path / "highlights", fixtures_dir=tmp_path / "fixtures")
     state = json.loads(p.read_text())["matches"][0]["alternatives"]
     assert state["countries"] == ["US", "GB", "CA", "IE", "ES", "FR"]
+
+
+def test_club_channel_change_reopens_the_check_once():
+    """A club channel added for one of the teams: the match is searched once more
+    (club sources aren't in the competition fingerprint)."""
+    m = {"match_id": 5, "home_team": "Feyenoord Rotterdam", "away_team": "Como 1907",
+         "date": "2026-10-14", "videos": [vid("us", {"allowed": ["US"]})],
+         "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
+                          "countries": list(hc.LAUNCH_COUNTRIES), "clubs": ["UCcomo"]}}
+    channels = {"Como 1907": "UCcomo"}
+    assert not ha.due(m, NOW, "Champions League", "fp", ha.club_channels(channels, m))
+    channels["Feyenoord Rotterdam"] = "UCfeye"
+    assert ha.club_channels(channels, m) == ["UCcomo", "UCfeye"]
+    assert ha.due(m, NOW, "Champions League", "fp", ha.club_channels(channels, m))
+    m["alternatives"]["clubs"] = ["UCfeye", "UCcomo"]                 # order doesn't matter
+    assert not ha.due(m, NOW, "Champions League", "fp", ha.club_channels(channels, m))
+    assert not ha.due(m, NOW, "Champions League", "fp", None)        # club changes ignored
+
+
+def test_unstamped_records_reopen_only_for_the_fixed_clubs():
+    rec = {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
+           "countries": list(hc.LAUNCH_COUNTRIES)}
+    fixed = {"match_id": 6, "home_team": "VfB Stuttgart", "away_team": "Club Atlético de Madrid",
+             "date": "2026-10-20", "videos": [vid("us", {"allowed": ["US"]})], "alternatives": dict(rec)}
+    other = {**fixed, "match_id": 7, "away_team": "SSC Napoli", "alternatives": dict(rec)}
+    assert ha.due(fixed, NOW, "Champions League", "fp", ["UCatm"])
+    assert not ha.due(other, NOW, "Champions League", "fp", ["UCnap"])

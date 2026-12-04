@@ -152,3 +152,15 @@ def test_playlist_ids_are_valid_format(sources):
         "Malformed PL playlist IDs found — these will be silently skipped by "
         f"load_sources():\n  " + "\n  ".join(errors)
     )
+
+
+# ── Club channel IDs ──────────────────────────────────────────────────────────
+
+def test_team_channels_are_bare_channel_ids(sources):
+    """load_sources() silently skips a team whose value isn't a bare UC... ID, so
+    a pasted channel URL ("https://youtube.com/@atleticodemadrid?si=...") meant
+    that club's uploads were never searched: Atletico de Madrid's worldwide UCL
+    highlights went unused until 2026-12. Paste the channel ID instead."""
+    from highlights_common import extract_channel_id
+    bad = {team: v for team, v in sources.get("teams", {}).items() if v and not extract_channel_id(v)}
+    assert not bad, f"teams values that aren't bare UC... channel IDs (never searched): {bad}"
