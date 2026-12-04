@@ -558,3 +558,32 @@ def test_title_rules_version_moves_only_its_competitions_fingerprint(monkeypatch
                           "countries": list(hc.LAUNCH_COUNTRIES), "clubs": []}}
     assert ha.due(m, NOW, "Ligue 1", ha.sources_fingerprint(cfg, "Ligue 1"), [])
     assert not ha.due(m, NOW, "Ligue 1", l1, [])
+
+
+def test_finished_match_without_any_clip_gets_one_catch_up_search(tmp_path, monkeypatch):
+    """A match the fetch found no clip for is searched once it is past the recent
+    window - but only when the fixture data says it was played."""
+    monkeypatch.setattr(ha, "ALT_COMPS", {"Europa League"})
+    monkeypatch.setattr(ha, "season_for_competition", lambda comp, now=None: 2026)
+    old = {"match_id": 1, "home_team": "NEC Nijmegen", "away_team": "Levski Sofia",
+           "date": "2026-10-15", "videos": []}
+    now = datetime(2026, 12, 4, tzinfo=timezone.utc)
+    assert ha.due(old, now, "Europa League", "fp", [])
+    assert not ha.due({**old, "date": "2026-12-01"}, now, "Europa League", "fp", [])     # recent
+    assert not ha.due({**old, "alternatives": {"checks": 1, "sources": "fp"}}, now, "Europa League", "fp", [])
+    assert ha.due({**old, "alternatives": {"checks": 1, "sources": "old"}}, now, "Europa League", "fp", [])
+
+    tg = tmp_path / "tournament-groups"
+    tg.mkdir()
+    rows = [{"match_id": 1, "status": "FINISHED", "utcDate": "2026-10-15T16:45:00Z",
+             "homeTeam": {"name": "NEC Nijmegen"}, "awayTeam": {"name": "Levski Sofia"}},
+            {"match_id": 2, "status": "POSTPONED", "utcDate": "2026-10-15T16:45:00Z",
+             "homeTeam": {"name": "A"}, "awayTeam": {"name": "B"}}]
+    (tg / "uel.json").write_text(json.dumps({"season": 2026, "groupMatches": rows, "matches": []}), encoding="utf-8")
+    d = tmp_path / "highlights" / "uel" / "2026"
+    d.mkdir(parents=True)
+    (d / "matchday-2.json").write_text(json.dumps({"matches": [
+        old, {**old, "match_id": 2, "home_team": "A", "away_team": "B"},
+        {**old, "match_id": 3, "home_team": "C", "away_team": "D"}]}), encoding="utf-8")   # 3: no fixture
+    _, catchup = ha._candidates(tmp_path / "highlights", tmp_path / "fixtures", now, tg)
+    assert [it[3]["match_id"] for it in catchup] == [1]
