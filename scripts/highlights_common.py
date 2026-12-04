@@ -1218,6 +1218,9 @@ TITLE_ALLOWLIST: list[str] = [
     "ملخص",                  # summary/highlights
     "أهداف",                 # goals
 
+    # ── Czech ──
+    "sestřih",               # highlights (AC Sparta Praha: "Sparta 1:1 Lillestrøm | … | SESTŘIH")
+
     # ── Dutch ──
     "samenvatting",          # summary/highlights
     "doelpunten",            # goals

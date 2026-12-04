@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League in Spain and France: Sparta and Celtic channels (2026-12-04)
+
+- No broadcaster posts UEL highlights playable in ES/FR, so their coverage (23/90) comes from club channels,
+  and only 14 of the 36 UEL clubs had one. A read-only probe (`channels.list forHandle`, uploads,
+  `videos.list`; 28 units, no `search.list`) checked the other 22 and the configured clubs with gaps.
+- Added: AC Sparta Praha (posts a "SESTŘIH" of each match, playable everywhere) and Celtic FC ("Match
+  Highlights | Torreense v Celtic"). "sestřih" (Czech for highlights) joins the title allowlist.
+  Both teams are in `CLUBS_CHANGED_UNSTAMPED`, so their 9 uncovered matches are re-checked once.
+  Expected: ES/FR Europa League 23/90 -> about 28/90.
+- Not added: the other clubs' uploads hold post-match shows (Benfica "Pós-jogo", Beşiktaş "Maç Sonu"),
+  behind-the-scenes (Lech "KULISY"), previews and shorts, not match highlights; Anderlecht, Dinamo Zagreb,
+  Sturm Graz, Rennes and Salzburg weren't found by handle.
+
 ### Ligue 1: the league channel's French clips pair for France (2026-12-04)
 
 - The Ligue 1 channel posts each match twice: an English clip blocked in France and a French one playable
