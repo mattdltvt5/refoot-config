@@ -2,7 +2,7 @@
   "competition": "World Cup",
   "gameweek": "Final",
   "stem": "final",
-  "generated_at": "2026-07-20T00:01:29Z",
+  "generated_at": "2026-12-04T01:41:22Z",
   "matches": [
     {
       "match_id": 537390,
@@ -29,14 +29,34 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "6HaHNYjnghE",
+          "title": "Highlights | Spain 1-0 Argentina | FIFA World Cup 2026™ FINAL",
+          "published_at": "2026-07-20",
+          "tier_used": 4,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-23T19:46:13Z",
-        "sources": "3990a2e565",
+        "checks": 2,
+        "last": "2026-12-04T01:41:18Z",
+        "sources": "7d63c066ec",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ]
       }
     }
