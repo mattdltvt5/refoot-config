@@ -826,7 +826,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
                                     "Bosnia & Herzegovina", "Bosnia"],
     "Brazil":                      ["Brazil"],
     "Canada":                      ["Canada"],
-    "Cape Verde Islands":          ["Cape Verde Islands", "Cape Verde"],
+    "Cape Verde Islands":          ["Cape Verde Islands", "Cape Verde", "Cabo Verde"],   # FIFA: official "Cabo Verde"
     "Colombia":                    ["Colombia"],
     "Congo DR":                    ["Congo DR", "DR Congo"],
     "Curaçao":                     ["Curaçao", "Curacao"],

@@ -19,6 +19,7 @@ from highlights_common import (
     _team_word_index,
     is_highlight_title,
     team_tokens,
+    title_has_token,
 )
 
 
@@ -219,3 +220,30 @@ def test_slovan_bratislava_has_slovan_aliases():
     tokens = team_tokens("ŠK Slovan Bratislava", "", "SBA")
     assert "slovan bratislava" in tokens, f"tokens: {tokens}"
     assert "slovan" in tokens, f"bare 'slovan' token missing; tokens: {tokens}"
+
+
+# ── Cape Verde: FIFA's official "Cabo Verde" ─────────────────────────────────
+# Titles below are representative of FIFA's playlist naming, not copied from it.
+
+def _names_both(title: str, home: str, away: str) -> bool:
+    norm = _normalize(title)
+    return (any(title_has_token(norm, t) for t in team_tokens(home, ""))
+            and any(title_has_token(norm, t) for t in team_tokens(away, "")))
+
+
+def test_cabo_verde_title_matches_cape_verde_fixture():
+    assert _names_both("Spain v Cabo Verde | FIFA World Cup 26 Highlights", "Spain", "Cape Verde Islands")
+
+
+def test_existing_cape_verde_forms_still_match():
+    assert _names_both("Spain vs Cape Verde Islands | Highlights", "Spain", "Cape Verde Islands")
+    assert _names_both("Spain vs Cape Verde Extended Highlights", "Spain", "Cape Verde Islands")
+
+
+def test_cabo_verde_matches_in_any_case():
+    assert _names_both("SPAIN V CABO VERDE | HIGHLIGHTS", "Spain", "Cape Verde Islands")
+    assert _names_both("spain v cabo verde | highlights", "Spain", "Cape Verde Islands")
+
+
+def test_title_naming_neither_team_does_not_match():
+    assert not _names_both("Brazil v Japan | FIFA World Cup 26 Highlights", "Spain", "Cape Verde Islands")
