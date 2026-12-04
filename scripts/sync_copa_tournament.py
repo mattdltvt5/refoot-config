@@ -351,13 +351,16 @@ def write_tournament(
     matches: list,
     group_matches: list,
     out_path=None,
+    season: "int | None" = None,
 ) -> None:
-    """Write tournament-groups/copa-america.json atomically."""
+    """Write tournament-groups/copa-america.json atomically. [season]: the
+    edition, recorded so readers can tell which edition the rows belong to."""
     path = out_path or OUT_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
     data = {
         "generated_at": utc_now_iso(),
         "slug":         SLUG,
+        **({"season": season} if season is not None else {}),
         "standings":    groups,
         "matches":      matches,       # knockout matches — Knockout tab
         "groupMatches": group_matches, # group-stage fixtures — Groups tab
@@ -426,7 +429,7 @@ def main() -> None:
     if kept:
         log.warning(f"  kept {kept} FINISHED result(s) the API re-served as unplayed")
 
-    write_tournament(groups, data["matches"], data["groupMatches"])
+    write_tournament(groups, data["matches"], data["groupMatches"], season=season)
     log.info(f"API-Sports calls used today: {as_quota.calls_used}")
 
 

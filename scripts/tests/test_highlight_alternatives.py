@@ -520,3 +520,24 @@ def test_alias_change_reopens_the_teams_matches_once():
     assert not ha.due(other, NOW, "World Cup", "fp", [])
     cv["alternatives"] = {**rec, "checks": 3, "last": "2026-12-05T00:00:00Z"}
     assert not ha.due(cv, NOW, "World Cup", "fp", [])
+
+
+def test_undated_fixture_rows_take_the_records_date(tmp_path, monkeypatch):
+    """Copa America 2024's rebuilt rows have no utcDate: the matcher fixture keeps
+    the cached record's date so the clip-posting window still applies."""
+    monkeypatch.setattr(ha, "ALT_COMPS", {"Copa America"})
+    monkeypatch.setattr(ha, "season_for_competition", lambda comp, now=None: 2024)
+    tg = tmp_path / "tournament-groups"
+    tg.mkdir()
+    (tg / "copa-america.json").write_text(json.dumps({"season": 2024, "matches": [], "groupMatches": [
+        {"match_id": 9, "group": "GROUP_A", "matchday": 1, "status": "FINISHED",
+         "homeTeam": {"name": "Argentina"}, "awayTeam": {"name": "Canada"},
+         "score": {"fullTime": {"home": 2, "away": 0}}}]}), encoding="utf-8")
+    d = tmp_path / "highlights" / "copa-america" / "2024"
+    d.mkdir(parents=True)
+    (d / "matchday-1.json").write_text(json.dumps({"matches": [
+        {"match_id": 9, "home_team": "Argentina", "away_team": "Canada", "date": "2024-06-21",
+         "videos": [vid("fox", {"allowed": ["US"]})]}]}), encoding="utf-8")
+    _, catchup = ha._candidates(tmp_path / "highlights", tmp_path / "fixtures", NOW, tg)
+    assert [it[4]["date"] for it in catchup] == ["2024-06-21"]
+    assert catchup[0][4]["score"] == {"fullTime": {"home": 2, "away": 0}}   # from the fixture row

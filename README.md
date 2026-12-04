@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Country coverage: Copa America counts all 32 matches (2026-12-04)
+
+- `tournament-groups/copa-america.json` (rebuilt offline by `repair_copa_tournament.py`) has no `utcDate` on
+  its rows, so the summer-tournament edition filter in `_raw_fixtures()` dropped all of them and the coverage
+  denominator fell back to matches with a clip (31): Ecuador-Venezuela, with no clip anywhere, counted for no
+  country. The file now records `"season": 2024` (written by the repair script, and by
+  `sync_copa_tournament.py` when it runs again), which `_raw_fixtures()` already honours. Copa now reads
+  US 31/32 and CA 27/32 (from 31/31 and 27/31).
+- The alternatives pass now builds Copa fixtures from those rows (real scores and knockout stages); a row
+  without a date takes the cached record's date, so the clip-posting window still applies.
+
 ### Alternatives: one-time re-check after an alias change (2026-12-04)
 
 - An alias added to `TEAM_TITLE_ALIASES` didn't re-open already-checked matches, so the "Cabo Verde" alias
