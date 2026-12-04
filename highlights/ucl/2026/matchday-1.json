@@ -418,13 +418,21 @@
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-11-23T19:06:08Z",
-        "sources": "48af5e53cc",
+        "checks": 3,
+        "last": "2026-12-04T01:11:19Z",
+        "sources": "7c0c2d4085",
         "covered": [
           "US",
           "GB",
           "IE"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ]
       }
     },
