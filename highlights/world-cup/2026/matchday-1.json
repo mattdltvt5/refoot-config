@@ -2,7 +2,7 @@
   "competition": "World Cup",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-12-04T02:31:33Z",
+  "generated_at": "2026-12-04T02:36:15Z",
   "matches": [
     {
       "match_id": 537327,
@@ -677,14 +677,34 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "JH_WRKTCPK4",
+          "title": "Highlights | Argentina 3-0 Algeria | FIFA World Cup 2026™",
+          "published_at": "2026-06-17",
+          "tier_used": 4,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-23T21:51:17Z",
-        "sources": "3990a2e565",
+        "checks": 2,
+        "last": "2026-12-04T02:36:13Z",
+        "sources": "7d63c066ec",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ]
       }
     },
