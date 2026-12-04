@@ -2,7 +2,7 @@
   "competition": "World Cup",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-12-04T08:12:58Z",
+  "generated_at": "2026-12-04T14:16:19Z",
   "matches": [
     {
       "match_id": 537327,
@@ -701,14 +701,26 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "W9Z4ER9oX0k",
+          "title": "Highlights | Spain 0-0 Cabo Verde | FIFA World Cup 2026™",
+          "published_at": "2026-06-15",
+          "tier_used": 4,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-04T08:06:15Z",
+        "checks": 3,
+        "last": "2026-12-04T14:16:18Z",
         "sources": "7d63c066ec",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -717,6 +729,10 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCeEChlenpAiDR5QnHHNYU0g",
+          "UCmo2IxIA_aPfSJDPrTHyhKw"
         ]
       }
     },
