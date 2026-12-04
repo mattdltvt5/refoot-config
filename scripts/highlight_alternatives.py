@@ -55,6 +55,10 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     sources are left out of the competition fingerprint, which would re-open
     every match). Records from before then count as checked against today's
     channels, except for matches of the teams in CLUBS_CHANGED_UNSTAMPED.
+  * A title alias added for a team (TEAM_TITLE_ALIASES) re-opens that team's
+    matches once: ALIASES_CHANGED maps the team to when its alias changed, and a
+    match whose last check is older is due again (the re-check moves ``last``
+    past it, so once).
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
     "sources": fingerprint, "covered": [countries], "countries": [looked for],
     "clubs": [the teams' channel IDs]}``.
@@ -119,6 +123,13 @@ CLUBS_CHANGED_UNSTAMPED = frozenset({
     "Real Valladolid CF", "UD Las Palmas", "Parma Calcio 1913", "AS Saint-Étienne",
     "Feyenoord Rotterdam", "SK Slavia Praha",
 })
+# Teams whose TEAM_TITLE_ALIASES gained a form, with when: their matches checked
+# before then are checked once more. Cape Verde Islands: FIFA's World Cup 2026
+# titles say "Cabo Verde" (2026-12-04), so its 4 matches missed the FIFA clip
+# that plays in GB/IE/CA/ES/FR.
+ALIASES_CHANGED: dict[str, str] = {
+    "Cape Verde Islands": "2026-12-04T14:00:00Z",
+}
 ALT_RECENT_DAYS = 7
 ALT_MAX_RECENT_CHECKS = 6            # 2+4+8+16+32+64 h ~= 5 days of re-checks
 ALT_CATCHUP_UNITS_PER_RUN = 20
@@ -225,6 +236,16 @@ def clubs_changed(match: dict, clubs: "list[str] | None") -> bool:
     return bool({match.get("home_team"), match.get("away_team")} & CLUBS_CHANGED_UNSTAMPED)
 
 
+def aliases_changed(match: dict) -> bool:
+    """Whether a team's title alias changed after this match's last check."""
+    last = _parse((match.get("alternatives") or {}).get("last"))
+    for team in (match.get("home_team"), match.get("away_team")):
+        when = ALIASES_CHANGED.get(team or "")
+        if when and (last is None or last < _parse(when)):
+            return True
+    return False
+
+
 def due(match: dict, now: datetime, comp: "str | None" = None,
         fingerprint: "str | None" = None, clubs: "list[str] | None" = None) -> bool:
     """Whether to check this match for alternatives now (see module doc).
@@ -241,6 +262,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         return True                              # a country joined: look for it once
     if checks and clubs_changed(match, clubs):
         return True                              # a club channel was added: once
+    if checks and aliases_changed(match):
+        return True                              # a team alias was added: once
     if not is_recent(match, now):
         return checks == 0                       # catch-up: once
     if checks >= ALT_MAX_RECENT_CHECKS:
