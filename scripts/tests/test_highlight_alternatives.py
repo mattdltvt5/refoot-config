@@ -541,3 +541,20 @@ def test_undated_fixture_rows_take_the_records_date(tmp_path, monkeypatch):
     _, catchup = ha._candidates(tmp_path / "highlights", tmp_path / "fixtures", NOW, tg)
     assert [it[4]["date"] for it in catchup] == ["2024-06-21"]
     assert catchup[0][4]["score"] == {"fullTime": {"home": 2, "away": 0}}   # from the fixture row
+
+
+def test_title_rules_version_moves_only_its_competitions_fingerprint(monkeypatch):
+    """TITLE_RULES_VERSION is part of the fingerprint of its competition only, so
+    bumping Ligue 1's re-opens Ligue 1 checks (sources_changed) and nothing else."""
+    cfg = {"competition_channels": {"Ligue 1": "UCl1", "Serie A": "UCsa"}}
+    monkeypatch.setattr(ha, "TITLE_RULES_VERSION", {})
+    l1, sa = ha.sources_fingerprint(cfg, "Ligue 1"), ha.sources_fingerprint(cfg, "Serie A")
+    monkeypatch.setattr(ha, "TITLE_RULES_VERSION", {"Ligue 1": 1})
+    assert ha.sources_fingerprint(cfg, "Ligue 1") != l1
+    assert ha.sources_fingerprint(cfg, "Serie A") == sa
+    m = {"match_id": 1, "home_team": "A", "away_team": "B", "date": "2026-09-13",
+         "videos": [vid("en", {"allowed": ["US"]})],
+         "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": l1,
+                          "countries": list(hc.LAUNCH_COUNTRIES), "clubs": []}}
+    assert ha.due(m, NOW, "Ligue 1", ha.sources_fingerprint(cfg, "Ligue 1"), [])
+    assert not ha.due(m, NOW, "Ligue 1", l1, [])

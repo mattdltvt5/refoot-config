@@ -247,3 +247,27 @@ def test_cabo_verde_matches_in_any_case():
 
 def test_title_naming_neither_team_does_not_match():
     assert not _names_both("Brazil v Japan | FIFA World Cup 26 Highlights", "Spain", "Cape Verde Islands")
+
+
+# ── Ligue 1 channel's French titles ──────────────────────────────────────────
+# Representative of the LFP channel's French match titles (forms seen on its
+# journée playlists), not copied verbatim.
+
+def test_le_mans_matches_au_mans():
+    assert _names_both("Lens REMONTE 2 buts au Mans | 4ème journée - Ligue 1", "Le Mans FC", "Racing Club de Lens")
+    assert _names_both("Le PSG ENCHAINE face au Mans | 6ème journée - Ligue 1", "Paris Saint-Germain FC", "Le Mans FC")
+    assert _names_both("LE MANS FC - RC LENS (2-2) | Week 4 - Ligue 1", "Le Mans FC", "Racing Club de Lens")
+
+
+def test_angers_matches_bare_sco_as_a_whole_word():
+    assert _names_both("l'OL face au SCO, Lyon est 3e | 9ème journée - Ligue 1", "Olympique Lyonnais", "Angers SCO")
+    norm = _normalize("Scotland v Spain | Highlights")
+    assert not any(title_has_token(norm, t) for t in team_tokens("Angers SCO", ""))
+
+
+def test_de_la_saison_blocks_only_a_season_year():
+    from highlights_common import title_block_reason
+    assert title_block_reason("Torres OFFRE au PSG sa 1ÈRE VICTOIRE de la saison à Brest | 4ème journée") is None
+    assert title_block_reason("Le doublé de Pauleta de la saison 2003/04") is not None
+    assert title_block_reason("Les 10 plus beaux buts de la saison | Ligue 1") is not None
+    assert title_block_reason("Le but de la saison ? | Ligue 1") is not None

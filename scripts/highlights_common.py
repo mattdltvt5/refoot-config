@@ -715,11 +715,12 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     # ── Ligue 1 ──────────────────────────────────────────────────────────────
     "AJ Auxerre":                  ["AJ Auxerre", "Auxerre", "AJA"],
     "AS Monaco FC":                ["AS Monaco", "Monaco", "ASM"],
-    "Angers SCO":                  ["Angers SCO", "Angers", "SCO Angers"],
+    "Angers SCO":                  ["Angers SCO", "Angers", "SCO Angers", "SCO"],   # LFP French: "face au SCO"
     "FC Lorient":                  ["FC Lorient", "Lorient"],
     "FC Metz":                     ["FC Metz", "Metz"],
     "FC Nantes":                   ["FC Nantes", "Nantes"],
     "Le Havre AC":                 ["Le Havre AC", "Le Havre", "Havre AC", "HAC"],
+    "Le Mans FC":                  ["Le Mans FC", "Le Mans", "au Mans", "du Mans"],   # LFP French: "face au Mans"
     "Lille OSC":                   ["LOSC", "Lille LOSC", "Lille OSC", "Lille"],
     "OGC Nice":                    ["OGC Nice", "Nice"],
     "Olympique Lyonnais":          ["Olympique Lyonnais", "Lyon", "OL"],
@@ -1045,7 +1046,10 @@ TITLE_BLOCKLIST: list[str] = [
     # Format: "de la temporada 2012/13" — throwback clip from a past season,
     # published by club channels with current competition hashtags.
     "de la temporada",       # Spanish:    "de la temporada 2012/13"
-    "de la saison",          # French:     "de la saison 2012/13"
+    # French "de la saison" is a pattern (TITLE_BLOCKLIST_PATTERNS): LFP's match
+    # titles say "1ÈRE VICTOIRE de la saison", which is a recap, not a throwback.
+    "but de la saison",      # French goal-of-the-season compilations
+    "buts de la saison",
     "della stagione",        # Italian:    "della stagione 2012/13"
     "da temporada",          # Portuguese: "da temporada 2012/13"
     "der saison",            # German:     "der saison 2012/13"
@@ -1154,6 +1158,8 @@ TITLE_BLOCKLIST_PATTERNS: list["re.Pattern[str]"] = [
     re.compile(rf"^\W*(?:{_LIVE_LEAD_ALT})\b"),
     # leading bare "DIRECTO |" / "DIRETTA:" (separator or end required)
     re.compile(rf"^\W*(?:{_LIVE_SEP_ALT})\s*(?:[|:\-–—]|$)"),
+    # Historical season clip, French: "de la saison 2012/13" (a season year follows).
+    re.compile(r"de la saison \d{2,4}"),
 ]
 
 

@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Ligue 1: the league channel's French clips pair for France (2026-12-04)
+
+- The Ligue 1 channel posts each match twice: an English clip blocked in France and a French one playable
+  only there. 67 French clips were paired; 7 matches had only the English one. A read-only probe of the
+  4th/6th/9th/12th journée playlists (13 units) showed why:
+  - "face au Mans" / "au Mans": Le Mans FC had no alias entry (only "Le Mans"); now also "au Mans", "du Mans".
+  - "face au SCO": Angers SCO now also matches a whole-word "SCO".
+  - "1ÈRE VICTOIRE de la saison": the French throwback block "de la saison" now applies only when a season
+    year follows ("de la saison 2012/13"); "but(s) de la saison" compilations stay blocked.
+  - Not fixable from titles: Angers-Lens and Lille-Lens ("Derby du Nord") name one club; Marseille-PSG has no
+    French clip in its journée playlist.
+- `TITLE_RULES_VERSION` (per competition, in that competition's alternatives fingerprint) re-checks Ligue 1's
+  matches once. Expected: France Ligue 1 101/108 -> 105/108.
+
 ### Country coverage: Copa America counts all 32 matches (2026-12-04)
 
 - `tournament-groups/copa-america.json` (rebuilt offline by `repair_copa_tournament.py`) has no `utcDate` on

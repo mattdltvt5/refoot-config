@@ -59,6 +59,8 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     matches once: ALIASES_CHANGED maps the team to when its alias changed, and a
     match whose last check is older is due again (the re-check moves ``last``
     past it, so once).
+  * A competition's title rules changing (TITLE_RULES_VERSION, in its
+    fingerprint) re-opens its matches once, the same way.
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
     "sources": fingerprint, "covered": [countries], "countries": [looked for],
     "clubs": [the teams' channel IDs]}``.
@@ -111,6 +113,12 @@ SOURCES_CHANGED_UNSTAMPED = {"Champions League"}
 # more (it is part of sources_fingerprint). 2: club / competition clips no longer
 # re-checked against the generic highlight-title allowlist (2026-12-03).
 ACCEPT_VERSION = 2
+# Per-competition version of the title rules (aliases, blocklist) its matches are
+# matched with, part of that competition's sources_fingerprint only: bumping one
+# re-checks that competition's matches once, whenever a run gets to them.
+# Ligue 1 1: LFP's French titles - "face au Mans", "face au SCO" (aliases) and
+# "1ÈRE VICTOIRE de la saison" (no longer blocked without a season year), 2026-12-04.
+TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1}
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 # Teams whose sources.json channel was added or fixed when ``clubs`` began
@@ -183,6 +191,8 @@ def sources_fingerprint(config: dict, comp: str) -> str:
         "broadcasters": sorted((e.get("channel_id", ""), tuple(e.get("required_terms") or ()))
                                for e in (config.get("broadcaster_channels") or {}).get(comp, [])),
     }
+    if comp in TITLE_RULES_VERSION:          # only then, so other fingerprints don't move
+        body["title_rules"] = TITLE_RULES_VERSION[comp]
     return hashlib.sha1(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()[:10]
 
 
