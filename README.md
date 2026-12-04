@@ -1804,6 +1804,7 @@ Safe to re-run at any time. Fixtures that lose all videos will show as "Highligh
 `team_tokens()` in `highlights_common.py` resolves the candidate set for each team in two steps:
 
 1. **Override path** (`TEAM_TITLE_ALIASES`): explicit token list for every known team across all five competitions.  An entry **replaces** the auto-derived set entirely and is the expected path for all current teams.  96 teams are mapped — see `highlights_common.py` for the full dict.
+   - Cape Verde Islands also matches `"Cabo Verde"`, FIFA's official name in its World Cup 2026 highlight titles (2026-12-04).
 
 2. **Auto-derivation fallback** (`_auto_tokens()`): for teams with **no entry** (newly promoted / relegated clubs).  Derives candidates from the FD `{name, shortName, tla}` triplet plus progressively stripped variants:
    - Strip `"1. FC/FSV"` numeric prefix
