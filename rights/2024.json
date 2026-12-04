@@ -109,6 +109,70 @@
       ],
       "status": "approved",
       "notes": "Verified 2026-11-23 (videos.list regionRestriction sample): '2024 Copa America' (187) incl. ~35 'FULL HIGHLIGHTS', allowed CA. Configured as sources.json playlists."
+    },
+    {
+      "competition": "copa-america",
+      "country": "GB",
+      "holder": "CONMEBOL (Copa América channel)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCcDhPsZnQKMn_4DfDBuYg1Q",
+          "playlist_ids": [
+            "PLR2oUTRuOZ3hvfwBRj8W98EDfP1o-H74k"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): the official Copa América channel's 'CONMEBOL Copa América USA 2024' (59) and 'GOLES' (17) playlists play almost everywhere but hold the film, recaps, team goal reels and votes, not per-match highlights (2 of 32 matches pair). No GB broadcaster with Copa América 2024 highlights found (Premier Sports' channel has no Copa playlist)."
+    },
+    {
+      "competition": "copa-america",
+      "country": "IE",
+      "holder": "CONMEBOL (Copa América channel)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCcDhPsZnQKMn_4DfDBuYg1Q",
+          "playlist_ids": [
+            "PLR2oUTRuOZ3hvfwBRj8W98EDfP1o-H74k"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): the official Copa América channel's 'CONMEBOL Copa América USA 2024' (59) and 'GOLES' (17) playlists play almost everywhere but hold the film, recaps, team goal reels and votes, not per-match highlights (2 of 32 matches pair). No IE broadcaster with Copa América 2024 highlights found (Premier Sports' channel has no Copa playlist)."
+    },
+    {
+      "competition": "copa-america",
+      "country": "ES",
+      "holder": "CONMEBOL (Copa América channel)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCcDhPsZnQKMn_4DfDBuYg1Q",
+          "playlist_ids": [
+            "PLR2oUTRuOZ3hvfwBRj8W98EDfP1o-H74k"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): the official Copa América channel's 'CONMEBOL Copa América USA 2024' (59) and 'GOLES' (17) playlists play almost everywhere but hold the film, recaps, team goal reels and votes, not per-match highlights (2 of 32 matches pair). No ES broadcaster with Copa América 2024 highlights found."
+    },
+    {
+      "competition": "copa-america",
+      "country": "FR",
+      "holder": "CONMEBOL (Copa América channel)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCcDhPsZnQKMn_4DfDBuYg1Q",
+          "playlist_ids": [
+            "PLR2oUTRuOZ3hvfwBRj8W98EDfP1o-H74k"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): the official Copa América channel's 'CONMEBOL Copa América USA 2024' (59) and 'GOLES' (17) playlists play almost everywhere but hold the film, recaps, team goal reels and votes, not per-match highlights (2 of 32 matches pair). No FR broadcaster with Copa América 2024 highlights found (beIN SPORTS France has only a 'Copa America 2019' playlist)."
     }
   ]
 }

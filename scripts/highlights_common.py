@@ -1182,6 +1182,7 @@ TITLE_ALLOWLIST: list[str] = [
 
     # ── English ──
     "highlight", "highlights",
+    "higlights",             # ITV's Euro 2024 misspelling: "HIGLIGHTS - Austria v Turkey"
     "extended highlights",
     "match highlights",
     # "full match" intentionally excluded: bare "FULL MATCH | ..." titles are

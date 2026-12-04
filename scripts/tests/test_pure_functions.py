@@ -279,3 +279,7 @@ def test_czech_sestrih_reads_as_highlights():
     t = "Sparta 1:1 Lillestrøm | Bod v závěru | SESTŘIH"
     assert is_highlight_title(t)
     assert _names_both(t, "AC Sparta Praha", "Lillestrøm")
+
+
+def test_itv_misspelt_higlights_reads_as_highlights():
+    assert is_highlight_title("HIGLIGHTS - Austria v Turkey | #EURO2024 | ITV Sport")

@@ -61,6 +61,9 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     past it, so once).
   * A competition's title rules changing (TITLE_RULES_VERSION, in its
     fingerprint) re-opens its matches once, the same way.
+  * A FINISHED match with no clip at all (the fetch found none) gets one
+    catch-up search past the recent window, and one more when its
+    competition's sources change.
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
     "sources": fingerprint, "covered": [countries], "countries": [looked for],
     "clubs": [the teams' channel IDs]}``.
@@ -263,10 +266,18 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         fingerprint: "str | None" = None, clubs: "list[str] | None" = None) -> bool:
     """Whether to check this match for alternatives now (see module doc).
     [clubs]: club_channels() for the match under today's config."""
-    if not needs_alternatives(match):
-        return False
     state = match.get("alternatives") or {}
     checks = int(state.get("checks", 0))
+    if not (match.get("videos") or []):
+        # No clip at all: the fetch found none and nothing else looks again, so
+        # one catch-up search once the match is past the recent window, and one
+        # more when the competition's sources change (_candidates also requires
+        # a FINISHED fixture).
+        if is_recent(match, now):
+            return False
+        return checks == 0 or sources_changed(state, comp, fingerprint)
+    if not needs_alternatives(match):
+        return False
     if checks and sources_changed(state, comp, fingerprint):
         return True                              # new sources: one more check
     if checks and lost_coverage(match):
@@ -415,9 +426,13 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
                     clubs = None if team_channels is None else club_channels(team_channels, match)
                     if not due(match, now, comp, fp, clubs):
                         continue
-                    fixture = fx.get(match.get("match_id")) or fixture_from_record(match, path)
+                    known = fx.get(match.get("match_id"))
+                    fixture = known or fixture_from_record(match, path)
                     if fixture is None:
                         continue
+                    if not (match.get("videos") or []) and not (
+                            known and known.get("status") == "FINISHED"):
+                        continue        # no clip: only a match the fixture data says was played
                     if not fixture.get("date") and match.get("date"):
                         # Undated fixture rows (Copa America 2024's rebuilt file):
                         # the cached record's date keeps the clip window working.

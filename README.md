@@ -4,6 +4,23 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Coverage gap sweep: DAZN Europa League for Canada, no-clip matches re-searched (2026-12-04)
+
+- A read-only probe (122 units, no `search.list`) dumped every playlist where a live/testing gap remained and
+  looked for new sources:
+  - **Europa League, CA:** DAZN Football's 2026-27 playlist and its "2025/26 Full Match Highlights" playlist
+    (which also holds 2026/27 matches) carry full highlights, CA/NZ only: added as sources (rights entry
+    approved). They fill 27 of Canada's 67 gaps on the cached matches.
+  - **Matches with no clip at all** (12 UEL, Ecuador-Venezuela, 2 PL 2025) were never searched again: the
+    alternatives pass skipped them. A FINISHED match with no clip now gets one catch-up search once it is past
+    the recent window (and one more when its sources change).
+  - **Euro 2024 GB:** ITV's "HIGLIGHTS - Austria v Turkey" misspelling joins the title allowlist.
+  - Already queued, filling as the catch-up runs: TSN's clips for Canada's 4 Copa and 2 Euro gaps.
+  - **No source:** Copa America 2024 for GB/IE/ES/FR (the official channel posts recaps and goal reels, not
+    match highlights; recorded as rejected in `rights/2024.json`) - the app hides it there. Champions League
+    CA (DAZN lacks 8 small-club matches), World Cup (FIFA lacks Tunisia-Japan, England-DR Congo), Europa
+    League GB/IE/US (TNT and TUDN post only part of the matches).
+
 ### Europa League in Spain and France: Sparta and Celtic channels (2026-12-04)
 
 - No broadcaster posts UEL highlights playable in ES/FR, so their coverage (23/90) comes from club channels,
