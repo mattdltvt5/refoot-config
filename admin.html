@@ -795,6 +795,28 @@
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
         .cand-team-actions { gap: var(--space-2); }
 
+        /* ── Gap finder (Countries tab) ─────────────────────────────── */
+        #gapfinder-section { margin-top: var(--space-4); }
+        .gap-kind { color: var(--muted); font-size: 12px; }
+        .gap-recovers { font-size: 12px; padding: 8px 14px 6px; color: var(--text); }
+        .gap-recovers strong { color: var(--green); }
+        .gap-matches { font-size: 12px; color: var(--muted); padding: 0 14px 6px; line-height: 1.5; }
+        .gap-ev { display: block; margin: 0 14px var(--space-1); text-decoration: none; overflow-wrap: anywhere; }
+        .gap-ev:hover { background: var(--blue-bg); }
+        .gap-ev-meta { color: var(--muted); }
+        .gap-hint { font-size: 12px; color: var(--muted); padding: 0 14px 6px; overflow-wrap: anywhere; }
+        .gap-card-foot { display: flex; padding: 6px 14px 10px; }
+        .gap-card-head { flex-wrap: wrap; row-gap: 4px; }
+        .gap-card-head .cand-team-name { overflow-wrap: anywhere; }
+        .gap-summary { margin-bottom: var(--space-3); font-size: 12px; }
+        .gap-summary > summary { cursor: pointer; color: var(--text); font-weight: 600; padding: var(--space-1) 0; }
+        .gap-table-wrap { overflow-x: auto; }
+        .gap-table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+        .gap-table th, .gap-table td { padding: 3px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+        .gap-table th:first-child, .gap-table td:first-child,
+        .gap-table th:nth-child(2), .gap-table td:nth-child(2) { text-align: left; }
+        .gap-table th { color: var(--muted); font-weight: 600; }
+
         /* ── Countries tab ───────────────────────────────────────── */
         /* Countries table: its own scroll area, at most the screen below the
            sticky header + tab bar and above the Save row (--ctry-chrome, measured
@@ -1224,6 +1246,25 @@
         <div class="ctry-foot">
             <button class="cand-approve-btn" id="countries-save-btn" disabled>Save statuses</button>
             <span class="cand-head-meta" id="countries-dirty"></span>
+        </div>
+    </div>
+    <!-- Gap finder: daily read-only proposals for the gaps above
+         (reads reports/gap-finder/latest.json; decisions go to team-aliases.json /
+         alias-rejections.json / gap-rejections.json, channels via the Channels editor) -->
+    <div id="gapfinder-section">
+        <div class="cand-head">
+            <span class="cand-head-label"><i class="fi-br-bulb"></i> Gap finder</span>
+            <span class="cand-head-meta" id="gapfinder-meta"></span>
+            <button class="cand-refresh" id="gapfinder-refresh-btn" title="Reload gap finder proposals"><i class="fi-br-refresh"></i></button>
+        </div>
+        <div class="cand-flag-note">
+            Fixes the daily gap finder proposes for matches with no highlight that plays in a live or testing
+            country, with the clips that show it. Approving an alias writes <code>team-aliases.json</code> (the next
+            alternatives check re-searches that team's matches); a channel opens a prefilled edit in Channels; title
+            rules and date windows need a code change. Rejected proposals are never proposed again. Nothing is auto-adopted.
+        </div>
+        <div class="cand-body" id="gapfinder-body">
+            <div class="cand-empty">Loading gap finder proposals…</div>
         </div>
     </div>
     </div><!-- /panel-countries -->
@@ -2132,6 +2173,12 @@ async function approveAlias(team, alias, card, btn) {
         const list = Array.isArray(obj[team]) ? obj[team] : [];
         if (!list.some(t => aliasNorm(t) === aliasNorm(alias))) list.push(alias);
         obj[team] = list;
+        // When it changed: the alternatives pass re-checks this team's matches
+        // once (highlight_alternatives.aliases_changed). Not a list, so
+        // team_tokens() ignores it.
+        const changed = (obj._changed && typeof obj._changed === 'object' && !Array.isArray(obj._changed)) ? obj._changed : {};
+        changed[team] = isoNow();
+        obj._changed = changed;
         await ghWriteJson(ALIAS_OVERRIDE_FILE, obj, commitMsg, sha);
     };
     try {
@@ -2148,6 +2195,244 @@ async function approveAlias(team, alias, card, btn) {
         toast('Approve failed: ' + err.message, 'error');
         card.querySelectorAll('.cand-approve-btn, .cand-reject-btn').forEach(b => b.disabled = false);
         btn.textContent = 'Approve alias';
+    }
+}
+
+// ── Gap finder: proposals for country-coverage gaps ──────
+// Reads reports/gap-finder/latest.json (pipeline output, CDN is fine) and the
+// decision files fresh (readConfigJson). Alias proposals reuse the Alias Gaps
+// approve/reject path (team-aliases.json / alias-rejections.json); every other
+// kind is rejected into gap-rejections.json (id -> {rejected_at, summary}), which
+// the job never proposes again. A channel proposal opens a prefilled edit in the
+// Channels tab: the editor's own Save writes sources.json.
+const GAP_FILE        = 'reports/gap-finder/latest.json';
+const GAP_REJECT_FILE = 'gap-rejections.json';
+let gapData = null;
+let gapRejected = new Set();
+const gapSessionRejected = new Set();
+const GAP_KIND = {
+    alias:       { label: 'Alias',       icon: 'fi-br-link-alt' },
+    channel:     { label: 'Channel',     icon: 'fi-br-tv-music' },
+    title_rule:  { label: 'Title rule',  icon: 'fi-br-text' },
+    date_window: { label: 'Date window', icon: 'fi-br-calendar-clock' },
+};
+
+function isoNow() { return new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'); }
+
+async function loadGapFinder() {
+    const body = document.getElementById('gapfinder-body');
+    if (!body) return;
+    try {
+        const base = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main/';
+        const [res, rej, ovrRaw, aRejRaw] = await Promise.all([
+            fetch(base + GAP_FILE + '?_=' + Date.now()),
+            readConfigJson(GAP_REJECT_FILE),
+            readConfigJson(ALIAS_OVERRIDE_FILE),
+            readConfigJson(ALIAS_REJECT_FILE),
+        ]);
+        gapData = res.ok ? await res.json() : null;
+        gapRejected = new Set([...Object.keys(rej || {}).filter(k => rej[k] && typeof rej[k] === 'object'),
+                               ...gapSessionRejected]);
+        const lists = raw => { const o = {}; Object.keys(raw || {}).forEach(k => { if (Array.isArray(raw[k])) o[k] = raw[k]; }); return o; };
+        aliasOverrides = mergeLists(mergeLists(aliasOverrides, lists(ovrRaw)), aliasSessionApproved);
+        aliasRejections = mergeLists(mergeLists(aliasRejections, lists(aRejRaw)), aliasSessionRejected);
+        renderGapFinder();
+    } catch (e) {
+        body.textContent = '';
+        body.appendChild(candEmpty('Could not load gap finder proposals.'));
+        dbg('Gap finder load failed: ' + (e.message || e), 'error');
+    }
+}
+
+function gapEl(tag, cls, text) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text != null) el.textContent = text;
+    return el;
+}
+
+function gapRegionText(region) {
+    if (region == null) return 'region unknown';
+    const few = l => l.slice(0, 8).join(', ') + (l.length > 8 ? '…' : '');
+    if (region.allowed) return region.allowed.length ? 'plays only in ' + few(region.allowed) : 'plays nowhere';
+    if (region.blocked && region.blocked.length) return 'blocked in ' + few(region.blocked);
+    return 'plays everywhere';
+}
+
+function gapDecided(p) {
+    if (gapRejected.has(p.id)) return 'rejected';
+    if (p.kind === 'alias') {
+        if (aliasRejected(p.team, p.alias)) return 'rejected';
+        if (aliasApproved(p.team, p.alias)) return 'approved';
+    }
+    if (p.kind === 'channel' && sourcesData && sourcesData.teams && sourcesData.teams[p.team] === p.channel_id) return 'approved';
+    return null;
+}
+
+function renderGapFinder() {
+    const body = document.getElementById('gapfinder-body');
+    const meta = document.getElementById('gapfinder-meta');
+    if (!body) return;
+    body.textContent = '';
+    const r = gapData;
+    if (!r) { if (meta) meta.textContent = ''; body.appendChild(candEmpty('No gap finder report yet (it runs daily at 08:20 UTC).')); return; }
+    if (meta) meta.textContent = 'generated ' + String(r.generated_at || '').replace('T', ' ').slice(0, 16) + ' UTC · '
+        + (r.units_used || 0) + '/' + (r.budget || 0) + ' units' + (r.partial ? ' · partial (' + (r.stop_reason || '?') + ')' : '');
+
+    // Where the gaps stand, per competition x country (collapsed).
+    const rows = r.gaps || [];
+    if (rows.length) {
+        const det = gapEl('details', 'gap-summary');
+        det.appendChild(gapEl('summary', null, (r.targets || 0) + ' uncovered match(es) · ' + rows.length + ' competition and country gaps'));
+        const wrap = gapEl('div', 'gap-table-wrap');
+        const table = gapEl('table', 'gap-table');
+        const head = gapEl('tr');
+        ['Competition', 'Country', 'Uncovered', 'Fixable', 'Pending', 'Rights', 'No clip', 'Not scanned'].forEach(h => head.appendChild(gapEl('th', null, h)));
+        table.appendChild(head);
+        rows.forEach(g => {
+            const tr = gapEl('tr');
+            [g.competition, g.country, g.uncovered, g.recoverable, g.pending, g.region_blocked, g.no_candidate, g.not_scanned || 0]
+                .forEach(v => tr.appendChild(gapEl('td', null, String(v))));
+            table.appendChild(tr);
+        });
+        wrap.appendChild(table);
+        det.appendChild(wrap);
+        det.appendChild(gapEl('div', 'cand-flag-note', 'Fixable: a proposal below recovers it. Pending: a clip that plays there '
+            + 'already matches; the next alternatives check should take it. Rights: the clips found don’t play there. '
+            + 'No clip: nothing in the scanned sources names the match. Not scanned: the daily budget hasn’t reached its sources yet.'));
+        body.appendChild(det);
+    }
+
+    let shown = 0;
+    (r.proposals || []).forEach(p => {
+        const state = gapDecided(p);
+        if (state === 'rejected') return;
+        shown++;
+        body.appendChild(makeGapCard(p, state));
+    });
+    if (!shown) body.appendChild(candEmpty(r.stop_reason === 'no_api_key'
+        ? 'No proposals (the last run had no YouTube key).'
+        : 'No proposals - nothing new found for the current gaps.'));
+}
+
+function makeGapCard(p, state) {
+    const card = gapEl('div', 'cand-card' + (state === 'approved' ? ' approved' : ''));
+    const k = GAP_KIND[p.kind] || { label: p.kind, icon: 'fi-br-bulb' };
+    const head = gapEl('div', 'cand-card-head gap-card-head');
+    head.appendChild(gapEl('span', 'cand-team-name', p.summary || p.id));
+    const kind = gapEl('span', 'gap-kind');
+    setIconLabel(kind, ' ' + k.label + (p.competition ? ' · ' + p.competition : ''), k.icon, true);
+    head.appendChild(kind);
+    card.appendChild(head);
+
+    const n = p.recovers_total || 0;
+    const rec = gapEl('div', 'gap-recovers');
+    rec.appendChild(gapEl('strong', null, 'Recovers ' + n + ' match' + (n === 1 ? '' : 'es')));
+    const per = Object.entries(p.recovers || {}).map(([cc, c]) => cc + ' ' + c).join(' · ');
+    rec.appendChild(document.createTextNode(per ? ' - ' + per : ' (no clip found plays in a gap country yet)'));
+    if ((p.matches || []).length > n) rec.appendChild(document.createTextNode(' · ' + p.matches.length + ' match(es) named'));
+    card.appendChild(rec);
+
+    if (p.kind === 'alias') card.appendChild(gapEl('div', 'gap-hint', 'Current tokens: ' + (p.current_tokens || []).join(', ')));
+    if (p.kind === 'channel') card.appendChild(gapEl('div', 'gap-hint', [p.channel_title, p.handle, fmtSubs(p.subscribers), p.channel_id].filter(Boolean).join(' · ')));
+    if (p.kind === 'date_window' && p.max_days_late) card.appendChild(gapEl('div', 'gap-hint', 'Up to ' + p.max_days_late + ' days after the match (window: ' + p.window_days + ' days)'));
+    if (p.hint) card.appendChild(gapEl('div', 'gap-hint', p.hint));
+
+    const matches = p.matches || [];
+    if (matches.length) {
+        const list = gapEl('div', 'gap-matches');
+        matches.slice(0, 5).forEach((m, i) => {
+            if (i) list.appendChild(document.createElement('br'));
+            list.appendChild(document.createTextNode(m.date + ' ' + m.home + ' vs ' + m.away
+                + (m.recovers && m.recovers.length ? ' (fixes ' + m.recovers.join(', ') + ')'
+                                                   : ' (missing ' + (m.uncovered || []).join(', ') + ')')));
+        });
+        if (matches.length > 5) { list.appendChild(document.createElement('br')); list.appendChild(document.createTextNode('+ ' + (matches.length - 5) + ' more')); }
+        card.appendChild(list);
+    }
+
+    (p.evidence || []).slice(0, 3).forEach(ev => {
+        const a = gapEl('a', 'cand-evidence gap-ev');
+        a.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(ev.video_id);
+        a.target = '_blank'; a.rel = 'noopener';
+        a.appendChild(document.createTextNode('“' + ev.title + '”'));
+        a.appendChild(document.createElement('br'));
+        a.appendChild(gapEl('span', 'gap-ev-meta', ev.video_id + ' · ' + ev.source + ' · added ' + ev.published + ' · ' + gapRegionText(ev.region)));
+        card.appendChild(a);
+    });
+
+    const foot = gapEl('div', 'gap-card-foot');
+    const actions = gapEl('div', 'cand-team-actions');
+    if (state === 'approved') {
+        const b = gapEl('span', 'cand-approved-badge'); setIconLabel(b, 'Approved', 'fi-br-check');
+        actions.appendChild(b);
+    } else {
+        if (p.kind === 'alias') {
+            const btn = gapEl('button', 'cand-approve-btn', 'Approve alias');
+            btn.addEventListener('click', () => approveAlias(p.team, p.alias, card, btn));
+            actions.appendChild(btn);
+        } else if (p.kind === 'channel') {
+            const btn = gapEl('button', 'cand-approve-btn', 'Open in Channels');
+            btn.title = 'Prefill ' + p.team + '’s channel in the Channels editor, then Save';
+            btn.addEventListener('click', () => prefillTeamChannel(p.competition, p.team, p.channel_id));
+            actions.appendChild(btn);
+        }
+        const rej = gapEl('button', 'cand-reject-btn', p.kind === 'alias' || p.kind === 'channel' ? 'Reject' : 'Dismiss');
+        rej.title = 'Wrong or not wanted - never propose this again';
+        rej.addEventListener('click', () => p.kind === 'alias'
+            ? rejectAlias(p.team, p.alias, card, rej)
+            : rejectGapProposal(p, card, rej));
+        actions.appendChild(rej);
+    }
+    foot.appendChild(actions);
+    card.appendChild(foot);
+    return card;
+}
+
+// Channels tab, the competition opened, the team's channel field filled in and
+// marked unsaved: the editor's Save writes sources.json.
+function prefillTeamChannel(comp, team, channelId) {
+    const inputs = [...document.querySelectorAll('.ch-input[data-team]')].filter(i => i.dataset.team === team);
+    if (!inputs.length) { toast(team + ' is not in the Channels editor - add ' + channelId + ' by hand', 'error'); return; }
+    location.hash = 'channels';
+    activateTab('channels');
+    gotoComp(comp);
+    const slug = (COMPETITIONS.find(c => c.name === comp) || {}).slug;
+    const inp = inputs.find(i => slug && i.closest('#list-' + slug)) || inputs[0];
+    const chip = inp.previousElementSibling;
+    if (chip && chip.style.display !== 'none') chip.click();
+    inp.style.display = '';
+    inp.value = channelId;
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    setTimeout(() => { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }, 50);
+    toast('Prefilled ' + team + ' → ' + channelId + ' - review, then Save', 'success');
+}
+
+async function rejectGapProposal(p, card, btn) {
+    if (!ghPat) { toast('Enter your GitHub token to reject', 'error'); openDrawer('credentials'); return; }
+    card.querySelectorAll('.cand-approve-btn, .cand-reject-btn').forEach(b => b.disabled = true);
+    const label = btn.textContent;
+    btn.textContent = 'Saving…';
+    const doWrite = async () => {
+        const { json, sha } = await ghReadJson(GAP_REJECT_FILE, null);
+        const obj = (json && typeof json === 'object') ? json : {
+            _comment: 'Gap finder proposals a person rejected in the Web Admin (Countries tab, Gap finder). Key = proposal id; scripts/gap_finder.py never proposes these again. Alias rejections live in alias-rejections.json.' };
+        obj[p.id] = { rejected_at: isoNow(), summary: p.summary || '' };
+        await ghWriteJson(GAP_REJECT_FILE, obj, 'Reject gap proposal: ' + (p.summary || p.id), sha);
+    };
+    try {
+        try { await doWrite(); }
+        catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
+        gapRejected.add(p.id); gapSessionRejected.add(p.id);
+        card.classList.add('rejected');
+        const actions = card.querySelector('.cand-team-actions');
+        if (actions) { actions.textContent = ''; const b = gapEl('span', 'cand-rejected-badge'); setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
+        toast('Rejected: ' + (p.summary || p.id), 'success');
+        dbg('Rejected gap proposal ' + p.id + ' (committed to gap-rejections.json)', 'ok');
+    } catch (err) {
+        toast('Reject failed: ' + err.message, 'error');
+        card.querySelectorAll('.cand-approve-btn, .cand-reject-btn').forEach(b => b.disabled = false);
+        btn.textContent = label;
     }
 }
 
@@ -3295,6 +3580,7 @@ async function loadAll() {
         loadCandidates();         // async - channel candidates review panel
         loadAliasGaps();          // async - alias-gap proposals review panel
         loadCountries();          // async - country coverage + statuses
+        loadGapFinder();          // async - gap finder proposals (Countries tab)
         loadFetchLog();           // async - does not block the main UI
         renderNextFetch();        // sync - computed from cron schedule + current time
         setInterval(renderNextFetch, 60000); // keep countdown live
@@ -3477,6 +3763,7 @@ document.getElementById('wf-refresh-btn').addEventListener('click', e => withSpi
 document.getElementById('cand-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadCandidates));
 document.getElementById('aliasgaps-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadAliasGaps));
 document.getElementById('countries-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadCountries));
+document.getElementById('gapfinder-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadGapFinder));
 document.getElementById('countries-save-btn').addEventListener('click', e => saveCountryStatuses(e.currentTarget));
 document.querySelectorAll('.cand-tab').forEach(btn =>
     btn.addEventListener('click', () => setCandTab(btn.dataset.tab)));

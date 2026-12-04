@@ -50,7 +50,8 @@ Common icons already in use in this project:
 
 - `sources.json` — YouTube channel/playlist IDs, team lists and team colours (`teamPalettes`); read by the pipeline scripts, and by the ReFoot Flutter web app at runtime (teams + palettes). The old Android app is retired.
 - `admin.html` — browser-based admin panel for managing `sources.json`
-- `team-aliases.json` / `alias-rejections.json` — admin-approved and admin-rejected title-alias proposals (Alias Gaps panel); the detector never re-proposes a rejected one
+- `team-aliases.json` / `alias-rejections.json` — admin-approved and admin-rejected title-alias proposals (Alias Gaps panel + Gap finder); the detectors never re-propose a rejected one. `team-aliases.json` `_changed` (team → when approved) re-opens that team's alternatives checks once
+- `gap-rejections.json` — Gap finder proposals (channel / title rule / date window) rejected in the admin's Countries tab; `scripts/gap_finder.py` never proposes them again
 - `countries.json` — countries for country-aware highlights: `live` (offered in the app's Highlights country list), `testing` (worked on, not offered), `hidden` (measured only). Edited in the admin's Countries tab: switching a status there is all it takes - the app offers only `live` ones, and `LAUNCH_COUNTRIES` (what the alternatives pass and rights checks work on) is read from it as live + testing, so a country joining re-opens one alternatives check per match it can't play (tests pin their own list). Coverage per country: `reports/country-coverage.json`, rebuilt by every fetch run (`scripts/country_coverage.py`)
 - `uicons/` — Flaticon UIcons Bold Rounded webfont (local, no CDN dependency)
 - `highlights/` — pre-built video metadata written by GitHub Actions
@@ -58,12 +59,12 @@ Common icons already in use in this project:
 - `scripts/fetch_highlights.py` — incremental update (runs every 4 hours via Actions)
 - `scripts/backfill_highlights.py` — full-season backfill (manual `workflow_dispatch` only)
 - `rights/{season}.json` — rights registry (config, hand-edited; schema `rights/rights.schema.json`); read by `scripts/rights_registry.py` and the weekly `scripts/source_health_scan.py`, which writes `reports/source-health/{season}/` and never edits config or cache
-- `.github/workflows/` — 15 workflows; check each file's `on:` for its trigger. Main ones:
+- `.github/workflows/` — 16 workflows; check each file's `on:` for its trigger. Main ones:
   - `fetch-highlights.yml` (scheduled main run: highlights, `sync_tournaments`, `sync_standings`, `build_home_index`, `push_events` goal/result alerts, `commit_gate`)
   - `backfill-highlights.yml` / `backfill-copa-america.yml` (manual backfills)
   - `sync-standings.yml` (league tables), `sync-teams.yml` (team lists), `sync-copa-tournament.yml` (Copa América)
   - `run-tests.yml` (pytest, `scripts/tests`), `pages.yml` (admin + legal pages on GitHub Pages)
-  - diagnostics / discovery: `audit-no-highlight-buckets.yml`, `detect-alias-gaps.yml`, `discover-playlists-readonly.yml`, `discover-season-playlists.yml`, `find-channel-candidates.yml`, `verify-playlist-owners.yml`, `source-health-scan.yml` (weekly, read-only; commits only `reports/source-health/`)
+  - diagnostics / discovery: `audit-no-highlight-buckets.yml`, `detect-alias-gaps.yml`, `discover-playlists-readonly.yml`, `discover-season-playlists.yml`, `find-channel-candidates.yml`, `verify-playlist-owners.yml`, `source-health-scan.yml` (weekly, read-only; commits only `reports/source-health/`), `gap-finder.yml` (daily, read-only proposals for country-coverage gaps; commits only `reports/gap-finder/latest.json`; approved in the admin's Countries tab)
 
 ## SEO (GitHub Pages)
 
