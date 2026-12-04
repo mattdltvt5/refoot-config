@@ -4,6 +4,12 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Countries table columns no longer pinned (2026-12-04)
+
+- Pinning Country + Status to the left took most of a phone's width, so the percentages scrolled through a
+  narrow strip. All columns now scroll freely; the header row stays pinned and the table keeps its
+  screen-height scroll area, so both scrollbars stay in reach. **Files:** `admin.html`.
+
 ### Coverage gap sweep: DAZN Europa League for Canada, no-clip matches re-searched (2026-12-04)
 
 - A read-only probe (122 units, no `search.list`) dumped every playlist where a live/testing gap remained and
