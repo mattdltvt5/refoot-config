@@ -244,12 +244,20 @@
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-24T09:51:09Z",
-        "sources": "2aca95cb9a",
+        "checks": 2,
+        "last": "2026-12-04T10:07:07Z",
+        "sources": "e6dadbaa56",
         "covered": [
           "US",
           "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ]
       }
     }
