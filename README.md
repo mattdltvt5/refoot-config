@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### UCL in Spain and France: club channels fixed (2026-12-04)
+
+- No YouTube source carries UCL match highlights licensed for Spain or France (checked with `videos.list`
+  region data: Movistar Plus none, CANAL+ Sport only PSG goal reels and reactions, UEFA only single moments).
+  ES/FR UCL coverage comes from club channels that post worldwide, so the gaps were club gaps.
+- Nine `sources.json` `teams` values were pasted channel URLs, which `load_sources()` skips: Atletico de Madrid,
+  Leganes, Alaves, Girona, Mallorca, Valladolid, Las Palmas, Parma and Saint-Etienne had never been searched.
+  They are now channel IDs, Feyenoord gets its channel, and `test_team_channels_are_bare_channel_ids` fails on
+  a URL. Slavia Praha's titles say just "Slavia" (alias added).
+- The alternatives pass records the two teams' channels per check (`clubs`); a club channel added or fixed
+  re-opens that match once (records from before: the teams in `CLUBS_CHANGED_UNSTAMPED`). 8 UCL matches
+  re-open; a matcher replay with the real config finds clips that play everywhere for 6 of the 25 ES/FR gaps.
+
 ### Country coverage: countries.json drives the pipeline, France in testing, three gap fixes (2026-12-03)
 
 - `LAUNCH_COUNTRIES` (`highlights_common.load_launch_countries`) is read from `countries.json`: live +

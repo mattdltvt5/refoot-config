@@ -768,7 +768,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Royale Union Saint-Gilloise": ["Royale Union Saint-Gilloise", "Union Saint-Gilloise",
                                     "Union SG", "Union St. Gilloise", "Union Saint Gilloise"],
     "SC Braga":                    ["SC Braga", "Sporting de Braga", "Braga"],
-    "SK Slavia Praha":             ["SK Slavia Praha", "Slavia Praha", "Slavia Prague"],
+    "SK Slavia Praha":             ["SK Slavia Praha", "Slavia Praha", "Slavia Prague", "Slavia"],
     "SK Sturm Graz":               ["SK Sturm Graz", "Sturm Graz", "Sturm"],
     "ŠK Slovan Bratislava":        ["ŠK Slovan Bratislava", "Slovan Bratislava", "Slovan"],
     "FK Shakhtar Donetsk":         ["FK Shakhtar Donetsk", "Shakhtar Donetsk", "Shakhtar"],

@@ -50,8 +50,14 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     the check once for every match it can't play: each check records the countries
     it looked for (``countries``; records from before then looked for
     LEGACY_COUNTRIES).
+  * A club channel added or fixed for one of the two teams re-opens that match's
+    check once: each check records the two teams' channels (``clubs``; club
+    sources are left out of the competition fingerprint, which would re-open
+    every match). Records from before then count as checked against today's
+    channels, except for matches of the teams in CLUBS_CHANGED_UNSTAMPED.
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
-    "sources": fingerprint, "covered": [countries], "countries": [looked for]}``.
+    "sources": fingerprint, "covered": [countries], "countries": [looked for],
+    "clubs": [the teams' channel IDs]}``.
 
 Never touches a match with full coverage, a match without clips, or anything
 outside the current season's domestic league files.
@@ -103,6 +109,16 @@ SOURCES_CHANGED_UNSTAMPED = {"Champions League"}
 ACCEPT_VERSION = 2
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
+# Teams whose sources.json channel was added or fixed when ``clubs`` began
+# (2026-12-04): a pasted channel URL was skipped by load_sources(), so these
+# clubs' uploads had never been searched (Atletico de Madrid's worldwide UCL
+# highlights among them); Feyenoord had no channel. Slavia Praha: its channel's
+# titles say just "Slavia" (alias added the same day).
+CLUBS_CHANGED_UNSTAMPED = frozenset({
+    "CD Leganés", "Club Atlético de Madrid", "Deportivo Alavés", "Girona FC", "RCD Mallorca",
+    "Real Valladolid CF", "UD Las Palmas", "Parma Calcio 1913", "AS Saint-Étienne",
+    "Feyenoord Rotterdam", "SK Slavia Praha",
+})
 ALT_RECENT_DAYS = 7
 ALT_MAX_RECENT_CHECKS = 6            # 2+4+8+16+32+64 h ~= 5 days of re-checks
 ALT_CATCHUP_UNITS_PER_RUN = 20
@@ -193,9 +209,26 @@ def new_countries(match: dict) -> bool:
     return bool(set(uncovered(match.get("videos") or [])) - looked)
 
 
+def club_channels(team_channels: dict, match: dict) -> list[str]:
+    """The channel IDs the matcher searches for this match's two clubs."""
+    return sorted({team_channels[t] for t in (match.get("home_team"), match.get("away_team"))
+                   if t and team_channels.get(t)})
+
+
+def clubs_changed(match: dict, clubs: "list[str] | None") -> bool:
+    """Whether the last check searched other club channels than [clubs]."""
+    if clubs is None:
+        return False
+    state = match.get("alternatives") or {}
+    if "clubs" in state:
+        return sorted(state["clubs"]) != clubs
+    return bool({match.get("home_team"), match.get("away_team")} & CLUBS_CHANGED_UNSTAMPED)
+
+
 def due(match: dict, now: datetime, comp: "str | None" = None,
-        fingerprint: "str | None" = None) -> bool:
-    """Whether to check this match for alternatives now (see module doc)."""
+        fingerprint: "str | None" = None, clubs: "list[str] | None" = None) -> bool:
+    """Whether to check this match for alternatives now (see module doc).
+    [clubs]: club_channels() for the match under today's config."""
     if not needs_alternatives(match):
         return False
     state = match.get("alternatives") or {}
@@ -206,6 +239,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         return True                              # a clip stopped playing: look again
     if checks and new_countries(match):
         return True                              # a country joined: look for it once
+    if checks and clubs_changed(match, clubs):
+        return True                              # a club channel was added: once
     if not is_recent(match, now):
         return checks == 0                       # catch-up: once
     if checks >= ALT_MAX_RECENT_CHECKS:
@@ -317,9 +352,11 @@ def fixture_index(slug: str, season: int, fixtures_dir: Path = FIXTURES_DIR,
 
 
 def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path | None" = None,
-                fingerprints: "dict[str, str] | None" = None):
+                fingerprints: "dict[str, str] | None" = None,
+                team_channels: "dict[str, str] | None" = None):
     """(comp, path, data, match, fixture) for every due match, recent first,
-    then catch-up newest first. [fingerprints]: comp -> sources_fingerprint."""
+    then catch-up newest first. [fingerprints]: comp -> sources_fingerprint;
+    [team_channels]: the config's club channels (None: club changes ignored)."""
     recent, catchup = [], []
     fingerprints = fingerprints or {}
     for comp in sorted(ALT_COMPS):
@@ -339,7 +376,8 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
                 if not isinstance(data, dict):
                     continue
                 for match in data.get("matches", []):
-                    if not due(match, now, comp, fp):
+                    clubs = None if team_channels is None else club_channels(team_channels, match)
+                    if not due(match, now, comp, fp, clubs):
                         continue
                     fixture = fx.get(match.get("match_id")) or fixture_from_record(match, path)
                     if fixture is None:
@@ -370,7 +408,8 @@ def find_alternatives(
     gw_playlist_cache = {} if gw_playlist_cache is None else gw_playlist_cache
     page_cache = {} if page_cache is None else page_cache
     fingerprints = {comp: sources_fingerprint(config, comp) for comp in ALT_COMPS}
-    recent, catchup = _candidates(root, fixtures_dir, now, groups_dir, fingerprints)
+    team_channels = config.get("team_channels") or {}
+    recent, catchup = _candidates(root, fixtures_dir, now, groups_dir, fingerprints, team_channels)
     touched: dict[Path, dict] = {}
     found = 0
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -401,7 +440,8 @@ def find_alternatives(
             match["alternatives"] = {"checks": int(state.get("checks", 0)) + 1, "last": stamp,
                                      "sources": fingerprints.get(comp),
                                      "covered": covered(match.get("videos") or []),
-                                     "countries": list(LAUNCH_COUNTRIES)}
+                                     "countries": list(LAUNCH_COUNTRIES),
+                                     "clubs": club_channels(team_channels, match)}
             if added:
                 found += added
                 data["generated_at"] = utc_now_iso()
