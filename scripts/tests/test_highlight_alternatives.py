@@ -506,3 +506,17 @@ def test_unstamped_records_reopen_only_for_the_fixed_clubs():
     other = {**fixed, "match_id": 7, "away_team": "SSC Napoli", "alternatives": dict(rec)}
     assert ha.due(fixed, NOW, "Champions League", "fp", ["UCatm"])
     assert not ha.due(other, NOW, "Champions League", "fp", ["UCnap"])
+
+
+def test_alias_change_reopens_the_teams_matches_once():
+    """A title alias added for a team (ALIASES_CHANGED): its matches checked before
+    then are due once more; the re-check's newer ``last`` closes it again."""
+    rec = {"checks": 2, "last": "2026-12-04T08:06:15Z", "sources": "fp",
+           "countries": list(hc.LAUNCH_COUNTRIES), "clubs": []}
+    cv = {"match_id": 537369, "home_team": "Spain", "away_team": "Cape Verde Islands",
+          "date": "2026-06-15", "videos": [vid("fox", {"allowed": ["US"]})], "alternatives": dict(rec)}
+    other = {**cv, "match_id": 1, "away_team": "Japan", "alternatives": dict(rec)}
+    assert ha.due(cv, NOW, "World Cup", "fp", [])
+    assert not ha.due(other, NOW, "World Cup", "fp", [])
+    cv["alternatives"] = {**rec, "checks": 3, "last": "2026-12-05T00:00:00Z"}
+    assert not ha.due(cv, NOW, "World Cup", "fp", [])

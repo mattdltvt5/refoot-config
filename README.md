@@ -4,6 +4,14 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Alternatives: one-time re-check after an alias change (2026-12-04)
+
+- An alias added to `TEAM_TITLE_ALIASES` didn't re-open already-checked matches, so the "Cabo Verde" alias
+  (FIFA's World Cup 2026 titles) would never have reached Cape Verde's 4 matches. `ALIASES_CHANGED` in
+  `highlight_alternatives.py` maps a team to when its alias changed; its matches last checked before then are
+  checked once more (the re-check moves `last` past it). Replayed on the cache: exactly those 4 open up. They
+  sit in the catch-up queue (20 units per run, newest first), which costs about 3 units per match.
+
 ### UCL in Spain and France: club channels fixed (2026-12-04)
 
 - No YouTube source carries UCL match highlights licensed for Spain or France (checked with `videos.list`
