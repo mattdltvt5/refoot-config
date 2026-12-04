@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:44:11.159717Z",
+  "generated_at": "2026-12-04T21:46:36.378824Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -32,15 +32,15 @@
         "tla": "ROM",
         "crest": "https://crests.football-data.org/100.png"
       },
-      "playedGames": 13,
-      "form": "W,W,W,W,W",
+      "playedGames": 14,
+      "form": "L,W,W,W,W",
       "won": 10,
       "draw": 3,
-      "lost": 0,
+      "lost": 1,
       "points": 33,
       "goalsFor": 40,
-      "goalsAgainst": 11,
-      "goalDifference": 29
+      "goalsAgainst": 12,
+      "goalDifference": 28
     },
     {
       "position": 3,
@@ -121,6 +121,25 @@
     {
       "position": 7,
       "team": {
+        "id": 103,
+        "name": "Bologna FC 1909",
+        "shortName": "Bologna",
+        "tla": "BOL",
+        "crest": "https://crests.football-data.org/103.png"
+      },
+      "playedGames": 14,
+      "form": "W,D,D,W,W",
+      "won": 6,
+      "draw": 4,
+      "lost": 4,
+      "points": 22,
+      "goalsFor": 18,
+      "goalsAgainst": 15,
+      "goalDifference": 3
+    },
+    {
+      "position": 8,
+      "team": {
         "id": 109,
         "name": "Juventus FC",
         "shortName": "Juventus",
@@ -138,7 +157,7 @@
       "goalDifference": 4
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 113,
         "name": "SSC Napoli",
@@ -155,25 +174,6 @@
       "goalsFor": 19,
       "goalsAgainst": 14,
       "goalDifference": 5
-    },
-    {
-      "position": 9,
-      "team": {
-        "id": 103,
-        "name": "Bologna FC 1909",
-        "shortName": "Bologna",
-        "tla": "BOL",
-        "crest": "https://crests.football-data.org/103.png"
-      },
-      "playedGames": 13,
-      "form": "D,D,W,W,W",
-      "won": 5,
-      "draw": 4,
-      "lost": 4,
-      "points": 19,
-      "goalsFor": 17,
-      "goalsAgainst": 15,
-      "goalDifference": 2
     },
     {
       "position": 10,
