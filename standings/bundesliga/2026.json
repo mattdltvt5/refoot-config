@@ -1,11 +1,30 @@
 {
-  "generated_at": "2026-12-04T15:44:18.811207Z",
+  "generated_at": "2026-12-04T21:31:43.113528Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
   "standings": [
     {
       "position": 1,
+      "team": {
+        "id": 5,
+        "name": "FC Bayern München",
+        "shortName": "Bayern",
+        "tla": "FCB",
+        "crest": "https://crests.football-data.org/5.png"
+      },
+      "playedGames": 12,
+      "form": "W,D,D,W,D",
+      "won": 7,
+      "draw": 5,
+      "lost": 0,
+      "points": 26,
+      "goalsFor": 31,
+      "goalsAgainst": 10,
+      "goalDifference": 21
+    },
+    {
+      "position": 2,
       "team": {
         "id": 4,
         "name": "Borussia Dortmund",
@@ -22,25 +41,6 @@
       "goalsFor": 18,
       "goalsAgainst": 9,
       "goalDifference": 9
-    },
-    {
-      "position": 2,
-      "team": {
-        "id": 5,
-        "name": "FC Bayern München",
-        "shortName": "Bayern",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/5.png"
-      },
-      "playedGames": 11,
-      "form": "D,D,W,D,W",
-      "won": 6,
-      "draw": 5,
-      "lost": 0,
-      "points": 23,
-      "goalsFor": 30,
-      "goalsAgainst": 10,
-      "goalDifference": 20
     },
     {
       "position": 3,
@@ -203,15 +203,15 @@
         "tla": "SCP",
         "crest": "https://crests.football-data.org/29.png"
       },
-      "playedGames": 11,
-      "form": "W,L,D,D,W",
+      "playedGames": 12,
+      "form": "L,W,L,D,D",
       "won": 3,
       "draw": 4,
-      "lost": 4,
+      "lost": 5,
       "points": 13,
       "goalsFor": 16,
-      "goalsAgainst": 16,
-      "goalDifference": 0
+      "goalsAgainst": 17,
+      "goalDifference": -1
     },
     {
       "position": 12,
