@@ -51,6 +51,50 @@
       "notes": "Verified 2026-11-23 (videos.list regionRestriction sample): 'UEFA Euro 2024' (234) incl. ~52 'Full Highlights', allowed CA. Configured as sources.json playlists."
     },
     {
+      "competition": "euro-cup",
+      "country": "ES",
+      "holder": "RTVE (Teledeporte)",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UC4SBVYTpqOh-exr7BShLAPw",
+          "playlist_ids": []
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): 61 per-match playlists ('España - Inglaterra | Eurocopa 2024'), allowed AD/ES, but 271 of 307 clips are private and the rest are interviews, nearly all non-embeddable; no per-match 'resumen'. No other ES source found (UEFA's 'EURO 2024' playlist is single moments)."
+    },
+    {
+      "competition": "euro-cup",
+      "country": "FR",
+      "holder": "beIN SPORTS France",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCfj4kQ6_mYO5r4hzX5KloVw",
+          "playlist_ids": [
+            "PLQLPXA3TgtrBRXWR0wJUub1hM_ihK2HkC"
+          ]
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlistItems.list, videos.list): 'Euro 2024' playlist (549 clips, allowed FR and overseas territories) holds only half-time summaries ('Résumé de la 1ère mi-temps') and daily multi-match round-ups ('TOUS les résumés de samedi'), no full highlights of a single match."
+    },
+    {
+      "competition": "euro-cup",
+      "country": "FR",
+      "holder": "TF1",
+      "role": "live",
+      "channels": [
+        {
+          "channel_id": "UC26vXhYofHiZDM2ar1zUuwQ",
+          "playlist_ids": []
+        }
+      ],
+      "status": "rejected",
+      "notes": "Checked 2026-12-04 (playlists.list): no Euro 2024 playlists on the TF1 channel. M6 not found by handle (@M6)."
+    },
+    {
       "competition": "copa-america",
       "country": "CA",
       "holder": "TSN",
