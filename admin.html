@@ -435,19 +435,25 @@
         .tab:not(.active):hover, .drawer-tab:not(.active):hover, .cand-tab:not(.active):hover { color: var(--text); }
         /* Top-level section tabs: a sticky bar under the fixed header. Reuses the
            existing .tab underline treatment (no new style system). */
-        /* Fluid tab bar: clamp()s scale gap/padding/font down on narrow viewports
-           so all four tabs fit on one line without cropping or a page scrollbar;
-           at desktop widths the clamps hit their max and match the original look. */
+        /* Fluid tab bar: clamp()s scale gap/padding/letter-spacing/font down on
+           narrow viewports so all five tabs fit on one line without cropping or a
+           page scrollbar (measured: ~333px of 360 at the 360px floor, ~414 of 430
+           at 430); wider, the clamps hit their max and match the original look.
+           Bounds are spacing tokens; "safe center" starts the bar at its left edge
+           instead of cropping the first tab if a larger text size ever overflows it. */
         .main-tabs {
-            display: flex; justify-content: center; gap: clamp(2px, 2.2vw, var(--space-5));
+            display: flex; justify-content: safe center;
+            gap: clamp(var(--space-1), calc(3.4vw - var(--space-2)), var(--space-5));
             background: var(--white); border-bottom: 1px solid var(--border);
-            padding: 0 clamp(4px, 2vw, var(--space-4)); position: sticky; top: 56px; z-index: 90;
+            padding: 0 clamp(var(--space-1), calc(2vw - var(--space-1)), var(--space-4));
+            position: sticky; top: 56px; z-index: 90;
             max-width: 100%; box-sizing: border-box;
         }
         .main-tabs .tab {
-            padding: var(--space-3) clamp(3px, 1.6vw, var(--space-2));
+            padding: var(--space-3) clamp(var(--space-1), calc(1.6vw - var(--space-1) / 2), var(--space-2));
             font-size: clamp(11px, 3vw, 13px);
-            text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: -1px;
+            text-transform: uppercase; margin-bottom: -1px;
+            letter-spacing: clamp(0px, calc((100vw - 360px) / 100), 0.4px);   /* 0 at 360, 0.4px from 400 */
             white-space: nowrap;
         }
         .tab-panel { display: none; }
@@ -790,9 +796,29 @@
         .cand-team-actions { gap: var(--space-2); }
 
         /* ── Countries tab ───────────────────────────────────────── */
-        .ctry-wrap { overflow-x: auto; }
-        .ctry-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        /* Countries table: its own scroll area, at most the screen below the
+           sticky header + tab bar and above the Save row (--ctry-chrome, measured
+           in JS), so both scrollbars stay in reach. The header row pins to the
+           top, Country + Status pin to the left (Status at the measured Country
+           width, --ctry-col1); opaque cells so scrolled content never shows
+           through; corner > header > pinned body cells. "separate" borders
+           because collapsed ones don't travel with sticky cells. */
+        /* No top/side padding: sticky cells stop at the padding edge, so rows
+           would show through a padded strip; the outer cells carry the inset. */
+        .ctry-wrap {
+            overflow: auto; padding-top: 0; padding-left: 0; padding-right: 0;
+            max-height: calc(100vh - var(--ctry-chrome, 0px));
+            max-height: calc(100dvh - var(--ctry-chrome, 0px));
+        }
+        .ctry-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
         .ctry-table th, .ctry-table td { padding: 6px var(--space-2); border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+        .ctry-table th { position: sticky; top: 0; z-index: 2; background: var(--white); }
+        .ctry-table .ctry-name, .ctry-table .ctry-stat { position: sticky; z-index: 1; background: var(--white); }
+        .ctry-table .ctry-name { left: 0; padding-left: var(--space-3); }
+        .ctry-table tr > :last-child { padding-right: var(--space-3); }
+        .ctry-table .ctry-stat { left: var(--ctry-col1, 0px); }
+        .ctry-table th.ctry-name, .ctry-table th.ctry-stat { z-index: 3; }
+        .ctry-wrap.ctry-scrolled .ctry-stat { box-shadow: 4px 0 4px -4px var(--shadow-20); }
         .ctry-table th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
         .ctry-table td.ctry-name, .ctry-table th.ctry-name { text-align: left; }
         .ctry-table tr.ctry-live td.ctry-name { font-weight: 700; }
@@ -2180,7 +2206,7 @@ function renderCountries() {
     table.className = 'ctry-table';
     const head = document.createElement('tr');
     const th = (txt, cls) => { const c = document.createElement('th'); c.textContent = txt; if (cls) c.className = cls; head.appendChild(c); };
-    th('Country', 'ctry-name'); th('Status'); th('All');
+    th('Country', 'ctry-name'); th('Status', 'ctry-stat'); th('All');
     slugs.forEach(s => th(comps[s].competition + ' ' + comps[s].season));
     th('Registry');
     table.appendChild(head);
@@ -2201,7 +2227,7 @@ function renderCountries() {
             if (sel.value === c.status) delete countryEdits[c.code]; else countryEdits[c.code] = sel.value;
             renderCountries();
         });
-        td(sel);
+        td(sel, 'ctry-stat');
 
         const pct = (n, d) => { const s = document.createElement('span'); if (!d) { s.textContent = '-'; return s; } const p = Math.round(100 * n / d); s.className = 'ctry-pct ' + pctClass(p); s.textContent = p + '%'; s.title = n + ' / ' + d + ' matches'; return s; };
         // Out of the matches played (finished), so a match with no clip at all
@@ -2220,11 +2246,42 @@ function renderCountries() {
         table.appendChild(tr);
     });
     body.appendChild(table);
+    pinCountryColumns();
 
     const n = Object.keys(countryEdits).length;
     document.getElementById('countries-save-btn').disabled = n === 0;
     document.getElementById('countries-dirty').textContent = n ? n + ' unsaved change' + (n > 1 ? 's' : '') : '';
 }
+
+// Pinned Countries columns: Status sticks at the measured Country width, and the
+// scroll area's max height leaves room for the sticky header + tab bar above and
+// the Save row (+ the page's bottom padding) below, so at the page's end the
+// whole table, both its scrollbars and Save fit on screen. Measured on render, on resize / orientation change, and
+// when the table first gets a size (it renders while its tab may be hidden).
+function pinCountryColumns() {
+    const wrap = document.getElementById('countries-body');
+    const first = wrap && wrap.querySelector('.ctry-table th.ctry-name');
+    if (!first) return;
+    wrap.style.setProperty('--ctry-col1', first.getBoundingClientRect().width + 'px');
+    const header = document.querySelector('header');
+    const tabs = document.querySelector('.main-tabs');
+    const foot = document.querySelector('#countries-section .ctry-foot');
+    // The tab bar is a sticky row under the header below 1024px; a fixed sidebar above.
+    const tabsH = tabs && getComputedStyle(tabs).position === 'sticky' ? tabs.offsetHeight : 0;
+    const main = document.querySelector('main');
+    const below = main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0;
+    const chrome = (header ? header.offsetHeight : 0) + tabsH + (foot ? foot.offsetHeight : 0) + below;
+    wrap.style.setProperty('--ctry-chrome', chrome + 'px');
+    wrap.classList.toggle('ctry-scrolled', wrap.scrollLeft > 0);
+}
+(function initCountryPins() {
+    const wrap = document.getElementById('countries-body');
+    if (!wrap) return;
+    wrap.addEventListener('scroll', () => wrap.classList.toggle('ctry-scrolled', wrap.scrollLeft > 0), { passive: true });
+    window.addEventListener('resize', pinCountryColumns);
+    window.addEventListener('orientationchange', pinCountryColumns);
+    if (window.ResizeObserver) new ResizeObserver(pinCountryColumns).observe(wrap);
+})();
 
 async function saveCountryStatuses(btn) {
     if (!ghPat) { toast('Enter your GitHub token to save', 'error'); openDrawer('credentials'); return; }
