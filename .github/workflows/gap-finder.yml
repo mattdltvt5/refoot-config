@@ -1,0 +1,69 @@
+name: Gap finder (daily, read-only proposals)
+
+# Looks for NEW fixes for country-coverage gaps (matches with no clip that plays
+# in a live/testing country): unknown team spellings (alias proposals), title
+# rules refusing highlights, sources adding clips after their window, and clubs
+# with no channel (channels.list forHandle probes). PROPOSES only - a person
+# approves in the Web Admin (Countries tab -> Gap finder). It never edits
+# sources.json, team-aliases.json, the rights registry or the highlights cache.
+#
+# YouTube: playlistItems.list + videos.list + channels.list only (never
+# search.list), inside its own budget (default 150 units) and never past the
+# shared day's cap; the quota tracker is read, never written.
+#
+# Commits ONLY reports/gap-finder/latest.json, with [skip ci].
+
+on:
+  schedule:
+    - cron: '20 8 * * *'   # daily 08:20 UTC: after the quota reset and detect-alias-gaps (08:00)
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "YouTube unit budget for this run (blank = 150)"
+        required: false
+        default: ""
+
+concurrency:
+  group: gap-finder
+  cancel-in-progress: false
+
+jobs:
+  find:
+    name: Propose fixes for coverage gaps
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write   # needed to commit reports/gap-finder/
+
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      GAP_BUDGET: ${{ inputs.budget }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run gap finder
+        run: python scripts/gap_finder.py
+
+      - name: Commit proposals (reports/gap-finder/ only)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A reports/gap-finder/
+          git diff --cached --quiet \
+            && echo "No changes to commit." \
+            || {
+                 git commit -m "data: gap finder proposals [skip ci]" \
+                 && git pull --rebase --autostash origin "$GITHUB_REF_NAME" \
+                 && git push;
+               }

@@ -4,6 +4,30 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Gap finder: daily proposals for country-coverage gaps, approved in the Web Admin (2026-12-04)
+
+- **New job** `scripts/gap_finder.py` (`.github/workflows/gap-finder.yml`, daily 08:20 UTC + manual): for
+  every match with no clip that plays in a live/testing country, it reads the sources the matcher uses and
+  lists **near-misses** (clips naming one or both teams within 14 days), then proposes what would recover
+  them: a **title alias** (one team's name is spelled differently, e.g. "Cabo Verde"), a **club channel**
+  (`channels.list?forHandle` probes for clubs without one), a **title rule** (the blocklist or allowlist
+  refuses a highlight title), or a **date window** (a source adds clips late). Read-only: it writes only
+  `reports/gap-finder/latest.json`. See [Gap finder](#gap-finder).
+- **Web Admin → Countries → Gap finder** lists the proposals with the matches each recovers per country and
+  the clips that show it. Approve an alias in one click (`team-aliases.json`, same path as Alias Gaps); a
+  channel opens a prefilled Channels edit; title rules and windows are code changes. Reject / Dismiss records
+  it (`gap-rejections.json`; aliases in `alias-rejections.json`) and it is never proposed again.
+- **Approvals re-open the checks they can fix.** An alias approved in the admin now records when
+  (`team-aliases.json` `_changed`), and the alternatives pass treats it like `ALIASES_CHANGED`. A match with
+  no clip at all is also re-searched once when one of its teams' club channels or aliases changes (before,
+  only a source change re-opened it).
+- **Dry run** (offline, cached clips served as playlist pages, the 2026-12-04 aliases rolled back): it
+  re-proposed "cabo verde" for Cape Verde Islands (4 World Cup matches, all five gap countries) and "slavia"
+  for SK Slavia Praha (1 UCL match, ES/FR). "feyenoord" was correctly not proposed: the Europa League roster
+  tracks the same club as "Feyenoord", so a bare word would be ambiguous.
+  **Files:** `scripts/gap_finder.py`, `.github/workflows/gap-finder.yml`, `admin.html`,
+  `scripts/highlight_alternatives.py`, `scripts/tests/test_gap_finder.py`.
+
 ### Web Admin: Countries table columns no longer pinned (2026-12-04)
 
 - Pinning Country + Status to the left took most of a phone's width, so the percentages scrolled through a
@@ -1525,6 +1549,51 @@ config (`sources.json`, `team-aliases.json`). Splitting by season mirrors `fixtu
 - **Approving a holder's channel:** fill `channels`, then set `status: approved`. The next scan lists its
   recent passing uploads as `proposals[]` and raises `MISSING_SOURCE` until a person adds the source to
   `sources.json`.
+
+## Gap finder
+
+`scripts/gap_finder.py` runs from `.github/workflows/gap-finder.yml` daily at 08:20 UTC (after the quota
+reset and `detect-alias-gaps`) and on `workflow_dispatch` (optional `budget` input). It **proposes only**: it
+never edits `sources.json`, `team-aliases.json`, the rights registry or the highlights cache, and commits only
+`reports/gap-finder/latest.json` (`[skip ci]`).
+
+- **Targets:** for each live/testing country (`countries.json`) and competition below 100% in
+  `reports/country-coverage.json`, the finished matches with no clip that plays there (same logic as
+  `country_coverage.py`).
+- **Sources:** the matcher's own, per match: club playlists, the competition channel's uploads, broadcaster
+  playlists and `broadcasterChannels` uploads, both clubs' channel uploads. `playlistItems.list` pages are
+  shared across matches; uploads stop paging before the oldest match. Never-scanned / least recently scanned
+  sources first, then the ones serving most matches.
+- **Near-miss classes:** `alias` (one team matches; the other's spelling is a word of its name, its TLA or a
+  close spelling, widened by a similar neighbour or a leading article: "cabo verde", "au mans"; a single word
+  another tracked team has is refused), `title_rule` (both teams match, the title reads as highlights - an
+  allowlist word or a scoreline - but the source's gate refuses it), `date_window` (added after the
+  source's window), `matchable` (would match: `pending` if it plays in the country, else region-blocked).
+  `videos.list` gives each near-miss's region, so a proposal counts a match as recovered only where its clip
+  plays; clips under 55 s, over the competition's maximum or portrait are dropped.
+- **Probes:** up to 6 clubs without a channel per run, 3 `@handle` guesses each (`channels.list`, 1 unit), at
+  most 24 units; a channel whose title names the club gets its first 2 uploads pages scanned. A club is
+  probed again after 30 days (`probes` in the report).
+- **Budget:** `--budget` (default 150 units, `GAP_BUDGET` env), never past the shared day's `INCREMENTAL_CAP`.
+  `highlights/quota-tracker.json` is read with `_save` shimmed (never written). Out of budget = `partial: true`
+  + `stop_reason` (`scan_budget`, `daily_quota`, `youtube_403`, `no_api_key`).
+- **Carry-forward:** near-misses from earlier runs whose source wasn't scanned this run are re-classified under
+  today's rules for 21 days, so proposals stay put while the budget rotates through sources (and vanish
+  once the fix is in: the clip then matches, or is cached).
+
+**`reports/gap-finder/latest.json`:** `generated_at`, `countries`, `budget`, `units_used`, `partial`,
+`stop_reason`, `targets` (uncovered matches), `proposals[]` (`id`, `kind` alias / channel / title_rule /
+date_window, `summary`, `hint`, kind fields - `team` + `alias` + `current_tokens`; `team` + `channel_id` +
+`channel_title` + `handle` + `subscribers`; `rule`; `playlist_id` + `window_days` + `max_days_late` -,
+`matches[]` with `uncovered` and `recovers` countries, `recovers` per country, `recovers_total`, `evidence[]`
+with `video_id`, `title`, `published`, `source`, `region`), `gaps[]` per competition and country
+(`uncovered`, `recoverable`, `pending`, `region_blocked`, `no_candidate`, `not_scanned`), `channels_found`,
+`sources_scanned` (playlist → last day), `unreachable`, `probes`, `near_misses` (the carry-forward state).
+
+**Decisions:** proposal ids are stable (`alias:<team>:<alias>`, `channel:<team>:<channelId>`,
+`title:blocked:<term>`, `title:allowlist:<word or playlist>`, `title:required:<comp>:<source>`,
+`window:<playlist>`). `gap-rejections.json` (`{id: {rejected_at, summary}}`) and `alias-rejections.json` are
+never proposed again.
 
 ## Source health scan
 

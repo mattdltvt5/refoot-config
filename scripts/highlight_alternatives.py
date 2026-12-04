@@ -58,12 +58,14 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
   * A title alias added for a team (TEAM_TITLE_ALIASES) re-opens that team's
     matches once: ALIASES_CHANGED maps the team to when its alias changed, and a
     match whose last check is older is due again (the re-check moves ``last``
-    past it, so once).
+    past it, so once). Aliases approved in the Web Admin (team-aliases.json)
+    record their time under its ``_changed`` key and count the same way.
   * A competition's title rules changing (TITLE_RULES_VERSION, in its
     fingerprint) re-opens its matches once, the same way.
   * A FINISHED match with no clip at all (the fetch found none) gets one
     catch-up search past the recent window, and one more when its
-    competition's sources change.
+    competition's sources change, or a club channel or title alias of one of
+    its teams does (gap_finder.py proposals approved in the Web Admin).
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
     "sources": fingerprint, "covered": [countries], "countries": [looked for],
     "clubs": [the teams' channel IDs]}``.
@@ -73,6 +75,7 @@ outside the current season's domestic league files.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import logging
@@ -88,6 +91,7 @@ from highlights_common import (
     LAUNCH_COUNTRIES,
     QuotaCapReached,
     SUMMER_TOURNAMENT_COMPS,
+    TEAM_ALIASES_JSON,
     is_highlight_title,
     load_json_file,
     region_is_playable_in,
@@ -252,13 +256,27 @@ def clubs_changed(match: dict, clubs: "list[str] | None") -> bool:
     return bool({match.get("home_team"), match.get("away_team")} & CLUBS_CHANGED_UNSTAMPED)
 
 
+@functools.lru_cache(maxsize=4)
+def _admin_alias_changes(path: str) -> dict[str, str]:
+    """team -> when the Web Admin last approved a title alias for it
+    (team-aliases.json ``_changed``); {} when missing or malformed."""
+    raw = load_json_file(Path(path))
+    changed = raw.get("_changed") if isinstance(raw, dict) else None
+    if not isinstance(changed, dict):
+        return {}
+    return {k: v for k, v in changed.items() if isinstance(k, str) and isinstance(v, str)}
+
+
 def aliases_changed(match: dict) -> bool:
-    """Whether a team's title alias changed after this match's last check."""
+    """Whether a team's title alias changed after this match's last check
+    (ALIASES_CHANGED, or an alias approved in the Web Admin)."""
     last = _parse((match.get("alternatives") or {}).get("last"))
+    admin = _admin_alias_changes(str(TEAM_ALIASES_JSON))
     for team in (match.get("home_team"), match.get("away_team")):
-        when = ALIASES_CHANGED.get(team or "")
-        if when and (last is None or last < _parse(when)):
-            return True
+        for when in (ALIASES_CHANGED.get(team or ""), admin.get(team or "")):
+            changed = _parse(when)
+            if changed and (last is None or last < changed):
+                return True
     return False
 
 
@@ -271,11 +289,13 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
     if not (match.get("videos") or []):
         # No clip at all: the fetch found none and nothing else looks again, so
         # one catch-up search once the match is past the recent window, and one
-        # more when the competition's sources change (_candidates also requires
-        # a FINISHED fixture).
+        # more when the competition's sources change, or one of its teams' club
+        # channel or title aliases does (_candidates also requires a FINISHED
+        # fixture).
         if is_recent(match, now):
             return False
-        return checks == 0 or sources_changed(state, comp, fingerprint)
+        return (checks == 0 or sources_changed(state, comp, fingerprint)
+                or ("clubs" in state and clubs_changed(match, clubs)) or aliases_changed(match))
     if not needs_alternatives(match):
         return False
     if checks and sources_changed(state, comp, fingerprint):
