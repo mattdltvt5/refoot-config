@@ -1,7 +1,7 @@
 {
   "competition": "LaLiga",
   "season": 2026,
-  "generated_at": "2026-12-04T16:41:09Z",
+  "generated_at": "2026-12-04T16:46:10Z",
   "fixtures": [
     {
       "match_id": 564634,
@@ -4899,6 +4899,35 @@
       "lastUpdated": "2026-12-04T00:20:29Z"
     },
     {
+      "match_id": 564789,
+      "group": "",
+      "matchday": 17,
+      "sourceRound": "Gameweek 17",
+      "homeTeam": {
+        "id": 82,
+        "name": "Getafe CF",
+        "shortName": "Getafe",
+        "tla": "GET",
+        "crest": "https://crests.football-data.org/82.png"
+      },
+      "awayTeam": {
+        "id": 88,
+        "name": "Levante UD",
+        "shortName": "Levante",
+        "tla": "LEV",
+        "crest": "https://crests.football-data.org/88.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "utcDate": "2026-12-20T17:30:00Z",
+      "lastUpdated": "2026-12-04T14:25:11Z"
+    },
+    {
       "match_id": 564795,
       "group": "",
       "matchday": 17,
@@ -4955,35 +4984,6 @@
       "status": "TIMED",
       "utcDate": "2026-12-20T15:15:00Z",
       "lastUpdated": "2026-12-04T00:20:29Z"
-    },
-    {
-      "match_id": 564789,
-      "group": "",
-      "matchday": 17,
-      "sourceRound": "Gameweek 17",
-      "homeTeam": {
-        "id": 82,
-        "name": "Getafe CF",
-        "shortName": "Getafe",
-        "tla": "GET",
-        "crest": "https://crests.football-data.org/82.png"
-      },
-      "awayTeam": {
-        "id": 88,
-        "name": "Levante UD",
-        "shortName": "Levante",
-        "tla": "LEV",
-        "crest": "https://crests.football-data.org/88.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "utcDate": "2026-12-20T17:30:00Z",
-      "lastUpdated": "2026-12-04T14:25:11Z"
     },
     {
       "match_id": 564790,
