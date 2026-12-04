@@ -23,6 +23,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   checked once more (the re-check moves `last` past it). Replayed on the cache: exactly those 4 open up. They
   sit in the catch-up queue (20 units per run, newest first), which costs about 3 units per match.
 
+### Web Admin: phone tab bar + pinned Countries columns (2026-12-04)
+
+- **Tab bar at narrow widths:** the five tabs (Coverage, Candidates, Alias, Countries, Channels) needed ~377px
+  at 360px wide, so the first and last were cropped and the page scrolled sideways. Gap, tab padding and
+  bar padding now `clamp()` between spacing tokens (`--space-1` at the floor) and letter-spacing drops to 0
+  at 360px, so all five fit on one line (~333 of 360px; ~414 of 430). No scrolling fallback was needed;
+  `justify-content: safe center` keeps the first tab from being cropped if a larger text size ever overflows.
+  The desktop sidebar is unchanged.
+- **Countries table:** its own scroll area, capped at the screen height below the sticky header + tab bar
+  and above Save (`--ctry-chrome`, measured in JS), so both scrollbars are in reach. The header row pins to
+  the top; Country and Status pin to the left (Status at the measured Country width, `--ctry-col1`,
+  re-measured on render, resize, orientation change and when the tab is first shown), with an edge shadow
+  once scrolled sideways. `.ctry-table` is used only by the Countries tab. **Files:** `admin.html`.
+
 ### UCL in Spain and France: club channels fixed (2026-12-04)
 
 - No YouTube source carries UCL match highlights licensed for Spain or France (checked with `videos.list`
