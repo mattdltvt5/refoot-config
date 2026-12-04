@@ -41,7 +41,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOURNAMENT = ROOT / "tournament-groups" / "copa-america.json"
-HIGHLIGHTS = ROOT / "highlights" / "copa-america" / "2024"
+EDITION = 2024
+HIGHLIGHTS = ROOT / "highlights" / "copa-america" / str(EDITION)
 RESULTS = ROOT / "manual-data" / "copa-america-2024-results.json"
 
 KNOCKOUT_STEMS = {
@@ -178,6 +179,9 @@ def build(now_iso: str) -> dict:
     return {
         "generated_at": now_iso,
         "slug": "copa-america",
+        # The edition this file holds: its rows carry no utcDate, so readers that
+        # pick a season's fixtures (country coverage, alternatives) need it.
+        "season": EDITION,
         "standings": current["standings"],
         "matches": repair_knockout(current["matches"], ko_hl,
                                    manual.get("knockout_extra_time", [])),

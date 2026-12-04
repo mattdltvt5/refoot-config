@@ -129,3 +129,27 @@ def test_admin_countries_tab_wired():
     assert "loadCountries();" in admin
     assert "withSpin(e.currentTarget, loadCountries)" in admin
     assert "ghWriteJson(COUNTRIES_FILE" in admin
+
+
+def _copa_rows(n):
+    """Rebuilt Copa America 2024 rows: no utcDate (as tournament-groups/copa-america.json)."""
+    return [{"match_id": i, "status": "FINISHED", "group": "GROUP_A",
+             "homeTeam": {"name": "A"}, "awayTeam": {"name": "B"}} for i in range(1, n + 1)]
+
+
+def test_undated_tournament_rows_count_when_the_file_names_its_season(tmp_path):
+    """Copa America's rebuilt rows carry no utcDate: without a season the
+    edition-year filter dropped all of them, so a match with no clip at all
+    (Ecuador-Venezuela) fell out of every country's denominator."""
+    tg = tmp_path / "tournament-groups"
+    _write(tg / "copa-america.json", {"slug": "copa-america", "groupMatches": _copa_rows(3)})
+    assert cc.finished_ids("copa-america", 2024, tmp_path / "fixtures", tg) is None
+    _write(tg / "copa-america.json", {"slug": "copa-america", "season": 2024, "groupMatches": _copa_rows(3)})
+    assert cc.finished_ids("copa-america", 2024, tmp_path / "fixtures", tg) == {"1", "2", "3"}
+    assert cc.finished_ids("copa-america", 2028, tmp_path / "fixtures", tg) is None
+
+
+def test_committed_copa_file_counts_all_32_matches():
+    ids = cc.finished_ids("copa-america", 2024)
+    assert ids is not None and len(ids) == 32
+    assert "1146302" in ids                      # Ecuador-Venezuela: no clip anywhere

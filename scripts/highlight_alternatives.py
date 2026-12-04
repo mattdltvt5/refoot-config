@@ -405,6 +405,10 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
                     fixture = fx.get(match.get("match_id")) or fixture_from_record(match, path)
                     if fixture is None:
                         continue
+                    if not fixture.get("date") and match.get("date"):
+                        # Undated fixture rows (Copa America 2024's rebuilt file):
+                        # the cached record's date keeps the clip window working.
+                        fixture = {**fixture, "date": match["date"]}
                     item = (comp, path, data, match, fixture)
                     (recent if is_recent(match, now) else catchup).append(item)
     catchup.sort(key=lambda it: it[3].get("date", ""), reverse=True)

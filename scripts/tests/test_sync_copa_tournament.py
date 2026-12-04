@@ -399,6 +399,15 @@ class TestWriteTournament(unittest.TestCase):
     def test_output_is_valid_json(self):
         self.assertIsInstance(self._run(), dict)
 
+    def test_season_recorded_when_given(self):
+        groups = normalize_standings(_standings_body())
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "copa-america.json"
+            write_tournament(groups, [], [], out_path=out, season=2024)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["season"], 2024)
+            write_tournament(groups, [], [], out_path=out)
+            self.assertNotIn("season", json.loads(out.read_text(encoding="utf-8")))
+
     def test_required_top_level_keys_present(self):
         data = self._run()
         for key in ("generated_at", "slug", "standings", "matches", "groupMatches"):

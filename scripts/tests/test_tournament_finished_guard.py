@@ -101,7 +101,7 @@ class CopaKeepsFinishedTest(unittest.TestCase):
             written = {}
             with patch.object(sync_copa_tournament, "OUT_PATH", out),                  patch.object(sync_copa_tournament, "ApisportsQuotaTracker"),                  patch.object(sync_copa_tournament, "ApiSportsProvider"),                  patch.object(sync_copa_tournament, "fetch_standings", return_value=[{"g": 1}]),                  patch.object(sync_copa_tournament, "_build_team_group_map", return_value={}),                  patch.object(sync_copa_tournament, "normalize_knockout", return_value=[]),                  patch.object(sync_copa_tournament, "normalize_group",
                               return_value=[_gm(7, "NS", None, None)]),                  patch.object(sync_copa_tournament, "write_tournament",
-                              side_effect=lambda g, m, gm: written.update(gm=gm)):
+                              side_effect=lambda g, m, gm, **kw: written.update(gm=gm)):
                 sync_copa_tournament.main()
             self.assertEqual(written["gm"][0]["status"], "FINISHED")
             self.assertEqual(written["gm"][0]["score"]["fullTime"], {"home": 2, "away": 0})

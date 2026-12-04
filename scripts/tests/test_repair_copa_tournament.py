@@ -55,6 +55,7 @@ class TestRepairOnCommittedData(unittest.TestCase):
         self.assertEqual(len(data["standings"]), 4)
         self.assertEqual(len(data["groupMatches"]), 24)
         self.assertEqual(len(data["matches"]), 8)
+        self.assertEqual(data["season"], 2024)     # rows carry no utcDate: readers need it
 
     def test_every_match_is_finished_with_an_id_and_a_score(self):
         data = repair.build("2026-10-09T00:00:00Z")
