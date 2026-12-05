@@ -87,10 +87,10 @@ def test_generic_words_never_become_standalone_tokens():
 
 # A token found INSIDE another club's name (same competition) lets that club's
 # clips match: "villa" inside "Villarreal". Such tokens must be whole-word only
-# (H._WHOLE_WORD_TOKENS). Known pairs where whole words wouldn't help either:
+# (H._WHOLE_WORD_TOKENS) or skip the other club's form (H._TOKEN_NOT_AFTER).
+# Known pairs where neither helps:
 _SUBSTRING_ALLOWED = {
     ("barcelona", "RCD Espanyol de Barcelona"),   # broadcasters say "Espanyol"
-    ("milan", "FC Internazionale Milano"),        # "Inter Milan": a separate, older issue
 }
 
 
@@ -106,7 +106,7 @@ def test_no_token_hides_inside_another_clubs_name():
                 for b in names:
                     if b == a or tk in toks[b] or (tk, b) in _SUBSTRING_ALLOWED:
                         continue
-                    if any(tk in other for other in toks[b]):
+                    if any(H.title_has_token(other, tk) for other in toks[b]):
                         offenders.append((comp, a, tk, b))
     assert not offenders, "tokens inside another club's name: " + "; ".join(map(str, offenders))
 
@@ -118,3 +118,16 @@ def test_villa_and_lech_match_only_as_whole_words():
     assert title_has_token(_normalize("Villa's late winner | Highlights"), "villa")
     assert not title_has_token(_normalize("Anderlecht vs Celje | Highlights"), "lech")
     assert title_has_token(_normalize("Lech Poznan vs Celje | Highlights"), "lech")
+
+
+def test_milan_skips_inter_milan():
+    from highlights_common import title_has_token, _normalize
+    def milan(t):
+        return title_has_token(_normalize(t), "milan")
+    assert not milan("Inter Milan vs Como | Serie A Highlights")
+    assert not milan("Internazionale Milano 2-0 Juventus")
+    assert not milan("Inter-Milan vs Napoli | Highlights")
+    assert milan("AC Milan vs Como | Serie A Highlights")
+    assert milan("Inter vs Milan | Derby della Madonnina Highlights")
+    assert milan("Inter Milan vs AC Milan | Highlights")          # the second one is AC Milan
+    assert milan("Milan 3-1 Inter Milan | Highlights")
