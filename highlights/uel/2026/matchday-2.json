@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-05T08:51:22Z",
+  "generated_at": "2026-12-05T08:56:21Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -95,9 +95,9 @@
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:56:13Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:56:16Z",
+        "sources": "c4e8850582",
         "covered": [
           "US"
         ],
@@ -108,7 +108,8 @@
           "CA",
           "ES",
           "FR"
-        ]
+        ],
+        "clubs": []
       }
     },
     {
@@ -143,9 +144,9 @@
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:56:13Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:56:16Z",
+        "sources": "c4e8850582",
         "covered": [
           "US"
         ],
@@ -156,6 +157,9 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCSMZmPVql528Cph9WPvt0GA"
         ]
       }
     },
@@ -176,14 +180,27 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "CizcyB8uvZw",
+          "title": "Salzburg vs AC Milan | UEFA Europa League Highlights | Matchday 1 | 2026-2027",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "NZ"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:56:13Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:56:16Z",
+        "sources": "c4e8850582",
         "covered": [
-          "US"
+          "US",
+          "CA"
         ],
         "countries": [
           "US",
@@ -192,6 +209,9 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCKcx1uK38H4AOkmfv4ywlrg"
         ]
       }
     },
@@ -212,14 +232,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "XvwY9hX8l3U",
+          "title": "Sparta 1:1 Lillestrøm | Bod po inkasované brance v závěru | SESTŘIH",
+          "published_at": "2026-10-15",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:56:13Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:56:16Z",
+        "sources": "c4e8850582",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -228,6 +260,9 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCJcXzTZcKukYq9O4ZBtVxdw"
         ]
       }
     },
