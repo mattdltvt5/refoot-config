@@ -4,6 +4,18 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Champions League aliases + whole-word "villa" / "lech" (2026-12-05)
+
+- Checked every Champions League team's title tokens against 1,098 UCL titles (CBS, TUDN and DAZN playlists,
+  TNT's uploads and the cache; read-only probe, 20 units). Added DAZN's **"Villareal"** and bare **"Glimt"**
+  (DAZN writes "Bødo / Glimt", "Bødo/Glimt"). `TITLE_RULES_VERSION["Champions League"] = 1` re-checks UCL matches
+  once.
+- **"villa" and "lech" now match only as whole words** (`_WHOLE_WORD_TOKENS`): Aston Villa's "villa" matched inside
+  "Villarreal" and Lech Poznan's "lech" inside "Anderlecht", each pair in the same competition, so one club's clip
+  could pair with the other's fixture (none had yet). `test_no_token_hides_inside_another_clubs_name` fails on any
+  new token found inside another club's name in the same competition (two known exceptions: "barcelona" in
+  "Espanyol de Barcelona", "milan" in "Internazionale Milano").
+
 ### Europa League team aliases from real TUDN / DAZN titles (2026-12-05)
 
 - Checked every Europa League team's title tokens against the 862 UEL titles seen (TUDN, TNT and DAZN playlist

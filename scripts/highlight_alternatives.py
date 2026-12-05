@@ -128,7 +128,10 @@ ACCEPT_VERSION = 2
 # Europa League 1: TUDN / DAZN title forms - bare "AZ", "Union", "Dinamo" and
 # their misspellings ("Bounemouth", "Beskitas", "Sazlburg", "Omonoi", "Ferencvaro"),
 # 2026-12-05.
-TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1}
+# Champions League 1: DAZN "Villareal" / "Bødo / Glimt"; "villa" no longer
+# matches inside "Villarreal" (whole word), 2026-12-05. ("lech" no longer matching
+# inside "Anderlecht" only removes wrong matches, so the Europa League needs no bump.)
+TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1, "Champions League": 1}
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 # Teams whose sources.json channel was added or fixed when ``clubs`` began

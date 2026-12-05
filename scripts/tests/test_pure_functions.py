@@ -305,3 +305,13 @@ def test_uel_short_forms_and_misspellings_match():
 def test_bare_az_matches_only_as_a_whole_word():
     norm = _normalize("Lazio vs Azerbaijan XI | Highlights")
     assert not any(title_has_token(norm, t) for t in team_tokens("AZ Alkmaar", ""))
+
+
+
+def test_ucl_dazn_spellings_match():
+    assert _names_both("Slavia Prague vs Villareal | UEFA Champions League Highlights",
+                       "SK Slavia Praha", "Villarreal CF")
+    assert _names_both("Bødo / Glimt vs Borussia Dortmund | UEFA Champions League Highlights",
+                       "FK Bodø/Glimt", "Borussia Dortmund")
+    assert _names_both("Napoli vs Bødo/Glimt | UEFA Champions League Highlights",
+                       "SSC Napoli", "FK Bodø/Glimt")
