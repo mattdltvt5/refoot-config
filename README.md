@@ -4,6 +4,15 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### AC Milan's "milan" no longer matches "Inter Milan" (2026-12-05)
+
+- AC Milan's short token "milan" also matched Inter's own forms ("Inter Milan", "Internazionale Milano"), so an
+  Inter clip could pair with an AC Milan fixture when the opponent and dates lined up (none had: all 75 cached AC
+  Milan clips checked). `_TOKEN_NOT_AFTER` makes "milan" skip an occurrence right after "inter" /
+  "internazionale" (space or hyphen); "Inter vs Milan", "AC Milan" and "Inter Milan vs AC Milan" still match.
+  The guard test now uses the matcher itself, so the old "milan" exception is gone (only "barcelona" in
+  "Espanyol de Barcelona" remains). Only removes wrong matches, so no re-check is needed.
+
 ### Champions League aliases + whole-word "villa" / "lech" (2026-12-05)
 
 - Checked every Champions League team's title tokens against 1,098 UCL titles (CBS, TUDN and DAZN playlists,

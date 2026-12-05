@@ -390,6 +390,11 @@ _SHORT_TOKEN_MAX_LEN: int = 3
 # "Anderlecht" (both in the Europa League). test_alias_collisions guards new ones.
 _WHOLE_WORD_TOKENS: frozenset = frozenset({"villa", "lech"})
 
+# Tokens that don't count right after one of these words, because there they name
+# another club: AC Milan's "milan" in "Inter Milan" / "Internazionale Milano"
+# (Inter's own forms). "Inter vs Milan" and "AC Milan" still match.
+_TOKEN_NOT_AFTER: dict = {"milan": ("inter", "internazionale")}
+
 
 def title_has_token(norm_title: str, token: str) -> bool:
     """True when the _normalize()d [token] appears in the _normalize()d
@@ -398,6 +403,13 @@ def title_has_token(norm_title: str, token: str) -> bool:
     "PSG", "#PSG" and "(OM)" match but "Solid" doesn't contain "ol")."""
     if not token:
         return False
+    not_after = _TOKEN_NOT_AFTER.get(token)
+    if not_after:
+        # Every occurrence preceded by one of those words (space or hyphen
+        # between) belongs to the other club; any other occurrence counts.
+        lead = r"(?:%s)[\s-]+$" % "|".join(map(re.escape, not_after))
+        return any(not re.search(lead, norm_title[:m.start()])
+                   for m in re.finditer(re.escape(token), norm_title))
     if len(token) > _SHORT_TOKEN_MAX_LEN and token not in _WHOLE_WORD_TOKENS:
         return token in norm_title
     return re.search(r"(?<![^\W_])" + re.escape(token) + r"(?![^\W_])", norm_title) is not None
