@@ -283,3 +283,25 @@ def test_czech_sestrih_reads_as_highlights():
 
 def test_itv_misspelt_higlights_reads_as_highlights():
     assert is_highlight_title("HIGLIGHTS - Austria v Turkey | #EURO2024 | ITV Sport")
+
+
+# ── Europa League title forms seen on TUDN / DAZN (representative titles) ─────
+
+def test_uel_short_forms_and_misspellings_match():
+    pairs = [
+        ("HIGHLIGHTS - Ararat-Armenia vs AZ | UEFA Europa League - Jornada 3", "Ararat-Armenia", "AZ Alkmaar"),
+        ("Viktoria Plzen vs Union | UEFA Europa League Highlights | Matchday 1", "Viktoria Plzeň", "Royale Union Saint-Gilloise"),
+        ("HIGHLIGHTS - Dinamo vs N.E.C. | UEFA Europa League - Jornada 3", "GNK Dinamo Zagreb", "NEC Nijmegen"),
+        ("HIGHLIGHTS - Real Sociedad vs Bounemouth | UEFA Europa League", "Real Sociedad de Fútbol", "AFC Bournemouth"),
+        ("Milan vs Ferencváro | UEFA Europa League Highlights | Matchday 4", "AC Milan", "Ferencváros TC"),
+        ("Beskitas vs Crystal Palace | UEFA Europa League Highlights", "Beşiktaş JK", "Crystal Palace FC"),
+        ("Omonoi vs Benfica | UEFA Europa League Highlights | Matchday 3", "Omonia Nicosia", "Sport Lisboa e Benfica"),
+        ("HIGHLIGHTS - Sazlburg vs Ararat | UEFA Europa League", "FC Red Bull Salzburg", "Ararat-Armenia"),
+    ]
+    for title, home, away in pairs:
+        assert _names_both(title, home, away), title
+
+
+def test_bare_az_matches_only_as_a_whole_word():
+    norm = _normalize("Lazio vs Azerbaijan XI | Highlights")
+    assert not any(title_has_token(norm, t) for t in team_tokens("AZ Alkmaar", ""))
