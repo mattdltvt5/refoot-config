@@ -315,3 +315,12 @@ def test_ucl_dazn_spellings_match():
                        "FK Bodø/Glimt", "Borussia Dortmund")
     assert _names_both("Napoli vs Bødo/Glimt | UEFA Champions League Highlights",
                        "SSC Napoli", "FK Bodø/Glimt")
+
+
+def test_elversberg_matches_without_a_short_name():
+    """Fixtures built from a cached record (or another provider) carry no
+    football-data shortName, so "SV Elversberg" titles need the explicit entry."""
+    assert _names_both("1. FC Köln vs. SV Elversberg | Matchday 11 - Bundesliga 2026/27",
+                       "1. FC Köln", "SV 07 Elversberg")
+    assert _names_both("SV ELVERSBERG - SC FREIBURG | Highlights | Matchday 10",
+                       "SV 07 Elversberg", "SC Freiburg")
