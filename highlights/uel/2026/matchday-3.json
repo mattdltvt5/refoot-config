@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD3",
   "stem": "matchday-3",
-  "generated_at": "2026-12-05T08:01:26Z",
+  "generated_at": "2026-12-05T08:36:17Z",
   "matches": [
     {
       "match_id": 1002594862,
@@ -128,7 +128,24 @@
             ]
           }
         }
-      ]
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-05T08:36:12Z",
+        "sources": "c4e8850582",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": []
+      }
     },
     {
       "match_id": 1002594916,
@@ -147,14 +164,27 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "uSKgqSlLV5c",
+          "title": "Sturm Graz vs Marseille | UEFA Europa League Highlights | Matchday 3 | 2026-2027",
+          "published_at": "2026-10-22",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "NZ"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:31:34Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:36:12Z",
+        "sources": "c4e8850582",
         "covered": [
-          "US"
+          "US",
+          "CA"
         ],
         "countries": [
           "US",
@@ -163,6 +193,9 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCoKweTwEeA-D9vuSVw_Z_DQ"
         ]
       }
     },
