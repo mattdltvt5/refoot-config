@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:31:39.971009Z",
+  "generated_at": "2026-12-05T18:36:35.064465Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -260,15 +260,15 @@
         "tla": "COV",
         "crest": "https://crests.football-data.org/1076.png"
       },
-      "playedGames": 13,
-      "form": "W,L,W,L,W",
+      "playedGames": 14,
+      "form": "L,W,L,W,L",
       "won": 5,
       "draw": 0,
-      "lost": 8,
+      "lost": 9,
       "points": 15,
-      "goalsFor": 15,
-      "goalsAgainst": 24,
-      "goalDifference": -9
+      "goalsFor": 16,
+      "goalsAgainst": 27,
+      "goalDifference": -11
     },
     {
       "position": 15,
@@ -330,6 +330,25 @@
     {
       "position": 18,
       "team": {
+        "id": 66,
+        "name": "Manchester United FC",
+        "shortName": "Man United",
+        "tla": "MUN",
+        "crest": "https://crests.football-data.org/66.png"
+      },
+      "playedGames": 14,
+      "form": "W,L,L,L,D",
+      "won": 2,
+      "draw": 5,
+      "lost": 7,
+      "points": 11,
+      "goalsFor": 18,
+      "goalsAgainst": 30,
+      "goalDifference": -12
+    },
+    {
+      "position": 19,
+      "team": {
         "id": 71,
         "name": "Sunderland AFC",
         "shortName": "Sunderland",
@@ -345,25 +364,6 @@
       "goalsFor": 9,
       "goalsAgainst": 21,
       "goalDifference": -12
-    },
-    {
-      "position": 19,
-      "team": {
-        "id": 66,
-        "name": "Manchester United FC",
-        "shortName": "Man United",
-        "tla": "MUN",
-        "crest": "https://crests.football-data.org/66.png"
-      },
-      "playedGames": 13,
-      "form": "L,L,L,D,L",
-      "won": 1,
-      "draw": 5,
-      "lost": 7,
-      "points": 8,
-      "goalsFor": 15,
-      "goalsAgainst": 29,
-      "goalDifference": -14
     },
     {
       "position": 20,
