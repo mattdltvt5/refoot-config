@@ -4,6 +4,27 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: "Open config" works, crisp app icon, bigger UI (2026-12-05)
+
+- **"Open config" works.** The Coverage tab's "Open config" on a missing match calls `gotoComp`, which opens that
+  competition's block in the **Channels** editor - but it never switched to the Channels tab, so from Coverage it
+  opened a block inside a hidden panel and nothing visible happened. `gotoComp` now switches to Channels first
+  (as the Gap finder's channel approval already did), expands the competition and scrolls it just below the
+  sticky header and tab bar; if the editor hasn't loaded yet it says so instead of doing nothing.
+- **Crisp admin icon.** The grey wrench-over-pitch icon (favicon, Apple touch icon, and the installed app's icon
+  and launch splash via `site.webmanifest`) came only from a 181px source; the 192/512px files were upscales. It is
+  rebuilt from vector-quality sources: the app's 1024px mark (`refoot_flutter/assets/icon/app_icon.png`) recoloured
+  region by region with the admin palette, plus a solid wrench from the admin's own UIcons font
+  (`fi-br-wrench-alt`), drawn at 2048px and downscaled to `refoot-admin-icon-32/180/192/512.png` (same names;
+  links carry `?v=2` so cached copies refresh). The in-app loading screen is a spinner, not this icon.
+- **Bigger, pill-true tabs and UI.** A tapped tab flashed the browser's rectangular tap highlight over the pill:
+  tap highlights are off and focus rings follow each control's radius, with a pill-shaped pressed state. Top tabs
+  are 44px pills at 15px text; when they don't fit (phones), the row scrolls sideways instead of shrinking, with
+  edge fades and the selected tab scrolled into view (`revealActiveTab` / `updateTabFades`). New `:root` touch
+  tokens (`--font-base` 15px, `--tap-min` 44px, `--control-h` 40px, `--icon-size` 22px, ...) enlarge body text,
+  header icon buttons, refresh buttons, section pills, primary buttons, selects and the Countries table; checked
+  at 360px (no page overflow) and desktop.
+
 ### AC Milan's "milan" no longer matches "Inter Milan" (2026-12-05)
 
 - AC Milan's short token "milan" also matched Inter's own forms ("Inter Milan", "Internazionale Milano"), so an

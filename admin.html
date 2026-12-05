@@ -11,9 +11,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="uicons/css/uicons-bold-rounded.css">
     <!-- App icon: browser tab favicon, iOS/Android home-screen, and PWA manifest -->
-    <link rel="icon" type="image/png" sizes="32x32" href="refoot-admin-icon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="refoot-admin-icon-192.png">
-    <link rel="apple-touch-icon" href="refoot-admin-icon-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="refoot-admin-icon-32.png?v=2">
+    <link rel="icon" type="image/png" sizes="192x192" href="refoot-admin-icon-192.png?v=2">
+    <link rel="apple-touch-icon" href="refoot-admin-icon-180.png?v=2">
     <link rel="manifest" href="site.webmanifest">
     <meta name="theme-color" content="#2196F3">
     <meta name="apple-mobile-web-app-title" content="ReFoot Admin">
@@ -70,6 +70,13 @@
             --gap-within: var(--space-2);   /* withinGroupGap 8 */
             --gap-between: var(--space-5);  /* betweenGroupGap 20 */
             --shadow-card: 0 1px 3px var(--shadow-20), 0 1px 1px var(--shadow-12); /* Material 2 Card, elevation 1 */
+            /* Touch sizing, echoing the app (Material: 14-16sp text, 24dp icons, 48dp targets). */
+            --font-base: 15px;
+            --font-small: 13px;
+            --tab-font: 15px;
+            --tap-min: 44px;          /* minimum touch target */
+            --control-h: 40px;        /* buttons, selects */
+            --icon-size: 22px;        /* header icons */
 
             /* ── Elevation / overlay (black-alpha) ── */
             --shadow-10: rgba(0,0,0,0.1);
@@ -1079,6 +1086,73 @@
             color: var(--blue); min-height: 30px; padding: 0 var(--space-3);
         }
         .btn-ghost { border-radius: var(--radius-chip); }
+
+        /* ── Touch & size layer ────────────────────────────────────────────────
+           Bigger, easier-to-tap admin (tokens at :root). No rectangular tap or
+           focus highlight: the browser's tap flash is off and the focus ring
+           follows each control's own radius, so a pill stays a pill. */
+        button, a, select, input, [role="tab"] { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+        body { font-size: var(--font-base); }
+
+        /* Top tabs (phone / tablet): 44px pills at the app's text size. When they
+           don't all fit, the row scrolls sideways (no wrapping, no shrinking),
+           fading at an edge that has more tabs; the selected tab is scrolled into
+           view by activateTab(). */
+        @media (max-width: 1023px) {
+            .main-tabs {
+                justify-content: flex-start; gap: var(--space-2);
+                padding: var(--space-2) var(--space-3);
+                overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+                overscroll-behavior-x: contain;
+            }
+            .main-tabs::-webkit-scrollbar { display: none; }
+            .main-tabs .tab {
+                flex: 0 0 auto; height: auto; min-height: var(--tap-min);
+                padding: 0 var(--space-4); font-size: var(--tab-font);
+            }
+            .main-tabs .tab:active { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+            .main-tabs.fade-end   { -webkit-mask-image: linear-gradient(to right, var(--black) calc(100% - 28px), transparent);
+                                            mask-image: linear-gradient(to right, var(--black) calc(100% - 28px), transparent); }
+            .main-tabs.fade-start { -webkit-mask-image: linear-gradient(to left, var(--black) calc(100% - 28px), transparent);
+                                            mask-image: linear-gradient(to left, var(--black) calc(100% - 28px), transparent); }
+            .main-tabs.fade-start.fade-end {
+                -webkit-mask-image: linear-gradient(to right, transparent, var(--black) 28px, var(--black) calc(100% - 28px), transparent);
+                        mask-image: linear-gradient(to right, transparent, var(--black) 28px, var(--black) calc(100% - 28px), transparent);
+            }
+        }
+        @media (min-width: 1024px) {
+            .main-tabs .tab { font-size: var(--tab-font); }
+        }
+        .drawer-tab { min-height: var(--tap-min); font-size: var(--tab-font); }
+        .drawer-tab:active, .cand-tab:active { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+
+        /* Header: 44px icon buttons, 22px icons; text buttons as tall. */
+        .btn-icon, .drawer-close-btn { width: var(--tap-min); height: var(--tap-min); }
+        .btn-icon [class*="fi-br-"]::before, .btn-icon i { font-size: var(--icon-size); }
+        .btn-ghost { min-height: var(--control-h); font-size: 14px; padding: 0 var(--space-3);
+                     display: inline-flex; align-items: center; gap: var(--space-1); }
+
+        /* Section bands: bigger title, refresh and Pending / Approved pills. */
+        .cand-head-label { font-size: 16px; }
+        .cand-head .cand-head-meta { font-size: var(--font-small); }
+        .icon-btn, .cov-goto-btn, .wf-refresh, .cand-refresh {
+            min-width: var(--control-h); min-height: var(--control-h); justify-content: center;
+        }
+        .cand-refresh, .wf-refresh { font-size: 17px; }
+        .cov-goto-btn { font-size: var(--font-small); padding: 0 var(--space-2); }
+        .cand-tab { height: 36px; font-size: var(--font-small); padding: 0 var(--space-4); }
+
+        /* Buttons and form controls. */
+        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn { min-height: var(--tap-min); font-size: 15px; }
+        .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn { min-height: 36px; font-size: var(--font-small); }
+        select, .form-input { font-size: 15px; }
+
+        /* Countries table: larger text and status selects. */
+        .ctry-table { font-size: var(--font-small); }
+        .ctry-table th { font-size: 12px; }
+        .ctry-table th, .ctry-table td { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+        .ctry-status { font-size: 14px; min-height: 36px; padding: var(--space-1) var(--space-2); }
     </style>
 </head>
 <body>
@@ -3024,12 +3098,20 @@ function renderCoverage(data) {
     });
 }
 
+// Opens a competition's block in the Channels editor (its #list-<slug> lives
+// in the Channels panel). Switches to that tab first: called from the Coverage
+// tab's "Open config", the block was opened inside a hidden panel and nothing
+// visible happened.
 function gotoComp(compName) {
     const comp = COMPETITIONS.find(c => c.name === compName);
     if (!comp) return;
     const list  = document.getElementById('list-' + comp.slug);
     const block = list ? list.closest('.comp-block') : null;
-    if (!list) return;
+    if (!list) { toast('The Channels editor is still loading - try again in a moment', 'error'); return; }
+    if (!document.getElementById('panel-channels').classList.contains('active')) {
+        location.hash = 'channels';
+        activateTab('channels');
+    }
     // Collapse all open panels
     document.querySelectorAll('.team-list.open').forEach(l => {
         const s = l.id.slice('list-'.length);
@@ -3041,8 +3123,17 @@ function gotoComp(compName) {
     list.classList.add('open');
     const chev = document.getElementById('chev-' + comp.slug);
     if (chev) chev.classList.add('open');
-    // Scroll to it
-    (block || list).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Scroll to it once the (possibly just shown) panel has laid out.
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Land just below the sticky header + tab bar (sidebar layout: header only).
+    requestAnimationFrame(() => {
+        const header = document.querySelector('header');
+        const tabs = document.querySelector('.main-tabs');
+        const tabsH = tabs && getComputedStyle(tabs).position === 'sticky' ? tabs.offsetHeight : 0;
+        const offset = (header ? header.offsetHeight : 0) + tabsH + 8;
+        const top = (block || list).getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' });
+    });
 }
 
 function markUnsaved() {
@@ -3926,8 +4017,40 @@ function activateTab(name) {
     const title = document.getElementById('header-title');
     if (title && active) title.textContent = (active.querySelector('.tab-label') || active).textContent.trim();
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    revealActiveTab(active);
     return true;
 }
+
+// Phone / tablet: the tab row scrolls sideways when the pills don't fit. Keep
+// the selected pill fully in view and fade an edge that has more tabs past it.
+function revealActiveTab(tab) {
+    const bar = document.querySelector('.main-tabs');
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) { updateTabFades(); return; }
+    // Scroll the bar only (scrollIntoView would also move the page), by just
+    // enough to show the whole pill plus the bar's own padding.
+    const pad = parseFloat(getComputedStyle(bar).paddingLeft) || 0;
+    const b = bar.getBoundingClientRect(), t = tab.getBoundingClientRect();
+    let left = bar.scrollLeft;
+    if (t.left < b.left + pad) left -= (b.left + pad) - t.left;
+    else if (t.right > b.right - pad) left += t.right - (b.right - pad);
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    bar.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+    updateTabFades();
+}
+function updateTabFades() {
+    const bar = document.querySelector('.main-tabs');
+    if (!bar) return;
+    const scrollable = bar.scrollWidth > bar.clientWidth + 1;
+    bar.classList.toggle('fade-start', scrollable && bar.scrollLeft > 1);
+    bar.classList.toggle('fade-end', scrollable && bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 1);
+}
+(function initTabFades() {
+    const bar = document.querySelector('.main-tabs');
+    if (!bar) return;
+    bar.addEventListener('scroll', updateTabFades, { passive: true });
+    window.addEventListener('resize', updateTabFades);
+    updateTabFades();
+})();
 (function initTabs() {
     const tabs = [...document.querySelectorAll('.main-tabs .tab')];
     if (!tabs.length) return;
