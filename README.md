@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: app look, crisp logo, refresh spin fixed (2026-12-04)
+
+- **Refresh icons spin in place.** Every `withSpin` refresh button (header Reload, Gap finder, each section)
+  used to rotate the `<i>`, whose box is as wide as the glyph but as tall as the line, so the arrows drifted
+  sideways. The glyph itself (`.fi-br-refresh::before`) now turns in a square 1em box about its centre with a
+  `refresh-spin` keyframe animation, for as long as the load runs; reduced motion still pulses.
+- **Crisp logo.** The header used `refoot-admin-icon-192.png`, itself an upscale of a 181px source (no larger
+  copy of that admin variant exists). It now shows the app's own mark, `refoot-logo-96.png` /
+  `refoot-logo-192.png`, downscaled from `refoot_flutter/assets/icon/app_icon_hq.webp` (1359px) and picked by
+  `srcset` with explicit 36x36 sizing, round like the app's header. Favicon / home-screen icons unchanged.
+- **Looks like the app.** `admin.html` `:root` gains tokens hand-ported from the Flutter app's `ThemeData` /
+  `KnockoutTabTheme` (`--radius-card` 10px, `--radius-chip` 18px, `--chip-height` 36px, `--chip-border` 1.5px,
+  `--section-band-h` 44px, `--gap-within` / `--gap-between`, `--shadow-card`; the accent was already the app's
+  #2196F3). An "app alignment" layer at the end of the stylesheet uses them: the top tab bar, the settings drawer
+  tabs and Pending / Approved are pill chips (filled blue when active, sentence case; all five top tabs still
+  fit on one line at 360px); section heads are the app's black header band; cards and the sign-in modal take
+  the 10px radius and card shadow; buttons are pills (Save statuses in the accent blue), with no uppercase.
+
 ### Gap finder: daily proposals for country-coverage gaps, approved in the Web Admin (2026-12-04)
 
 - **New job** `scripts/gap_finder.py` (`.github/workflows/gap-finder.yml`, daily 08:20 UTC + manual): for

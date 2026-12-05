@@ -59,6 +59,18 @@
             --space-5: 20px;
             --space-6: 24px;
 
+            /* ── App alignment: values hand-ported from refoot_flutter's ThemeData
+               (lib/app.dart: kPrimary #2196F3 = --blue, Material 2, Roboto) and its
+               KnockoutTabTheme, so the admin reads as the same product. ── */
+            --radius-card: 10px;       /* matchCardRadius */
+            --radius-chip: 18px;       /* filterPillRadius (SelectionChip) */
+            --chip-height: 36px;       /* SelectionChip height */
+            --chip-border: 1.5px;      /* SelectionChip border width */
+            --section-band-h: 44px;    /* headerBandHeight (black SectionHeader band) */
+            --gap-within: var(--space-2);   /* withinGroupGap 8 */
+            --gap-between: var(--space-5);  /* betweenGroupGap 20 */
+            --shadow-card: 0 1px 3px var(--shadow-20), 0 1px 1px var(--shadow-12); /* Material 2 Card, elevation 1 */
+
             /* ── Elevation / overlay (black-alpha) ── */
             --shadow-10: rgba(0,0,0,0.1);
             --shadow-12: rgba(0,0,0,0.12);
@@ -118,7 +130,9 @@
         }
         /* Circular ReFoot mark - same asset the app shows in its app bar. */
         .header-brand { display: flex; align-items: center; gap: 10px; }
-        .header-logo { width: 34px; height: 34px; border-radius: 22%; object-fit: cover; display: block; }
+        /* The ReFoot app's own mark (refoot_flutter assets/icon/app_icon_hq.webp, 1359px),
+           downscaled to 96/192px: sharp up to 5x screens. Round, like the app's header. */
+        .header-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block; }
         .header-wordmark { color: var(--white); font-size: 18px; font-weight: 700; letter-spacing: .2px; }
         .header-right { display: flex; gap: var(--space-2); align-items: center; }
         /* Keep the header from overflowing on small phones: the ghost buttons
@@ -572,10 +586,19 @@
         /* Refresh buttons while their load runs (withSpin): the button's own
            fi-br-refresh icon turns; reduced motion gets a gentle pulse instead. */
         .is-refreshing { cursor: progress; }
-        .is-refreshing .fi-br-refresh { display: inline-block; animation: spin 0.8s linear infinite; }
         @keyframes refresh-pulse { 50% { opacity: 0.35; } }
+
+        /* Refresh icons (every withSpin button: header, Gap finder and each section):
+           the glyph itself turns, in a square 1em box sized by its own font, about
+           its centre - spinning the taller-than-wide <i> made it drift sideways. */
+        .fi-br-refresh::before {
+            display: inline-block; width: 1em; height: 1em; line-height: 1;
+            text-align: center; vertical-align: -0.125em; transform-origin: 50% 50%;
+        }
+        .is-refreshing .fi-br-refresh::before { animation: refresh-spin 0.8s linear infinite; }
+        @keyframes refresh-spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) {
-            .is-refreshing .fi-br-refresh { animation: refresh-pulse 1.2s ease-in-out infinite; }
+            .is-refreshing .fi-br-refresh::before { animation: refresh-pulse 1.2s ease-in-out infinite; }
         }
         /* Icon + text inside badges / links / labels (UIcons glyph sits on the text baseline). */
         .icon-inline { display: inline-flex; align-items: center; gap: 4px; }
@@ -970,6 +993,92 @@
             #settings-btn:hover { background: var(--bg-subtle); }
             #settings-btn .side-label { display: inline; font-size: 14px; font-weight: 500; }
         }
+
+        /* ── App alignment layer ───────────────────────────────────────────────
+           Mirrors the ReFoot app (refoot_flutter ThemeData / KnockoutTabTheme) via
+           the tokens at :root: pill tabs like the app's filter chips (36px, 18px
+           radius, 1.5px primary border, filled primary when active, sentence case),
+           section heads as the app's black header band, cards with the app's 10px
+           radius and elevation-1 shadow, and pill buttons. Last in the sheet so it
+           wins over the earlier, same-specificity rules. */
+        button { text-transform: none; letter-spacing: 0; }
+
+        /* Top tab bar (phone / tablet; the desktop sidebar has its own look). The
+           clamps keep all five pills on one line from 360px (measured). */
+        @media (max-width: 1023px) {
+            .main-tabs {
+                align-items: center;
+                gap: clamp(3px, calc(1.2vw - 1px), var(--space-2));
+                padding: var(--space-2) clamp(var(--space-1), calc(2vw - var(--space-1)), var(--space-4));
+            }
+            .main-tabs .tab {
+                height: var(--chip-height); margin: 0;
+                padding: 0 clamp(5px, calc(2.4vw - 4px), var(--space-4));
+                border: var(--chip-border) solid var(--blue); border-radius: var(--radius-chip);
+                background: var(--white); color: var(--blue);
+                font-size: clamp(12px, 3.3vw, 14px); font-weight: 500;
+                text-transform: none; letter-spacing: 0;
+            }
+            .main-tabs .tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+            .main-tabs .tab:not(.active):hover { background: var(--blue-bg); color: var(--blue); }
+        }
+        @media (min-width: 1024px) {
+            .main-tabs .tab { border-radius: var(--radius-chip); }
+            .main-tabs .tab.active { background: var(--blue); color: var(--white); }
+            .main-tabs .tab.active .tab-ico { color: var(--white); }
+        }
+
+        /* Settings drawer tabs: the same pills. */
+        .drawer-tabs { gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+        .drawer-tab {
+            height: var(--chip-height); padding: 0 var(--space-2);
+            border: var(--chip-border) solid var(--blue); border-radius: var(--radius-chip);
+            color: var(--blue); text-transform: none; letter-spacing: 0;
+        }
+        .drawer-tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+        .drawer-tab:not(.active):hover { background: var(--blue-bg); color: var(--blue); }
+
+        /* Section heads = the app's black header band (white icon + label). */
+        .cand-head {
+            background: var(--surface-dark-bg); color: var(--on-dark);
+            border: none; border-radius: var(--radius-card);
+            min-height: var(--section-band-h); padding: var(--space-2) var(--space-4);
+            margin-bottom: var(--gap-within);
+        }
+        .cand-head-label i { color: var(--on-dark); }
+        .cand-head .cand-head-meta { color: var(--on-dark-60); }
+        .cand-head .cand-refresh { color: var(--on-dark-75); }
+        .cand-head .cand-refresh:hover { background: var(--on-dark-15); color: var(--on-dark); }
+        .cand-tabs { gap: var(--space-1); }
+        .cand-tab {
+            height: 28px; padding: 0 var(--space-3);
+            border: var(--chip-border) solid var(--on-dark-40); border-radius: var(--radius-chip);
+            color: var(--on-dark-75); font-weight: 500;
+        }
+        .cand-tab.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
+        .cand-tab:not(.active):hover { color: var(--on-dark); border-color: var(--on-dark-60); }
+        /* Narrow: title + refresh on the band's top row, the date on its own row. */
+        @media (max-width: 520px) { .cand-head .cand-head-meta { flex-basis: 100%; } }
+
+        /* Cards: the app's radius + elevation instead of hairline borders. */
+        .cand-body { border: none; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+        .cand-card { border-radius: var(--radius-card); }
+        .comp-block { border-radius: var(--radius-card); }
+        .gate-card { border-radius: var(--radius-card); }
+
+        /* Buttons: pill-shaped like the app's chips; primary = the app accent. */
+        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn {
+            border-radius: var(--radius-chip); min-height: var(--chip-height);
+            padding: 0 var(--space-4); font-weight: 500;
+            display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+        }
+        .cand-approve-btn { background: var(--blue); }
+        .cand-approve-btn:hover:not(:disabled) { background: var(--blue-dark); filter: none; }
+        .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn {
+            border: var(--chip-border) solid var(--blue); border-radius: var(--radius-chip);
+            color: var(--blue); min-height: 30px; padding: 0 var(--space-3);
+        }
+        .btn-ghost { border-radius: var(--radius-chip); }
     </style>
 </head>
 <body>
@@ -1123,7 +1232,7 @@
 <!-- Header -->
 <header>
     <div class="header-brand">
-        <img class="header-logo" src="refoot-admin-icon-192.png" alt="ReFoot Admin">
+        <img class="header-logo" src="refoot-logo-96.png" srcset="refoot-logo-96.png 96w, refoot-logo-192.png 192w" sizes="36px" width="36" height="36" alt="ReFoot Admin">
         <span class="header-wordmark">ReFoot</span>
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
