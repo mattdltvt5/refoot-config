@@ -11,6 +11,12 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   opened a block inside a hidden panel and nothing visible happened. `gotoComp` now switches to Channels first
   (as the Gap finder's channel approval already did), expands the competition and scrolls it just below the
   sticky header and tab bar; if the editor hasn't loaded yet it says so instead of doing nothing.
+- **Crisp admin icon.** The grey wrench-over-pitch icon (favicon, Apple touch icon, and the installed app's icon
+  and launch splash via `site.webmanifest`) came only from a 181px source; the 192/512px files were upscales. It is
+  rebuilt from vector-quality sources: the app's 1024px mark (`refoot_flutter/assets/icon/app_icon.png`) recoloured
+  region by region with the admin palette, plus a solid wrench from the admin's own UIcons font
+  (`fi-br-wrench-alt`), drawn at 2048px and downscaled to `refoot-admin-icon-32/180/192/512.png` (same names;
+  links carry `?v=2` so cached copies refresh). The in-app loading screen is a spinner, not this icon.
 
 ### AC Milan's "milan" no longer matches "Inter Milan" (2026-12-05)
 
