@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:01:37Z",
+  "generated_at": "2026-12-05T19:06:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3232,7 +3232,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 2,
+          "total": 3,
           "covered": 2,
           "matches": [
             {
@@ -3248,6 +3248,14 @@
               "away": "Como 1907",
               "date": "2026-12-05",
               "covered": true
+            },
+            {
+              "match_id": 558501,
+              "home": "Frosinone Calcio",
+              "away": "FC Internazionale Milano",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
             }
           ]
         }
