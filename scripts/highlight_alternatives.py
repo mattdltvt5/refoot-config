@@ -131,7 +131,8 @@ ACCEPT_VERSION = 2
 # Champions League 1: DAZN "Villareal" / "Bødo / Glimt"; "villa" no longer
 # matches inside "Villarreal" (whole word), 2026-12-05. ("lech" no longer matching
 # inside "Anderlecht" only removes wrong matches, so the Europa League needs no bump.)
-TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1, "Champions League": 1}
+# Euro Cup 1: ITV "Portgual v Slovenia" and RTÉ "Netherland 2-3 Austria" (GB / IE gaps), 2026-12-05.
+TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1, "Champions League": 1, "Euro Cup": 1}
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 # Teams whose sources.json channel was added or fixed when ``clubs`` began

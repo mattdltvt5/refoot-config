@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Aliases for every remaining competition (2026-12-05)
+
+- Checked every team of the Premier League, LaLiga, Serie A, Ligue 1, World Cup, Euro 2024 and Copa America 2024
+  against 3,871 titles from their sources (club playlists, league channels' uploads, broadcaster playlists;
+  read-only probe, 87 units) plus the cache, using each fixture's real short name / TLA. Added only forms the
+  titles actually use: **"Palace"** (Crystal Palace), **"R. Racing Club" / "Racing Santander"** (new entry),
+  **"TéFéCé"** (Toulouse), beIN's **"Paris Saint German"**, TUDN's **"Brasil"** and **"Estados Unidos"**,
+  Telemundo's **"Turquía"**, ITV's **"Portgual"** and RTÉ's **"Netherland"**. The last two fill Euro 2024 gaps
+  (GB Portugal-Slovenia, IE Netherlands-Austria): `TITLE_RULES_VERSION["Euro Cup"] = 1` re-checks Euro matches.
+- Not added: Man City's own "City" (a banned generic word), Nice's "Le Gym" (too generic). The rest were player
+  spotlights, U21 / women's games, press conferences and full replays.
+- Found: Fulham's club playlist in `sources.json` returns 404 (deleted or private); Fulham still has full coverage
+  from other sources. Left as is for a decision.
+
 ### Bundesliga aliases: SV 07 Elversberg (2026-12-05)
 
 - Checked every Bundesliga team's title tokens against 966 titles (the Bundesliga channel's uploads and its
