@@ -1,7 +1,7 @@
 {
   "competition": "Bundesliga",
   "season": 2026,
-  "generated_at": "2026-12-05T16:31:15Z",
+  "generated_at": "2026-12-05T16:36:06Z",
   "fixtures": [
     {
       "match_id": 565776,
@@ -3025,12 +3025,13 @@
       "score": {
         "fullTime": {
           "home": 1,
-          "away": 1
-        }
+          "away": 2
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "utcDate": "2026-12-05T14:30:00Z",
-      "lastUpdated": "2026-12-05T16:18:51Z"
+      "lastUpdated": "2026-12-05T16:33:15Z"
     },
     {
       "match_id": 565877,
@@ -3053,13 +3054,14 @@
       },
       "score": {
         "fullTime": {
-          "home": 1,
+          "home": 3,
           "away": 1
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "utcDate": "2026-12-05T14:30:00Z",
-      "lastUpdated": "2026-12-05T16:19:23Z"
+      "lastUpdated": "2026-12-05T16:30:03Z"
     },
     {
       "match_id": 565879,
@@ -3084,11 +3086,12 @@
         "fullTime": {
           "home": 1,
           "away": 3
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "utcDate": "2026-12-05T14:30:00Z",
-      "lastUpdated": "2026-12-05T16:19:23Z"
+      "lastUpdated": "2026-12-05T16:31:07Z"
     },
     {
       "match_id": 565881,
@@ -3113,11 +3116,12 @@
         "fullTime": {
           "home": 1,
           "away": 1
-        }
+        },
+        "winner": "DRAW"
       },
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "utcDate": "2026-12-05T14:30:00Z",
-      "lastUpdated": "2026-12-05T16:18:51Z"
+      "lastUpdated": "2026-12-05T16:31:39Z"
     },
     {
       "match_id": 565883,
@@ -3140,13 +3144,14 @@
       },
       "score": {
         "fullTime": {
-          "home": 1,
+          "home": 2,
           "away": 0
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "utcDate": "2026-12-05T14:30:00Z",
-      "lastUpdated": "2026-12-05T16:18:51Z"
+      "lastUpdated": "2026-12-05T16:27:23Z"
     },
     {
       "match_id": 565878,

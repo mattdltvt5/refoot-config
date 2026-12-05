@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:31:25Z",
+  "generated_at": "2026-12-05T16:36:20Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4002,7 +4002,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 1,
+          "total": 6,
           "covered": 1,
           "matches": [
             {
@@ -4011,6 +4011,46 @@
               "away": "SC Paderborn 07",
               "date": "2026-12-04",
               "covered": true
+            },
+            {
+              "match_id": 565875,
+              "home": "1. FC Union Berlin",
+              "away": "Hamburger SV",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 565877,
+              "home": "Bayer 04 Leverkusen",
+              "away": "Borussia Mönchengladbach",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 565879,
+              "home": "RB Leipzig",
+              "away": "1. FSV Mainz 05",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 565881,
+              "home": "SC Freiburg",
+              "away": "TSG 1899 Hoffenheim",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 565883,
+              "home": "FC Augsburg",
+              "away": "1. FC Köln",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
             }
           ]
         }
