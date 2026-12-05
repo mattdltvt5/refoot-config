@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:16:17Z",
+  "generated_at": "2026-12-05T18:21:23Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4944,7 +4944,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -4953,6 +4953,14 @@
               "away": "Paris Saint-Germain FC",
               "date": "2026-12-04",
               "covered": true
+            },
+            {
+              "match_id": 559606,
+              "home": "Lille OSC",
+              "away": "AJ Auxerre",
+              "date": "2026-12-05",
+              "covered": false,
+              "pending": true
             }
           ]
         }
