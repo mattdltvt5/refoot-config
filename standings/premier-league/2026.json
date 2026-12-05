@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T21:26:21.937018Z",
+  "generated_at": "2026-12-05T22:06:27.750709Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -32,14 +32,14 @@
         "tla": "MCI",
         "crest": "https://crests.football-data.org/65.png"
       },
-      "playedGames": 13,
-      "form": "W,D,D,L,L",
+      "playedGames": 14,
+      "form": "D,W,D,D,L",
       "won": 8,
-      "draw": 2,
+      "draw": 3,
       "lost": 3,
-      "points": 26,
-      "goalsFor": 26,
-      "goalsAgainst": 16,
+      "points": 27,
+      "goalsFor": 27,
+      "goalsAgainst": 17,
       "goalDifference": 10
     },
     {
@@ -102,6 +102,25 @@
     {
       "position": 6,
       "team": {
+        "id": 402,
+        "name": "Brentford FC",
+        "shortName": "Brentford",
+        "tla": "BRE",
+        "crest": "https://crests.football-data.org/402.png"
+      },
+      "playedGames": 14,
+      "form": "D,D,W,W,L",
+      "won": 5,
+      "draw": 7,
+      "lost": 2,
+      "points": 22,
+      "goalsFor": 26,
+      "goalsAgainst": 13,
+      "goalDifference": 13
+    },
+    {
+      "position": 7,
+      "team": {
         "id": 61,
         "name": "Chelsea FC",
         "shortName": "Chelsea",
@@ -119,7 +138,7 @@
       "goalDifference": 3
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 1044,
         "name": "AFC Bournemouth",
@@ -136,25 +155,6 @@
       "goalsFor": 20,
       "goalsAgainst": 17,
       "goalDifference": 3
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 402,
-        "name": "Brentford FC",
-        "shortName": "Brentford",
-        "tla": "BRE",
-        "crest": "https://crests.football-data.org/402.png"
-      },
-      "playedGames": 13,
-      "form": "D,W,W,L,W",
-      "won": 5,
-      "draw": 6,
-      "lost": 2,
-      "points": 21,
-      "goalsFor": 25,
-      "goalsAgainst": 12,
-      "goalDifference": 13
     },
     {
       "position": 9,
