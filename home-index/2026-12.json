@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T17:01:21Z",
+  "generated_at": "2026-12-05T17:12:00Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -638,9 +638,9 @@
               "tla": "HUL",
               "crest": "https://crests.football-data.org/322.png"
             },
-            "homeScore": 1,
+            "homeScore": 0,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -661,7 +661,7 @@
             },
             "homeScore": 3,
             "awayScore": 3,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -798,6 +798,16 @@
                     "VE"
                   ]
                 }
+              },
+              {
+                "videoId": "oqK6QhX7IfQ",
+                "region": {
+                  "allowed": [
+                    "UM",
+                    "US",
+                    "VI"
+                  ]
+                }
               }
             ]
           },
@@ -918,9 +928,9 @@
               "tla": "INT",
               "crest": "https://crests.football-data.org/108.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 1,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-05T17:00:00Z"
           },
           {
