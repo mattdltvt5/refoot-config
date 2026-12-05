@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Gap finder: alias proposals show the clip and a dry run before approving (2026-12-05)
+
+- Every missing highlight in a live/testing country is already examined automatically by the daily gap finder
+  (08:20 UTC): a clip in a match's window that names one team but spells the other differently becomes an
+  alias proposal in the admin's Countries tab -> Gap finder. Each alias proposal's evidence now carries the
+  matcher's **dry run with the alias added** (`verify_alias` in `scripts/gap_finder.py`, stored as
+  `evidence[].verified`): both teams named and which match it pairs with, title gate, days after the match vs the
+  source's window, score agreement, published after kick-off.
+- The Gap finder card shows, for each alias clip, its **thumbnail** (opens the video on YouTube), title, source
+  and region, and a **"with this alias" checklist** (ticks / crosses), including the missing countries it would
+  play in - so an alias can be checked to load the right video before **Approve alias** writes
+  `team-aliases.json` (whose `_changed` stamp makes the next alternatives check re-search that team's matches).
+
 ### Aliases for every remaining competition (2026-12-05)
 
 - Checked every team of the Premier League, LaLiga, Serie A, Ligue 1, World Cup, Euro 2024 and Copa America 2024

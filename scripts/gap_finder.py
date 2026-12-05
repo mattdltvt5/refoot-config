@@ -514,7 +514,34 @@ def classify(target: dict, source: dict, item: dict) -> "dict | None":
                           fx.get(f"{side}_tla", ""), away_tok if side == "away" else home_tok, other)
     if not alias:
         return None
-    return {**rec, "class": "alias", "team": fx[f"{side}_team"], "alias": alias}
+    return {**rec, "class": "alias", "team": fx[f"{side}_team"], "alias": alias,
+            "verified": verify_alias(fx, comp, source, title, item.get("published", ""), side, alias,
+                                     home_tok, away_tok, required)}
+
+
+def verify_alias(fx: dict, comp: str, source: dict, title: str, published: str, side: str, alias: str,
+                 home_tok: list[str], away_tok: list[str], required: list[str]) -> dict:
+    """Dry run of the matcher's checks for this clip with [alias] added to the
+    [side] team's tokens: what the admin shows before approving ("with this
+    alias, this clip pairs with Home vs Away"). Region / plays-in is per country,
+    from the clip's ``region``."""
+    norm = _normalize(title)
+    toks = {"home": list(home_tok), "away": list(away_tok)}
+    toks[side] = toks[side] + [alias]
+    day, pub = _date(fx["date"]), _date(published)
+    window = source.get("window", VIDEO_WINDOW_DAYS)
+    days_after = (pub - day).days if day and pub else None
+    return {
+        "pairs_with": f'{fx["home_team"]} vs {fx["away_team"]}',
+        "match_date": fx["date"],
+        "both_teams": all(any(title_has_token(norm, t) for t in toks[s]) for s in ("home", "away")),
+        "title_ok": bool(title_passes(source["kind"], comp, title, required)),
+        "days_after": days_after,
+        "window": window,
+        "in_window": days_after is not None and 0 <= days_after <= window,
+        "score_ok": not scoreline_contradicts(title, fx),
+        "after_kickoff": not published_before_kickoff(published, fx.get("kickoff", "")),
+    }
 
 
 # ── Scan ──────────────────────────────────────────────────────────────────────
@@ -792,7 +819,8 @@ def build_report(targets: list[dict], near: list[dict], countries: list[str],
                                   "published": r["published"][:10], "key": r["key"],
                                   "source": r["source"]["label"], "source_kind": r["source"]["kind"],
                                   "playlist_id": r["source"]["playlist_id"],
-                                  "region": r.get("region")})
+                                  "region": r.get("region"),
+                                  **({"verified": r["verified"]} if r.get("verified") else {})})
 
     pending: dict[str, set] = {}
     blocked: dict[str, set] = {}
