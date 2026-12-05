@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: candidate cards fit on phones, light section heads, matching header icons (2026-12-05)
+
+- **Candidate cards.** On a phone, long unbreakable strings (`teams["FC Schalke 04"] = UC...`, channel ids) ran
+  off the card's right edge, the channel id sat under "Open on YouTube", and the team name wrapped one word per
+  line. The card head and each candidate row now wrap: the team name takes the free width, the Approved badge and
+  `teams[...]` mapping drop to their own line (long tokens break), the channel id has its own monospace line
+  (ellipsis if it can't fit; full id in the tooltip and copied whole), and below 520px the row's actions
+  (Open on YouTube, Approved / Use this instead) get their own row under the info. Checked at 320/375px and
+  desktop on both tabs: no element extends past its card.
+- **Section heads.** The black band behind Candidates, Alias, Countries and Gap finder clashed with the light page.
+  They are now light cards like the section bodies (white, card radius + elevation, dark label, blue icon, muted
+  date); Pending / Approved chips are outlined. Countries keeps its full-screen and refresh buttons, now grouped
+  at the right (`.cand-head-actions`) with the "updated ... UTC" line below on phones.
+- **Header icons.** Save and reload drew 14px glyphs next to the 22px lock and settings: the glyph is the icon's
+  `::before`, where an older `.btn-ghost` rule beat the size set in #117. On phones all four are now 22px on one
+  centre line, and save / reload are bare icons like lock / settings (no pill fill). Save's dimmed
+  nothing-to-save state is unchanged.
+
 ### Web Admin: installed-app icon and launch splash no longer cut to a circle (2026-12-05)
 
 - **What was wrong.** The big blurry grey logo on the installed admin's loading screen is Android's own launch

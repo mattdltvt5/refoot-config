@@ -825,6 +825,30 @@
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
         .cand-team-actions { gap: var(--space-2); }
 
+        /* Long unbreakable strings (teams["..."], channel ids) wrap or truncate inside
+           the card; the head and each candidate row wrap instead of squeezing the
+           team name into one word per line. On phones the row's actions (Open on
+           YouTube, Approved / Use this instead) get their own line under the info. */
+        .cand-card-head { flex-wrap: wrap; row-gap: var(--space-2); }
+        .cand-card-head > div:not(.cand-team-actions) { flex: 1 1 160px; min-width: 0; }
+        .cand-team-name, .cand-team-comp, .cand-ch-title, .cand-evidence { overflow-wrap: anywhere; }
+        .cand-team-actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+        .cand-team-map { flex: 1 1 100%; text-align: right; }
+        .cand-ch-id { display: block; max-width: 100%; margin-top: 2px; color: var(--muted); font-size: 12px;
+                      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+                      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .cand-row { flex-wrap: wrap; }
+        .cand-info { flex: 1 1 180px; }
+        .cand-row-actions { align-items: stretch; }
+        .cand-row-actions > * { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; }
+        @media (max-width: 520px) {
+            .cand-team-actions { flex-basis: 100%; margin-left: 0; }
+            .cand-team-map { text-align: left; }
+            .cand-row-actions { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end;
+                                padding-left: calc(44px + var(--space-3)); }
+            .cand-row-actions > * { flex: 1 1 auto; }
+        }
+
         /* ── Gap finder (Countries tab) ─────────────────────────────── */
         #gapfinder-section { margin-top: var(--space-4); }
         .gap-kind { color: var(--muted); font-size: 12px; }
@@ -1062,27 +1086,35 @@
         .drawer-tab.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
         .drawer-tab:not(.active):hover { background: var(--blue-bg); color: var(--blue); }
 
-        /* Section heads = the app's black header band (white icon + label). */
+        /* Section heads = a light card like the sections' bodies (white surface, the
+           app's card radius + elevation, dark label, blue icon) - not a black band,
+           which clashed with the light page. */
         .cand-head {
-            background: var(--surface-dark-bg); color: var(--on-dark);
-            border: none; border-radius: var(--radius-card);
-            min-height: var(--section-band-h); padding: var(--space-2) var(--space-4);
+            background: var(--white); color: var(--text);
+            border: none; border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+            min-height: var(--section-band-h); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
             margin-bottom: var(--gap-within);
         }
-        .cand-head-label i { color: var(--on-dark); }
-        .cand-head .cand-head-meta { color: var(--on-dark-60); }
-        .cand-head .cand-refresh { color: var(--on-dark-75); }
-        .cand-head .cand-refresh:hover { background: var(--on-dark-15); color: var(--on-dark); }
+        .cand-head-label i { color: var(--blue); }
+        .cand-head .cand-head-meta { color: var(--muted); }
+        .cand-head .cand-refresh { color: var(--muted); }
+        .cand-head .cand-refresh:hover { background: var(--bg); color: var(--text); }
+        /* The band's icon buttons (full screen + refresh) stay together at the end. */
+        .cand-head-actions { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: auto; }
+        .cand-head .cand-head-actions .cand-refresh { margin-left: 0; }
         .cand-tabs { gap: var(--space-1); }
         .cand-tab {
             height: 28px; padding: 0 var(--space-3);
-            border: var(--chip-border) solid var(--on-dark-40); border-radius: var(--radius-chip);
-            color: var(--on-dark-75); font-weight: 500;
+            border: var(--chip-border) solid var(--border); border-radius: var(--radius-chip);
+            color: var(--muted); font-weight: 500;
         }
         .cand-tab.active { background: var(--blue); border-color: var(--blue); color: var(--white); }
-        .cand-tab:not(.active):hover { color: var(--on-dark); border-color: var(--on-dark-60); }
+        .cand-tab:not(.active):hover { color: var(--text); border-color: var(--muted); }
         /* Narrow: title + refresh on the band's top row, the date on its own row. */
-        @media (max-width: 520px) { .cand-head .cand-head-meta { flex-basis: 100%; } }
+        @media (max-width: 520px) {
+            .cand-head .cand-head-meta { flex-basis: 100%; }
+            .cand-head .cand-head-actions { order: 1; }
+        }
 
         /* Cards: the app's radius + elevation instead of hairline borders. */
         .cand-body { border: none; border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
@@ -1150,8 +1182,14 @@
                 width: var(--tap-min); height: var(--tap-min); min-height: var(--tap-min);
                 padding: 0; border-radius: 50%; justify-content: center;
             }
-            .header-right .btn-ghost i { font-size: var(--icon-size); }
+            .header-right .btn-ghost i { font-size: var(--icon-size); line-height: 1; }
+            .header-right .btn-ghost [class*="fi-br-"]::before { font-size: var(--icon-size); vertical-align: 0; }
+            /* Same look as lock / settings: bare icon on the header, no pill fill or
+               outline. The dimmed (nothing to save) state is untouched. */
+            .header-right .btn-ghost { background: transparent; border-color: transparent; }
+            .header-right .btn-ghost:hover:not(:disabled) { background: var(--on-dark-15); }
         }
+        .header-right .btn-ghost [class*="fi-br-"]::before { font-size: inherit; }
 
         /* Section bands: bigger title, refresh and Pending / Approved pills. */
         .cand-head-label { font-size: 16px; }
@@ -1454,8 +1492,10 @@
         <div class="cand-head">
             <span class="cand-head-label"><i class="fi-br-globe"></i> Countries</span>
             <span class="cand-head-meta" id="countries-meta"></span>
-            <button class="cand-refresh" id="countries-fullscreen-btn" title="Full screen (landscape)" aria-label="Open the table full screen" aria-pressed="false"><i class="fi-br-expand"></i></button>
-            <button class="cand-refresh" id="countries-refresh-btn" title="Reload country coverage"><i class="fi-br-refresh"></i></button>
+            <span class="cand-head-actions">
+                <button class="cand-refresh" id="countries-fullscreen-btn" title="Full screen (landscape)" aria-label="Open the table full screen" aria-pressed="false"><i class="fi-br-expand"></i></button>
+                <button class="cand-refresh" id="countries-refresh-btn" title="Reload country coverage"><i class="fi-br-refresh"></i></button>
+            </span>
         </div>
         <div class="ctry-legend">
             Share of each competition's latest-season matches with at least one highlight that plays in
@@ -2000,6 +2040,7 @@ function makeCandCard(comp, team, list) {
         head.appendChild(flag);
     }
     const nameWrap = document.createElement('div');
+    nameWrap.className = 'cand-team-namewrap';
     const nm = document.createElement('div'); nm.className = 'cand-team-name'; nm.textContent = team;
     const cm = document.createElement('div'); cm.className = 'cand-team-comp'; cm.textContent = comp + ' · writes to teams["' + team + '"]';
     nameWrap.appendChild(nm); nameWrap.appendChild(cm);
@@ -2018,7 +2059,7 @@ function makeCandCard(comp, team, list) {
         badge.className = 'cand-approved-badge'; setIconLabel(badge, 'Approved', 'fi-br-check');
         actions.appendChild(badge);
         const map = document.createElement('span');
-        map.className = 'cand-team-comp'; map.textContent = 'teams["' + team + '"] = ' + assigned;
+        map.className = 'cand-team-comp cand-team-map'; map.textContent = 'teams["' + team + '"] = ' + assigned;
         actions.appendChild(map);
     } else {
         const skip = document.createElement('button');
@@ -2069,8 +2110,14 @@ function makeCandRow(comp, team, cand, index, card, assigned) {
     subLine.className = 'cand-sub-line';
     const s1 = document.createElement('span'); s1.textContent = fmtSubs(cand.subscriberCount); subLine.appendChild(s1);
     const s2 = document.createElement('span'); s2.textContent = 'score ' + (cand.score != null ? cand.score : '-'); subLine.appendChild(s2);
-    const s3 = document.createElement('span'); s3.textContent = cand.channelId || ''; subLine.appendChild(s3);
     info.appendChild(subLine);
+    if (cand.channelId) {
+        // Own line, truncated with an ellipsis if it can't fit; the full id is the
+        // tooltip and is still copied whole when selected.
+        const id = document.createElement('div');
+        id.className = 'cand-ch-id'; id.textContent = cand.channelId; id.title = cand.channelId;
+        info.appendChild(id);
+    }
 
     if (cand.evidence) {
         const ev = document.createElement('div');
