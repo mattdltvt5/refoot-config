@@ -17,6 +17,13 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   region by region with the admin palette, plus a solid wrench from the admin's own UIcons font
   (`fi-br-wrench-alt`), drawn at 2048px and downscaled to `refoot-admin-icon-32/180/192/512.png` (same names;
   links carry `?v=2` so cached copies refresh). The in-app loading screen is a spinner, not this icon.
+- **Bigger, pill-true tabs and UI.** A tapped tab flashed the browser's rectangular tap highlight over the pill:
+  tap highlights are off and focus rings follow each control's radius, with a pill-shaped pressed state. Top tabs
+  are 44px pills at 15px text; when they don't fit (phones), the row scrolls sideways instead of shrinking, with
+  edge fades and the selected tab scrolled into view (`revealActiveTab` / `updateTabFades`). New `:root` touch
+  tokens (`--font-base` 15px, `--tap-min` 44px, `--control-h` 40px, `--icon-size` 22px, ...) enlarge body text,
+  header icon buttons, refresh buttons, section pills, primary buttons, selects and the Countries table; checked
+  at 360px (no page overflow) and desktop.
 
 ### AC Milan's "milan" no longer matches "Inter Milan" (2026-12-05)
 
