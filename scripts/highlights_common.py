@@ -645,7 +645,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Brighton & Hove Albion FC":   ["Brighton & Hove Albion FC", "Brighton & Hove Albion", "Brighton"],
     "Burnley FC":                  ["Burnley FC", "Burnley"],
     "Chelsea FC":                  ["Chelsea FC", "Chelsea"],
-    "Crystal Palace FC":           ["Crystal Palace FC", "Crystal Palace"],
+    "Crystal Palace FC":           ["Crystal Palace FC", "Crystal Palace",
+                                    "Palace"],   # club channels: "Man Utd v Palace", "FULHAM 1-2 PALACE"
     "Everton FC":                  ["Everton FC", "Everton"],
     "Fulham FC":                   ["Fulham FC", "Fulham"],
     "Ipswich Town FC":             ["Ipswich Town FC", "Ipswich Town", "Ipswich"],
@@ -679,6 +680,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "RCD Mallorca":                ["RCD Mallorca", "Mallorca"],
     "Rayo Vallecano de Madrid":    ["Rayo Vallecano de Madrid", "Rayo Vallecano", "Rayo"],
     "Real Betis Balompié":         ["Real Betis Balompié", "Real Betis Balompie", "Real Betis", "Betis"],
+    "Real Racing Club de Santander": ["Real Racing Club de Santander", "Real Racing Club",
+                                      "R. Racing Club", "Racing Santander"],   # LaLiga channel: "R. RACING CLUB"
     "Real Madrid CF":              ["Real Madrid CF", "Real Madrid"],    # NOT bare "Madrid"
     "Real Oviedo":                 ["Real Oviedo", "Oviedo"],
     "Real Sociedad de Fútbol":     ["Real Sociedad de Fútbol", "Real Sociedad de Futbol", "Real Sociedad"],
@@ -748,13 +751,15 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Olympique de Marseille":      ["Olympique de Marseille", "Olympique Marseille", "Marseille", "OM",
                                     "Marsella"],   # Spanish (TUDN)
     "Paris FC":                    ["Paris FC", "PFC"],   # must NOT include bare "Paris" — see above
-    "Paris Saint-Germain FC":      ["Paris Saint-Germain", "Paris Saint Germain", "PSG", "Paris SG"],
+    "Paris Saint-Germain FC":      ["Paris Saint-Germain", "Paris Saint Germain", "PSG", "Paris SG",
+                                    "Paris Saint German"],   # beIN USA spelling
     "RC Strasbourg Alsace":        ["RC Strasbourg Alsace", "RC Strasbourg", "Strasbourg", "RCSA"],
     "Racing Club de Lens":         ["Racing Club de Lens", "RC Lens", "Lens", "RCL"],
     "Stade Brestois 29":           ["Stade Brestois", "Stade Brest", "Brestois", "Brest", "SB29"],
     "Stade Rennais FC 1901":       ["Stade Rennais", "Rennais", "Rennes", "Stade Rennes", "SRFC"],
     "Stade de Reims":              ["Stade de Reims", "Reims"],
-    "Toulouse FC":                 ["Toulouse FC", "Toulouse", "TFC"],
+    "Toulouse FC":                 ["Toulouse FC", "Toulouse", "TFC",
+                                    "TéFéCé"],   # the club's own name for itself
     "AS Saint-Étienne":            ["AS Saint-Étienne", "AS Saint-Etienne", "Saint-Étienne",
                                     "Saint-Etienne", "ASSE"],
     "Montpellier HSC":             ["Montpellier HSC", "Montpellier", "MHSC"],
@@ -835,9 +840,11 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Germany":                     ["Germany"],
     "Hungary":                     ["Hungary"],
     "Italy":                       ["Italy"],
-    "Netherlands":                 ["Netherlands", "Holland"],
+    "Netherlands":                 ["Netherlands", "Holland",
+                                    "Netherland"],   # RTÉ: "Netherland 2-3 Austria"
     "Poland":                      ["Poland"],
-    "Portugal":                    ["Portugal"],
+    "Portugal":                    ["Portugal",
+                                    "Portgual"],   # ITV: "Portgual v Slovenia"
     "Romania":                     ["Romania"],
     "Scotland":                    ["Scotland"],
     "Serbia":                      ["Serbia"],
@@ -845,8 +852,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Slovenia":                    ["Slovenia"],
     "Spain":                       ["Spain"],
     "Switzerland":                 ["Switzerland"],
-    "Türkiye":                     ["Turkey", "Türkiye"],
-    "Turkey":                      ["Turkey", "Türkiye"],   # FD returns English form; covers both title spellings
+    "Türkiye":                     ["Turkey", "Türkiye", "Turquía"],
+    "Turkey":                      ["Turkey", "Türkiye", "Turquía"],   # FD returns English form; covers both title spellings; Telemundo: "Turquía"
     "Ukraine":                     ["Ukraine"],
 
     # ── World Cup national teams (additional) ────────────────────────────────
@@ -855,7 +862,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Australia":                   ["Australia"],
     "Bosnia-Herzegovina":          ["Bosnia-Herzegovina", "Bosnia Herzegovina",
                                     "Bosnia & Herzegovina", "Bosnia"],
-    "Brazil":                      ["Brazil"],
+    "Brazil":                      ["Brazil", "Brasil"],   # TUDN / Telemundo: "Brasil"
     "Canada":                      ["Canada"],
     "Cape Verde Islands":          ["Cape Verde Islands", "Cape Verde", "Cabo Verde"],   # FIFA: official "Cabo Verde"
     "Colombia":                    ["Colombia"],
@@ -897,7 +904,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Costa Rica":                  ["Costa Rica"],
     "Jamaica":                     ["Jamaica"],
     "Peru":                        ["Peru", "Perú"],
-    "USA":                         ["United States", "USA"],   # API-Sports returns "USA"; covers both title forms
+    "USA":                         ["United States", "USA",
+                                    "Estados Unidos"],   # API-Sports returns "USA"; TUDN: "Estados Unidos"
     "Venezuela":                   ["Venezuela"],
 }
 

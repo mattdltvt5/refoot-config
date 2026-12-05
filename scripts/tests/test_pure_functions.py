@@ -324,3 +324,20 @@ def test_elversberg_matches_without_a_short_name():
                        "1. FC Köln", "SV 07 Elversberg")
     assert _names_both("SV ELVERSBERG - SC FREIBURG | Highlights | Matchday 10",
                        "SV 07 Elversberg", "SC Freiburg")
+
+
+def test_league_and_tournament_title_forms_match():
+    """Forms seen on broadcaster / club / league channels (representative titles)."""
+    pairs = [
+        ("ANOTHER Šeško Winner! | Man Utd v Palace | Highlights", "Manchester United FC", "Crystal Palace FC"),
+        ("LEVANTE UD 1 - 3 R. RACING CLUB | RESUMEN LALIGA EA SPORTS", "Levante UD", "Real Racing Club de Santander"),
+        ("Le résumé vidéo de FC Lorient - TéFéCé, 11ème journée", "FC Lorient", "Toulouse FC"),
+        ("Paris Saint German vs Lorient | HIGHLIGHTS Ligue 1", "Paris Saint-Germain FC", "FC Lorient"),
+        ("HIGHLIGHTS - Brasil vs Colombia | Copa América 2024", "Brazil", "Colombia"),
+        ("HIGHLIGHTS - Estados Unidos vs Bolivia | Copa América 2024", "USA", "Bolivia"),
+        ("HIGHLIGHTS - Portgual v Slovenia | #EURO2024 | ITV Sport", "Portugal", "Slovenia"),
+        ("Sabitzer the hero | Netherland 2-3 Austria | Euro 2024 Highlights", "Netherlands", "Austria"),
+        ("Turquía vs Paraguay | Highlights | Copa Mundial de la FIFA 2026", "Turkey", "Paraguay"),
+    ]
+    for title, home, away in pairs:
+        assert _names_both(title, home, away), title
