@@ -4,6 +4,22 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: installed-app icon and launch splash no longer cut to a circle (2026-12-05)
+
+- **What was wrong.** The big blurry grey logo on the installed admin's loading screen is Android's own launch
+  splash, built (like the launcher icon) from the manifest icons saved when the app was installed. The manifest
+  marked the full-bleed square icon `"purpose": "any maskable"`, so Android cropped it to a circle and cut off the
+  wrench and the centre circle. The files themselves are crisp (`refoot-admin-icon-512.png` is 512x512, rebuilt
+  from 2048px in #113); `refoot-admin-icon-180/192/32.png` are 180/192/32px, and `refoot-admin-icon-source.png`
+  (181px, the old original) is referenced by no page - the generator only samples its colours.
+- **Fix.** New `refoot-admin-maskable-192.png` / `-512.png`: the same design at 66% size, every element (wrench,
+  band, stem, centre circle) inside the 80% maskable safe zone, the quadrants and band extended to the edges and
+  the centre circle drawn whole below the stem instead of running off the edge. `site.webmanifest` now lists the
+  full-bleed icons as `"any"` and the new ones as `"maskable"`; every icon URL moved to `?v=3`.
+- **Reproducible.** `scripts/make_admin_icon.py` rebuilds all six PNGs from the app's 1024px mark and the UIcons
+  wrench glyph (nothing upscaled); rerunning it leaves the existing four byte-identical.
+- **When it shows.** An installed app keeps its saved icon and splash until Chrome notices the changed manifest
+  (usually within a day of opening it) or the app is removed and added to the home screen again.
 ### Web Admin: clean tab edges, bigger header icons, auto-refresh on return, full-screen Countries (2026-12-05)
 
 - **Clean tab edges.** The scrolling tab row's edge fade was a CSS mask: its see-through edges let the content
