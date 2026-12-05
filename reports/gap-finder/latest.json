@@ -1,0 +1,5710 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-05T17:17:07Z",
+  "countries": [
+    "US",
+    "GB",
+    "IE",
+    "CA",
+    "ES",
+    "FR"
+  ],
+  "budget": 150,
+  "units_used": 144,
+  "partial": true,
+  "stop_reason": "scan_budget",
+  "targets": 179,
+  "proposals": [
+    {
+      "id": "title:blocked:mini resumen",
+      "kind": "title_rule",
+      "rule": "blocked:mini resumen",
+      "competition": "Europa League",
+      "summary": "Blocklist term \"mini resumen\" refuses highlights",
+      "hint": "Narrow or drop this TITLE_BLOCKLIST entry (scripts/highlights_common.py), then bump TITLE_RULES_VERSION.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594886",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "Beşiktaş JK",
+          "away": "Hapoel Be'er Sheva",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594827",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "Olympique de Marseille",
+          "away": "Levski Sofia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594899",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Hapoel Be'er Sheva",
+          "away": "OFI",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594854",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Lillestrøm",
+          "away": "Viktoria Plzeň",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ]
+        },
+        {
+          "key": "uel/2026/1002594828",
+          "competition": "Europa League",
+          "date": "2026-11-04",
+          "home": "Stade Rennais FC 1901",
+          "away": "PAE Olympiakos SFP",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594933",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "OFI",
+          "away": "Bayer 04 Leverkusen",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594927",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "Ferencváros TC",
+          "away": "Torreense",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594916",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "SK Sturm Graz",
+          "away": "Olympique de Marseille",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594902",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "Viktoria Plzeň",
+          "away": "Levski Sofia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594910",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "GNK Dinamo Zagreb",
+          "away": "Anderlecht",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594905",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "FC Red Bull Salzburg",
+          "away": "AC Milan",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594859",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "Jagiellonia Białystok",
+          "away": "Ararat-Armenia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594830",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "Stade Rennais FC 1901",
+          "away": "OFI",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594820",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "Olympique Lyonnais",
+          "away": "Crystal Palace FC",
+          "uncovered": [
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594932",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "OFI",
+          "away": "TSG 1899 Hoffenheim",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594885",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Beşiktaş JK",
+          "away": "Olympique de Marseille",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "QO_gqq8PkX0",
+          "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594830",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "NgyqwMU6tGM",
+          "title": "MINI RESUMEN: Jagiellonia vs. Ararat-Armenia | UEFA Europa League",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594859",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "ic8irVuSbTA",
+          "title": "MINI RESUMEN: Besiktas 4-1 Marsella - Europa League",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594885",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "SdXZbU2w8jw",
+          "title": "MINI RESUMEN - Dinamo Zagreb vs Anderlecht | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594910",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "1x7Tx_BEtig",
+          "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594820",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "KfMPKX17SEg",
+          "title": "MINI RESUMEN - Marseille vs Levski Sofia | UEFA Europa League",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594827",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "recovers": {
+        "GB": 1,
+        "IE": 1,
+        "CA": 1,
+        "ES": 1,
+        "FR": 1
+      },
+      "recovers_total": 1
+    },
+    {
+      "id": "title:allowlist:UUoKweTwEeA-D9vuSVw_Z_DQ",
+      "kind": "title_rule",
+      "rule": "allowlist",
+      "competition": "Europa League",
+      "summary": "Olympique de Marseille titles carry no allowlist word",
+      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594827",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "Olympique de Marseille",
+          "away": "Levski Sofia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "2r3ZA8Oea44",
+          "title": "OM 1-0 LEVSKI SOFIA : Les Olympiens enchaînent en Europa League 👏",
+          "published": "2026-11-27",
+          "key": "uel/2026/1002594827",
+          "source": "Olympique de Marseille",
+          "source_kind": "team_channel",
+          "playlist_id": "UUoKweTwEeA-D9vuSVw_Z_DQ",
+          "region": {}
+        }
+      ],
+      "recovers": {
+        "GB": 1,
+        "IE": 1,
+        "ES": 1,
+        "FR": 1
+      },
+      "recovers_total": 1
+    },
+    {
+      "id": "title:blocked:#shorts",
+      "kind": "title_rule",
+      "rule": "blocked:#shorts",
+      "competition": "Europa League",
+      "summary": "Blocklist term \"#shorts\" refuses highlights",
+      "hint": "Narrow or drop this TITLE_BLOCKLIST entry (scripts/highlights_common.py), then bump TITLE_RULES_VERSION.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594914",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "AC Sparta Praha",
+          "away": "AZ Alkmaar",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594907",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "FC Red Bull Salzburg",
+          "away": "Ararat-Armenia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594834",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "TSG 1899 Hoffenheim",
+          "away": "SK Sturm Graz",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594822",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "Olympique Lyonnais",
+          "away": "Lillestrøm",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594955",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Torreense",
+          "away": "Ararat-Armenia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594894",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Anderlecht",
+          "away": "FC Red Bull Salzburg",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594881",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Real Sociedad de Fútbol",
+          "away": "Olympique Lyonnais",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594867",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "NEC Nijmegen",
+          "away": "Omonia Nicosia",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594836",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Bayer 04 Leverkusen",
+          "away": "Olympique de Marseille",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594944",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "Ararat-Armenia",
+          "away": "AZ Alkmaar",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594909",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "GNK Dinamo Zagreb",
+          "away": "NEC Nijmegen",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594841",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "AZ Alkmaar",
+          "away": "Hapoel Be'er Sheva",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594825",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "Olympique de Marseille",
+          "away": "PAE Olympiakos SFP",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594903",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Viktoria Plzeň",
+          "away": "Royale Union Saint-Gilloise",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594873",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Juventus FC",
+          "away": "NEC Nijmegen",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594855",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Lillestrøm",
+          "away": "Torreense",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594917",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "SK Sturm Graz",
+          "away": "Stade Rennais FC 1901",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594898",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "Hapoel Be'er Sheva",
+          "away": "GNK Dinamo Zagreb",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594892",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "Anderlecht",
+          "away": "Olympique Lyonnais",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594889",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "PAE Olympiakos SFP",
+          "away": "Jagiellonia Białystok",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594839",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "Bayer 04 Leverkusen",
+          "away": "Celje",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "aG1CIUX_gxc",
+          "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594825",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "0mq9y_O3ekU",
+          "title": "MINI RESUMEN: AZ vs. Hapoel Be'er #shorts",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594841",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "qBrtLrCpWWc",
+          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594855",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "WEcYaPG6ezM",
+          "title": "MINI RESUMEN IJuventus vs. NEC #shorts",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594873",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "QWTn3XDIXvs",
+          "title": "MINI RESUMEN IHapoel Be'er Sheva vs. Dinamo Zagreb#shorts",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594898",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "eMby89ei8gM",
+          "title": "MINI RESUMEN: Viktoria Plzen vs. Union Saint-Gilloise #shorts",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594903",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "recovers": {},
+      "recovers_total": 0
+    },
+    {
+      "id": "title:required:Europa League:TUDN USA",
+      "kind": "title_rule",
+      "rule": "required:highlights",
+      "competition": "Europa League",
+      "summary": "TUDN USA highlights lack the required term (highlights)",
+      "hint": "Widen the source's required terms (COMP_CHANNEL / BROADCASTER_PLAYLIST_REQUIRED_TERMS or broadcasterChannels requiredTerms).",
+      "matches": [
+        {
+          "key": "uel/2026/1002594850",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Celtic FC",
+          "away": "Beşiktaş JK",
+          "uncovered": [
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594836",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Bayer 04 Leverkusen",
+          "away": "Olympique de Marseille",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594828",
+          "competition": "Europa League",
+          "date": "2026-11-04",
+          "home": "Stade Rennais FC 1901",
+          "away": "PAE Olympiakos SFP",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594944",
+          "competition": "Europa League",
+          "date": "2026-10-22",
+          "home": "Ararat-Armenia",
+          "away": "AZ Alkmaar",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594841",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "AZ Alkmaar",
+          "away": "Hapoel Be'er Sheva",
+          "uncovered": [
+            "GB",
+            "IE",
+            "CA",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594873",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Juventus FC",
+          "away": "NEC Nijmegen",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        },
+        {
+          "key": "uel/2026/1002594889",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "PAE Olympiakos SFP",
+          "away": "Jagiellonia Białystok",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "aGEhvL7ts7Q",
+          "title": "¡Gol de Koopmeiners! | AZ vs H. Be'er Sheva | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594841",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "LEHFdcgcMe4",
+          "title": "¡GOLAZO DEL AZ! | Ararat-Armenia vs AZ | UEFA Europa League - Jornada 3 Fase de Liga 2026-27 | TUDN",
+          "published": "2026-10-22",
+          "key": "uel/2026/1002594944",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "lpVh5pScMnM",
+          "title": "¡AUTOGOLAZO ANULADO! | Rennes vs Olympiacos | UEFA Europa League - Jornada 4 2026-27 | TUDN",
+          "published": "2026-11-04",
+          "key": "uel/2026/1002594828",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "wDmoyYRrujM",
+          "title": "¡ULTRA GOLAZO! Gouiri al ángulo | Bayer Leverkusen vs Marsella | UEFA Europa League- Jornada 4 26-27",
+          "published": "2026-11-05",
+          "key": "uel/2026/1002594836",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "HmFS8jOqGbM",
+          "title": "¡GOL DE LA VICTORIA! Celtic 3-2 Beşiktaş | UEFA Europa League - Jornada 4 2026-2027 | TUDN",
+          "published": "2026-11-05",
+          "key": "uel/2026/1002594850",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "i1YGUFvOwSc",
+          "title": "¡LLEGÓ LA MANITA! Juventus 5-0 NEC | UEFA Europa League - Fase de Liga Fase de Liga | TUDN",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594873",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "recovers": {},
+      "recovers_total": 0
+    },
+    {
+      "id": "alias:Viktoria Plzeň:plzen",
+      "kind": "alias",
+      "team": "Viktoria Plzeň",
+      "alias": "plzen",
+      "competition": "Europa League",
+      "current_tokens": [
+        "viktoria plzen",
+        "viktoria"
+      ],
+      "summary": "Add title alias \"plzen\" for Viktoria Plzeň",
+      "matches": [
+        {
+          "key": "uel/2026/1002594903",
+          "competition": "Europa League",
+          "date": "2026-09-17",
+          "home": "Viktoria Plzeň",
+          "away": "Royale Union Saint-Gilloise",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": []
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "b5aPDW1RCYE",
+          "title": "SUPER EXTENDED HIGHLIGHTS - Plzen vs Union | UEFA Europa League - Fase de Liga Fase de Liga | TUDN",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594903",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          },
+          "verified": {
+            "pairs_with": "Viktoria Plzeň vs Royale Union Saint-Gilloise",
+            "match_date": "2026-09-17",
+            "both_teams": true,
+            "title_ok": true,
+            "days_after": 0,
+            "window": 7,
+            "in_window": true,
+            "score_ok": true,
+            "after_kickoff": true
+          }
+        }
+      ],
+      "recovers": {},
+      "recovers_total": 0
+    }
+  ],
+  "gaps": [
+    {
+      "competition": "Bundesliga",
+      "country": "US",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Bundesliga",
+      "country": "GB",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Bundesliga",
+      "country": "IE",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Bundesliga",
+      "country": "CA",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Bundesliga",
+      "country": "ES",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Bundesliga",
+      "country": "FR",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Champions League",
+      "country": "CA",
+      "uncovered": 7,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 3,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Champions League",
+      "country": "ES",
+      "uncovered": 19,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 1,
+      "no_candidate": 5,
+      "not_scanned": 13
+    },
+    {
+      "competition": "Champions League",
+      "country": "FR",
+      "uncovered": 19,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 1,
+      "no_candidate": 5,
+      "not_scanned": 13
+    },
+    {
+      "competition": "Copa America",
+      "country": "US",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 1,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Copa America",
+      "country": "GB",
+      "uncovered": 32,
+      "recoverable": 0,
+      "pending": 3,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Copa America",
+      "country": "IE",
+      "uncovered": 32,
+      "recoverable": 0,
+      "pending": 3,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Copa America",
+      "country": "CA",
+      "uncovered": 5,
+      "recoverable": 0,
+      "pending": 5,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Copa America",
+      "country": "ES",
+      "uncovered": 32,
+      "recoverable": 0,
+      "pending": 3,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Copa America",
+      "country": "FR",
+      "uncovered": 32,
+      "recoverable": 0,
+      "pending": 3,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Euro Cup",
+      "country": "GB",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 2,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Euro Cup",
+      "country": "IE",
+      "uncovered": 11,
+      "recoverable": 0,
+      "pending": 2,
+      "region_blocked": 7,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "Euro Cup",
+      "country": "CA",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 2,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 0
+    },
+    {
+      "competition": "Euro Cup",
+      "country": "ES",
+      "uncovered": 51,
+      "recoverable": 0,
+      "pending": 1,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 21
+    },
+    {
+      "competition": "Euro Cup",
+      "country": "FR",
+      "uncovered": 51,
+      "recoverable": 0,
+      "pending": 1,
+      "region_blocked": 29,
+      "no_candidate": 0,
+      "not_scanned": 21
+    },
+    {
+      "competition": "Europa League",
+      "country": "US",
+      "uncovered": 15,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 7,
+      "not_scanned": 8
+    },
+    {
+      "competition": "Europa League",
+      "country": "GB",
+      "uncovered": 53,
+      "recoverable": 2,
+      "pending": 0,
+      "region_blocked": 7,
+      "no_candidate": 11,
+      "not_scanned": 6
+    },
+    {
+      "competition": "Europa League",
+      "country": "IE",
+      "uncovered": 53,
+      "recoverable": 2,
+      "pending": 0,
+      "region_blocked": 7,
+      "no_candidate": 11,
+      "not_scanned": 6
+    },
+    {
+      "competition": "Europa League",
+      "country": "CA",
+      "uncovered": 33,
+      "recoverable": 1,
+      "pending": 0,
+      "region_blocked": 5,
+      "no_candidate": 10,
+      "not_scanned": 5
+    },
+    {
+      "competition": "Europa League",
+      "country": "ES",
+      "uncovered": 60,
+      "recoverable": 2,
+      "pending": 0,
+      "region_blocked": 8,
+      "no_candidate": 11,
+      "not_scanned": 11
+    },
+    {
+      "competition": "Europa League",
+      "country": "FR",
+      "uncovered": 60,
+      "recoverable": 2,
+      "pending": 0,
+      "region_blocked": 8,
+      "no_candidate": 11,
+      "not_scanned": 11
+    },
+    {
+      "competition": "LaLiga",
+      "country": "CA",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "LaLiga",
+      "country": "ES",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "GB",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "IE",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "ES",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "FR",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "US",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "GB",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "IE",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "CA",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "ES",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Premier League",
+      "country": "FR",
+      "uncovered": 4,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 4
+    },
+    {
+      "competition": "Serie A",
+      "country": "GB",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Serie A",
+      "country": "IE",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Serie A",
+      "country": "CA",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Serie A",
+      "country": "ES",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Serie A",
+      "country": "FR",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
+    },
+    {
+      "competition": "World Cup",
+      "country": "GB",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "World Cup",
+      "country": "IE",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "World Cup",
+      "country": "CA",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "World Cup",
+      "country": "ES",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    },
+    {
+      "competition": "World Cup",
+      "country": "FR",
+      "uncovered": 2,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 2
+    }
+  ],
+  "channels_found": [
+    {
+      "team": "Levski Sofia",
+      "channel_id": "UCSbzHLujwwTcJTIctlYl3ug",
+      "title": "LEVSKI",
+      "handle": "@levskiofficial",
+      "subscribers": 11,
+      "competitions": [
+        "Europa League"
+      ]
+    },
+    {
+      "team": "NEC Nijmegen",
+      "channel_id": "UC6ZHQZAAVd-nf3EjbfIm7Og",
+      "title": "NEC OFFICIAL",
+      "handle": "@necofficial",
+      "subscribers": 641,
+      "competitions": [
+        "Europa League"
+      ]
+    },
+    {
+      "team": "OFI",
+      "channel_id": "UCPe9NEhUi2aauZcgKy49ETA",
+      "title": "OFI 1925 official",
+      "handle": "@ofiofficial",
+      "subscribers": 0,
+      "competitions": [
+        "Europa League"
+      ]
+    }
+  ],
+  "sources_planned": 118,
+  "sources_scanned": {
+    "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-05",
+    "PLRlbVVd4wIDU": "2026-12-05",
+    "PLXhdA6kkbl90": "2026-12-05",
+    "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK": "2026-12-05",
+    "PLbjpW6CPW-cY": "2026-12-05",
+    "PLcE9NeEBOTA8": "2026-12-05",
+    "PLkwBiY2Dq-oYudAQQWU3ene4op723wpxg": "2026-12-05",
+    "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki": "2026-12-05",
+    "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3": "2026-12-05",
+    "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b": "2026-12-05",
+    "PLRhC9EroPISkPzs7cPRoBxKxJ-wvMA3eU": "2026-12-05",
+    "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a": "2026-12-05",
+    "PLKHdj0BT9oN6AiWrcZt7t61-_3vs5Ud-n": "2026-12-05",
+    "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4": "2026-12-05",
+    "PLKl0099ohpvHQl9lVNt8L9ZRgiDWZZ48J": "2026-12-05",
+    "PLRnudrgaT-tc": "2026-12-05",
+    "PLWvDauQBKnvI": "2026-12-05",
+    "UU4i_9WvfPRTuRWEaWyfKuFw": "2026-12-05",
+    "UUKvm1WdGoJF3gohzzdJdabw": "2026-12-05",
+    "UUmo2IxIA_aPfSJDPrTHyhKw": "2026-12-05",
+    "UU0fOQAA4EgAv5qHMNcuMxWQ": "2026-12-05",
+    "UU0jQd1_qQAT4an-dDaG1Sww": "2026-12-05",
+    "UUPwOPM0PbkY0S1V_OqA-xjg": "2026-12-05",
+    "UUWJUHRU372aTQtH3-8K0TNA": "2026-12-05",
+    "UUeJlXGyEl7kBgQJKADAHM3A": "2026-12-05",
+    "UUoKweTwEeA-D9vuSVw_Z_DQ": "2026-12-05",
+    "UUSbzHLujwwTcJTIctlYl3ug": "2026-12-05",
+    "UU6ZHQZAAVd-nf3EjbfIm7Og": "2026-12-05",
+    "UUPe9NEhUi2aauZcgKy49ETA": "2026-12-05"
+  },
+  "unreachable": [
+    {
+      "playlist_id": "UUmo2IxIA_aPfSJDPrTHyhKw",
+      "label": "Spain",
+      "status": "not_found",
+      "http": 404
+    },
+    {
+      "playlist_id": "UUPe9NEhUi2aauZcgKy49ETA",
+      "label": "OFI",
+      "status": "not_found",
+      "http": 404
+    }
+  ],
+  "probes": {
+    "Anderlecht": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@anderlecht",
+        "@anderlechtfc",
+        "@anderlechtofficial"
+      ],
+      "found": null
+    },
+    "Celje": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@celje",
+        "@celjefc",
+        "@celjeofficial"
+      ],
+      "found": null
+    },
+    "FC Red Bull Salzburg": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@redbullsalzburg",
+        "@redbullsalzburgfc",
+        "@fcredbullsalzburg"
+      ],
+      "found": null
+    },
+    "Levski Sofia": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@levskisofia",
+        "@levskisofiafc",
+        "@levskiofficial"
+      ],
+      "found": "UCSbzHLujwwTcJTIctlYl3ug"
+    },
+    "NEC Nijmegen": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@necnijmegen",
+        "@necnijmegenfc",
+        "@necofficial"
+      ],
+      "found": "UC6ZHQZAAVd-nf3EjbfIm7Og"
+    },
+    "OFI": {
+      "checked": "2026-12-05T17:17:07Z",
+      "handles": [
+        "@ofifc",
+        "@ofiofficial"
+      ],
+      "found": "UCPe9NEhUi2aauZcgKy49ETA"
+    }
+  },
+  "near_misses": [
+    {
+      "key": "copa-america/2024/1146301",
+      "video_id": "EZ58yU45OQg",
+      "title": "HIGHLIGHTS | Perú vs Chile | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-22T02:11:01Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146302",
+      "video_id": "pTQVXTxfoSg",
+      "title": "HIGHLIGHTS | Ecuador vs Venezuela | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-23T00:06:29Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146302",
+      "video_id": "qqm7tjMX7rQ",
+      "title": "Ecuador vs. Venezuela Full Highlights | Copa America 2024",
+      "published": "2024-06-23T00:16:23Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146302",
+      "video_id": "qqm7tjMX7rQ",
+      "title": "Ecuador vs. Venezuela Full Highlights | Copa America 2024",
+      "published": "2024-06-23T00:22:14Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146303",
+      "video_id": "eMzypSBGOLA",
+      "title": "HIGHLIGHTS - México vs Jamaica | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-23T03:19:07Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146304",
+      "video_id": "vMIP2m05dNM",
+      "title": "HIGHLIGHTS - Estados Unidos vs Bolivia | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-24T00:05:06Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146305",
+      "video_id": "SU2MLVLQPQA",
+      "title": "HIGHLIGHTS - Uruguay 3-1 Panamá | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-24T03:10:47Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146306",
+      "video_id": "DfBkB02WTtU",
+      "title": "GAME IN 25: Colombia vs. Paraguay | Copa America",
+      "published": "2024-06-25T00:42:26Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146306",
+      "video_id": "Mz118hVw2k8",
+      "title": "HIGHLIGHTS | Colombia vs Paraguay | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-25T00:01:32Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146307",
+      "video_id": "KW8K5m0PG50",
+      "title": "GAME IN 25: Chile vs. Argentina | Copa America 2024",
+      "published": "2024-06-26T04:32:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146307",
+      "video_id": "nVf2u4R2l0U",
+      "title": "HIGHLIGHTS | Chile vs Argentina | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-26T03:09:41Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146308",
+      "video_id": "ZvP44-scyps",
+      "title": "GAME IN 25: Ecuador vs. Jamaica | Copa America",
+      "published": "2024-06-27T02:26:53Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146308",
+      "video_id": "ct0vH_Tyiew",
+      "title": "HIGHLIGHTS - Ecuador vs Jamaica | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-27T16:54:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146309",
+      "video_id": "ZsHCfqcpSkY",
+      "title": "HIGHLIGHTS - Venezuela vs México | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-27T03:14:43Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146309",
+      "video_id": "ytBveqli_sc",
+      "title": "GAME IN 25: Venezuela vs. Mexico | Copa America",
+      "published": "2024-06-27T04:34:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146310",
+      "video_id": "VJQZmlMZ1nU",
+      "title": "GAME IN 25: Panama vs. USA | Copa America",
+      "published": "2024-06-28T00:56:52Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146310",
+      "video_id": "dWP2lfeDMcs",
+      "title": "HIGHLIGHTS | Panamá vs Estados Unidos | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-28T00:09:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146311",
+      "video_id": "KQSAdeAyavQ",
+      "title": "GAME IN 25: Uruguay vs. Bolivia | Copa America",
+      "published": "2024-06-28T04:24:54Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146311",
+      "video_id": "jwhNyi0GluU",
+      "title": "Uruguay vs. Bolivia FULL HIGHLIGHTS | 2024 Copa America",
+      "published": "2024-06-28T03:35:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146311",
+      "video_id": "kE5yc1DaNjw",
+      "title": "HIGHLIGHTS | Uruguay vs Bolivia | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-28T03:16:49Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146312",
+      "video_id": "_tezyvQXJbY",
+      "title": "HIGHLIGHTS | Paraguay vs Brasil | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-29T03:16:05Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146312",
+      "video_id": "yxPykljW1ZQ",
+      "title": "GAME IN 25: Paraguay vs. Brazil",
+      "published": "2024-06-29T04:08:23Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146313",
+      "video_id": "7FXr7uGOiUE",
+      "title": "HIGHLIGHTS - Argentina vs Perú | Copa América 2024 - J3 | TUDN",
+      "published": "2024-06-30T02:06:35Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146313",
+      "video_id": "LinWyX-zgSY",
+      "title": "MATCH IN 25: Argentina vs. Peru",
+      "published": "2024-06-30T03:07:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146314",
+      "video_id": "1JOEpyecT7k",
+      "title": "GAME IN 25: Jamaica vs. Venezuela",
+      "published": "2024-07-01T02:19:09Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146314",
+      "video_id": "F704UFUy_g4",
+      "title": "HIGHLIGHTS - Jamaica vs Venezuela | Jamaica vs Venezuela | Copa América 2024 - J3 | TUDN",
+      "published": "2024-07-01T02:29:35Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146315",
+      "video_id": "Ed6uQqKbN0c",
+      "title": "GAME IN 25: Mexico vs. Ecuador",
+      "published": "2024-07-01T02:57:19Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146316",
+      "video_id": "B3qMc2ZmDxY",
+      "title": "HIGHLIGHTS - Bolivia vs Panamá | Copa América 2024 - J3 | TUDN",
+      "published": "2024-07-02T03:22:14Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146316",
+      "video_id": "XqmFOD1LNV4",
+      "title": "GAME 25: Bolivia vs. Panama | Copa America",
+      "published": "2024-07-02T03:34:44Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146317",
+      "video_id": "7AtI3U0LTGQ",
+      "title": "HIGHLIGHTS - Estados Unidos vs Uruguay | Copa América 2024 - J3 | TUDN",
+      "published": "2024-07-02T03:18:20Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146317",
+      "video_id": "j1kFhs5hwFE",
+      "title": "GAME IN 25: USA vs. Uruguay | Copa America 2024",
+      "published": "2024-07-02T04:30:46Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146318",
+      "video_id": "0tb4CrjNNdc",
+      "title": "GAME IN 25: Brazil vs. Colombia | Copa America 2024",
+      "published": "2024-07-03T03:54:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1146318",
+      "video_id": "2OgiQPVbLzU",
+      "title": "HIGHLIGHTS - Brasil vs Colombia | Copa América 2024 - J3 | TUDN",
+      "published": "2024-07-03T03:06:43Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "B1dUppM9iOg",
+      "title": "Canada got its chances, but were just unable to capitalize in loss to Argentina",
+      "published": "2024-06-21T04:08:36Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "BNjubTs7mO8",
+      "title": "Canada ready to 'fight for each other' after dropping opening game to Argentina",
+      "published": "2024-06-21T03:43:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "RGQc_wM4dYk",
+      "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
+      "published": "2024-06-21T02:15:18Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "RGQc_wM4dYk",
+      "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
+      "published": "2024-06-21T02:22:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "Tpv5VHGjNRE",
+      "title": "What lessons can Canada take away from tactics and mind games used by Argentina?",
+      "published": "2024-06-21T17:30:22Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "dtchEwlTVDY",
+      "title": "HIGHLIGHTS - Argentina vs Canadá | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-21T02:25:53Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189120",
+      "video_id": "ke6lQhgzhcA",
+      "title": "Should Canada be happy with the result against Argentina?",
+      "published": "2024-06-21T15:36:33Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189121",
+      "video_id": "Vb9qXpdgc0U",
+      "title": "HIGHLIGHTS | Brasil vs Costa Rica | Copa América 2024 - J1 | TUDN",
+      "published": "2024-06-25T03:12:10Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189121",
+      "video_id": "aK9fSuCwauA",
+      "title": "GAME IN 25: Brazil vs. Costa Rica | Copa America",
+      "published": "2024-06-25T03:21:52Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189122",
+      "video_id": "P0g0jZyyna8",
+      "title": "GAME IN 25: Peru vs. Canada | 2024 Copa America",
+      "published": "2024-06-26T03:15:52Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189122",
+      "video_id": "b3o8gUEvCWY",
+      "title": "Canada vs. Peru FULL HIGHLIGHTS | Copa America 2024",
+      "published": "2024-06-26T00:30:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189122",
+      "video_id": "utUErfkgyrw",
+      "title": "Canada focused on 'next task mentality' following win over Peru",
+      "published": "2024-06-26T17:50:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189123",
+      "video_id": "sAlCzf8ENvs",
+      "title": "HIGHLIGHTS | Colombia vs Costa Rica | Copa América 2024 - J2 | TUDN",
+      "published": "2024-06-29T00:06:45Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189123",
+      "video_id": "vwgvatttriU",
+      "title": "GAME IN 25: Colombia vs. Costa Rica",
+      "published": "2024-06-29T01:36:20Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189124",
+      "video_id": "1_rPKQnH6D0",
+      "title": "HIGHLIGHTS - Canadá vs Chile | Copa América 2024 - J3 | TUDN",
+      "published": "2024-06-30T02:19:06Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189124",
+      "video_id": "MUJ7M0ftvKU",
+      "title": "MATCH IN 25: Canada vs. Chile",
+      "published": "2024-06-30T03:14:03Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189124",
+      "video_id": "ykug_FL52qw",
+      "title": "Canada vs. Chile FULL HIGHLIGHTS | 2024 Copa America",
+      "published": "2024-06-30T02:47:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189125",
+      "video_id": "bRMyLUkeWpo",
+      "title": "HIGHLIGHTS - | Costa Rica vs Paraguay | Copa América 2024 - J3 | TUDN",
+      "published": "2024-07-03T03:10:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1189125",
+      "video_id": "lTsHywAtSqo",
+      "title": "GAME IN 25: Costa Rica vs. Paraguay | Copa America 2024",
+      "published": "2024-07-03T03:54:07Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219957",
+      "video_id": "AeLZM-AQ5ok",
+      "title": "GAME IN 25: Argentina vs. Ecuador | Copa America 2024",
+      "published": "2024-07-05T14:48:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219957",
+      "video_id": "k7MQ4sJT1-g",
+      "title": "HIGHLIGHTS | Argentina 1(4)-(2)1 Ecuador | Copa América 2024 - 4tos | TUDN",
+      "published": "2024-07-05T04:01:29Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219958",
+      "video_id": "0rItZ0FHvB8",
+      "title": "FULL PENALTY SHOOTOUT BETWEEN VENEZUELA AND CANADA | Copa America 2024",
+      "published": "2024-07-06T04:38:01Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219958",
+      "video_id": "XAqBK9gWw5A",
+      "title": "HIGHLIGHTS | Venezuela vs Canadá | Copa América 2024 - 4tos | TUDN",
+      "published": "2024-07-06T03:18:06Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219958",
+      "video_id": "hWKyu5aN9NE",
+      "title": "Canada 'Can't pass up the opportunity' against Venezuela to reach Copa America semifinals",
+      "published": "2024-07-06T00:28:14Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1219958",
+      "video_id": "nuD2QH5EnOM",
+      "title": "GAME IN 25: Venezuela vs. Canada Quarterfinals | Copa America 2024",
+      "published": "2024-07-06T05:47:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222459",
+      "video_id": "g7_MNNpxf8g",
+      "title": "GAME IN 25: Colombia vs. Panama Quarter-Finals | Copa America",
+      "published": "2024-07-07T00:35:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222459",
+      "video_id": "zfEmqnnvUvQ",
+      "title": "HIGHLIGHTS - | Colombia vs Panamá | Copa América 2024 - 4tos | TUDN",
+      "published": "2024-07-07T00:03:55Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222460",
+      "video_id": "-hxCfGGlBa8",
+      "title": "Uruguay vs. Brazil: Full penalty shootout | Quarterfinals | Copa América 2024",
+      "published": "2024-07-07T03:42:11Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN6AiWrcZt7t61-_3vs5Ud-n",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222460",
+      "video_id": "CIkXqoy2Qlw",
+      "title": "FULL PENALTY SHOOTOUT BETWEEN URUGUAY AND BRAZIL | Copa America",
+      "published": "2024-07-07T03:30:44Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222460",
+      "video_id": "RIqswhBQR9E",
+      "title": "Uruguay's Nahitan Nández receives a RED CARD after tackle on Brazil's Rodrygo | Copa América",
+      "published": "2024-07-07T02:55:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN6AiWrcZt7t61-_3vs5Ud-n",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1222460",
+      "video_id": "tD_crGReafg",
+      "title": "HIGHLIGHTS - Uruguay vs Brasil | Copa América 2024 - 4tos | TUDN",
+      "published": "2024-07-07T03:16:11Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1227537",
+      "video_id": "EX-DV7EEVMY",
+      "title": "GAME IN 25: Argentina vs. Canada Semifinal | Copa America 2024",
+      "published": "2024-07-10T02:41:19Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1227537",
+      "video_id": "WCXGTr15Pko",
+      "title": "HIGHLIGHTS - Argentina vs Canadá | Copa América 2024 - Semis | TUDN",
+      "published": "2024-07-10T02:01:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1227537",
+      "video_id": "bjm2YVZpBag",
+      "title": "Canada's title dreams dashed as Argentina displays world-class quality in convincing win",
+      "published": "2024-07-10T03:52:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1227538",
+      "video_id": "E0mm5WXs3uY",
+      "title": "GAME IN 25: Uruguay vs. Colombia Semi-Finals | 2024 Copa America",
+      "published": "2024-07-11T02:37:34Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1227538",
+      "video_id": "lNeS5KdVp5E",
+      "title": "HIGHLIGHTS - Uruguay vs Colombia | Copa América 2024 - Semis | TUDN",
+      "published": "2024-07-11T02:03:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1234029",
+      "video_id": "7QoB3z13zzA",
+      "title": "Canada vs. Uruguay Full Penalties | 2024 Copa América",
+      "published": "2024-07-14T05:01:32Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN6AiWrcZt7t61-_3vs5Ud-n",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1234029",
+      "video_id": "Af4Ww62Z3GU",
+      "title": "Resumen y goles | Canadá 2(3)-(4)2 Uruguay | Copa América 2024 - 3er Lugar | TUDN",
+      "published": "2024-07-14T02:10:54Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1234029",
+      "video_id": "Dl7dhjw03xM",
+      "title": "GAME IN 25: Canada vs. Uruguay 3rd Place Match | Copa America 2024",
+      "published": "2024-07-14T03:10:59Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1234030",
+      "video_id": "5VXZ_LVzMNU",
+      "title": "HIGHLIGHTS | Argentina vs Colombia | Copa América 2024 - Gran Final | TUDN",
+      "published": "2024-07-15T04:22:55Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "copa-america/2024/1234030",
+      "video_id": "_Wxh3kSQFUU",
+      "title": "GAME IN 25: Argentina vs. Colombia Final | Copa America",
+      "published": "2024-07-15T05:18:02Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428742",
+      "video_id": "CW7DrX7XNcA",
+      "title": "GAME IN 25: Scotland vs. Hungary | EURO2024",
+      "published": "2024-06-23T22:35:43Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428743",
+      "video_id": "TYt9auxvK_4",
+      "title": "GAME IN 25: Switzerland vs. Germany | EURO2024",
+      "published": "2024-06-23T22:25:09Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428743",
+      "video_id": "oY0cVvvfcMY",
+      "title": "Füllkrug plays hero as Germany steals point vs. Switzerland",
+      "published": "2024-06-24T00:10:21Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428746",
+      "video_id": "qmoxvVGgVBc",
+      "title": "Hungary wakes up too late as Switzerland secures Group A victory",
+      "published": "2024-06-15T16:39:54Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428747",
+      "video_id": "-VT9i_v4_fA",
+      "title": "Germany vs. Scotland Full Highlights | EURO2024",
+      "published": "2024-06-14T21:31:16Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428747",
+      "video_id": "-VT9i_v4_fA",
+      "title": "Germany vs. Scotland Full Highlights | EURO2024",
+      "published": "2024-06-14T21:26:22Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428747",
+      "video_id": "3raokL0y3aw",
+      "title": "What went wrong for Scotland in big loss vs. Germany?",
+      "published": "2024-06-14T23:04:16Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428747",
+      "video_id": "oPJa5sknm6w",
+      "title": "Is Germany the team to beat after blowout win over Scotland in UEFA Euro 2024 opener?",
+      "published": "2024-06-15T01:13:09Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428748",
+      "video_id": "Ewzq_Bp8Z4s",
+      "title": "GAME IN 25: Albania vs. Spain | EURO2024",
+      "published": "2024-06-24T21:31:07Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428749",
+      "video_id": "KRuUmFwUhNs",
+      "title": "GAME IN 25: Croatia vs. Italy | EURO2024",
+      "published": "2024-06-24T21:48:32Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428754",
+      "video_id": "mdCgNQ8nMu4",
+      "title": "GAME IN 25: Denmark vs. Serbia | EURO2024",
+      "published": "2024-06-25T21:28:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428755",
+      "video_id": "P1b_dQtfO08",
+      "title": "GAME IN 25: England vs. Slovenia | EURO2024",
+      "published": "2024-06-25T21:30:23Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428756",
+      "video_id": "vk5kaglUw9E",
+      "title": "INSANE ENDING TO SLOVENIA VS. SERBIA | EURO2024",
+      "published": "2024-06-20T15:23:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428760",
+      "video_id": "5nibAEhPm-E",
+      "title": "GAME IN 25: France vs. Poland | EURO2024",
+      "published": "2024-06-25T18:46:51Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428761",
+      "video_id": "IYqw9ywZyiU",
+      "title": "Sabitzer the hero as Austria top Group D | Netherland 2-3 Austria | Euro 2024 Highlights",
+      "published": "2024-06-25T20:28:18Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "RTÉ Sport",
+        "playlist_id": "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "IE"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428761",
+      "video_id": "RfBcKIU-9n0",
+      "title": "GAME IN 25: Netherlands vs. Austria | EURO2024",
+      "published": "2024-06-25T18:48:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428766",
+      "video_id": "vnvSSoqgrwk",
+      "title": "GAME IN 25: Ukraine vs. Belgium | EURO2024",
+      "published": "2024-06-26T18:17:56Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428767",
+      "video_id": "xeEibiqmHXw",
+      "title": "GAME IN 25: Slovakia vs. Romania | EURO2024",
+      "published": "2024-06-26T18:36:34Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428769",
+      "video_id": "YmNREU1DPg4",
+      "title": "GAME IN 25: Slovakia vs. Ukraine | EURO2024",
+      "published": "2024-06-21T15:29:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428772",
+      "video_id": "PMaL4TfGxm8",
+      "title": "GAME IN 25: Czechia vs. Türkiye | EURO2024",
+      "published": "2024-06-26T23:54:29Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428778",
+      "video_id": "C5BGIp_DXKQ",
+      "title": "GAME IN 25: Spain vs. England Final | EURO2024",
+      "published": "2024-07-14T22:09:28Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428778",
+      "video_id": "JHS0gzgfvGU",
+      "title": "Spain vs. England: Final 5 minutes of WILD finals match 🤯 | UEFA Euro 2024 | Final",
+      "published": "2024-07-14T23:41:07Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428778",
+      "video_id": "QaISp28SoKg",
+      "title": "FULL EURO2024 TROPHY PRESENTATION | SPAIN VS. ENGLAND",
+      "published": "2024-07-14T22:29:12Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428779",
+      "video_id": "E_s6qgZ_ltg",
+      "title": "GAME IN 25: Netherlands vs. England Semi-Finals | EURO2024",
+      "published": "2024-07-10T21:36:42Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428780",
+      "video_id": "-x89lfJqPC0",
+      "title": "GAME IN 25: Spain vs. France Semi-Finals | EURO2024",
+      "published": "2024-07-09T21:41:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428780",
+      "video_id": "YL7aplNlzxk",
+      "title": "Yamal makes history as Spain book final berth | Spain 2-1 France | Euro 2024",
+      "published": "2024-07-12T08:02:39Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "RTÉ Sport",
+        "playlist_id": "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "IE"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428780",
+      "video_id": "oc_-N7qbY3U",
+      "title": "Spain showed 'A masterclass in control' in win over France",
+      "published": "2024-07-09T22:31:24Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428785",
+      "video_id": "BZo54n8H1Uc",
+      "title": "GAME IN 25: Austria vs. Türkiye Round of 16 | EURO2024",
+      "published": "2024-07-02T21:15:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428786",
+      "video_id": "aN8DVVQMhJE",
+      "title": "Dutch prove too strong for Romania | Romania 0-3 Netherlands | Euro 2024 Highlights",
+      "published": "2024-07-03T08:34:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "RTÉ Sport",
+        "playlist_id": "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "blocked": [
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AI",
+          "AL",
+          "AM",
+          "AO",
+          "AQ",
+          "AR",
+          "AS",
+          "AT",
+          "AU",
+          "AW",
+          "AX",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BL",
+          "BM",
+          "BN",
+          "BO",
+          "BQ",
+          "BR",
+          "BS",
+          "BT",
+          "BV",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CC",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CK",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CW",
+          "CX",
+          "CY",
+          "CZ",
+          "DE",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EC",
+          "EE",
+          "EG",
+          "EH",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FK",
+          "FM",
+          "FO",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GF",
+          "GG",
+          "GH",
+          "GI",
+          "GL",
+          "GM",
+          "GN",
+          "GP",
+          "GQ",
+          "GR",
+          "GS",
+          "GT",
+          "GU",
+          "GW",
+          "GY",
+          "HK",
+          "HM",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "ID",
+          "IE",
+          "IL",
+          "IM",
+          "IN",
+          "IO",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JE",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KY",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MF",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MO",
+          "MP",
+          "MQ",
+          "MR",
+          "MS",
+          "MT",
+          "MU",
+          "MV",
+          "MW",
+          "MX",
+          "MY",
+          "MZ",
+          "NA",
+          "NC",
+          "NE",
+          "NF",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NP",
+          "NR",
+          "NU",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PF",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PM",
+          "PN",
+          "PR",
+          "PS",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RE",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SH",
+          "SI",
+          "SJ",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SX",
+          "SY",
+          "SZ",
+          "TC",
+          "TD",
+          "TF",
+          "TG",
+          "TH",
+          "TJ",
+          "TK",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TW",
+          "TZ",
+          "UA",
+          "UG",
+          "UM",
+          "US",
+          "UY",
+          "UZ",
+          "VA",
+          "VC",
+          "VE",
+          "VG",
+          "VI",
+          "VN",
+          "VU",
+          "WF",
+          "WS",
+          "YE",
+          "YT",
+          "ZA",
+          "ZM",
+          "ZW"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428786",
+      "video_id": "rtjjfQnFCKY",
+      "title": "Netherlands ADVANCES to quarterfinals with win over Romania | UEFA Euro 2024",
+      "published": "2024-07-02T21:33:18Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428786",
+      "video_id": "uO4ocj8FL0Q",
+      "title": "GAME IN 25: Romania vs. Netherlands Round of 16 | EURO2024",
+      "published": "2024-07-02T18:14:44Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428787",
+      "video_id": "O-SkzLWNIuU",
+      "title": "GAME IN 25: France vs. Belgium Round of 16 | EURO2024",
+      "published": "2024-07-01T18:06:39Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428788",
+      "video_id": "S5d9OLlVbvI",
+      "title": "FULL PENALTY SHOOTOUT BETWEEN PORTUGAL AND SLOVENIA | EURO2024",
+      "published": "2024-07-01T22:09:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428788",
+      "video_id": "qheqPHYPIQE",
+      "title": "GAME IN 25: Portugal vs. Slovenia Round of 16 | EURO2024",
+      "published": "2024-07-01T22:38:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428789",
+      "video_id": "qsslzQDT7Po",
+      "title": "GAME IN 25: England vs. Slovakia Round of 16 | EURO2024",
+      "published": "2024-06-30T19:02:17Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428790",
+      "video_id": "t-mcnSZ6M1Q",
+      "title": "GAME IN 25: Spain vs. Georgia Round of 16 | EURO2024",
+      "published": "2024-06-30T21:18:56Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428791",
+      "video_id": "l8O97IWDzR0",
+      "title": "GAME IN 25: Switzerland vs. Italy | EURO2024",
+      "published": "2024-06-29T19:55:36Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/428792",
+      "video_id": "zZg8ZnpybLo",
+      "title": "GAME IN 25: Germany vs. Denmark Round of 16 | EURO2024",
+      "published": "2024-06-29T21:57:30Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495401",
+      "video_id": "DvLHc-tKBsI",
+      "title": "Spain vs. Germany: Final 3 minutes of UNREAL quarterfinal match 🤯 | UEFA Euro 2024 | Quarterfinals",
+      "published": "2024-07-05T20:07:23Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495401",
+      "video_id": "g-p_m09WHpg",
+      "title": "GAME IN 25: Spain vs. Germany Quarterfinals | EURO2024",
+      "published": "2024-07-05T19:13:46Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495402",
+      "video_id": "0Fznaeaw3ec",
+      "title": "GAME IN 25: Portugal vs. France Quarter-finals | EURO2024",
+      "published": "2024-07-05T22:22:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495402",
+      "video_id": "EstAaAkforI",
+      "title": "Portugal vs. France Full Penalty Shootout | UEFA Euro 2024 | Quarterfinals",
+      "published": "2024-07-05T23:02:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495402",
+      "video_id": "JkCoj1VPKrU",
+      "title": "FULL PENALTY SHOOTOUT BETWEEN PORTUGAL AND FRANCE | EURO2024",
+      "published": "2024-07-05T22:10:31Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495403",
+      "video_id": "ScjLXWPJfSc",
+      "title": "England vs. Switzerland Full Penalty Shootout | UEFA Euro 2024 | Quarterfinals",
+      "published": "2024-07-06T19:45:42Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Fox Soccer",
+        "playlist_id": "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "AS",
+          "FM",
+          "GU",
+          "MH",
+          "MP",
+          "PR",
+          "PW",
+          "UM",
+          "US",
+          "VI"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495403",
+      "video_id": "X478IZRfB7E",
+      "title": "GAME IN 25 England vs. Switzerland Quarter-finals | EURO2024",
+      "published": "2024-07-06T19:40:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495403",
+      "video_id": "f2BlJ9rIt0k",
+      "title": "England vs Switzerland Quarter-finals Full Shootout | EURO2024",
+      "published": "2024-07-06T19:02:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495403",
+      "video_id": "oNODOPwObLM",
+      "title": "England vs. Switzerland Quarter-finals Full Highlights | EURO2024",
+      "published": "2024-07-06T18:57:16Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "euro-cup/2024/495404",
+      "video_id": "HrQO-8ygXoE",
+      "title": "GAME IN 25: Netherlands vs. Türkiye Quarter-finals | EURO2024",
+      "published": "2024-07-06T21:33:08Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TSN",
+        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "CA"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "ucl/2026/575393",
+      "video_id": "bUgfrHMSaXk",
+      "title": "Lens vs. Como | EVERY GOAL From Como's HISTORIC Champions League Win! | UCL League Phase",
+      "published": "2026-11-05T17:03:25Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "CBS Sport Golazo",
+        "playlist_id": "PLWvDauQBKnvI",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594820",
+      "video_id": "1x7Tx_BEtig",
+      "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T19:19:57Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594820",
+      "video_id": "pZjLzvUP8LI",
+      "title": "HIGHLIGHTS - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T19:07:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594822",
+      "video_id": "Rz9nXPIUjlI",
+      "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
+      "published": "2026-11-26T22:42:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594825",
+      "video_id": "aG1CIUX_gxc",
+      "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
+      "published": "2026-10-15T21:02:49Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594827",
+      "video_id": "2r3ZA8Oea44",
+      "title": "OM 1-0 LEVSKI SOFIA : Les Olympiens enchaînent en Europa League 👏",
+      "published": "2026-11-27T18:00:00Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Olympique de Marseille",
+        "playlist_id": "UUoKweTwEeA-D9vuSVw_Z_DQ",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594827",
+      "video_id": "KfMPKX17SEg",
+      "title": "MINI RESUMEN - Marseille vs Levski Sofia | UEFA Europa League",
+      "published": "2026-11-26T19:54:53Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594828",
+      "video_id": "lpVh5pScMnM",
+      "title": "¡AUTOGOLAZO ANULADO! | Rennes vs Olympiacos | UEFA Europa League - Jornada 4 2026-27 | TUDN",
+      "published": "2026-11-04T16:18:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594828",
+      "video_id": "xpr2XDNZ1EM",
+      "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
+      "published": "2026-11-04T17:28:19Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594830",
+      "video_id": "QO_gqq8PkX0",
+      "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
+      "published": "2026-10-15T21:13:03Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594834",
+      "video_id": "8DSYBn8Ge_c",
+      "title": "MINI RESUMEN: Hoffenheim vs. Sturm #shorts",
+      "published": "2026-11-26T22:42:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594836",
+      "video_id": "T4dO9kIAviU",
+      "title": "MINI RESUMEN: Leverkusen 0-1 Marsella - UEFA Europa League #shorts",
+      "published": "2026-11-05T22:10:28Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594836",
+      "video_id": "eSRoLAhF1SQ",
+      "title": "¡ERA UN GOLAZO! Gouiri lo intenta | Bayer Leverkusen vs Marsella | UEFA Europa League - J4 26-27",
+      "published": "2026-11-05T20:12:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "short"
+    },
+    {
+      "key": "uel/2026/1002594836",
+      "video_id": "wDmoyYRrujM",
+      "title": "¡ULTRA GOLAZO! Gouiri al ángulo | Bayer Leverkusen vs Marsella | UEFA Europa League- Jornada 4 26-27",
+      "published": "2026-11-05T21:42:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594839",
+      "video_id": "JF57x3sbuQE",
+      "title": "MINI RESUMEN I Bayer 04 Leverkusen vs. Celje #shorts",
+      "published": "2026-09-16T21:17:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594841",
+      "video_id": "0mq9y_O3ekU",
+      "title": "MINI RESUMEN: AZ vs. Hapoel Be'er #shorts",
+      "published": "2026-10-15T18:54:30Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594841",
+      "video_id": "RqkpkIfneGE",
+      "title": "SUPER EXTENDED HIGHLIGHTS - AZ vs H. Be'er Sheva | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T18:57:24Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594841",
+      "video_id": "aGEhvL7ts7Q",
+      "title": "¡Gol de Koopmeiners! | AZ vs H. Be'er Sheva | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T17:56:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594850",
+      "video_id": "HmFS8jOqGbM",
+      "title": "¡GOL DE LA VICTORIA! Celtic 3-2 Beşiktaş | UEFA Europa League - Jornada 4 2026-2027 | TUDN",
+      "published": "2026-11-05T21:57:48Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594854",
+      "video_id": "U0p_xsk0HZc",
+      "title": "MINI RESUMEN: Llillestrom 0-1 Viktoria Plzen - UEFA Europa League",
+      "published": "2026-11-05T19:53:42Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {},
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594855",
+      "video_id": "qBrtLrCpWWc",
+      "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
+      "published": "2026-09-17T21:00:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594859",
+      "video_id": "NgyqwMU6tGM",
+      "title": "MINI RESUMEN: Jagiellonia vs. Ararat-Armenia | UEFA Europa League",
+      "published": "2026-10-15T21:17:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594859",
+      "video_id": "nn03xnaHBX4",
+      "title": "SUPER EXTENDED HIGHLIGHTS - Jagiellonia vs Ararat-Armenia | UEFA Europa League  Jornada 2 2026-27",
+      "published": "2026-10-15T21:21:33Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594867",
+      "video_id": "mkJnuuJvXfs",
+      "title": "MINI RESUMEN: N.E.C vs Omonia #shorts",
+      "published": "2026-11-05T20:09:27Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594873",
+      "video_id": "WEcYaPG6ezM",
+      "title": "MINI RESUMEN IJuventus vs. NEC #shorts",
+      "published": "2026-09-17T20:57:01Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594873",
+      "video_id": "i1YGUFvOwSc",
+      "title": "¡LLEGÓ LA MANITA! Juventus 5-0 NEC | UEFA Europa League - Fase de Liga Fase de Liga | TUDN",
+      "published": "2026-09-17T20:44:47Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594881",
+      "video_id": "1943aFFPXcc",
+      "title": "MINI RESUMEN: - Real Sociedad vs Olympique de Lyon | UEFA Europa League #shorts",
+      "published": "2026-11-05T19:45:27Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594885",
+      "video_id": "ic8irVuSbTA",
+      "title": "MINI RESUMEN: Besiktas 4-1 Marsella - Europa League",
+      "published": "2026-09-17T21:11:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594886",
+      "video_id": "oE64nzJ4cIw",
+      "title": "MINI RESUMEN: Beşiktaş vs Hapoel Beer-Sheva | UEFA Europa League",
+      "published": "2026-11-26T20:31:54Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594889",
+      "video_id": "IFNMffsyQy4",
+      "title": "¡LLEGÓ EL SEGUNDO! Olympiacos 2-1 Jagiellonia Bialystok | UEFA EL - Fase de Liga | TUDN",
+      "published": "2026-09-16T20:49:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594889",
+      "video_id": "tL4A-1Mq6PI",
+      "title": "MINI RESUMEN IOlympiakos vs. Jagiellonia Bialystok#shorts",
+      "published": "2026-09-16T21:17:09Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594892",
+      "video_id": "PN9t_kLxD7c",
+      "title": "MINI RESUMEN I RSC Anderlecht vs. Lyon#shorts",
+      "published": "2026-09-16T21:28:25Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594894",
+      "video_id": "qGJutVTYZHE",
+      "title": "MINI RESUMEN - Anderlecht vs Red Bull Salzburg | UEFA Europa League #shorts",
+      "published": "2026-11-05T19:50:31Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594898",
+      "video_id": "QWTn3XDIXvs",
+      "title": "MINI RESUMEN IHapoel Be'er Sheva vs. Dinamo Zagreb#shorts",
+      "published": "2026-09-16T21:34:32Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594899",
+      "video_id": "jQ-NedhmCqs",
+      "title": "MINI RESUMEN: Hapoel Be'er Sheva vs. OFI - UEFA Europa League",
+      "published": "2026-11-05T22:11:04Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594902",
+      "video_id": "MNOqbzbYdPo",
+      "title": "HIGHLIGHTS - Viktoria Plzen vs. Levski Sofia | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-22T21:01:29Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594902",
+      "video_id": "_9nr2dlxG_A",
+      "title": "MINI RESUMEN: Viktoria Plzen vs. Levski Sofia | UEFA Europa League",
+      "published": "2026-10-22T21:06:38Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594903",
+      "video_id": "b5aPDW1RCYE",
+      "title": "SUPER EXTENDED HIGHLIGHTS - Plzen vs Union | UEFA Europa League - Fase de Liga Fase de Liga | TUDN",
+      "published": "2026-09-17T21:15:43Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "alias",
+      "team": "Viktoria Plzeň",
+      "alias": "plzen",
+      "verified": {
+        "pairs_with": "Viktoria Plzeň vs Royale Union Saint-Gilloise",
+        "match_date": "2026-09-17",
+        "both_teams": true,
+        "title_ok": true,
+        "days_after": 0,
+        "window": 7,
+        "in_window": true,
+        "score_ok": true,
+        "after_kickoff": true
+      },
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594903",
+      "video_id": "eMby89ei8gM",
+      "title": "MINI RESUMEN: Viktoria Plzen vs. Union Saint-Gilloise #shorts",
+      "published": "2026-09-17T21:14:59Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594905",
+      "video_id": "ENB4mdbhAb4",
+      "title": "HIGHLIGHTS - Salzburg vs Milan | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T19:11:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594905",
+      "video_id": "L71BbO1pOLA",
+      "title": "MINI RESUMEN - Salzburg vs Milan | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T19:20:41Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594907",
+      "video_id": "-F4Go19e-Wc",
+      "title": "SUPER EXTENDED HIGHLIGHTS - Salzburg vs Ararat| UEFA Europa League - J-5 Fase de Liga | TUDN",
+      "published": "2026-11-26T21:07:44Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594907",
+      "video_id": "ntpUnCCN01I",
+      "title": "MINI RESUMEN: Sazlburg vs. Ararat #shorts",
+      "published": "2026-11-26T20:50:03Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594909",
+      "video_id": "qpwufQBd5HI",
+      "title": "MINI RESUMEN: Dinamo Zagreb vs. NEC #shorts",
+      "published": "2026-10-22T18:56:15Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594910",
+      "video_id": "SdXZbU2w8jw",
+      "title": "MINI RESUMEN - Dinamo Zagreb vs Anderlecht | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+      "published": "2026-10-15T21:12:04Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594914",
+      "video_id": "u_kezKlhd9k",
+      "title": "MINI RESUMEN I Sparta Prague vs. AZ#shorts",
+      "published": "2026-11-26T22:10:25Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594916",
+      "video_id": "J2Uvx8tPEJE",
+      "title": "MINI RESUMEN: Sturm Graz vs Olympique de Marseille | UEFA Europa League",
+      "published": "2026-10-22T18:44:50Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594917",
+      "video_id": "P4JdRDiRINM",
+      "title": "MINI RESUMEN Sturm Graz vs. Rennes #shorts",
+      "published": "2026-09-16T21:12:02Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594927",
+      "video_id": "5FyTOR50wnA",
+      "title": "MINI RESUMEN: Ferencváros vs Torreense | UEFA Europa League",
+      "published": "2026-10-22T18:43:48Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594932",
+      "video_id": "tDN-R7bwW3U",
+      "title": "MINI RESUMEN - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
+      "published": "2026-09-17T19:26:01Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594932",
+      "video_id": "w0J8Va-I6GA",
+      "title": "SUPER EXTENDED HIGHLIGHTS - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
+      "published": "2026-09-17T18:50:07Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594932",
+      "video_id": "w0J8Va-I6GA",
+      "title": "SUPER EXTENDED HIGHLIGHTS - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
+      "published": "2026-09-17T19:22:52Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594933",
+      "video_id": "wBkIQDtI_TY",
+      "title": "MINI RESUMEN: OFI Crete vs Bayer Leverkusen | UEFA Europa League",
+      "published": "2026-10-22T18:46:33Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:mini resumen",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594944",
+      "video_id": "BsbfoWU2iZ4",
+      "title": "SUPER EXTENDED HIGHLIGHTS - Araratvs AZ | UEFA Europa League - Jornada 3 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-10-22T19:06:00Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594944",
+      "video_id": "LEHFdcgcMe4",
+      "title": "¡GOLAZO DEL AZ! | Ararat-Armenia vs AZ | UEFA Europa League - Jornada 3 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-10-22T17:16:48Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "required:highlights",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594944",
+      "video_id": "orEzJffDWxU",
+      "title": "MINI RESUMEN: Ararat-Armenia vs. AZ #shorts",
+      "published": "2026-10-22T18:54:14Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594955",
+      "video_id": "JHLiD7KvS3k",
+      "title": "MINI RESUMEN: Torreense vs Ararat-Armenia #shorts",
+      "published": "2026-11-05T22:16:01Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLbjpW6CPW-cY",
+        "window": 7
+      },
+      "class": "title_rule",
+      "reason": "blocked:#shorts",
+      "seen": "2026-12-05",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    }
+  ]
+}
