@@ -125,7 +125,10 @@ ACCEPT_VERSION = 2
 # re-checks that competition's matches once, whenever a run gets to them.
 # Ligue 1 1: LFP's French titles - "face au Mans", "face au SCO" (aliases) and
 # "1ÈRE VICTOIRE de la saison" (no longer blocked without a season year), 2026-12-04.
-TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1}
+# Europa League 1: TUDN / DAZN title forms - bare "AZ", "Union", "Dinamo" and
+# their misspellings ("Bounemouth", "Beskitas", "Sazlburg", "Omonoi", "Ferencvaro"),
+# 2026-12-05.
+TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1}
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 # Teams whose sources.json channel was added or fixed when ``clubs`` began

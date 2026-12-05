@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League team aliases from real TUDN / DAZN titles (2026-12-05)
+
+- Checked every Europa League team's title tokens against the 862 UEL titles seen (TUDN, TNT and DAZN playlist
+  dumps plus the cache), looking for titles in a match's window that name only one of its teams. Added:
+  bare **"AZ"** (whole word), **"Union"** (Union Saint-Gilloise), **"Dinamo"** (Dinamo Zagreb), an explicit
+  **Omonia Nicosia** entry, and the broadcasters' misspellings "Bounemouth", "Beskitas", "Sazlburg", "Omonoi"
+  and "Ferencvaro". `TITLE_RULES_VERSION["Europa League"] = 1` re-checks UEL matches once. On the titles seen,
+  this fills 4 more gaps: US Ararat-AZ and Dinamo Zagreb-NEC (TUDN), CA Omonia-Benfica and Plzen-Union (DAZN).
+- Not added: bare "Olympique" (TUDN, Lyon) - both Lyon and Marseille play the Europa League.
+
 ### Web Admin: app look, crisp logo, refresh spin fixed (2026-12-04)
 
 - **Refresh icons spin in place.** Every `withSpin` refresh button (header Reload, Gap finder, each section)

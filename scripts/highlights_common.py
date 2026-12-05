@@ -619,7 +619,8 @@ def _auto_tokens(team_name: str, short_name: str, tla: str = "") -> list[str]:
 
 TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     # ── Premier League ───────────────────────────────────────────────────────
-    "AFC Bournemouth":             ["AFC Bournemouth", "Bournemouth"],
+    "AFC Bournemouth":             ["AFC Bournemouth", "Bournemouth",
+                                    "Bounemouth"],   # TUDN spelling
     "Arsenal FC":                  ["Arsenal FC", "Arsenal"],
     "Aston Villa FC":              ["Aston Villa FC", "Aston Villa", "AVFC", "Villa"],
     "Brentford FC":                ["Brentford FC", "Brentford"],
@@ -742,22 +743,26 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "AC Sparta Praha":             ["AC Sparta Praha", "Sparta Praha", "Sparta Prague", "Sparta"],
     "AFC Ajax":                    ["AFC Ajax", "Ajax"],
     "BSC Young Boys":              ["BSC Young Boys", "Young Boys", "YB"],
-    "Beşiktaş JK":                 ["Beşiktaş JK", "Beşiktaş", "Besiktas"],
+    "Beşiktaş JK":                 ["Beşiktaş JK", "Beşiktaş", "Besiktas",
+                                    "Beskitas"],   # DAZN spelling
     "Celtic FC":                   ["Celtic FC", "Celtic", "Glasgow Celtic"],
     "Club Brugge KV":              ["Club Brugge KV", "Club Brugge", "Brugge"],
     "FC København":                ["FC København", "FC Kobenhavn", "Copenhagen", "FC Copenhagen"],
     "FC Porto":                    ["FC Porto", "Porto"],
-    "FC Red Bull Salzburg":        ["FC Red Bull Salzburg", "Red Bull Salzburg", "RB Salzburg", "Salzburg"],
+    "FC Red Bull Salzburg":        ["FC Red Bull Salzburg", "Red Bull Salzburg", "RB Salzburg", "Salzburg",
+                                    "Sazlburg"],   # TUDN spelling
     "FCSB":                        ["FCSB", "Steaua Bucharest", "Steaua", "FSCB"],   # FSCB: TUDN spelling
     "FK Bodø/Glimt":               ["FK Bodø/Glimt", "FK Bodo/Glimt", "Bodø/Glimt",
                                     "Bodo/Glimt", "Bodo Glimt"],
     "FK Kairat":                   ["FK Kairat", "Kairat", "Kairat Almaty"],
     "Fenerbahçe SK":               ["Fenerbahçe SK", "Fenerbahçe", "Fenerbahce", "Fenerbache"],   # last: TUDN spelling
     "Ferencváros TC":              ["Ferencváros TC", "Ferencváros", "Ferencvaros", "Fradi",
-                                    "Fenecvaros"],   # TUDN spelling
+                                    "Fenecvaros",    # TUDN spelling
+                                    "Ferencvaro"],   # DAZN: "Milan vs Ferencváro" (cut short)
     "Feyenoord":                   ["Feyenoord"],
     "Feyenoord Rotterdam":         ["Feyenoord Rotterdam", "Feyenoord"],   # UCL fixture name
-    "GNK Dinamo Zagreb":           ["GNK Dinamo Zagreb", "Dinamo Zagreb", "GNK Dinamo"],
+    "GNK Dinamo Zagreb":           ["GNK Dinamo Zagreb", "Dinamo Zagreb", "GNK Dinamo",
+                                    "Dinamo"],   # TUDN: "Dinamo vs N.E.C."; the only Dinamo in UCL/UEL
     "Galatasaray SK":              ["Galatasaray SK", "Galatasaray"],
     "Malmö FF":                    ["Malmö FF", "Malmo FF", "Malmö", "Malmo"],
     "PAE AEK":                     ["PAE AEK", "AEK Athens", "AEK"],
@@ -767,7 +772,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Qarabağ Ağdam FK":            ["Qarabağ Ağdam FK", "Qarabağ FK", "Qarabağ", "Qarabag"],
     "Rangers FC":                  ["Rangers FC", "Rangers", "Glasgow Rangers"],
     "Royale Union Saint-Gilloise": ["Royale Union Saint-Gilloise", "Union Saint-Gilloise",
-                                    "Union SG", "Union St. Gilloise", "Union Saint Gilloise"],
+                                    "Union SG", "Union St. Gilloise", "Union Saint Gilloise",
+                                    "Union"],   # TUDN / DAZN: "Viktoria Plzen vs Union"
     "SC Braga":                    ["SC Braga", "Sporting de Braga", "Braga"],
     "SK Slavia Praha":             ["SK Slavia Praha", "Slavia Praha", "Slavia Prague", "Slavia"],
     "SK Sturm Graz":               ["SK Sturm Graz", "Sturm Graz", "Sturm"],
@@ -777,7 +783,10 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Sporting Clube de Portugal":  ["Sporting Clube de Portugal", "Sporting CP", "Sporting"],
     # Europa League clubs known only to TheSportsDB (keys = the fixture names it
     # produces); extra forms are how TUDN / TNT Sports title them.
-    "AZ Alkmaar":                  ["AZ Alkmaar", "Alkmaar"],
+    "AZ Alkmaar":                  ["AZ Alkmaar", "Alkmaar",
+                                    "AZ"],   # TUDN: "Ararat-Armenia vs AZ" (2 letters: whole word only)
+    "Omonia Nicosia":              ["Omonia Nicosia", "AC Omonia", "Omonia",
+                                    "Omonoi"],   # DAZN spelling
     "Ararat-Armenia":              ["Ararat-Armenia", "Ararat Armenia", "Ararat"],
     "Crvena Zvezda":               ["Crvena Zvezda", "Crvena", "Red Star Belgrade", "Estrella Roja"],
     "Hapoel Be'er Sheva":          ["Hapoel Be'er Sheva", "Hapoel Beer Sheva", "Hapoel", "Be'er Sheva",
