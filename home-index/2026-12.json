@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:06:05Z",
+  "generated_at": "2026-12-05T15:11:47Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -617,9 +617,9 @@
               "tla": "COV",
               "crest": "https://crests.football-data.org/1076.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -638,9 +638,9 @@
               "tla": "IPS",
               "crest": "https://crests.football-data.org/349.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -659,9 +659,9 @@
               "tla": "HUL",
               "crest": "https://crests.football-data.org/322.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -680,9 +680,9 @@
               "tla": "CRY",
               "crest": "https://crests.football-data.org/354.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-05T15:00:00Z"
           },
           {
@@ -751,8 +751,55 @@
             },
             "homeScore": 1,
             "awayScore": 2,
-            "status": "IN_PLAY",
-            "utcDate": "2026-12-05T13:00:00Z"
+            "status": "FINISHED",
+            "utcDate": "2026-12-05T13:00:00Z",
+            "videoId": "Mih4pstpJcw",
+            "videoOptions": [
+              {
+                "videoId": "Mih4pstpJcw",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564777,

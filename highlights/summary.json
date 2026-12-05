@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T15:06:14Z",
+  "generated_at": "2026-12-05T15:11:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2129,14 +2129,21 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 1,
-          "covered": 1,
+          "total": 2,
+          "covered": 2,
           "matches": [
             {
               "match_id": 564770,
               "home": "Deportivo Alavés",
               "away": "RCD Espanyol de Barcelona",
               "date": "2026-12-04",
+              "covered": true
+            },
+            {
+              "match_id": 564772,
+              "home": "Real Racing Club de Santander",
+              "away": "RC Deportivo La Coruña",
+              "date": "2026-12-05",
               "covered": true
             }
           ]
