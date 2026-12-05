@@ -572,10 +572,19 @@
         /* Refresh buttons while their load runs (withSpin): the button's own
            fi-br-refresh icon turns; reduced motion gets a gentle pulse instead. */
         .is-refreshing { cursor: progress; }
-        .is-refreshing .fi-br-refresh { display: inline-block; animation: spin 0.8s linear infinite; }
         @keyframes refresh-pulse { 50% { opacity: 0.35; } }
+
+        /* Refresh icons (every withSpin button: header, Gap finder and each section):
+           the glyph itself turns, in a square 1em box sized by its own font, about
+           its centre - spinning the taller-than-wide <i> made it drift sideways. */
+        .fi-br-refresh::before {
+            display: inline-block; width: 1em; height: 1em; line-height: 1;
+            text-align: center; vertical-align: -0.125em; transform-origin: 50% 50%;
+        }
+        .is-refreshing .fi-br-refresh::before { animation: refresh-spin 0.8s linear infinite; }
+        @keyframes refresh-spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) {
-            .is-refreshing .fi-br-refresh { animation: refresh-pulse 1.2s ease-in-out infinite; }
+            .is-refreshing .fi-br-refresh::before { animation: refresh-pulse 1.2s ease-in-out infinite; }
         }
         /* Icon + text inside badges / links / labels (UIcons glyph sits on the text baseline). */
         .icon-inline { display: inline-flex; align-items: center; gap: 4px; }

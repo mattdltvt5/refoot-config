@@ -4,6 +4,13 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: app look, crisp logo, refresh spin fixed (2026-12-04)
+
+- **Refresh icons spin in place.** Every `withSpin` refresh button (header Reload, Gap finder, each section)
+  used to rotate the `<i>`, whose box is as wide as the glyph but as tall as the line, so the arrows drifted
+  sideways. The glyph itself (`.fi-br-refresh::before`) now turns in a square 1em box about its centre with a
+  `refresh-spin` keyframe animation, for as long as the load runs; reduced motion still pulses.
+
 ### Gap finder: daily proposals for country-coverage gaps, approved in the Web Admin (2026-12-04)
 
 - **New job** `scripts/gap_finder.py` (`.github/workflows/gap-finder.yml`, daily 08:20 UTC + manual): for
