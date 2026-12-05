@@ -337,3 +337,17 @@ def test_club_channel_added_reopens_a_no_clip_match():
                                         "clubs": ["UCcel"]}}
     assert ha.due(m, now, "Europa League", "fp", ["UCcel", "UCspa"])
     assert not ha.due(m, now, "Europa League", "fp", ["UCcel"])
+
+
+def test_alias_evidence_carries_the_dry_run(repo):
+    """Each alias proposal's clip comes with what the matcher would check with the
+    alias added - shown in the admin before approving."""
+    r = run(repo, FakeClient(pages={(PL_FIFA, ""): page(FIFA_ITEMS)}, details=FIFA_DETAILS))
+    alias = next(p for p in r["proposals"] if p["kind"] == "alias")
+    v = alias["evidence"][0]["verified"]
+    assert "Cape Verde Islands" in v["pairs_with"] and v["match_date"]
+    assert v["both_teams"] and v["title_ok"] and v["in_window"] and v["score_ok"] and v["after_kickoff"]
+    assert v["days_after"] is not None and v["days_after"] <= v["window"]
+    # Only alias evidence carries it.
+    window = next(p for p in r["proposals"] if p["kind"] == "date_window")
+    assert all("verified" not in e for e in window["evidence"])
