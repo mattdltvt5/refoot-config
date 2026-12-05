@@ -83,3 +83,38 @@ def test_generic_words_never_become_standalone_tokens():
             if bad:
                 offenders.append((comp, name, sorted(bad)))
     assert not offenders, f"generic bare tokens leaked: {offenders}"
+
+
+# A token found INSIDE another club's name (same competition) lets that club's
+# clips match: "villa" inside "Villarreal". Such tokens must be whole-word only
+# (H._WHOLE_WORD_TOKENS). Known pairs where whole words wouldn't help either:
+_SUBSTRING_ALLOWED = {
+    ("barcelona", "RCD Espanyol de Barcelona"),   # broadcasters say "Espanyol"
+    ("milan", "FC Internazionale Milano"),        # "Inter Milan": a separate, older issue
+}
+
+
+def test_no_token_hides_inside_another_clubs_name():
+    offenders = []
+    for comp, teams in _roster().items():
+        names = [t.get("name", "") for t in teams]
+        toks = {n: set(team_tokens(n, "", "")) for n in names}
+        for a in names:
+            for tk in toks[a]:
+                if len(tk) <= H._SHORT_TOKEN_MAX_LEN or tk in H._WHOLE_WORD_TOKENS:
+                    continue
+                for b in names:
+                    if b == a or tk in toks[b] or (tk, b) in _SUBSTRING_ALLOWED:
+                        continue
+                    if any(tk in other for other in toks[b]):
+                        offenders.append((comp, a, tk, b))
+    assert not offenders, "tokens inside another club's name: " + "; ".join(map(str, offenders))
+
+
+def test_villa_and_lech_match_only_as_whole_words():
+    from highlights_common import title_has_token, _normalize
+    assert not title_has_token(_normalize("Villarreal vs Barcelona | Highlights"), "villa")
+    assert title_has_token(_normalize("Villa 2-1 Barcelona | Highlights"), "villa")
+    assert title_has_token(_normalize("Villa's late winner | Highlights"), "villa")
+    assert not title_has_token(_normalize("Anderlecht vs Celje | Highlights"), "lech")
+    assert title_has_token(_normalize("Lech Poznan vs Celje | Highlights"), "lech")

@@ -384,6 +384,12 @@ def _normalize(s: str) -> str:
 # and partial forms like "atletico" match "atletico de madrid").
 _SHORT_TOKEN_MAX_LEN: int = 3
 
+# Longer tokens that must also match only as a whole word, because they sit inside
+# another club's name in the same competition: "villa" (Aston Villa) inside
+# "Villarreal" (both in the Champions League), "lech" (Lech Poznan) inside
+# "Anderlecht" (both in the Europa League). test_alias_collisions guards new ones.
+_WHOLE_WORD_TOKENS: frozenset = frozenset({"villa", "lech"})
+
 
 def title_has_token(norm_title: str, token: str) -> bool:
     """True when the _normalize()d [token] appears in the _normalize()d
@@ -392,7 +398,7 @@ def title_has_token(norm_title: str, token: str) -> bool:
     "PSG", "#PSG" and "(OM)" match but "Solid" doesn't contain "ol")."""
     if not token:
         return False
-    if len(token) > _SHORT_TOKEN_MAX_LEN:
+    if len(token) > _SHORT_TOKEN_MAX_LEN and token not in _WHOLE_WORD_TOKENS:
         return token in norm_title
     return re.search(r"(?<![^\W_])" + re.escape(token) + r"(?![^\W_])", norm_title) is not None
 
@@ -666,7 +672,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Real Sociedad de Fútbol":     ["Real Sociedad de Fútbol", "Real Sociedad de Futbol", "Real Sociedad"],
     "Sevilla FC":                  ["Sevilla FC", "Sevilla"],
     "Valencia CF":                 ["Valencia CF", "Valencia"],
-    "Villarreal CF":               ["Villarreal CF", "Villarreal"],
+    "Villarreal CF":               ["Villarreal CF", "Villarreal",
+                                    "Villareal"],   # DAZN spelling
 
     # ── Serie A ──────────────────────────────────────────────────────────────
     "AC Milan":                    ["AC Milan", "Milan"],
@@ -753,7 +760,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
                                     "Sazlburg"],   # TUDN spelling
     "FCSB":                        ["FCSB", "Steaua Bucharest", "Steaua", "FSCB"],   # FSCB: TUDN spelling
     "FK Bodø/Glimt":               ["FK Bodø/Glimt", "FK Bodo/Glimt", "Bodø/Glimt",
-                                    "Bodo/Glimt", "Bodo Glimt"],
+                                    "Bodo/Glimt", "Bodo Glimt",
+                                    "Glimt"],   # DAZN: "Bødo / Glimt", "Bødo/Glimt"
     "FK Kairat":                   ["FK Kairat", "Kairat", "Kairat Almaty"],
     "Fenerbahçe SK":               ["Fenerbahçe SK", "Fenerbahçe", "Fenerbahce", "Fenerbache"],   # last: TUDN spelling
     "Ferencváros TC":              ["Ferencváros TC", "Ferencváros", "Ferencvaros", "Fradi",
