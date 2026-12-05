@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T16:46:08Z",
+  "generated_at": "2026-12-05T16:51:56Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -659,7 +659,7 @@
               "tla": "CRY",
               "crest": "https://crests.football-data.org/354.png"
             },
-            "homeScore": 1,
+            "homeScore": 2,
             "awayScore": 3,
             "status": "IN_PLAY",
             "utcDate": "2026-12-05T15:00:00Z"
@@ -990,7 +990,22 @@
             "homeScore": 3,
             "awayScore": 1,
             "status": "FINISHED",
-            "utcDate": "2026-12-05T14:30:00Z"
+            "utcDate": "2026-12-05T14:30:00Z",
+            "videoId": "rWlWhgSneTs",
+            "videoOptions": [
+              {
+                "videoId": "rWlWhgSneTs",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565879,
