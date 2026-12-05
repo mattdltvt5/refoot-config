@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-05T17:21:25Z",
+  "generated_at": "2026-12-05T17:26:21Z",
   "matches": [
     {
       "match_id": 564770,
@@ -115,7 +115,77 @@
       "home_team": "Rayo Vallecano de Madrid",
       "away_team": "Levante UD",
       "date": "2026-12-05",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "nVIz5gIplm0",
+          "title": "RAYO VALLECANO 2 - 1 LEVANTE UD | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-05",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-05T17:26:21Z",
+        "sources": "7c18a53c28",
+        "covered": [
+          "GB",
+          "IE",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCUTkI-vFAO7BjfpqIDFO8rQ",
+          "UCvOegN2N1FGPPv4xBNN2F9A"
+        ]
+      }
     }
   ]
 }
