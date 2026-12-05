@@ -118,7 +118,9 @@
         }
         /* Circular ReFoot mark - same asset the app shows in its app bar. */
         .header-brand { display: flex; align-items: center; gap: 10px; }
-        .header-logo { width: 34px; height: 34px; border-radius: 22%; object-fit: cover; display: block; }
+        /* The ReFoot app's own mark (refoot_flutter assets/icon/app_icon_hq.webp, 1359px),
+           downscaled to 96/192px: sharp up to 5x screens. Round, like the app's header. */
+        .header-logo { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block; }
         .header-wordmark { color: var(--white); font-size: 18px; font-weight: 700; letter-spacing: .2px; }
         .header-right { display: flex; gap: var(--space-2); align-items: center; }
         /* Keep the header from overflowing on small phones: the ghost buttons
@@ -1132,7 +1134,7 @@
 <!-- Header -->
 <header>
     <div class="header-brand">
-        <img class="header-logo" src="refoot-admin-icon-192.png" alt="ReFoot Admin">
+        <img class="header-logo" src="refoot-logo-96.png" srcset="refoot-logo-96.png 96w, refoot-logo-192.png 192w" sizes="36px" width="36" height="36" alt="ReFoot Admin">
         <span class="header-wordmark">ReFoot</span>
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
