@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD4",
   "stem": "matchday-4",
-  "generated_at": "2026-12-05T08:16:32Z",
+  "generated_at": "2026-12-05T08:21:24Z",
   "matches": [
     {
       "match_id": 1002594828,
@@ -436,7 +436,22 @@
       "home_team": "Levski Sofia",
       "away_team": "Jagiellonia Białystok",
       "date": "2026-11-05",
-      "videos": []
+      "videos": [],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-05T08:21:19Z",
+        "sources": "c4e8850582",
+        "covered": [],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": []
+      }
     },
     {
       "match_id": 1002594836,
@@ -455,14 +470,27 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "ltyDncjYsZ4",
+          "title": "Bayer Leverkusen vs Marseille | UEFA Europa League Highlights | Matchday 4 | 2026-2027",
+          "published_at": "2026-11-05",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "NZ"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:06:15Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:21:19Z",
+        "sources": "c4e8850582",
         "covered": [
-          "US"
+          "US",
+          "CA"
         ],
         "countries": [
           "US",
@@ -471,6 +499,10 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCSMZmPVql528Cph9WPvt0GA",
+          "UCoKweTwEeA-D9vuSVw_Z_DQ"
         ]
       }
     },
@@ -535,7 +567,26 @@
             ]
           }
         }
-      ]
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-05T08:21:19Z",
+        "sources": "c4e8850582",
+        "covered": [
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC8zrah5cNf2c3jKKeD_Z3fw"
+        ]
+      }
     },
     {
       "match_id": 1002594850,
@@ -582,16 +633,29 @@
               "JE"
             ]
           }
+        },
+        {
+          "video_id": "5etz1G_zU0g",
+          "title": "Celtic vs Besiktas | UEFA Europa League Highlights | Matchday 4 | 2026-2027",
+          "published_at": "2026-11-05",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "NZ"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:06:15Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:21:19Z",
+        "sources": "c4e8850582",
         "covered": [
           "US",
           "GB",
-          "IE"
+          "IE",
+          "CA"
         ],
         "countries": [
           "US",
@@ -600,6 +664,9 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCBN-bb-hE7jYlcp4exwXRsQ"
         ]
       }
     },
