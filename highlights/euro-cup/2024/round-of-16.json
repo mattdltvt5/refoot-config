@@ -2,7 +2,7 @@
   "competition": "Euro Cup",
   "gameweek": "R16",
   "stem": "round-of-16",
-  "generated_at": "2026-12-05T14:11:26Z",
+  "generated_at": "2026-12-05T14:21:23Z",
   "matches": [
     {
       "match_id": 428791,
@@ -388,15 +388,42 @@
               "CA"
             ]
           }
+        },
+        {
+          "video_id": "t5hOyaea83Q",
+          "title": "HIGHLIGHTS - Portgual v Slovenia | #EURO2024 | ITV Sport",
+          "published_at": "2024-07-01",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "IM",
+              "JE"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-24T17:51:20Z",
-        "sources": "76f335e365",
+        "checks": 2,
+        "last": "2026-12-05T14:21:15Z",
+        "sources": "4341ed2236",
         "covered": [
           "US",
+          "GB",
           "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCDSlSv56fTTet6CJvwKFCPg",
+          "UCsIoK3XP-cVcpoCC_SdjZdg"
         ]
       }
     },
