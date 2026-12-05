@@ -727,6 +727,7 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Hamburger SV":                ["Hamburger SV", "HSV", "Hamburg"],
     "RB Leipzig":                  ["RB Leipzig", "Leipzig"],
     "SC Freiburg":                 ["SC Freiburg", "Freiburg", "Friburgo"],   # Spanish (TUDN)
+    "SV 07 Elversberg":            ["SV 07 Elversberg", "SV Elversberg", "Elversberg"],   # Bundesliga channel: "SV Elversberg"
     "SV Werder Bremen":            ["SV Werder Bremen", "Werder Bremen", "Werder"],
     "TSG 1899 Hoffenheim":         ["TSG 1899 Hoffenheim", "TSG Hoffenheim", "1899 Hoffenheim", "Hoffenheim"],
     "VfB Stuttgart":               ["VfB Stuttgart", "Stuttgart"],

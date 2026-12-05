@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Bundesliga aliases: SV 07 Elversberg (2026-12-05)
+
+- Checked every Bundesliga team's title tokens against 966 titles (the Bundesliga channel's uploads and its
+  Bundesliga TV playlist, read-only probe of 16 units, plus the cache). Only **SV 07 Elversberg** had no entry:
+  its sole token was the full "sv 07 elversberg", while the channel writes "SV Elversberg". Its matches still got
+  highlights through football-data's shortName ("Elversberg"), but fixtures without one (alternatives
+  fixtures rebuilt from a cached record, the gap finder) could not match. Added `SV Elversberg` / `Elversberg`.
+  The other one-team titles were LIVE streams or other matches the same day. No re-check needed: every
+  live/testing country already plays all Bundesliga matches.
+
 ### Web Admin: "Open config" works, crisp app icon, bigger UI (2026-12-05)
 
 - **"Open config" works.** The Coverage tab's "Open config" on a missing match calls `gotoComp`, which opens that
