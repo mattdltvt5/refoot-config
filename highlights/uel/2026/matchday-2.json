@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-11-30T08:36:17Z",
+  "generated_at": "2026-12-05T08:51:22Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -37,16 +37,29 @@
               "JE"
             ]
           }
+        },
+        {
+          "video_id": "bQN2TuNr_gQ",
+          "title": "Lyon vs Crystal Palace | UEFA Europa League Highlights | Matchday 1 | 2026-2027",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "NZ"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-03T23:51:18Z",
-        "sources": "86993184b3",
+        "checks": 4,
+        "last": "2026-12-05T08:51:16Z",
+        "sources": "c4e8850582",
         "covered": [
           "US",
           "GB",
-          "IE"
+          "IE",
+          "CA"
         ],
         "countries": [
           "US",
@@ -55,6 +68,10 @@
           "CA",
           "ES",
           "FR"
+        ],
+        "clubs": [
+          "UCWB9N0012fG6bGyj486Qxmg",
+          "UCzHCZXmqIdjqRnpdp0l_T6g"
         ]
       }
     },
