@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:11:52.483101Z",
+  "generated_at": "2026-12-05T19:31:38.706349Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -108,18 +108,37 @@
         "tla": "RSO",
         "crest": "https://crests.football-data.org/92.png"
       },
-      "playedGames": 15,
-      "form": "L,L,L,W,L",
+      "playedGames": 16,
+      "form": "L,L,L,L,W",
       "won": 7,
       "draw": 1,
-      "lost": 7,
+      "lost": 8,
       "points": 22,
-      "goalsFor": 25,
-      "goalsAgainst": 31,
-      "goalDifference": -6
+      "goalsFor": 26,
+      "goalsAgainst": 34,
+      "goalDifference": -8
     },
     {
       "position": 7,
+      "team": {
+        "id": 94,
+        "name": "Villarreal CF",
+        "shortName": "Villarreal",
+        "tla": "VIL",
+        "crest": "https://crests.football-data.org/94.png"
+      },
+      "playedGames": 15,
+      "form": "W,W,L,W,L",
+      "won": 6,
+      "draw": 3,
+      "lost": 6,
+      "points": 21,
+      "goalsFor": 24,
+      "goalsAgainst": 20,
+      "goalDifference": 4
+    },
+    {
+      "position": 8,
       "team": {
         "id": 263,
         "name": "Deportivo Alavés",
@@ -138,7 +157,7 @@
       "goalDifference": 1
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 5335,
         "name": "Real Racing Club de Santander",
@@ -157,7 +176,7 @@
       "goalDifference": -11
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 77,
         "name": "Athletic Club",
@@ -174,25 +193,6 @@
       "goalsFor": 19,
       "goalsAgainst": 15,
       "goalDifference": 4
-    },
-    {
-      "position": 10,
-      "team": {
-        "id": 94,
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "playedGames": 14,
-      "form": "W,L,W,L,W",
-      "won": 5,
-      "draw": 3,
-      "lost": 6,
-      "points": 18,
-      "goalsFor": 21,
-      "goalsAgainst": 19,
-      "goalDifference": 2
     },
     {
       "position": 11,

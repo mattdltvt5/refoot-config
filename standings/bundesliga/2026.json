@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:26:57.533159Z",
+  "generated_at": "2026-12-05T19:31:54.082416Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -108,18 +108,37 @@
         "tla": "SVW",
         "crest": "https://crests.football-data.org/12.png"
       },
-      "playedGames": 11,
-      "form": "D,W,L,W,W",
+      "playedGames": 12,
+      "form": "L,D,W,L,W",
       "won": 5,
       "draw": 4,
-      "lost": 2,
+      "lost": 3,
       "points": 19,
-      "goalsFor": 24,
-      "goalsAgainst": 18,
-      "goalDifference": 6
+      "goalsFor": 25,
+      "goalsAgainst": 20,
+      "goalDifference": 5
     },
     {
       "position": 7,
+      "team": {
+        "id": 19,
+        "name": "Eintracht Frankfurt",
+        "shortName": "Frankfurt",
+        "tla": "SGE",
+        "crest": "https://crests.football-data.org/19.png"
+      },
+      "playedGames": 12,
+      "form": "W,D,W,D,W",
+      "won": 5,
+      "draw": 4,
+      "lost": 3,
+      "points": 19,
+      "goalsFor": 20,
+      "goalsAgainst": 23,
+      "goalDifference": -3
+    },
+    {
+      "position": 8,
       "team": {
         "id": 16,
         "name": "FC Augsburg",
@@ -138,7 +157,7 @@
       "goalDifference": 8
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 15,
         "name": "1. FSV Mainz 05",
@@ -155,25 +174,6 @@
       "goalsFor": 24,
       "goalsAgainst": 24,
       "goalDifference": 0
-    },
-    {
-      "position": 9,
-      "team": {
-        "id": 19,
-        "name": "Eintracht Frankfurt",
-        "shortName": "Frankfurt",
-        "tla": "SGE",
-        "crest": "https://crests.football-data.org/19.png"
-      },
-      "playedGames": 11,
-      "form": "D,W,D,W,L",
-      "won": 4,
-      "draw": 4,
-      "lost": 3,
-      "points": 16,
-      "goalsFor": 18,
-      "goalsAgainst": 22,
-      "goalDifference": -4
     },
     {
       "position": 10,
