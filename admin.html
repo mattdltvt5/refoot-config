@@ -1113,8 +1113,9 @@
         body { font-size: var(--font-base); }
 
         /* Top tabs (phone / tablet): 44px pills at the app's text size. When they
-           don't all fit, the row scrolls sideways (no wrapping, no shrinking),
-           fading at an edge that has more tabs; the selected tab is scrolled into
+           don't all fit, the row scrolls sideways (no wrapping, no shrinking) with
+           clean edges - no fade: a masked edge let the content scrolling under the
+           sticky bar show through as a dark smear. The selected tab is scrolled into
            view by activateTab(). */
         @media (max-width: 1023px) {
             .main-tabs {
@@ -1129,14 +1130,6 @@
                 padding: 0 var(--space-4); font-size: var(--tab-font);
             }
             .main-tabs .tab:active { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
-            .main-tabs.fade-end   { -webkit-mask-image: linear-gradient(to right, var(--black) calc(100% - 28px), transparent);
-                                            mask-image: linear-gradient(to right, var(--black) calc(100% - 28px), transparent); }
-            .main-tabs.fade-start { -webkit-mask-image: linear-gradient(to left, var(--black) calc(100% - 28px), transparent);
-                                            mask-image: linear-gradient(to left, var(--black) calc(100% - 28px), transparent); }
-            .main-tabs.fade-start.fade-end {
-                -webkit-mask-image: linear-gradient(to right, transparent, var(--black) 28px, var(--black) calc(100% - 28px), transparent);
-                        mask-image: linear-gradient(to right, transparent, var(--black) 28px, var(--black) calc(100% - 28px), transparent);
-            }
         }
         @media (min-width: 1024px) {
             .main-tabs .tab { font-size: var(--tab-font); }
@@ -1149,6 +1142,16 @@
         .btn-icon [class*="fi-br-"]::before, .btn-icon i { font-size: var(--icon-size); }
         .btn-ghost { min-height: var(--control-h); font-size: 14px; padding: 0 var(--space-3);
                      display: inline-flex; align-items: center; gap: var(--space-1); }
+        .header-right .btn-ghost i { font-size: 18px; }
+        /* Phones: the labels hide, so save / reload become icon buttons the size of
+           lock / settings (44px target, 22px glyph). */
+        @media (max-width: 480px) {
+            .header-right .btn-ghost {
+                width: var(--tap-min); height: var(--tap-min); min-height: var(--tap-min);
+                padding: 0; border-radius: 50%; justify-content: center;
+            }
+            .header-right .btn-ghost i { font-size: var(--icon-size); }
+        }
 
         /* Section bands: bigger title, refresh and Pending / Approved pills. */
         .cand-head-label { font-size: 16px; }
@@ -1170,6 +1173,26 @@
         .ctry-table th { font-size: 12px; }
         .ctry-table th, .ctry-table td { padding-top: var(--space-2); padding-bottom: var(--space-2); }
         .ctry-status { font-size: 14px; min-height: 36px; padding: var(--space-1) var(--space-2); }
+
+        /* Countries full screen (Fullscreen API, landscape where the browser lets us;
+           otherwise a full-window overlay): the section alone, legend hidden, the
+           table's scroll area sized to the screen by sizeCountryTable(). */
+        #countries-section:fullscreen, #countries-section.ctry-pseudo-fs {
+            background: var(--bg); padding: var(--space-3); overflow: auto;
+        }
+        #countries-section.ctry-pseudo-fs { position: fixed; inset: 0; z-index: 3000; }
+        #countries-section:fullscreen .ctry-legend, #countries-section.ctry-pseudo-fs .ctry-legend { display: none; }
+        /* The table fills what the band and the Save row leave (no page scroll), with
+           tighter rows so more countries fit in landscape. */
+        #countries-section:fullscreen, #countries-section.ctry-pseudo-fs {
+            display: flex; flex-direction: column; overflow: hidden; padding: var(--space-2);
+        }
+        #countries-section:fullscreen .ctry-wrap, #countries-section.ctry-pseudo-fs .ctry-wrap {
+            flex: 1 1 auto; min-height: 0; max-height: none;
+        }
+        #countries-section:fullscreen .ctry-foot, #countries-section.ctry-pseudo-fs .ctry-foot { padding: var(--space-2) var(--space-1) 0; }
+        #countries-section:fullscreen .ctry-table td, #countries-section.ctry-pseudo-fs .ctry-table td { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+        #countries-section:fullscreen .ctry-status, #countries-section.ctry-pseudo-fs .ctry-status { min-height: 32px; }
     </style>
 </head>
 <body>
@@ -1431,6 +1454,7 @@
         <div class="cand-head">
             <span class="cand-head-label"><i class="fi-br-globe"></i> Countries</span>
             <span class="cand-head-meta" id="countries-meta"></span>
+            <button class="cand-refresh" id="countries-fullscreen-btn" title="Full screen (landscape)" aria-label="Open the table full screen" aria-pressed="false"><i class="fi-br-expand"></i></button>
             <button class="cand-refresh" id="countries-refresh-btn" title="Reload country coverage"><i class="fi-br-refresh"></i></button>
         </div>
         <div class="ctry-legend">
@@ -1559,6 +1583,8 @@ const COV_MATCHDAY = new Set(['Champions League', 'Europa League']);
 let ghPat = '', fileSha = null, ytApiKey = '';
 let sourcesData = { competitions: {}, teams: {}, playlists: {}, teamPlaylists: {} };
 let unsaved = false;
+let lastLoadedAt = 0;        // when loadAll last started (auto-refresh on return)
+let workflowTimer = null;    // the workflow-status re-render interval (started once)
 
 // ── Credentials (encrypted vault) ────────────────────────
 // One passphrase unlocks the GitHub token + YouTube key, kept AES-GCM-encrypted
@@ -2800,7 +2826,16 @@ function sizeCountryTable() {
     const tabsH = tabs && getComputedStyle(tabs).position === 'sticky' ? tabs.offsetHeight : 0;
     const main = document.querySelector('main');
     const below = main ? parseFloat(getComputedStyle(main).paddingBottom) || 0 : 0;
-    const chrome = (header ? header.offsetHeight : 0) + tabsH + (foot ? foot.offsetHeight : 0) + below;
+    let chrome = (header ? header.offsetHeight : 0) + tabsH + (foot ? foot.offsetHeight : 0) + below;
+    const section = document.getElementById('countries-section');
+    if (countriesFullscreen()) {
+        // Full screen: only the section's band (+ its gap), the Save row and padding.
+        const head = section.querySelector('.cand-head');
+        const cs = getComputedStyle(section);
+        chrome = (head ? head.offsetHeight + (parseFloat(getComputedStyle(head).marginBottom) || 0) : 0)
+               + (foot ? foot.offsetHeight : 0)
+               + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    }
     wrap.style.setProperty('--ctry-chrome', chrome + 'px');
 }
 (function initCountryTableSizing() {
@@ -2809,6 +2844,68 @@ function sizeCountryTable() {
     window.addEventListener('resize', sizeCountryTable);
     window.addEventListener('orientationchange', sizeCountryTable);
     if (window.ResizeObserver) new ResizeObserver(sizeCountryTable).observe(wrap);
+})();
+
+// ── Countries full screen ─────────────────────────────────
+// Like the app's wide tables: open the Countries section full screen and ask for
+// landscape so more competition columns fit. Fullscreen API where available
+// (orientation lock only works in full screen, and not everywhere: ignored when
+// refused); otherwise a full-window overlay. The same button (or Esc / back) exits.
+function countriesFullscreen() {
+    const section = document.getElementById('countries-section');
+    return !!section && (document.fullscreenElement === section || section.classList.contains('ctry-pseudo-fs'));
+}
+function syncCountriesFullscreenButton() {
+    const btn = document.getElementById('countries-fullscreen-btn');
+    if (!btn) return;
+    const on = countriesFullscreen();
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Open the table full screen');
+    btn.title = on ? 'Exit full screen' : 'Full screen (landscape)';
+    btn.querySelector('i').className = on ? 'fi-br-compress' : 'fi-br-expand';
+    sizeCountryTable();
+}
+async function toggleCountriesFullscreen() {
+    const section = document.getElementById('countries-section');
+    if (countriesFullscreen()) {
+        if (document.fullscreenElement === section) { try { await document.exitFullscreen(); } catch (_) {} }
+        section.classList.remove('ctry-pseudo-fs');
+        try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (_) {}
+        syncCountriesFullscreenButton();
+        return;
+    }
+    let real = false;
+    if (section.requestFullscreen) {
+        // Some embedded browsers neither grant nor refuse: give up after a second.
+        const timeout = new Promise(res => setTimeout(() => res('timeout'), 1000));
+        try {
+            const r = await Promise.race([section.requestFullscreen({ navigationUI: 'hide' }), timeout]);
+            real = r !== 'timeout' && document.fullscreenElement === section;
+        } catch (_) {}
+    }
+    if (!real) section.classList.add('ctry-pseudo-fs');
+    if (real && screen.orientation && screen.orientation.lock) {
+        try { await screen.orientation.lock('landscape'); } catch (_) { /* not supported here: full screen only */ }
+    }
+    syncCountriesFullscreenButton();
+}
+(function initCountriesFullscreen() {
+    const btn = document.getElementById('countries-fullscreen-btn');
+    if (!btn) return;
+    btn.addEventListener('click', toggleCountriesFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+        const section = document.getElementById('countries-section');
+        if (document.fullscreenElement === section) section.classList.remove('ctry-pseudo-fs');   // granted late
+        if (!document.fullscreenElement) {
+            try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (_) {}
+        }
+        syncCountriesFullscreenButton();
+    });
+    document.addEventListener('keydown', e => {
+        const section = document.getElementById('countries-section');
+        if (e.key === 'Escape' && section && section.classList.contains('ctry-pseudo-fs')) toggleCountriesFullscreen();
+    });
+    if (screen.orientation) screen.orientation.addEventListener('change', () => sizeCountryTable());
 })();
 
 async function saveCountryStatuses(btn) {
@@ -3819,6 +3916,7 @@ function collectData() {
 
 // ── Load ─────────────────────────────────────────────────
 async function loadAll() {
+    lastLoadedAt = Date.now();
     showLoading('Connecting to GitHub…');
     unsaved = false;
     const saveBtn = document.getElementById('save-btn');
@@ -3854,7 +3952,7 @@ async function loadAll() {
         renderNextFetch();        // sync - computed from cron schedule + current time
         setInterval(renderNextFetch, 60000); // keep countdown live
         loadWorkflowStatus();     // async: GitHub Actions API (public repo, no token)
-        setInterval(renderWorkflowStatus, 60000); // re-render age/overdue without refetching
+        if (!workflowTimer) workflowTimer = setInterval(renderWorkflowStatus, 60000); // re-render age/overdue without refetching; once, however often loadAll runs
     } catch(err) {
         dbg('Fatal: ' + err.message, 'err');
         document.getElementById('loading-state').innerHTML =
@@ -4028,6 +4126,24 @@ document.getElementById('debug-clear-btn').addEventListener('click', () => {
     document.getElementById('debug-empty').style.display = 'block';
 });
 document.getElementById('reload-btn').addEventListener('click', e => withSpin(e.currentTarget, loadAll));
+
+// Auto-refresh: coming back to the admin (an installed app resumed from the
+// background, a tab switched back to, a page restored from the back/forward cache)
+// re-reads the same files the Reload button does - sources.json and the cached
+// JSON reports on GitHub. It never starts a workflow or fetches YouTube /
+// football data. Not when locked, mid-load (withSpin guards a double tap), within
+// AUTO_REFRESH_AFTER_MS of the last load, or with unsaved edits (a reload would
+// drop them).
+const AUTO_REFRESH_AFTER_MS = 60 * 1000;
+function maybeAutoRefresh() {
+    if (document.visibilityState !== 'visible') return;
+    if (!lastLoadedAt || Date.now() - lastLoadedAt < AUTO_REFRESH_AFTER_MS) return;
+    if (document.getElementById('auth-gate').classList.contains('show') || !ghPat) return;
+    if (unsaved || Object.keys(countryEdits || {}).length) return;
+    withSpin(document.getElementById('reload-btn'), loadAll);
+}
+document.addEventListener('visibilitychange', maybeAutoRefresh);
+window.addEventListener('pageshow', e => { if (e.persisted) maybeAutoRefresh(); });
 document.getElementById('wf-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadWorkflowStatus));
 document.getElementById('cand-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadCandidates));
 document.getElementById('aliasgaps-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadAliasGaps));
@@ -4091,10 +4207,10 @@ function activateTab(name) {
 }
 
 // Phone / tablet: the tab row scrolls sideways when the pills don't fit. Keep
-// the selected pill fully in view and fade an edge that has more tabs past it.
+// the selected pill fully in view.
 function revealActiveTab(tab) {
     const bar = document.querySelector('.main-tabs');
-    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) { updateTabFades(); return; }
+    if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
     // Scroll the bar only (scrollIntoView would also move the page), by just
     // enough to show the whole pill plus the bar's own padding.
     const pad = parseFloat(getComputedStyle(bar).paddingLeft) || 0;
@@ -4104,22 +4220,7 @@ function revealActiveTab(tab) {
     else if (t.right > b.right - pad) left += t.right - (b.right - pad);
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     bar.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
-    updateTabFades();
 }
-function updateTabFades() {
-    const bar = document.querySelector('.main-tabs');
-    if (!bar) return;
-    const scrollable = bar.scrollWidth > bar.clientWidth + 1;
-    bar.classList.toggle('fade-start', scrollable && bar.scrollLeft > 1);
-    bar.classList.toggle('fade-end', scrollable && bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 1);
-}
-(function initTabFades() {
-    const bar = document.querySelector('.main-tabs');
-    if (!bar) return;
-    bar.addEventListener('scroll', updateTabFades, { passive: true });
-    window.addEventListener('resize', updateTabFades);
-    updateTabFades();
-})();
 (function initTabs() {
     const tabs = [...document.querySelectorAll('.main-tabs .tab')];
     if (!tabs.length) return;

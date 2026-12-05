@@ -4,6 +4,23 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: clean tab edges, bigger header icons, auto-refresh on return, full-screen Countries (2026-12-05)
+
+- **Clean tab edges.** The scrolling tab row's edge fade was a CSS mask: its see-through edges let the content
+  scrolling under the sticky bar (e.g. a black section band) show as a dark smear. The fade (CSS + its scroll
+  listener) is gone; the row still scrolls and keeps the selected tab in view.
+- **Header icons.** On phones the save and reload buttons are 44px circles with 22px glyphs, like lock and
+  settings (18px glyphs where their labels show).
+- **Auto-refresh on return.** The data already reloads on open (after unlocking, `loadAll`). An installed app
+  resumed from the background kept stale data, so coming back to the page (visibility / back-forward cache)
+  more than a minute after the last load runs the Reload button's own handler (`withSpin(reload-btn, loadAll)`):
+  the same sources.json + cached JSON reads, never a workflow or a YouTube / football-data call. Skipped while
+  locked, mid-load, or with unsaved edits; the workflow-status timer is started once however often it runs.
+- **Full-screen Countries table.** A button on the Countries band opens the section full screen (Fullscreen API)
+  and asks for landscape (`screen.orientation.lock`, ignored where refused); where full screen isn't granted
+  within a second, a full-window overlay is used instead. In full screen the table fills what the band and Save
+  leave, with tighter rows (landscape phone: ~7 columns x 5 countries); the same button, Esc or back exits.
+
 ### Gap finder: alias proposals show the clip and a dry run before approving (2026-12-05)
 
 - Every missing highlight in a live/testing country is already examined automatically by the daily gap finder
