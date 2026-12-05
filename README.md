@@ -4,6 +4,14 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: "Open config" works, crisp app icon, bigger UI (2026-12-05)
+
+- **"Open config" works.** The Coverage tab's "Open config" on a missing match calls `gotoComp`, which opens that
+  competition's block in the **Channels** editor - but it never switched to the Channels tab, so from Coverage it
+  opened a block inside a hidden panel and nothing visible happened. `gotoComp` now switches to Channels first
+  (as the Gap finder's channel approval already did), expands the competition and scrolls it just below the
+  sticky header and tab bar; if the editor hasn't loaded yet it says so instead of doing nothing.
+
 ### AC Milan's "milan" no longer matches "Inter Milan" (2026-12-05)
 
 - AC Milan's short token "milan" also matched Inter's own forms ("Inter Milan", "Internazionale Milano"), so an
