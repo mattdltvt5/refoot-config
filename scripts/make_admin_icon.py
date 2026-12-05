@@ -4,8 +4,8 @@ the admin palette, plus a solid wrench from the admin's own UIcons font, drawn a
 2048px and only ever downscaled. refoot-admin-icon-source.png (181px) is used to
 SAMPLE colours only, never output.
 
-Writes refoot-admin-icon-32/180/192/512.png (full-bleed: favicon, Apple touch,
-manifest "any") and refoot-admin-maskable-192/512.png (manifest "maskable":
+Writes refoot-admin-icon-32/180/192/512/1024.png (full-bleed: favicon, Apple touch,
+manifest "any") and refoot-admin-maskable-192/512/1024.png (manifest "maskable":
 launcher icon + Android launch splash, design inside the 80% safe zone).
 
 Run from refoot-config with refoot_flutter checked out alongside:
@@ -79,7 +79,7 @@ band_top = next(y for y in range(N) if idx[int(0.25 * N), y] != idx[int(0.25 * N
 ImageDraw.Draw(quad).rectangle((0, 0, N // 2 - 1, band_top - 1), fill=255)
 icon.paste(Image.new('RGB', (N, N), dark), (0, 0), ImageChops.multiply(layer, quad))
 
-for n, name in ((512, 'refoot-admin-icon-512.png'), (192, 'refoot-admin-icon-192.png'),
+for n, name in ((1024, 'refoot-admin-icon-1024.png'), (512, 'refoot-admin-icon-512.png'), (192, 'refoot-admin-icon-192.png'),
                 (180, 'refoot-admin-icon-180.png'), (32, 'refoot-admin-icon-32.png')):
     icon.resize((n, n), Image.LANCZOS).save(name, optimize=True)
 # 3. Maskable variant: launchers / the splash crop the icon to a circle or squircle
@@ -129,7 +129,7 @@ d.ellipse((cx - ro, cyy - ro, cx + ro, cyy + ro), fill=ring_c)
 d.pieslice((cx - ri, cyy - ri, cx + ri, cyy + ri), 90, 270, fill=bl)
 d.pieslice((cx - ri, cyy - ri, cx + ri, cyy + ri), -90, 90, fill=br)
 mask_icon.paste(bottom.crop((0, p0 + m, N, N)), (0, p0 + m))
-for n in (512, 192):
+for n in (1024, 512, 192):
     mask_icon.resize((n, n), Image.LANCZOS).save(f'refoot-admin-maskable-{n}.png', optimize=True)
 prev = mask_icon.resize((512, 512), Image.LANCZOS)
 circ = Image.new('L', (512, 512), 0)
@@ -146,4 +146,4 @@ cmp.paste(admin_small.resize((512, 512), Image.NEAREST), (0, 4))
 cmp.paste(icon.resize((512, 512), Image.LANCZOS), (524, 4))
 if out_dir:
     cmp.save(f'{out_dir}/admin_icon_cmp.png')
-print('wrote refoot-admin-icon-32/180/192/512.png, refoot-admin-maskable-192/512.png')
+print('wrote refoot-admin-icon-32/180/192/512/1024.png, refoot-admin-maskable-192/512/1024.png')

@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: 1024px icons for the installed app's launch splash (2026-12-05)
+
+Measured every asset that draws the grey admin mark (all rasters; no page `<img>` shows it - the large logo on
+"Checking your sign-in..." is Android's own launch splash, built from the manifest icons):
+
+| Where it shows | Display size | DPR | Pixels needed | Largest native before | Verdict |
+|---|---|---|---|---|---|
+| Browser tab favicon | 16 CSS px | 2-3 | 32-48 | 32 (+192) | OK |
+| iOS home screen (`apple-touch-icon`) | 60 pt | 3 | 180 | 180 | OK |
+| Android launcher icon (adaptive, 108 dp) | 108 dp | up to 4 | 432 | 512 maskable | OK |
+| Android 12+ launch splash (icon layer 240 dp, 160 dp circle visible) | 240 dp | 2.625-3.5 | 630-840 | 512 maskable | **Too small** (upscaled 1.2-1.6x) |
+
+New `refoot-admin-icon-1024.png` (`any`) and `refoot-admin-maskable-1024.png` (`maskable`), 1024x1024, built by
+`scripts/make_admin_icon.py` from the same 2048px work image (downscaled, never upscaled), cover the splash up to
+DPR 4.2. They are listed in `site.webmanifest` beside the 192/512 icons. No page refers to the old 181px
+`refoot-admin-icon-source.png`; the generator only samples its colours. The installed app picks the new icons up
+when Chrome next refreshes it from the manifest (usually within a day) or after it is removed and re-added.
+
 ### Web Admin: candidate cards fit on phones, light section heads, matching header icons (2026-12-05)
 
 - **Candidate cards.** On a phone, long unbreakable strings (`teams["FC Schalke 04"] = UC...`, channel ids) ran
