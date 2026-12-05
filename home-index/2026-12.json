@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:16:22Z",
+  "generated_at": "2026-12-05T08:01:48Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -429,7 +429,8 @@
             "homeScore": 2,
             "awayScore": 2,
             "status": "FINISHED",
-            "utcDate": "2026-12-04T20:00:00Z"
+            "utcDate": "2026-12-04T20:00:00Z",
+            "videoId": "DDOks7bVRQ4"
           }
         ]
       },
@@ -456,7 +457,18 @@
             "homeScore": 1,
             "awayScore": 0,
             "status": "FINISHED",
-            "utcDate": "2026-12-04T19:45:00Z"
+            "utcDate": "2026-12-04T19:45:00Z",
+            "videoId": "6VWihE-oauc",
+            "videoOptions": [
+              {
+                "videoId": "6VWihE-oauc",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },
@@ -483,7 +495,22 @@
             "homeScore": 1,
             "awayScore": 0,
             "status": "FINISHED",
-            "utcDate": "2026-12-04T19:30:00Z"
+            "utcDate": "2026-12-04T19:30:00Z",
+            "videoId": "rW5-5y7SI6w",
+            "videoOptions": [
+              {
+                "videoId": "rW5-5y7SI6w",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },
@@ -510,7 +537,40 @@
             "homeScore": 0,
             "awayScore": 2,
             "status": "FINISHED",
-            "utcDate": "2026-12-04T19:45:00Z"
+            "utcDate": "2026-12-04T19:45:00Z",
+            "videoId": "0mipezVkjWY",
+            "videoOptions": [
+              {
+                "videoId": "0mipezVkjWY",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "WvTL2sKo1U4",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "hmcnsHGiFEY",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              }
+            ]
           }
         ]
       }

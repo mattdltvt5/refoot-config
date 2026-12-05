@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:06:06Z",
+  "generated_at": "2026-12-05T08:01:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2111,6 +2111,21 @@
           ]
         },
         {
+          "gameweek": "GW15",
+          "stem": "gameweek-15",
+          "total": 1,
+          "covered": 1,
+          "matches": [
+            {
+              "match_id": 564770,
+              "home": "Deportivo Alavés",
+              "away": "RCD Espanyol de Barcelona",
+              "date": "2026-12-04",
+              "covered": true
+            }
+          ]
+        },
+        {
           "gameweek": "GW23",
           "stem": "gameweek-23",
           "total": 2,
@@ -3151,6 +3166,21 @@
               "covered": true
             }
           ]
+        },
+        {
+          "gameweek": "GW14",
+          "stem": "gameweek-14",
+          "total": 1,
+          "covered": 1,
+          "matches": [
+            {
+              "match_id": 558502,
+              "home": "Bologna FC 1909",
+              "away": "AS Roma",
+              "date": "2026-12-04",
+              "covered": true
+            }
+          ]
         }
       ]
     },
@@ -3943,15 +3973,14 @@
           "gameweek": "GW12",
           "stem": "gameweek-12",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 565882,
               "home": "FC Bayern München",
               "away": "SC Paderborn 07",
               "date": "2026-12-04",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
@@ -4817,15 +4846,14 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 559609,
               "home": "Toulouse FC",
               "away": "Paris Saint-Germain FC",
               "date": "2026-12-04",
-              "covered": false,
-              "pending": true
+              "covered": true
             }
           ]
         }
@@ -5783,7 +5811,7 @@
           "gameweek": "MD3",
           "stem": "matchday-3",
           "total": 18,
-          "covered": 14,
+          "covered": 17,
           "matches": [
             {
               "match_id": 1002594862,
@@ -5804,7 +5832,7 @@
               "home": "GNK Dinamo Zagreb",
               "away": "NEC Nijmegen",
               "date": "2026-10-22",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 1002594916,
@@ -5839,7 +5867,7 @@
               "home": "Ararat-Armenia",
               "away": "AZ Alkmaar",
               "date": "2026-10-22",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 1002594812,
@@ -5902,7 +5930,7 @@
               "home": "Omonia Nicosia",
               "away": "Sport Lisboa e Benfica",
               "date": "2026-10-22",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 1002594950,
