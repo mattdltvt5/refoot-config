@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:31:58Z",
+  "generated_at": "2026-12-06T18:36:59Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -1835,8 +1835,23 @@
             },
             "homeScore": 5,
             "awayScore": 2,
-            "status": "IN_PLAY",
-            "utcDate": "2026-12-06T16:30:00Z"
+            "status": "FINISHED",
+            "utcDate": "2026-12-06T16:30:00Z",
+            "videoId": "6uzznwsFAYw",
+            "videoOptions": [
+              {
+                "videoId": "6uzznwsFAYw",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },
