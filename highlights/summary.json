@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:26:18Z",
+  "generated_at": "2026-12-06T18:31:28Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1022,7 +1022,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 9,
+          "total": 10,
           "covered": 7,
           "matches": [
             {
@@ -1086,6 +1086,14 @@
               "match_id": 560675,
               "home": "Newcastle United FC",
               "away": "Sunderland AFC",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 560672,
+              "home": "Tottenham Hotspur FC",
+              "away": "Arsenal FC",
               "date": "2026-12-06",
               "covered": false,
               "pending": true
@@ -5044,8 +5052,8 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 7,
-          "covered": 6,
+          "total": 8,
+          "covered": 7,
           "matches": [
             {
               "match_id": 559609,
@@ -5093,6 +5101,13 @@
               "match_id": 559603,
               "home": "ES Troyes AC",
               "away": "Olympique Lyonnais",
+              "date": "2026-12-06",
+              "covered": true
+            },
+            {
+              "match_id": 559608,
+              "home": "Stade Rennais FC 1901",
+              "away": "Stade Brestois 29",
               "date": "2026-12-06",
               "covered": false,
               "pending": true
