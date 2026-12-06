@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:56:10Z",
+  "generated_at": "2026-12-06T16:01:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1022,7 +1022,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 7,
+          "total": 8,
           "covered": 7,
           "matches": [
             {
@@ -1073,6 +1073,14 @@
               "away": "Manchester City FC",
               "date": "2026-12-05",
               "covered": true
+            },
+            {
+              "match_id": 560681,
+              "home": "Everton FC",
+              "away": "Fulham FC",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
             }
           ]
         }
