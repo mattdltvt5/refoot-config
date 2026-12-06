@@ -4,6 +4,15 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Standings zones per season, with Europa / Conference League and "possible" places (2026-12-06)
+
+- `standings-zones.json` v2: per competition `teams` + `standings_zones` keyed by season start year with a
+  `default`; zones have `id`, `label`, `from`, `to`, `conditional`, `note`. Filled for 2025/26 and 2026/27 from
+  UEFA's access list (Europa League and Conference League places were missing; '25/26 Premier League and LaLiga
+  had five Champions League places). Details: "Standings zones" below.
+- `scripts/standings_zones.py` validates it (CI test + `sync_standings.py` logs problems per table written).
+- The app (refoot_flutter) reads the new shape; older app builds show no zones until they update.
+
 ### Incremental highlights: round backoff so fresh matches get the quota (2026-12-06)
 
 - **Problem.** On 2026-12-05 the 8,000-unit daily cap ran out at 19:21:46 UTC, 4 minutes before Villarreal vs Real
@@ -750,23 +759,70 @@ Each team gets `short`:
 The Cloud Function (refoot_flutter #157, deployed first) builds "⚽ Leverkusen score!" with the body
 "Mainz 2-4 Leverkusen · Bundesliga". Player names and minutes aren't in our feed. Tests: `GoalScorerTests`.
 
-### Standings zones: `standings-zones.json` (2026-12-01)
+### Standings zones: `standings-zones.json` (per season since 2026-12-06)
 
-The app's season chart (Standings) shades each league's zones and offers them as team-picker shortcuts
-("Champions League", "Relegation"). `standings-zones.json` (repo root) holds them per competition slug:
+The app's Standings use one zone list per competition and season: a coloured marker beside each table row, the
+season chart's bands and legend, and the team-picker shortcuts. The Table and Season views read the same list, so
+they always agree. `standings-zones.json` (repo root) holds the lists, keyed by season start year (`"2026"` =
+2026/27) with a `default` fallback:
 
 ```json
-{ "competitions": { "bundesliga": { "zones": [
-  {"key": "champions-league", "label": "Champions League", "from": 1, "to": 4, "kind": "top"},
-  {"key": "relegation-playoff", "label": "Relegation play-off", "from": 16, "to": 16, "kind": "playoff"},
-  {"key": "relegation", "label": "Relegation", "from": 17, "to": 18, "kind": "bottom"} ] } } }
+{ "version": 2, "competitions": { "premier-league": {
+  "teams": 20,
+  "standings_zones": {
+    "default": [ ...base zones only... ],
+    "2026": [
+      {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
+      {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true,
+       "note": "If England earns a European Performance Spot ..."},
+      {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
+      {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the FA Cup winner ..."},
+      {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the EFL Cup winner ..."},
+      {"id": "relegation", "label": "Relegation", "from": 18, "to": 20, "conditional": false} ] } } } }
 ```
 
-- Positions are inclusive; `kind` is `top`, `middle`, `playoff` or `bottom` (how the app shades it).
-- An optional `seasons: {"2027": [...]}` list replaces `zones` for one season, e.g. a fifth Champions League place.
-- Read by the app only (cached on the device, refreshed at launch); edits need no app release.
-  `scripts/tests/test_standings_zones.py` checks every listed competition, kinds, ranges and that zones don't
-  overlap.
+- **`id`** picks the colour (the app's `StandingsZoneColors` theme extension): `ucl`, `ucl_qual`, `uel`, `uecl`,
+  `relegation_playoff`, `relegation`, and for a league phase `ko_r16`, `ko_playoff`, `eliminated`. Positions are
+  inclusive.
+- **`conditional: true`** marks a place that league position alone doesn't settle: a European Performance Spot
+  (EPS: the two associations with the best club coefficients that season get one more Champions League place;
+  if the team in that place also wins the Champions League or Europa League, it drops one place), or a domestic
+  cup winner that already qualifies through the league, so its place passes down the table. `note` says which;
+  the app shows it lighter, as "(possible)", with the note on tap. A conditional zone may sit on a base zone's
+  place (Premier League 5th: base Europa League, possible Champions League); base zones never overlap.
+- **`teams`**: the competition's table size (18 for the Bundesliga and Ligue 1). The app sizes the chart from the
+  table itself; the pipeline checks the two agree.
+- **Season lookup.** The app uses the selected season's list, else `default` (and logs the fallback). `default`
+  holds base zones only, so a season nobody has filled in never shows an undecided place, and a past season never
+  gets a newer season's allocation. UCL / UEL have only `default`: their zones don't depend on a domestic season
+  window. A UEL season without data simply has no table to mark.
+- **Validation.** `scripts/standings_zones.py` (`python scripts/standings_zones.py` prints every problem):
+  overlapping base zones, a zone past `teams`, a season key that isn't `default` or a start year, unknown ids,
+  bad ranges. `scripts/tests/test_standings_zones.py` fails CI on any problem and pins the allocations below.
+  `sync_standings.py` logs (never fails on) problems for each table it writes, including a table whose team count
+  differs from `teams` and a season that has no list of its own.
+- **Reaches the app** from `raw.githubusercontent.com` like `sources.json` (cached on the device, refreshed at
+  launch): an edit here needs no app release and no Hosting redeploy.
+
+Allocations (verified against UEFA's 2026/27 access list, 2026-12-06):
+
+| Season | Premier League | LaLiga | Serie A | Bundesliga | Ligue 1 |
+|---|---|---|---|---|---|
+| 2025/26 | UCL 1-5, UEL 6, rel. 18-20; possible UEL 7, UECL 8 | UCL 1-5, UEL 6, UECL 7, rel. 18-20; possible UEL 7, UECL 8 | UCL 1-4, UEL 5, UECL 6, rel. 18-20; possible UEL 6, UECL 7 | as Serie A, rel. play-off 16, rel. 17-18 | UCL 1-3, UCL qualifying 4, UEL 5, UECL 6, rel. play-off 16, rel. 17-18; possible UEL 6, UECL 7 |
+| 2026/27 | UCL 1-4, UEL 5, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | UCL 1-4, UEL 5, UECL 6, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | as LaLiga | as LaLiga, rel. play-off 16, rel. 17-18 | 2025/26 plus possible UCL league phase at 4th (EPS) |
+
+UCL / UEL league phase: round of 16 1-8, knockout play-offs 9-24, eliminated 25-36.
+
+**Each summer** (once UEFA publishes the next access list, and before the August season boundary):
+
+1. Add the new season's key (e.g. `"2027"`) to every league, starting from the previous season's list.
+2. Set the base places from the access list (association ranking: places per association, EPS winners).
+3. Mark undecided places `conditional` with a `note`: the new season's EPS for associations still in contention,
+   and the domestic cup cascades.
+4. Optionally, once the old season has finished, edit that season's list to the real outcome (an EPS that was
+   won becomes a base place; one that was lost is removed). No live coefficient or cup data is read.
+5. Run `python -m pytest scripts/tests/test_standings_zones.py` (update its pinned allocations), and commit as
+   a normal config commit (not `[skip ci]`).
 
 ### Team display names: `team-display-names.json` (2026-10-10)
 
