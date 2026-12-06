@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T19:31:25Z",
+  "generated_at": "2026-12-06T19:36:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2194,7 +2194,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 7,
+          "total": 8,
           "covered": 7,
           "matches": [
             {
@@ -2245,6 +2245,14 @@
               "away": "Real Madrid CF",
               "date": "2026-12-06",
               "covered": true
+            },
+            {
+              "match_id": 564774,
+              "home": "Getafe CF",
+              "away": "Valencia CF",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
             }
           ]
         },

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T19:11:40.416848Z",
+  "generated_at": "2026-12-06T19:36:40.851918Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -273,6 +273,25 @@
     {
       "position": 15,
       "team": {
+        "id": 95,
+        "name": "Valencia CF",
+        "shortName": "Valencia",
+        "tla": "VAL",
+        "crest": "https://crests.football-data.org/95.png"
+      },
+      "playedGames": 15,
+      "form": "W,D,W,L,W",
+      "won": 4,
+      "draw": 4,
+      "lost": 7,
+      "points": 16,
+      "goalsFor": 13,
+      "goalsAgainst": 21,
+      "goalDifference": -8
+    },
+    {
+      "position": 16,
+      "team": {
         "id": 558,
         "name": "RC Celta de Vigo",
         "shortName": "Celta",
@@ -290,25 +309,6 @@
       "goalDifference": -5
     },
     {
-      "position": 16,
-      "team": {
-        "id": 95,
-        "name": "Valencia CF",
-        "shortName": "Valencia",
-        "tla": "VAL",
-        "crest": "https://crests.football-data.org/95.png"
-      },
-      "playedGames": 14,
-      "form": "D,W,L,W,L",
-      "won": 3,
-      "draw": 4,
-      "lost": 7,
-      "points": 13,
-      "goalsFor": 10,
-      "goalsAgainst": 21,
-      "goalDifference": -11
-    },
-    {
       "position": 17,
       "team": {
         "id": 82,
@@ -317,15 +317,15 @@
         "tla": "GET",
         "crest": "https://crests.football-data.org/82.png"
       },
-      "playedGames": 14,
-      "form": "D,L,L,W,L",
+      "playedGames": 15,
+      "form": "L,D,L,L,W",
       "won": 3,
       "draw": 4,
-      "lost": 7,
+      "lost": 8,
       "points": 13,
       "goalsFor": 8,
-      "goalsAgainst": 21,
-      "goalDifference": -13
+      "goalsAgainst": 24,
+      "goalDifference": -16
     },
     {
       "position": 18,
