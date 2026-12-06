@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-06T17:21:21Z",
+  "generated_at": "2026-12-06T17:31:26Z",
   "matches": [
     {
       "match_id": 564770,
@@ -323,7 +323,91 @@
       "home_team": "Athletic Club",
       "away_team": "Real Madrid CF",
       "date": "2026-12-06",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "4g9wAIiR9yk",
+          "title": "ATHLETIC CLUB 1 - 1 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-06",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        },
+        {
+          "video_id": "p13pgBjxSxs",
+          "title": "RED CARD 🟥 Athletic Club vs. Real Madrid | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-06",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-06T17:31:22Z",
+        "sources": "7c18a53c28",
+        "covered": [
+          "US",
+          "GB",
+          "IE",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCUiLE_NqFKarAXFhhmXiIFA",
+          "UCWV3obpZVGgJ3j9FVhEjF2Q"
+        ]
+      }
     }
   ]
 }
