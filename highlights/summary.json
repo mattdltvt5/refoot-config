@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T13:26:15Z",
+  "generated_at": "2026-12-06T13:31:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3255,7 +3255,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 4,
+          "total": 5,
           "covered": 4,
           "matches": [
             {
@@ -3285,6 +3285,14 @@
               "away": "US Lecce",
               "date": "2026-12-05",
               "covered": true
+            },
+            {
+              "match_id": 558499,
+              "home": "Genoa CFC",
+              "away": "Torino FC",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
             }
           ]
         }
