@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:02:01Z",
+  "generated_at": "2026-12-06T08:06:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2170,8 +2170,8 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 3,
-          "covered": 3,
+          "total": 5,
+          "covered": 5,
           "matches": [
             {
               "match_id": 564770,
@@ -2191,6 +2191,20 @@
               "match_id": 564777,
               "home": "Rayo Vallecano de Madrid",
               "away": "Levante UD",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 564776,
+              "home": "Villarreal CF",
+              "away": "Real Sociedad de Fútbol",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 564773,
+              "home": "FC Barcelona",
+              "away": "RC Celta de Vigo",
               "date": "2026-12-05",
               "covered": true
             }
