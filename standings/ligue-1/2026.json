@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:12:02.602843Z",
+  "generated_at": "2026-12-06T21:56:31.025131Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 516,
+        "name": "Olympique de Marseille",
+        "shortName": "Marseille",
+        "tla": "MAR",
+        "crest": "https://crests.football-data.org/516.png"
+      },
+      "playedGames": 13,
+      "form": "W,W,L,W,W",
+      "won": 8,
+      "draw": 0,
+      "lost": 5,
+      "points": 24,
+      "goalsFor": 27,
+      "goalsAgainst": 17,
+      "goalDifference": 10
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 1045,
         "name": "Paris FC",
         "shortName": "Paris FC",
@@ -43,7 +62,7 @@
       "goalDifference": 10
     },
     {
-      "position": 3,
+      "position": 4,
       "team": {
         "id": 523,
         "name": "Olympique Lyonnais",
@@ -62,7 +81,7 @@
       "goalDifference": 6
     },
     {
-      "position": 4,
+      "position": 5,
       "team": {
         "id": 548,
         "name": "AS Monaco FC",
@@ -81,7 +100,7 @@
       "goalDifference": 5
     },
     {
-      "position": 5,
+      "position": 6,
       "team": {
         "id": 521,
         "name": "Lille OSC",
@@ -98,25 +117,6 @@
       "goalsFor": 16,
       "goalsAgainst": 11,
       "goalDifference": 5
-    },
-    {
-      "position": 6,
-      "team": {
-        "id": 516,
-        "name": "Olympique de Marseille",
-        "shortName": "Marseille",
-        "tla": "MAR",
-        "crest": "https://crests.football-data.org/516.png"
-      },
-      "playedGames": 12,
-      "form": "W,L,W,W,W",
-      "won": 7,
-      "draw": 0,
-      "lost": 5,
-      "points": 21,
-      "goalsFor": 26,
-      "goalsAgainst": 17,
-      "goalDifference": 9
     },
     {
       "position": 7,
@@ -146,15 +146,15 @@
         "tla": "NIC",
         "crest": "https://crests.football-data.org/522.png"
       },
-      "playedGames": 12,
-      "form": "W,L,W,W,W",
+      "playedGames": 13,
+      "form": "L,W,L,W,W",
       "won": 6,
       "draw": 2,
-      "lost": 4,
+      "lost": 5,
       "points": 20,
       "goalsFor": 21,
-      "goalsAgainst": 16,
-      "goalDifference": 5
+      "goalsAgainst": 17,
+      "goalDifference": 4
     },
     {
       "position": 9,
