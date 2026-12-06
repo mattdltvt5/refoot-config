@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T23:36:42.894017Z",
+  "generated_at": "2026-12-06T16:07:02.935844Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -45,6 +45,25 @@
     {
       "position": 3,
       "team": {
+        "id": 523,
+        "name": "Olympique Lyonnais",
+        "shortName": "Olympique Lyon",
+        "tla": "LYO",
+        "crest": "https://crests.football-data.org/523.png"
+      },
+      "playedGames": 13,
+      "form": "W,L,W,L,W",
+      "won": 7,
+      "draw": 2,
+      "lost": 4,
+      "points": 23,
+      "goalsFor": 19,
+      "goalsAgainst": 13,
+      "goalDifference": 6
+    },
+    {
+      "position": 4,
+      "team": {
         "id": 548,
         "name": "AS Monaco FC",
         "shortName": "Monaco",
@@ -62,7 +81,7 @@
       "goalDifference": 5
     },
     {
-      "position": 4,
+      "position": 5,
       "team": {
         "id": 521,
         "name": "Lille OSC",
@@ -81,7 +100,7 @@
       "goalDifference": 5
     },
     {
-      "position": 5,
+      "position": 6,
       "team": {
         "id": 516,
         "name": "Olympique de Marseille",
@@ -100,7 +119,7 @@
       "goalDifference": 9
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 512,
         "name": "Stade Brestois 29",
@@ -119,7 +138,7 @@
       "goalDifference": 8
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 522,
         "name": "OGC Nice",
@@ -135,25 +154,6 @@
       "points": 20,
       "goalsFor": 21,
       "goalsAgainst": 16,
-      "goalDifference": 5
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 523,
-        "name": "Olympique Lyonnais",
-        "shortName": "Olympique Lyon",
-        "tla": "LYO",
-        "crest": "https://crests.football-data.org/523.png"
-      },
-      "playedGames": 12,
-      "form": "L,W,L,W,L",
-      "won": 6,
-      "draw": 2,
-      "lost": 4,
-      "points": 20,
-      "goalsFor": 17,
-      "goalsAgainst": 12,
       "goalDifference": 5
     },
     {
@@ -298,15 +298,15 @@
         "tla": "ETR",
         "crest": "https://crests.football-data.org/531.png"
       },
-      "playedGames": 12,
-      "form": "L,W,L,W,D",
+      "playedGames": 13,
+      "form": "L,L,W,L,W",
       "won": 3,
       "draw": 2,
-      "lost": 7,
+      "lost": 8,
       "points": 11,
-      "goalsFor": 11,
-      "goalsAgainst": 22,
-      "goalDifference": -11
+      "goalsFor": 12,
+      "goalsAgainst": 24,
+      "goalDifference": -12
     },
     {
       "position": 17,
