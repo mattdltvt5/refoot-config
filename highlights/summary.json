@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:56:13Z",
+  "generated_at": "2026-12-06T08:02:01Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1022,43 +1022,57 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 5,
-          "covered": 0,
+          "total": 7,
+          "covered": 7,
           "matches": [
             {
               "match_id": 560676,
               "home": "Chelsea FC",
               "away": "Liverpool FC",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560674,
               "home": "Leeds United FC",
               "away": "Ipswich Town FC",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560678,
               "home": "AFC Bournemouth",
               "away": "Hull City AFC",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560679,
               "home": "Aston Villa FC",
               "away": "Crystal Palace FC",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560673,
               "home": "Manchester United FC",
               "away": "Coventry City FC",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
+            },
+            {
+              "match_id": 560680,
+              "home": "Nottingham Forest FC",
+              "away": "Brighton & Hove Albion FC",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 560677,
+              "home": "Brentford FC",
+              "away": "Manchester City FC",
+              "date": "2026-12-05",
+              "covered": true
             }
           ]
         }
@@ -3227,8 +3241,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 3,
-          "covered": 2,
+          "total": 4,
+          "covered": 4,
           "matches": [
             {
               "match_id": 558502,
@@ -3249,7 +3263,14 @@
               "home": "Frosinone Calcio",
               "away": "FC Internazionale Milano",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
+            },
+            {
+              "match_id": 558508,
+              "home": "SSC Napoli",
+              "away": "US Lecce",
+              "date": "2026-12-05",
+              "covered": true
             }
           ]
         }
@@ -4043,8 +4064,8 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 6,
-          "covered": 3,
+          "total": 7,
+          "covered": 4,
           "matches": [
             {
               "match_id": 565882,
@@ -4087,6 +4108,13 @@
               "away": "1. FC Köln",
               "date": "2026-12-05",
               "covered": false
+            },
+            {
+              "match_id": 565878,
+              "home": "Eintracht Frankfurt",
+              "away": "SV Werder Bremen",
+              "date": "2026-12-05",
+              "covered": true
             }
           ]
         }
@@ -4951,8 +4979,8 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 2,
-          "covered": 1,
+          "total": 6,
+          "covered": 6,
           "matches": [
             {
               "match_id": 559609,
@@ -4966,7 +4994,35 @@
               "home": "Lille OSC",
               "away": "AJ Auxerre",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
+            },
+            {
+              "match_id": 559604,
+              "home": "AS Monaco FC",
+              "away": "Angers SCO",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 559605,
+              "home": "Racing Club de Lens",
+              "away": "Le Havre AC",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 559610,
+              "home": "RC Strasbourg Alsace",
+              "away": "FC Lorient",
+              "date": "2026-12-05",
+              "covered": true
+            },
+            {
+              "match_id": 559611,
+              "home": "Paris FC",
+              "away": "Le Mans FC",
+              "date": "2026-12-05",
+              "covered": true
             }
           ]
         }
