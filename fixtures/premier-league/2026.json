@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-06T09:11:14Z",
+  "generated_at": "2026-12-06T09:16:09Z",
   "fixtures": [
     {
       "match_id": 560542,
@@ -3934,36 +3934,6 @@
       "lastUpdated": "2026-12-06T05:20:30Z"
     },
     {
-      "match_id": 560673,
-      "group": "",
-      "matchday": 14,
-      "sourceRound": "Gameweek 14",
-      "homeTeam": {
-        "id": 66,
-        "name": "Manchester United FC",
-        "shortName": "Man United",
-        "tla": "MUN",
-        "crest": "https://crests.football-data.org/66.png"
-      },
-      "awayTeam": {
-        "id": 1076,
-        "name": "Coventry City FC",
-        "shortName": "Coventry City",
-        "tla": "COV",
-        "crest": "https://crests.football-data.org/1076.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": 3,
-          "away": 1
-        },
-        "winner": "HOME_TEAM"
-      },
-      "status": "FINISHED",
-      "utcDate": "2026-12-05T16:35:00Z",
-      "lastUpdated": "2026-12-06T05:20:30Z"
-    },
-    {
       "match_id": 560674,
       "group": "",
       "matchday": 14,
@@ -4051,6 +4021,36 @@
       },
       "status": "FINISHED",
       "utcDate": "2026-12-05T15:00:00Z",
+      "lastUpdated": "2026-12-06T05:20:30Z"
+    },
+    {
+      "match_id": 560673,
+      "group": "",
+      "matchday": 14,
+      "sourceRound": "Gameweek 14",
+      "homeTeam": {
+        "id": 66,
+        "name": "Manchester United FC",
+        "shortName": "Man United",
+        "tla": "MUN",
+        "crest": "https://crests.football-data.org/66.png"
+      },
+      "awayTeam": {
+        "id": 1076,
+        "name": "Coventry City FC",
+        "shortName": "Coventry City",
+        "tla": "COV",
+        "crest": "https://crests.football-data.org/1076.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": 3,
+          "away": 1
+        },
+        "winner": "HOME_TEAM"
+      },
+      "status": "FINISHED",
+      "utcDate": "2026-12-05T16:35:00Z",
       "lastUpdated": "2026-12-06T05:20:30Z"
     },
     {
