@@ -2,7 +2,7 @@
   "competition": "Copa America",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-11-24T19:21:15Z",
+  "generated_at": "2026-12-06T09:41:21Z",
   "matches": [
     {
       "match_id": 1189120,
@@ -83,13 +83,22 @@
       "home_crest": "https://media.api-sports.io/football/teams/30.png",
       "away_crest": "https://media.api-sports.io/football/teams/2383.png",
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-24T19:21:10Z",
-        "sources": "a92c45b5ca",
+        "checks": 2,
+        "last": "2026-12-06T09:41:19Z",
+        "sources": "848251cf59",
         "covered": [
           "US",
           "CA"
-        ]
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": []
       }
     },
     {
@@ -97,9 +106,53 @@
       "home_team": "Ecuador",
       "away_team": "Venezuela",
       "date": "2024-06-22",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "pTQVXTxfoSg",
+          "title": "HIGHLIGHTS | Ecuador vs Venezuela | Copa América 2024 - J1 | TUDN",
+          "published_at": "2024-06-23",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "qqm7tjMX7rQ",
+          "title": "Ecuador vs. Venezuela Full Highlights | Copa America 2024",
+          "published_at": "2024-06-23",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA"
+            ]
+          }
+        }
+      ],
       "home_crest": "https://media.api-sports.io/football/teams/2382.png",
-      "away_crest": "https://media.api-sports.io/football/teams/2379.png"
+      "away_crest": "https://media.api-sports.io/football/teams/2379.png",
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-06T09:41:19Z",
+        "sources": "848251cf59",
+        "covered": [
+          "US",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCqNNxN4yHqIg-jB9fqc5Ang"
+        ]
+      }
     },
     {
       "match_id": 1146303,

@@ -1043,7 +1043,7 @@
     },
     {
       "match_id": 1146302,
-      "video_id": null,
+      "video_id": "pTQVXTxfoSg",
       "group": "GROUP_B",
       "matchday": 1,
       "sourceRound": "Group Stage - 1",
@@ -1065,7 +1065,26 @@
           "away": 2
         }
       },
-      "status": "FINISHED"
+      "status": "FINISHED",
+      "video_options": [
+        {
+          "video_id": "pTQVXTxfoSg",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "qqm7tjMX7rQ",
+          "region": {
+            "allowed": [
+              "CA"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1146303,
