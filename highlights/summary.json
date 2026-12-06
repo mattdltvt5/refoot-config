@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:31:18Z",
+  "generated_at": "2026-12-06T16:36:17Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4116,7 +4116,7 @@
         {
           "gameweek": "GW12",
           "stem": "gameweek-12",
-          "total": 7,
+          "total": 8,
           "covered": 4,
           "matches": [
             {
@@ -4167,6 +4167,14 @@
               "away": "SV Werder Bremen",
               "date": "2026-12-05",
               "covered": true
+            },
+            {
+              "match_id": 565876,
+              "home": "FC Schalke 04",
+              "away": "Borussia Dortmund",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
             }
           ]
         }
