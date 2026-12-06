@@ -5,7 +5,7 @@ the admin palette, plus a solid wrench from the admin's own UIcons font, drawn a
 SAMPLE colours only, never output.
 
 Writes refoot-admin-icon-32/180/192/512/1024.png (full-bleed: favicon, Apple touch,
-manifest "any") and refoot-admin-maskable-192/512/1024.png (manifest "maskable":
+manifest "any") and refoot-admin-maskable-192/1024.png (manifest "maskable":
 launcher icon + Android launch splash, design inside the 80% safe zone).
 
 Run from refoot-config with refoot_flutter checked out alongside:
@@ -129,7 +129,10 @@ d.ellipse((cx - ro, cyy - ro, cx + ro, cyy + ro), fill=ring_c)
 d.pieslice((cx - ri, cyy - ri, cx + ri, cyy + ri), 90, 270, fill=bl)
 d.pieslice((cx - ri, cyy - ri, cx + ri, cyy + ri), -90, 90, fill=br)
 mask_icon.paste(bottom.crop((0, p0 + m, N, N)), (0, p0 + m))
-for n in (1024, 512, 192):
+# No 512 maskable: Chrome picks the splash icon as the smallest maskable >= 128dp x DPR
+# (<= 512px) and then shows only its centre 2/3 (adaptive crop), so a 512 would be
+# upscaled; with only 192 + 1024 on offer it takes the 1024.
+for n in (1024, 192):
     mask_icon.resize((n, n), Image.LANCZOS).save(f'refoot-admin-maskable-{n}.png', optimize=True)
 prev = mask_icon.resize((512, 512), Image.LANCZOS)
 circ = Image.new('L', (512, 512), 0)
@@ -146,4 +149,4 @@ cmp.paste(admin_small.resize((512, 512), Image.NEAREST), (0, 4))
 cmp.paste(icon.resize((512, 512), Image.LANCZOS), (524, 4))
 if out_dir:
     cmp.save(f'{out_dir}/admin_icon_cmp.png')
-print('wrote refoot-admin-icon-32/180/192/512/1024.png, refoot-admin-maskable-192/512/1024.png')
+print('wrote refoot-admin-icon-32/180/192/512/1024.png, refoot-admin-maskable-192/1024.png')
