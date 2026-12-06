@@ -4,6 +4,21 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Incremental highlights: round backoff so fresh matches get the quota (2026-12-06)
+
+- **Problem.** On 2026-12-05 the 8,000-unit daily cap ran out at 19:21:46 UTC, 4 minutes before Villarreal vs Real
+  Sociedad (`match_id` 564776) finished. Its highlight only reached the cache at 08:06 UTC the next day, after the
+  midnight-Pacific reset (12h41m after full time). Every 5-minute run had re-searched old rounds whose clips never
+  arrive (Europa League matchdays 2-5, Premier League gameweek-14), each reporting "No changes", for about 75
+  units a run.
+- **Fix.** `scripts/poll_backoff.py`: incomplete rounds are re-checked every run only while their newest finished
+  match is under 24 h old, then hourly (to 72 h), every 6 h (to 7 d), daily (to 14 d), and after that never:
+  they're left to the manual backfill. Due rounds run newest first. Last-check times live in
+  `highlights/poll-state.json`, committed with the cache. Details: [Round backoff](#round-backoff-incremental-run).
+- **Unchanged.** The cron-job.org 5-minute cadence, `INCREMENTAL_CAP`, the quota reset, `playlistItems.list`-only
+  searching, no API-Sports calls in the incremental run, complete rounds skipped, and the push deliver step after
+  the cache commit. No quota is reserved for recent matches yet (next PR).
+
 ### Web Admin: installed app's launch splash uses the 1024px icon (2026-12-05)
 
 The splash stayed blurry after #120 and a reinstall: the earlier sizing assumed Android's 240 dp system splash,
@@ -1223,7 +1238,7 @@ channels stay the human-seeded input, only the playlist is re-discovered.)
   **unknown** channel is the one thing the cheap list calls can't do (they need a known id), and it
   runs under strict guardrails:
     - **Off-season, MANUAL only** — `workflow_dispatch` is the sole trigger (no `schedule:`); it is
-      **never** imported by `fetch_highlights` (the 4-hour incremental) or `discover_season_playlists`
+      **never** imported by `fetch_highlights` (the 5-minute incremental) or `discover_season_playlists`
       (an `_assert_not_incremental()` guard trips if it ever is).
     - **Flagged teams only** — searches only the missing-own teams from the detector's
       `missing_channels[]` (falls back to `compute_missing_channels`), scoped to **available**
@@ -1542,20 +1557,21 @@ Champions League (in that order, via `job_order`), then the Europa League.
 | `admin.html` | Browser-based admin panel for managing `sources.json` |
 | `uicons/` | Flaticon UIcons Bold Rounded webfont (used by the admin panel) |
 | `highlights/` | Pre-built video metadata written by the fetch-highlights Action (`{slug}/{season}/{stem}.json`) |
-| `fixtures/` | Per-league fixture artifacts (`{slug}/{season}.json`) — all match statuses, GroupMatch shape, written every ~4 hours |
+| `fixtures/` | Per-league fixture artifacts (`{slug}/{season}.json`) — all match statuses, GroupMatch shape, written by the incremental run (every 5 minutes via cron-job.org `workflow_dispatch`) |
 | `home-index/` | Cross-competition, date-indexed Home artifact — per-month files (`{YYYY-MM}.json`) + `index.json` manifest; derived from `fixtures/`, `highlights/`, `tournament-groups/` (no new API calls); regenerated with the fixtures write |
 | `standings/` | Pre-built standings cache (`{slug}/{season}.json`) — written daily by sync-standings |
 | `scripts/season_utils.py` | Canonical `current_season(now=None)` — the shared August-boundary rule used by both the standings and fixtures pipelines |
 | `scripts/highlights_common.py` | Shared utilities, title filter constants, `is_highlight_title()`, `_normalize()`, `team_tokens()`, `DOMESTIC_LEAGUE_COMPS`, `TEAM_TITLE_ALIASES`, and `season_for_competition()` |
 | `scripts/fixture_providers.py` | Pluggable fixture provider layer — `FixtureProvider` capability model, `PROVIDERS` registry + `get_provider()` / `iter_job_providers()`, `FootballDataProvider` (all-status fetch with `_raw_cache`, `get_fixtures()`, `get_full_season()`, `get_standings()`, `get_tournament_groups()`), `ApiSportsProvider`, `TheSportsDBProvider` (round cache `highlights/thesportsdb-rounds.json`, `TsdbTeamIndex` football-data team matching, `compute_league_table()`), and `APISPORTS_COMPETITIONS` config registry |
-| `scripts/fetch_highlights.py` | Incremental update script (runs every 15 minutes) |
+| `scripts/fetch_highlights.py` | Incremental update script (every 5 minutes via cron-job.org `workflow_dispatch`; rounds back off by age, see [Round backoff](#round-backoff-incremental-run)) |
+| `scripts/poll_backoff.py` | Round backoff for the incremental run: tiers, `highlights/poll-state.json`, newest-first ordering |
 | `scripts/backfill_highlights.py` | Full-season backfill script (manual trigger only) |
 | `scripts/backfill_copa_america.py` | Copa America 2024 backfill script — fetches fixtures from API-Sports, finds highlights on YouTube (manual trigger only) |
 | `scripts/clean_highlights.py` | One-time cleanup script — re-evaluates existing JSON files and removes false positives |
 | `scripts/clean_wrong_fixture_videos.py` | Retroactive cleanup — removes videos stored for the wrong fixture (both-teams rule) |
 | `scripts/debug_match.py` | Dry-run diagnostic — tests the fixture↔title matcher over cached data without hitting the YouTube API |
 | `diagnostics/apisports_probe.py` | **Manual-only** API-Sports probe — verifies season coverage and captures round-string formats; see [Diagnostics](#diagnostics) |
-| `.github/workflows/fetch-highlights.yml` | GitHub Action that runs the incremental script every 15 minutes |
+| `.github/workflows/fetch-highlights.yml` | GitHub Action that runs the incremental script (every 5 minutes via cron-job.org `workflow_dispatch`; no GitHub `schedule:`) |
 | `.github/workflows/backfill-highlights.yml` | GitHub Action for the manual backfill (workflow_dispatch only) |
 | `.github/workflows/backfill-copa-america.yml` | GitHub Action for the Copa America backfill (workflow_dispatch only) |
 | `.github/workflows/clean-highlights.yml` | GitHub Action for the manual false-positive cleanup (workflow_dispatch only) |
@@ -1896,6 +1912,37 @@ The highlights pipeline has **two operating modes** for football-data.org compet
 | **Backfill** | `backfill_highlights.py` | Manual only (`workflow_dispatch`) | football-data.org | 9,500 YouTube units/day |
 | **Copa America backfill** | `backfill_copa_america.py` | Manual only (`workflow_dispatch`) | API-Sports free tier | 9,500 YouTube units/day (isolated) |
 
+### Round backoff (incremental run)
+
+The incremental run is dispatched every 5 minutes via cron-job.org `workflow_dispatch` (no GitHub cron). Complete rounds (every match has a clip) are
+skipped with no API calls, as before. An **incomplete** round (gameweek / matchday / knockout stem) is re-searched
+by the age of its most recent FINISHED match, measured from that match's own kickoff + 120 min (estimated full
+time), never from a season date window:
+
+| Newest finished match | Checked |
+|---|---|
+| under 24 h | every run |
+| 24 h to 72 h | at most once per 60 min |
+| 72 h to 7 d | at most once per 6 h |
+| 7 d to 14 d | at most once per 24 h |
+| 14 d or older | never by the incremental run: logged "left to backfill", handled only by `backfill_highlights.py` |
+
+- Boundaries belong to the older tier (exactly 24 h is hourly, exactly 14 d is backfill).
+- A newly finished match (a rescheduled one included) makes its round young again. Postponed or cancelled records
+  are ignored when ageing a round. A round where a guard just removed a cached clip is checked at once, unless it
+  is past 14 days.
+- Due rounds are processed **newest finished first**, so if the daily cap is hit mid-run the freshest matches
+  were already searched.
+- Tiers live in `HIGHLIGHTS_BACKOFF` (`scripts/highlights_common.py`). A `COMPETITION_CONFIG` entry can override
+  them with `"highlights_backoff"`. A new competition inherits the defaults, with no code change.
+- **`highlights/poll-state.json`** records `{"rounds": {"{competition}/{season}/{stem}": {"last_checked",
+  "clips"}}}`. It is written by the run and committed in the same `[skip ci]` cache commit, by
+  `github-actions[bot]`. Every-run rounds only rewrite their entry when their clip count changes, so a quiet run
+  leaves the file unchanged and the commit gate still skips timestamp-only commits. A missing or unreadable file
+  means every round counts as never checked (fail open).
+- Each run logs one line: `Round backoff: N round(s) checked, M skipped by tier (1h: a, 6h: b, 24h: c), K left to
+  backfill; X unit(s) spent this run, Y left today`.
+
 The incremental and main-backfill scripts track YouTube consumption in `highlights/quota-tracker.json`.  The Copa America backfill uses a **separate** in-memory YouTube quota tracker (never writes `quota-tracker.json`) and tracks API-Sports calls in `highlights/apisports-quota-tracker.json`.
 
 #### Fixture provider architecture
@@ -1922,7 +1969,7 @@ This fetches all 32 Copa America 2024 fixtures from API-Sports and searches YouT
 - `APISPORTS_API_KEY` — API-Sports API key (free tier, 100 req/day)
 - `YOUTUBE_API_KEY` — YouTube Data API v3 key (shared with the other workflows)
 
-The workflow is **manual-only** (`workflow_dispatch`).  It has no `schedule:` trigger and is never invoked by the 30-minute incremental run.  This is intentional — running it on a schedule would burn API-Sports free-tier quota and violate the standing rule that the scheduled job is API-Sports-free.
+The workflow is **manual-only** (`workflow_dispatch`).  It has no `schedule:` trigger and is never invoked by the 5-minute incremental run.  This is intentional — running it on a schedule would burn API-Sports free-tier quota and violate the standing rule that the scheduled job is API-Sports-free.
 
 ### First-time setup
 

@@ -12,6 +12,10 @@ Smart-skip logic keeps quota consumption low:
   - Complete gameweeks (every fixture has ≥1 video) are skipped with 0 API calls.
   - Within incomplete gameweeks, fixtures that already have videos are preserved
     without making any YouTube API calls.
+  - Incomplete rounds back off by age (scripts/poll_backoff.py): checked every
+    run while their newest finished match is under 24 h old, then hourly, every
+    6 h, daily, and after 14 days left to backfill_highlights.py. Due rounds are
+    searched newest first; last-check times live in highlights/poll-state.json.
 
 This means adding a new broadcaster to sources.json automatically fills in
 any historical gaps on the next scheduled run, with no manual backfill needed.
@@ -43,6 +47,7 @@ from highlights_common import (
     HIGHLIGHTS_DIR,
     FD_SLEEP_SECONDS,
     INCREMENTAL_CAP,
+    POLL_STATE_PATH,
     QuotaCapReached,
     season_for_competition,
     QuotaTracker,
@@ -72,6 +77,14 @@ from fixture_providers import (
     apply_results_ledger,
 )
 from playlist_discovery import apply_discovered_overrides
+from poll_backoff import (
+    load_poll_state,
+    plan_rounds,
+    prune_state,
+    record_check,
+    save_poll_state,
+    summary_line,
+)
 from video_regions import fill_missing_regions
 from highlight_alternatives import find_alternatives
 from country_coverage import write_report as write_country_coverage
@@ -439,100 +452,142 @@ def main() -> None:
     new_additions: list[dict] = []
     gw_playlist_cache: dict = {}  # shared across all fixtures to avoid redundant playlists.list calls
     page_cache: dict = {}  # playlist pages fetched this run, shared across fixtures (search_playlist)
+
+    # ── Round selection (local files only, no API calls) ──────────────────────
+    # Complete rounds are skipped as before. Incomplete ones go through the
+    # backoff (scripts/poll_backoff.py): due rounds are searched newest finished
+    # first; the rest wait for their tier or are left to backfill.
+    run_now = datetime.now(timezone.utc)
+    units_at_start = quota.units_used
+    poll_state = load_poll_state(POLL_STATE_PATH)
+    candidates = []
+    for comp_name, by_stem in sorted(all_highlights.items()):
+        season = season_for_competition(comp_name)
+        for stem, fixtures in sorted(by_stem.items()):
+            path     = gw_path(comp_name, stem, season)
+            existing = load_json_file(path)
+
+            # Detect new tournament edition for non-annual competitions
+            # (World Cup, Euro Cup). If the on-disk file belongs to a
+            # different year, discard it so the new edition starts clean.
+            if not is_same_tournament_edition(existing, fixtures, comp_name):
+                existing = None
+
+            # Re-check cached videos before they can be reused or mark the
+            # gameweek complete. Rejected videos are dropped; a match left
+            # empty is re-searched below. Local data only — no API calls.
+            removed = apply_existing_record_guards(
+                existing, fixtures, EXISTING_RECORD_GUARDS
+            )
+
+            if is_gameweek_complete(existing, fixtures):
+                if removed:
+                    # Every match still has a video; persist the removals.
+                    write_json_atomic(path, {**existing, "generated_at": utc_now_iso()})
+                    total_written += 1
+                log.info(f"{stem} {comp_name}: complete — skipping")
+                continue
+
+            # A guard just emptied a match: search again now, whatever the tier.
+            candidates.append((comp_name, season, stem, fixtures, bool(removed),
+                               (path, existing, removed)))
+
+    round_plan = plan_rounds(candidates, poll_state, run_now)
+    for rp in round_plan.backfill:
+        age_days = (run_now - rp.latest).total_seconds() / 86400
+        log.info(
+            f"{rp.stem} {rp.comp_name}: newest finished match {age_days:.1f} d ago "
+            "— left to backfill"
+        )
+        path, existing, removed = rp.payload
+        if removed:
+            # Not searched any more, but keep a guard's removals (as for a
+            # complete round): a rejected video must not stay cached.
+            write_json_atomic(path, {**existing, "generated_at": utc_now_iso()})
+            total_written += 1
+    rounds_checked = 0
     try:
-        for comp_name, by_stem in sorted(all_highlights.items()):
-            season = season_for_competition(comp_name)
-            for stem, fixtures in sorted(by_stem.items()):
-                path     = gw_path(comp_name, stem, season)
-                existing = load_json_file(path)
+        for rp in round_plan.due:
+            comp_name, stem = rp.comp_name, rp.stem
+            fixtures = all_highlights[comp_name][stem]
+            path, existing, removed = rp.payload
+            # Build per-match lookup so already-covered fixtures cost 0 quota
+            existing_by_id: dict[int, dict] = {}
+            if existing:
+                existing_by_id = {
+                    m["match_id"]: m for m in existing.get("matches", [])
+                }
 
-                # Detect new tournament edition for non-annual competitions
-                # (World Cup, Euro Cup). If the on-disk file belongs to a
-                # different year, discard it so the new edition starts clean.
-                if not is_same_tournament_edition(existing, fixtures, comp_name):
-                    existing = None
+            log.info(
+                f"Processing {comp_name} {stem} ({len(fixtures)} fixture(s))…"
+            )
+            enriched: list[dict] = []
 
-                # Re-check cached videos before they can be reused or mark the
-                # gameweek complete. Rejected videos are dropped; a match left
-                # empty is re-searched below. Local data only — no API calls.
-                removed = apply_existing_record_guards(
-                    existing, fixtures, EXISTING_RECORD_GUARDS
-                )
-
-                if is_gameweek_complete(existing, fixtures):
-                    if removed:
-                        # Every match still has a video; persist the removals.
-                        write_json_atomic(path, {**existing, "generated_at": utc_now_iso()})
-                        total_written += 1
-                    log.info(f"{stem} {comp_name}: complete — skipping")
+            for fix in fixtures:
+                prior = existing_by_id.get(fix["match_id"])
+                if prior and prior.get("videos"):
+                    # Already covered — preserve videos without any API calls
+                    enriched.append({**fix, "videos": prior["videos"]})
                     continue
 
-                # Build per-match lookup so already-covered fixtures cost 0 quota
-                existing_by_id: dict[int, dict] = {}
-                if existing:
-                    existing_by_id = {
-                        m["match_id"]: m for m in existing.get("matches", [])
-                    }
-
-                log.info(
-                    f"Processing {comp_name} {stem} ({len(fixtures)} fixture(s))…"
+                # Allocate a fresh sink per fixture so each debug block is
+                # self-contained.  None when debug_matching is off (default).
+                _sink: list | None = [] if debug_matching else None
+                videos = resolve_videos_for_fixture(
+                    fix, comp_name, config, yt_key, quota, INCREMENTAL_CAP,
+                    gw_playlist_cache=gw_playlist_cache,
+                    page_cache=page_cache,
+                    debug_sink=_sink,
                 )
-                enriched: list[dict] = []
+                enriched.append({**fix, "videos": videos})
 
-                for fix in fixtures:
-                    prior = existing_by_id.get(fix["match_id"])
-                    if prior and prior.get("videos"):
-                        # Already covered — preserve videos without any API calls
-                        enriched.append({**fix, "videos": prior["videos"]})
-                        continue
-
-                    # Allocate a fresh sink per fixture so each debug block is
-                    # self-contained.  None when debug_matching is off (default).
-                    _sink: list | None = [] if debug_matching else None
-                    videos = resolve_videos_for_fixture(
-                        fix, comp_name, config, yt_key, quota, INCREMENTAL_CAP,
-                        gw_playlist_cache=gw_playlist_cache,
-                        page_cache=page_cache,
-                        debug_sink=_sink,
+                if not videos:
+                    if debug_matching:
+                        _emit_debug_block(fix, comp_name, stem, _sink or [])
+                    log.warning(
+                        f"No highlights — {comp_name} {stem}: "
+                        f"{fix['home_team']} vs {fix['away_team']} ({fix['date']})"
                     )
-                    enriched.append({**fix, "videos": videos})
-
-                    if not videos:
-                        if debug_matching:
-                            _emit_debug_block(fix, comp_name, stem, _sink or [])
-                        log.warning(
-                            f"No highlights — {comp_name} {stem}: "
-                            f"{fix['home_team']} vs {fix['away_team']} ({fix['date']})"
-                        )
-                    else:
-                        new_additions.append({
-                            "comp":   comp_name,
-                            "home":   fix["home_team"],
-                            "away":   fix["away_team"],
-                            "date":   fix["date"],
-                            "videos": len(videos),
-                        })
-                        tiers = sorted({v["tier_used"] for v in videos})
-                        log.info(
-                            f"  ✓ {fix['home_team']} vs {fix['away_team']}: "
-                            f"{len(videos)} video(s) via tier(s) {tiers}"
-                        )
-
-                gw_data, changed = merge_into_gw(existing, comp_name, stem, enriched)
-                if removed and not changed:
-                    gw_data["generated_at"] = utc_now_iso()
-                if changed or removed:
-                    write_json_atomic(path, gw_data)
-                    total_written += 1
-                    log.info(f"  → Wrote {path.relative_to(path.parent.parent.parent)}")
                 else:
-                    log.info(f"  → No changes to {path.name}")
+                    new_additions.append({
+                        "comp":   comp_name,
+                        "home":   fix["home_team"],
+                        "away":   fix["away_team"],
+                        "date":   fix["date"],
+                        "videos": len(videos),
+                    })
+                    tiers = sorted({v["tier_used"] for v in videos})
+                    log.info(
+                        f"  ✓ {fix['home_team']} vs {fix['away_team']}: "
+                        f"{len(videos)} video(s) via tier(s) {tiers}"
+                    )
+
+            gw_data, changed = merge_into_gw(existing, comp_name, stem, enriched)
+            if removed and not changed:
+                gw_data["generated_at"] = utc_now_iso()
+            if changed or removed:
+                write_json_atomic(path, gw_data)
+                total_written += 1
+                log.info(f"  → Wrote {path.relative_to(path.parent.parent.parent)}")
+            else:
+                log.info(f"  → No changes to {path.name}")
+            rounds_checked += 1
+            record_check(
+                poll_state, rp.key,
+                sum(len(m.get("videos") or []) for m in gw_data.get("matches", [])),
+                rp.every_minutes, run_now,
+            )
 
     except QuotaCapReached as exc:
         log.info(
             f"Daily cap reached: {exc} — "
             f"committing {total_written} file(s) and stopping"
         )
+
+    # Persist last-check times with this run's cache commit (unchanged state is
+    # not rewritten, so a quiet run still leaves only timestamp-only changes).
+    poll_state = prune_state(poll_state, all_highlights.keys(), round_plan.keep_keys)
+    save_poll_state(POLL_STATE_PATH, poll_state)
 
     # Region availability for already-cached videos that lack it (country-aware
     # selection in the app). Small fixed budget, after the matcher, never past
@@ -556,6 +611,11 @@ def main() -> None:
         except QuotaCapReached as exc:
             log.info(f"Daily cap reached while finding alternatives: {exc}")
 
+    log.info(summary_line(
+        rounds_checked, round_plan,
+        quota.units_used - units_at_start,
+        max(0, INCREMENTAL_CAP - quota.units_used),
+    ))
     log.info(
         f"Done. {total_written} file(s) updated. "
         f"Quota: {quota.units_used} units used today."

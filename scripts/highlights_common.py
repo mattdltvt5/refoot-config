@@ -44,6 +44,7 @@ HIGHLIGHTS_DIR         = REPO_ROOT / "highlights"
 FIXTURES_DIR           = REPO_ROOT / "fixtures"
 RESULTS_DIR            = REPO_ROOT / "results"   # durable results ledger (self-healing)
 QUOTA_TRACKER_PATH     = HIGHLIGHTS_DIR / "quota-tracker.json"
+POLL_STATE_PATH        = HIGHLIGHTS_DIR / "poll-state.json"
 PLAYLIST_OWNERS_PATH   = HIGHLIGHTS_DIR / "playlist-owners.json"
 BACKFILL_PROGRESS_PATH = HIGHLIGHTS_DIR / "backfill-progress.json"
 BACKFILL_LOCK_PATH     = HIGHLIGHTS_DIR / "backfill.lock"
@@ -139,6 +140,32 @@ PROVIDER_THESPORTSDB  = "thesportsdb"
 JOB_HIGHLIGHTS        = "highlights"
 JOB_STANDINGS         = "standings"
 JOB_TOURNAMENT_GROUPS = "tournament_groups"
+
+# ── Incremental round backoff (scripts/poll_backoff.py) ──────────────────────
+#
+# How often the 5-minute incremental run re-checks an incomplete round
+# (gameweek / matchday / knockout stem) for missing clips, by the age of the
+# round's most recent FINISHED match. Age = now - (that match's own kickoff +
+# finish_offset_minutes, an estimate of full time); never a season date window,
+# so a tournament spanning two calendar years is aged by its own matches.
+#
+#   tiers   checked in order; the first with age < max_age_hours applies and the
+#           round is re-checked at most once per every_minutes (0 = every run).
+#           Older than the last tier's max_age_hours: never in the incremental
+#           run - left to the manual backfill workflow.
+#
+# Competitions inherit this; a COMPETITION_CONFIG entry may override any key
+# with "highlights_backoff": {...} (e.g. its own "tiers" list).
+# Last-check times persist in highlights/poll-state.json (POLL_STATE_PATH).
+HIGHLIGHTS_BACKOFF: dict = {
+    "finish_offset_minutes": 120,
+    "tiers": [
+        {"max_age_hours": 24,      "every_minutes": 0},      # 0-24 h: every run
+        {"max_age_hours": 72,      "every_minutes": 60},     # 24-72 h: hourly
+        {"max_age_hours": 7 * 24,  "every_minutes": 360},    # 72 h-7 d: every 6 h
+        {"max_age_hours": 14 * 24, "every_minutes": 1440},   # 7-14 d: daily
+    ],                                                       # > 14 d: backfill only
+}
 
 COMPETITION_CONFIG: dict[str, dict] = {
     "Premier League":   {"slug": "premier-league", "provider": PROVIDER_FOOTBALLDATA,
