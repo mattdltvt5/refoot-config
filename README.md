@@ -4,6 +4,26 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: installed app's launch splash uses the 1024px icon (2026-12-05)
+
+The splash stayed blurry after #120 and a reinstall: the earlier sizing assumed Android's 240 dp system splash,
+but a WebAPK's launch screen is drawn by Chrome. From Chromium's source:
+- `ShortcutInfo::UpdateBestSplashIcon` (components/webapps/browser/android/shortcut_info.cc) tries **maskable**
+  icons first, with ideal size `webapp_splash_image_size_ideal` = **128 dp** x DPR (common_dimens.xml): 336-512 px
+  on phones.
+- `ManifestIconSelector::FindBestMatchingIcon` takes the smallest icon at or above that ideal size, so it always
+  picked `refoot-admin-maskable-512.png` and never the 1024.
+- `SplashLayout` shows a maskable icon as an adaptive bitmap (`Icon.createWithAdaptiveBitmap`) in a view of up to
+  128 dp. Only the centre 72/108 (2/3) of the bitmap shows: **341 source px stretched over 128 dp x DPR = 336-512
+  device px, up to 1.5x upscaled**. That is the blur.
+
+Fix: the manifest no longer lists a 512 maskable icon (the file is deleted; the generator stops writing it). The
+maskable icons on offer are 192 and 1024, so for every ideal size from 193 to 1024 px the selector takes the
+1024. Its centre 683 px fills the 128 dp splash with no upscaling up to DPR 5.3. The launcher icon (ideal 83 dp x
+DPR, at most 332 px) also takes the 1024 and is downscaled. The 512 `any` icon stays (installability needs one
+of at least 144 px). Icon URLs are bumped to `?v=4`. An installed app needs removing and re-adding to rebuild
+its WebAPK with the new splash icon.
+
 ### Web Admin: 1024px icons for the installed app's launch splash (2026-12-05)
 
 Measured every asset that draws the grey admin mark (all rasters; no page `<img>` shows it - the large logo on
