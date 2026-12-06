@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:06:08Z",
+  "generated_at": "2026-12-06T14:11:46Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -1422,9 +1422,9 @@
               "tla": "SUN",
               "crest": "https://crests.football-data.org/71.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-06T14:00:00Z"
           },
           {
@@ -1443,9 +1443,9 @@
               "tla": "FUL",
               "crest": "https://crests.football-data.org/63.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-06T14:00:00Z"
           },
           {
@@ -1584,7 +1584,18 @@
             "homeScore": 2,
             "awayScore": 2,
             "status": "FINISHED",
-            "utcDate": "2026-12-06T11:30:00Z"
+            "utcDate": "2026-12-06T11:30:00Z",
+            "videoId": "RAaNvVeRAl0",
+            "videoOptions": [
+              {
+                "videoId": "RAaNvVeRAl0",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558504,
@@ -1602,9 +1613,9 @@
               "tla": "ATA",
               "crest": "https://crests.football-data.org/102.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-06T14:00:00Z"
           },
           {
@@ -1719,9 +1730,9 @@
               "tla": "LYO",
               "crest": "https://crests.football-data.org/523.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-06T14:00:00Z"
           },
           {
