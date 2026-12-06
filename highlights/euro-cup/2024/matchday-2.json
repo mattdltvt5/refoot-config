@@ -605,14 +605,26 @@
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-11-24T19:41:14Z",
-        "sources": "76f335e365",
+        "checks": 2,
+        "last": "2026-12-06T10:06:26Z",
+        "sources": "4341ed2236",
         "covered": [
           "US",
           "GB",
+          "IE",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
           "CA",
-          "IE"
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCFlGSuyqfui9DwttuET8MzQ",
+          "UCdzz38PI9PKi2JVOPoij0AA"
         ]
       }
     },
