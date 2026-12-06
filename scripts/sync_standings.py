@@ -20,6 +20,7 @@ from datetime import datetime, timezone, timedelta
 from season_utils import current_season  # canonical August-threshold rule (shared with fixtures pipeline)
 from highlights_common import JOB_STANDINGS, override_crest  # crest overrides (per FD team id)
 from fixture_providers import CAP_STANDINGS, iter_job_providers
+import standings_zones  # the app's zone config: logged against each table written
 
 # --if-recent-finish only refreshes a league whose fixtures show a match FINISHED
 # within this window. utcDate is kickoff, so ~4h covers a ~2h match + buffer and
@@ -53,10 +54,24 @@ def _sync_one(provider, comp_name, comp_cfg, season, out_dir, suffix=""):
             rows.extend(group.get("table", []))
         path = write_standings(comp_name, slug, rows, season, out_dir)
         print(f"✓ {comp_name}: {len(rows)} rows → {path}{suffix}")
+        _log_zone_problems(slug, season, len(rows))
     except urllib.error.HTTPError as e:
         print(f"✗ {comp_name}: HTTP {e.code} — skipping", file=sys.stderr)
     except Exception as e:
         print(f"✗ {comp_name}: {e} — skipping", file=sys.stderr)
+
+
+def _log_zone_problems(slug, season, rows):
+    """Log (never fail on) standings-zones.json problems for this table: invalid
+    zones, a team count that differs, or a season with no zones of its own."""
+    try:
+        data = standings_zones.load()
+    except (OSError, ValueError) as e:
+        print(f"⚠ standings-zones.json unreadable: {e}", file=sys.stderr)
+        return
+    for p in standings_zones.problems(data) + standings_zones.check_table(data, slug, season, rows):
+        if p.startswith(slug):
+            print(f"⚠ standings zones: {p}", file=sys.stderr)
 
 
 def extract_total_table(standings_payload):
