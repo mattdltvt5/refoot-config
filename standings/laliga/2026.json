@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T23:56:27.984385Z",
+  "generated_at": "2026-12-06T15:01:37.580660Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -197,6 +197,25 @@
     {
       "position": 11,
       "team": {
+        "id": 79,
+        "name": "CA Osasuna",
+        "shortName": "Osasuna",
+        "tla": "OSA",
+        "crest": "https://crests.football-data.org/79.png"
+      },
+      "playedGames": 15,
+      "form": "W,D,W,D,L",
+      "won": 5,
+      "draw": 4,
+      "lost": 6,
+      "points": 19,
+      "goalsFor": 16,
+      "goalsAgainst": 24,
+      "goalDifference": -8
+    },
+    {
+      "position": 12,
+      "team": {
         "id": 560,
         "name": "RC Deportivo La Coruña",
         "shortName": "Deportivo",
@@ -214,7 +233,7 @@
       "goalDifference": -4
     },
     {
-      "position": 12,
+      "position": 13,
       "team": {
         "id": 87,
         "name": "Rayo Vallecano de Madrid",
@@ -233,7 +252,7 @@
       "goalDifference": -5
     },
     {
-      "position": 13,
+      "position": 14,
       "team": {
         "id": 80,
         "name": "RCD Espanyol de Barcelona",
@@ -250,25 +269,6 @@
       "goalsFor": 16,
       "goalsAgainst": 16,
       "goalDifference": 0
-    },
-    {
-      "position": 14,
-      "team": {
-        "id": 79,
-        "name": "CA Osasuna",
-        "shortName": "Osasuna",
-        "tla": "OSA",
-        "crest": "https://crests.football-data.org/79.png"
-      },
-      "playedGames": 14,
-      "form": "D,W,D,L,L",
-      "won": 4,
-      "draw": 4,
-      "lost": 6,
-      "points": 16,
-      "goalsFor": 14,
-      "goalsAgainst": 24,
-      "goalDifference": -10
     },
     {
       "position": 15,
@@ -355,15 +355,15 @@
         "tla": "ELC",
         "crest": "https://crests.football-data.org/285.png"
       },
-      "playedGames": 14,
-      "form": "L,D,L,L,W",
+      "playedGames": 15,
+      "form": "L,L,D,L,L",
       "won": 2,
       "draw": 5,
-      "lost": 7,
+      "lost": 8,
       "points": 11,
       "goalsFor": 17,
-      "goalsAgainst": 24,
-      "goalDifference": -7
+      "goalsAgainst": 26,
+      "goalDifference": -9
     },
     {
       "position": 20,
