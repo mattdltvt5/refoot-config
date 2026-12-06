@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T17:17:07Z",
+  "generated_at": "2026-12-06T17:14:31Z",
   "countries": [
     "US",
     "GB",
@@ -10,11 +10,121 @@
     "FR"
   ],
   "budget": 150,
-  "units_used": 144,
+  "units_used": 139,
   "partial": true,
   "stop_reason": "scan_budget",
-  "targets": 179,
+  "targets": 181,
   "proposals": [
+    {
+      "id": "title:allowlist:UUzHCZXmqIdjqRnpdp0l_T6g",
+      "kind": "title_rule",
+      "rule": "allowlist",
+      "competition": "Europa League",
+      "summary": "Olympique Lyonnais titles carry no allowlist word",
+      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594881",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Real Sociedad de Fútbol",
+          "away": "Olympique Lyonnais",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "FR"
+          ]
+        },
+        {
+          "key": "uel/2026/1002594820",
+          "competition": "Europa League",
+          "date": "2026-10-15",
+          "home": "Olympique Lyonnais",
+          "away": "Crystal Palace FC",
+          "uncovered": [
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "FR"
+          ]
+        },
+        {
+          "key": "uel/2026/1002594892",
+          "competition": "Europa League",
+          "date": "2026-09-16",
+          "home": "Anderlecht",
+          "away": "Olympique Lyonnais",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "n6uLlVowuo8",
+          "title": "OL - Crystal Palace : Une victoire sous pression (3-2)",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594820",
+          "source": "Olympique Lyonnais",
+          "source_kind": "team_channel",
+          "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+          "region": {
+            "allowed": [
+              "BE",
+              "DZ",
+              "FR"
+            ]
+          }
+        },
+        {
+          "video_id": "Ff5SzXUhgp0",
+          "title": "Real Sociedad - OL : L’OL arrache le match nul à Saint-Sébastien grâce à son capitaine ! (1-1)",
+          "published": "2026-11-05",
+          "key": "uel/2026/1002594881",
+          "source": "Olympique Lyonnais",
+          "source_kind": "team_channel",
+          "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+          "region": {
+            "allowed": [
+              "BE",
+              "DZ",
+              "FR"
+            ]
+          }
+        },
+        {
+          "video_id": "E5pCpJX5awI",
+          "title": "Anderlecht - OL : 3 points pour démarrer la campagne européenne ! (1-2)",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594892",
+          "source": "Olympique Lyonnais",
+          "source_kind": "team_channel",
+          "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+          "region": {}
+        }
+      ],
+      "recovers": {
+        "GB": 1,
+        "IE": 1,
+        "ES": 1,
+        "FR": 3
+      },
+      "recovers_total": 3
+    },
     {
       "id": "title:blocked:mini resumen",
       "kind": "title_rule",
@@ -263,66 +373,6 @@
       ],
       "evidence": [
         {
-          "video_id": "QO_gqq8PkX0",
-          "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594830",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "NgyqwMU6tGM",
-          "title": "MINI RESUMEN: Jagiellonia vs. Ararat-Armenia | UEFA Europa League",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594859",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "ic8irVuSbTA",
-          "title": "MINI RESUMEN: Besiktas 4-1 Marsella - Europa League",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594885",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "SdXZbU2w8jw",
-          "title": "MINI RESUMEN - Dinamo Zagreb vs Anderlecht | UEFA Europa League - Jornada 2 2026-27 | TUDN",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594910",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
           "video_id": "1x7Tx_BEtig",
           "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
           "published": "2026-10-15",
@@ -345,6 +395,61 @@
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "xpr2XDNZ1EM",
+          "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
+          "published": "2026-11-04",
+          "key": "uel/2026/1002594828",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "QO_gqq8PkX0",
+          "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594830",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "U0p_xsk0HZc",
+          "title": "MINI RESUMEN: Llillestrom 0-1 Viktoria Plzen - UEFA Europa League",
+          "published": "2026-11-05",
+          "key": "uel/2026/1002594854",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {}
+        },
+        {
+          "video_id": "NgyqwMU6tGM",
+          "title": "MINI RESUMEN: Jagiellonia vs. Ararat-Armenia | UEFA Europa League",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594859",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
           "region": {
             "allowed": [
               "PR",
@@ -406,6 +511,54 @@
         "GB": 1,
         "IE": 1,
         "ES": 1,
+        "FR": 1
+      },
+      "recovers_total": 1
+    },
+    {
+      "id": "title:allowlist:gones",
+      "kind": "title_rule",
+      "rule": "allowlist:gones",
+      "competition": "Europa League",
+      "summary": "Allowlist misses \"gones\" (looks like a misspelt highlight word)",
+      "hint": "Add this spelling to TITLE_ALLOWLIST (scripts/highlights_common.py), then bump TITLE_RULES_VERSION.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594822",
+          "competition": "Europa League",
+          "date": "2026-11-26",
+          "home": "Olympique Lyonnais",
+          "away": "Lillestrøm",
+          "uncovered": [
+            "GB",
+            "IE",
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "FR"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "Ip-JTRVdQA8",
+          "title": "OL - Lillestrom SK : En manque de réalisme, nos Gones concèdent le match nul (0-0)",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594822",
+          "source": "Olympique Lyonnais",
+          "source_kind": "team_channel",
+          "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+          "region": {
+            "allowed": [
+              "BE",
+              "DZ",
+              "FR"
+            ]
+          }
+        }
+      ],
+      "recovers": {
         "FR": 1
       },
       "recovers_total": 1
@@ -724,6 +877,21 @@
       ],
       "evidence": [
         {
+          "video_id": "Rz9nXPIUjlI",
+          "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594822",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
           "video_id": "aG1CIUX_gxc",
           "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
           "published": "2026-10-15",
@@ -739,70 +907,55 @@
           }
         },
         {
+          "video_id": "8DSYBn8Ge_c",
+          "title": "MINI RESUMEN: Hoffenheim vs. Sturm #shorts",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594834",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "T4dO9kIAviU",
+          "title": "MINI RESUMEN: Leverkusen 0-1 Marsella - UEFA Europa League #shorts",
+          "published": "2026-11-05",
+          "key": "uel/2026/1002594836",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "JF57x3sbuQE",
+          "title": "MINI RESUMEN I Bayer 04 Leverkusen vs. Celje #shorts",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594839",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
           "video_id": "0mq9y_O3ekU",
           "title": "MINI RESUMEN: AZ vs. Hapoel Be'er #shorts",
           "published": "2026-10-15",
           "key": "uel/2026/1002594841",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "qBrtLrCpWWc",
-          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594855",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "WEcYaPG6ezM",
-          "title": "MINI RESUMEN IJuventus vs. NEC #shorts",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594873",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "QWTn3XDIXvs",
-          "title": "MINI RESUMEN IHapoel Be'er Sheva vs. Dinamo Zagreb#shorts",
-          "published": "2026-09-16",
-          "key": "uel/2026/1002594898",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "eMby89ei8gM",
-          "title": "MINI RESUMEN: Viktoria Plzen vs. Union Saint-Gilloise #shorts",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594903",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
@@ -927,36 +1080,6 @@
       ],
       "evidence": [
         {
-          "video_id": "aGEhvL7ts7Q",
-          "title": "¡Gol de Koopmeiners! | AZ vs H. Be'er Sheva | UEFA Europa League - Jornada 2 2026-27 | TUDN",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594841",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "LEHFdcgcMe4",
-          "title": "¡GOLAZO DEL AZ! | Ararat-Armenia vs AZ | UEFA Europa League - Jornada 3 Fase de Liga 2026-27 | TUDN",
-          "published": "2026-10-22",
-          "key": "uel/2026/1002594944",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
           "video_id": "lpVh5pScMnM",
           "title": "¡AUTOGOLAZO ANULADO! | Rennes vs Olympiacos | UEFA Europa League - Jornada 4 2026-27 | TUDN",
           "published": "2026-11-04",
@@ -987,6 +1110,21 @@
           }
         },
         {
+          "video_id": "aGEhvL7ts7Q",
+          "title": "¡Gol de Koopmeiners! | AZ vs H. Be'er Sheva | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594841",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
           "video_id": "HmFS8jOqGbM",
           "title": "¡GOL DE LA VICTORIA! Celtic 3-2 Beşiktaş | UEFA Europa League - Jornada 4 2026-2027 | TUDN",
           "published": "2026-11-05",
@@ -1006,6 +1144,21 @@
           "title": "¡LLEGÓ LA MANITA! Juventus 5-0 NEC | UEFA Europa League - Fase de Liga Fase de Liga | TUDN",
           "published": "2026-09-17",
           "key": "uel/2026/1002594873",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "IFNMffsyQy4",
+          "title": "¡LLEGÓ EL SEGUNDO! Olympiacos 2-1 Jagiellonia Bialystok | UEFA EL - Fase de Liga | TUDN",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594889",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLbjpW6CPW-cY",
@@ -1083,62 +1236,62 @@
     {
       "competition": "Bundesliga",
       "country": "US",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Bundesliga",
       "country": "GB",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Bundesliga",
       "country": "IE",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Bundesliga",
       "country": "CA",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Bundesliga",
       "country": "ES",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Bundesliga",
       "country": "FR",
-      "uncovered": 4,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 3
     },
     {
       "competition": "Champions League",
@@ -1172,23 +1325,13 @@
     },
     {
       "competition": "Copa America",
-      "country": "US",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 1,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Copa America",
       "country": "GB",
       "uncovered": 32,
       "recoverable": 0,
       "pending": 3,
-      "region_blocked": 29,
+      "region_blocked": 28,
       "no_candidate": 0,
-      "not_scanned": 0
+      "not_scanned": 1
     },
     {
       "competition": "Copa America",
@@ -1196,16 +1339,16 @@
       "uncovered": 32,
       "recoverable": 0,
       "pending": 3,
-      "region_blocked": 29,
+      "region_blocked": 28,
       "no_candidate": 0,
-      "not_scanned": 0
+      "not_scanned": 1
     },
     {
       "competition": "Copa America",
       "country": "CA",
-      "uncovered": 5,
+      "uncovered": 4,
       "recoverable": 0,
-      "pending": 5,
+      "pending": 4,
       "region_blocked": 0,
       "no_candidate": 0,
       "not_scanned": 0
@@ -1216,9 +1359,9 @@
       "uncovered": 32,
       "recoverable": 0,
       "pending": 3,
-      "region_blocked": 29,
+      "region_blocked": 28,
       "no_candidate": 0,
-      "not_scanned": 0
+      "not_scanned": 1
     },
     {
       "competition": "Copa America",
@@ -1226,9 +1369,9 @@
       "uncovered": 32,
       "recoverable": 0,
       "pending": 3,
-      "region_blocked": 29,
+      "region_blocked": 28,
       "no_candidate": 0,
-      "not_scanned": 0
+      "not_scanned": 1
     },
     {
       "competition": "Euro Cup",
@@ -1243,9 +1386,9 @@
     {
       "competition": "Euro Cup",
       "country": "IE",
-      "uncovered": 11,
+      "uncovered": 10,
       "recoverable": 0,
-      "pending": 2,
+      "pending": 1,
       "region_blocked": 7,
       "no_candidate": 0,
       "not_scanned": 2
@@ -1267,8 +1410,8 @@
       "recoverable": 0,
       "pending": 1,
       "region_blocked": 29,
-      "no_candidate": 0,
-      "not_scanned": 21
+      "no_candidate": 7,
+      "not_scanned": 14
     },
     {
       "competition": "Euro Cup",
@@ -1277,8 +1420,8 @@
       "recoverable": 0,
       "pending": 1,
       "region_blocked": 29,
-      "no_candidate": 0,
-      "not_scanned": 21
+      "no_candidate": 7,
+      "not_scanned": 14
     },
     {
       "competition": "Europa League",
@@ -1287,28 +1430,28 @@
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
-      "no_candidate": 7,
-      "not_scanned": 8
+      "no_candidate": 9,
+      "not_scanned": 6
     },
     {
       "competition": "Europa League",
       "country": "GB",
       "uncovered": 53,
-      "recoverable": 2,
+      "recoverable": 3,
       "pending": 0,
       "region_blocked": 7,
-      "no_candidate": 11,
-      "not_scanned": 6
+      "no_candidate": 16,
+      "not_scanned": 1
     },
     {
       "competition": "Europa League",
       "country": "IE",
       "uncovered": 53,
-      "recoverable": 2,
+      "recoverable": 3,
       "pending": 0,
       "region_blocked": 7,
-      "no_candidate": 11,
-      "not_scanned": 6
+      "no_candidate": 16,
+      "not_scanned": 1
     },
     {
       "competition": "Europa League",
@@ -1317,28 +1460,38 @@
       "recoverable": 1,
       "pending": 0,
       "region_blocked": 5,
-      "no_candidate": 10,
-      "not_scanned": 5
+      "no_candidate": 12,
+      "not_scanned": 3
     },
     {
       "competition": "Europa League",
       "country": "ES",
       "uncovered": 60,
-      "recoverable": 2,
+      "recoverable": 3,
       "pending": 0,
       "region_blocked": 8,
-      "no_candidate": 11,
-      "not_scanned": 11
+      "no_candidate": 16,
+      "not_scanned": 6
     },
     {
       "competition": "Europa League",
       "country": "FR",
       "uncovered": 60,
-      "recoverable": 2,
+      "recoverable": 6,
       "pending": 0,
-      "region_blocked": 8,
-      "no_candidate": 11,
-      "not_scanned": 11
+      "region_blocked": 7,
+      "no_candidate": 16,
+      "not_scanned": 6
+    },
+    {
+      "competition": "LaLiga",
+      "country": "US",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
     },
     {
       "competition": "LaLiga",
@@ -1362,153 +1515,123 @@
     },
     {
       "competition": "Ligue 1",
-      "country": "GB",
-      "uncovered": 2,
+      "country": "US",
+      "uncovered": 1,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 2
+      "not_scanned": 1
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "GB",
+      "uncovered": 8,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 8
     },
     {
       "competition": "Ligue 1",
       "country": "IE",
-      "uncovered": 2,
+      "uncovered": 8,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 2
+      "not_scanned": 8
+    },
+    {
+      "competition": "Ligue 1",
+      "country": "CA",
+      "uncovered": 1,
+      "recoverable": 0,
+      "pending": 0,
+      "region_blocked": 0,
+      "no_candidate": 0,
+      "not_scanned": 1
     },
     {
       "competition": "Ligue 1",
       "country": "ES",
-      "uncovered": 2,
+      "uncovered": 8,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 2
+      "not_scanned": 8
     },
     {
       "competition": "Ligue 1",
       "country": "FR",
-      "uncovered": 4,
+      "uncovered": 10,
       "recoverable": 0,
       "pending": 0,
-      "region_blocked": 0,
+      "region_blocked": 1,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 9
     },
     {
       "competition": "Premier League",
       "country": "US",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 2
     },
     {
       "competition": "Premier League",
       "country": "GB",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 2
     },
     {
       "competition": "Premier League",
       "country": "IE",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 2
     },
     {
       "competition": "Premier League",
       "country": "CA",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 2
     },
     {
       "competition": "Premier League",
       "country": "ES",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
+      "not_scanned": 2
     },
     {
       "competition": "Premier League",
       "country": "FR",
-      "uncovered": 4,
+      "uncovered": 2,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 4
-    },
-    {
-      "competition": "Serie A",
-      "country": "GB",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "Serie A",
-      "country": "IE",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "Serie A",
-      "country": "CA",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "Serie A",
-      "country": "ES",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "Serie A",
-      "country": "FR",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "not_scanned": 2
     },
     {
       "competition": "World Cup",
@@ -1561,39 +1684,8 @@
       "not_scanned": 2
     }
   ],
-  "channels_found": [
-    {
-      "team": "Levski Sofia",
-      "channel_id": "UCSbzHLujwwTcJTIctlYl3ug",
-      "title": "LEVSKI",
-      "handle": "@levskiofficial",
-      "subscribers": 11,
-      "competitions": [
-        "Europa League"
-      ]
-    },
-    {
-      "team": "NEC Nijmegen",
-      "channel_id": "UC6ZHQZAAVd-nf3EjbfIm7Og",
-      "title": "NEC OFFICIAL",
-      "handle": "@necofficial",
-      "subscribers": 641,
-      "competitions": [
-        "Europa League"
-      ]
-    },
-    {
-      "team": "OFI",
-      "channel_id": "UCPe9NEhUi2aauZcgKy49ETA",
-      "title": "OFI 1925 official",
-      "handle": "@ofiofficial",
-      "subscribers": 0,
-      "competitions": [
-        "Europa League"
-      ]
-    }
-  ],
-  "sources_planned": 118,
+  "channels_found": [],
+  "sources_planned": 122,
   "sources_scanned": {
     "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-05",
     "PLRlbVVd4wIDU": "2026-12-05",
@@ -1621,24 +1713,26 @@
     "UUWJUHRU372aTQtH3-8K0TNA": "2026-12-05",
     "UUeJlXGyEl7kBgQJKADAHM3A": "2026-12-05",
     "UUoKweTwEeA-D9vuSVw_Z_DQ": "2026-12-05",
-    "UUSbzHLujwwTcJTIctlYl3ug": "2026-12-05",
-    "UU6ZHQZAAVd-nf3EjbfIm7Og": "2026-12-05",
-    "UUPe9NEhUi2aauZcgKy49ETA": "2026-12-05"
+    "PLTh8XJqdpxU4": "2026-12-06",
+    "UUQsH5XtIc9hONE1BQjucM0g": "2026-12-06",
+    "UUpnmJcBhJqKIHFkKvgdkdMQ": "2026-12-06",
+    "UU7am34-1rGU_ky1vWYnoOJQ": "2026-12-06",
+    "UU8zrah5cNf2c3jKKeD_Z3fw": "2026-12-06",
+    "UUE-f1Taamum6q2S-Ve4koSw": "2026-12-06",
+    "UUQMc_xMoCdug9JggI8hYa5Q": "2026-12-06",
+    "UUSMZmPVql528Cph9WPvt0GA": "2026-12-06",
+    "UUVoNfzLtczc_TV8-xKjcmKg": "2026-12-06",
+    "UUsIoK3XP-cVcpoCC_SdjZdg": "2026-12-06",
+    "UUzHCZXmqIdjqRnpdp0l_T6g": "2026-12-06",
+    "UU7ClCWq8jqGOtDUWQyPZidg": "2026-12-06",
+    "UUDSlSv56fTTet6CJvwKFCPg": "2026-12-06",
+    "UUE7sXHh58pJnxdS2SyeX8ng": "2026-12-06",
+    "UUMFquwSP3FdDEL2hMN4o_9A": "2026-12-06",
+    "UUXHDsxBi-EPSQB_OSL_YxrQ": "2026-12-06",
+    "UUdQhkwKtR4mFnFQILvYz-Rg": "2026-12-06",
+    "UUdQuDaRww5NkKpQQ1BJBWww": "2026-12-06"
   },
-  "unreachable": [
-    {
-      "playlist_id": "UUmo2IxIA_aPfSJDPrTHyhKw",
-      "label": "Spain",
-      "status": "not_found",
-      "http": 404
-    },
-    {
-      "playlist_id": "UUPe9NEhUi2aauZcgKy49ETA",
-      "label": "OFI",
-      "status": "not_found",
-      "http": 404
-    }
-  ],
+  "unreachable": [],
   "probes": {
     "Anderlecht": {
       "checked": "2026-12-05T17:17:07Z",
@@ -1692,6 +1786,60 @@
         "@ofiofficial"
       ],
       "found": "UCPe9NEhUi2aauZcgKy49ETA"
+    },
+    "SK Sturm Graz": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@sturmgraz",
+        "@sturmgrazfc",
+        "@sksturmgraz"
+      ],
+      "found": null
+    },
+    "Viktoria Plzeň": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@viktoriaplzen",
+        "@viktoriaplzenfc",
+        "@viktoriaofficial"
+      ],
+      "found": null
+    },
+    "Ararat-Armenia": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@araratarmenia",
+        "@araratarmeniafc",
+        "@araratofficial"
+      ],
+      "found": null
+    },
+    "Beşiktaş JK": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@besiktasjk",
+        "@besiktasjkfc",
+        "@besiktasofficial"
+      ],
+      "found": null
+    },
+    "FK Shakhtar Donetsk": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@shakhtardonetsk",
+        "@shakhtardonetskfc",
+        "@fkshakhtardonetsk"
+      ],
+      "found": null
+    },
+    "Ferencváros TC": {
+      "checked": "2026-12-06T17:14:31Z",
+      "handles": [
+        "@ferencvarostc",
+        "@ferencvarostcfc",
+        "@ferencvarosofficial"
+      ],
+      "found": null
     }
   },
   "near_misses": [
@@ -1712,67 +1860,6 @@
         "allowed": [
           "PR",
           "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "copa-america/2024/1146302",
-      "video_id": "pTQVXTxfoSg",
-      "title": "HIGHLIGHTS | Ecuador vs Venezuela | Copa América 2024 - J1 | TUDN",
-      "published": "2024-06-23T00:06:29Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TUDN USA",
-        "playlist_id": "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "PR",
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "copa-america/2024/1146302",
-      "video_id": "qqm7tjMX7rQ",
-      "title": "Ecuador vs. Venezuela Full Highlights | Copa America 2024",
-      "published": "2024-06-23T00:16:23Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TSN",
-        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "CA"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "copa-america/2024/1146302",
-      "video_id": "qqm7tjMX7rQ",
-      "title": "Ecuador vs. Venezuela Full Highlights | Copa America 2024",
-      "published": "2024-06-23T00:22:14Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TSN",
-        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "CA"
         ]
       },
       "quality": "ok"
@@ -2413,26 +2500,6 @@
       "video_id": "RGQc_wM4dYk",
       "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
       "published": "2024-06-21T02:15:18Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TSN",
-        "playlist_id": "PL6ndzuHRRemDIkRVM5kUCg7wuNnHAl89a",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "CA"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "copa-america/2024/1189120",
-      "video_id": "RGQc_wM4dYk",
-      "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
-      "published": "2024-06-21T02:22:37Z",
       "source": {
         "kind": "broadcaster_playlist",
         "label": "TSN",
@@ -3318,26 +3385,6 @@
     },
     {
       "key": "euro-cup/2024/428747",
-      "video_id": "-VT9i_v4_fA",
-      "title": "Germany vs. Scotland Full Highlights | EURO2024",
-      "published": "2024-06-14T21:26:22Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TSN",
-        "playlist_id": "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "CA"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "euro-cup/2024/428747",
       "video_id": "3raokL0y3aw",
       "title": "What went wrong for Scotland in big loss vs. Germany?",
       "published": "2024-06-14T23:04:16Z",
@@ -3484,26 +3531,6 @@
       "region": {
         "allowed": [
           "CA"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "euro-cup/2024/428761",
-      "video_id": "IYqw9ywZyiU",
-      "title": "Sabitzer the hero as Austria top Group D | Netherland 2-3 Austria | Euro 2024 Highlights",
-      "published": "2024-06-25T20:28:18Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "RTÉ Sport",
-        "playlist_id": "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "IE"
         ]
       },
       "quality": "ok"
@@ -4462,6 +4489,72 @@
       "quality": "ok"
     },
     {
+      "key": "ligue-1/2026/559675",
+      "video_id": "BJ8RVDCsZJU",
+      "title": "Olympique Marseille vs PSG | EXTENDED HIGHLIGHTS Ligue 1 | 09/20/2026 | beIN SPORTS USA",
+      "published": "2026-09-20T21:36:35Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Bein Sport US",
+        "playlist_id": "PLTh8XJqdpxU4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "CA",
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "ligue-1/2026/559675",
+      "video_id": "DQpxMMrhevY",
+      "title": "FERRAN TORRES’ GOAL IN LE CLASSIQUE | Olympique Marseille vs PSG | Ligue 1 | beIN SPORTS USA",
+      "published": "2026-09-20T23:01:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Bein Sport US",
+        "playlist_id": "PLTh8XJqdpxU4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "CA",
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "ligue-1/2026/559675",
+      "video_id": "NLup10x61rs",
+      "title": "Olympique Marseille vs PSG | HIGHLIGHTS Ligue 1 | 09/20/2026 | beIN SPORTS USA",
+      "published": "2026-09-20T21:46:13Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "Bein Sport US",
+        "playlist_id": "PLTh8XJqdpxU4",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "CA",
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
       "key": "ucl/2026/575393",
       "video_id": "bUgfrHMSaXk",
       "title": "Lens vs. Como | EVERY GOAL From Como's HISTORIC Champions League Win! | UCL League Phase",
@@ -4505,6 +4598,29 @@
     },
     {
       "key": "uel/2026/1002594820",
+      "video_id": "n6uLlVowuo8",
+      "title": "OL - Crystal Palace : Une victoire sous pression (3-2)",
+      "published": "2026-10-15T22:00:38Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Olympique Lyonnais",
+        "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "BE",
+          "DZ",
+          "FR"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594820",
       "video_id": "pZjLzvUP8LI",
       "title": "HIGHLIGHTS - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
       "published": "2026-10-15T19:07:58Z",
@@ -4520,6 +4636,29 @@
         "allowed": [
           "PR",
           "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594822",
+      "video_id": "Ip-JTRVdQA8",
+      "title": "OL - Lillestrom SK : En manque de réalisme, nos Gones concèdent le match nul (0-0)",
+      "published": "2026-11-26T23:05:18Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Olympique Lyonnais",
+        "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist:gones",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "BE",
+          "DZ",
+          "FR"
         ]
       },
       "quality": "ok"
@@ -5041,6 +5180,29 @@
       "quality": "ok"
     },
     {
+      "key": "uel/2026/1002594881",
+      "video_id": "Ff5SzXUhgp0",
+      "title": "Real Sociedad - OL : L’OL arrache le match nul à Saint-Sébastien grâce à son capitaine ! (1-1)",
+      "published": "2026-11-05T23:00:18Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Olympique Lyonnais",
+        "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-06",
+      "region": {
+        "allowed": [
+          "BE",
+          "DZ",
+          "FR"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
       "key": "uel/2026/1002594885",
       "video_id": "ic8irVuSbTA",
       "title": "MINI RESUMEN: Besiktas 4-1 Marsella - Europa League",
@@ -5126,6 +5288,23 @@
           "US"
         ]
       },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594892",
+      "video_id": "E5pCpJX5awI",
+      "title": "Anderlecht - OL : 3 points pour démarrer la campagne européenne ! (1-2)",
+      "published": "2026-09-16T22:06:51Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Olympique Lyonnais",
+        "playlist_id": "UUzHCZXmqIdjqRnpdp0l_T6g",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-06",
+      "region": {},
       "quality": "ok"
     },
     {
@@ -5564,27 +5743,6 @@
         "kind": "broadcaster_playlist",
         "label": "TUDN USA",
         "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-05",
-      "region": {
-        "allowed": [
-          "PR",
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "uel/2026/1002594932",
-      "video_id": "w0J8Va-I6GA",
-      "title": "SUPER EXTENDED HIGHLIGHTS - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
-      "published": "2026-09-17T19:22:52Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TUDN USA",
-        "playlist_id": "PLcE9NeEBOTA8",
         "window": 7
       },
       "class": "matchable",
