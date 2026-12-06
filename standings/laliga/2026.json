@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:56:38.919638Z",
+  "generated_at": "2026-12-06T17:21:46.776434Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -32,14 +32,14 @@
         "tla": "RMA",
         "crest": "https://crests.football-data.org/86.png"
       },
-      "playedGames": 15,
-      "form": "W,L,W,W,W",
+      "playedGames": 16,
+      "form": "D,W,L,W,W",
       "won": 12,
-      "draw": 0,
+      "draw": 1,
       "lost": 3,
-      "points": 36,
-      "goalsFor": 38,
-      "goalsAgainst": 13,
+      "points": 37,
+      "goalsFor": 39,
+      "goalsAgainst": 14,
       "goalDifference": 25
     },
     {
@@ -140,6 +140,25 @@
     {
       "position": 8,
       "team": {
+        "id": 77,
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
+      },
+      "playedGames": 14,
+      "form": "D,W,L,D,W",
+      "won": 5,
+      "draw": 5,
+      "lost": 4,
+      "points": 20,
+      "goalsFor": 20,
+      "goalsAgainst": 16,
+      "goalDifference": 4
+    },
+    {
+      "position": 9,
+      "team": {
         "id": 263,
         "name": "Deportivo Alavés",
         "shortName": "Alavés",
@@ -157,7 +176,7 @@
       "goalDifference": 1
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 5335,
         "name": "Real Racing Club de Santander",
@@ -174,25 +193,6 @@
       "goalsFor": 24,
       "goalsAgainst": 35,
       "goalDifference": -11
-    },
-    {
-      "position": 10,
-      "team": {
-        "id": 77,
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "tla": "ATH",
-        "crest": "https://crests.football-data.org/77.png"
-      },
-      "playedGames": 13,
-      "form": "W,L,D,W,W",
-      "won": 5,
-      "draw": 4,
-      "lost": 4,
-      "points": 19,
-      "goalsFor": 19,
-      "goalsAgainst": 15,
-      "goalDifference": 4
     },
     {
       "position": 11,
