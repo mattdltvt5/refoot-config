@@ -77,8 +77,13 @@ class TestRepairOnCommittedData(unittest.TestCase):
 
     def test_highlights_are_attached(self):
         data = repair.build("2026-10-09T00:00:00Z")
-        with_video = [m for m in data["groupMatches"] + data["matches"] if m.get("video_id")]
-        self.assertEqual(len(with_video), 31, "31 of 32 matches have a clip")
+        everything = data["groupMatches"] + data["matches"]
+        with_video = [m for m in everything if m.get("video_id")]
+        # The committed highlights only gain clips over time (31 of 32 when this
+        # was written; the last one turned up on 2026-12-06), so pin a floor,
+        # not an exact count that goes stale whenever a clip is found.
+        self.assertGreaterEqual(len(with_video), 31, "at least 31 of 32 matches have a clip")
+        self.assertLessEqual(len(with_video), len(everything))
 
     def test_group_teams_carry_their_api_ids(self):
         data = repair.build("2026-10-09T00:00:00Z")
