@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:51:24Z",
+  "generated_at": "2026-12-06T18:56:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3293,7 +3293,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 6,
+          "total": 7,
           "covered": 6,
           "matches": [
             {
@@ -3337,6 +3337,14 @@
               "away": "Atalanta BC",
               "date": "2026-12-06",
               "covered": true
+            },
+            {
+              "match_id": 558500,
+              "home": "Juventus FC",
+              "away": "Udinese Calcio",
+              "date": "2026-12-06",
+              "covered": false,
+              "pending": true
             }
           ]
         }
