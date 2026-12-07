@@ -49,6 +49,38 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 - The admin's Alias Gaps card reads both shapes (`aliasEvidence` in `admin.html`), so the file written before
   this change still shows. Showing the video itself on the card is a separate change.
 
+### Web Admin: Reject matches Approve; proposal card actions sit inside the card (2026-12-07)
+
+- Reject (Alias Gaps and Gap finder; Dismiss too) was a 26px box (12px text, 6px radius) beside a 44px pill. It
+  is now the **danger outline** variant of the primary button: same height, padding, radius, font size and
+  weight, outlined and labelled in `--danger`.
+- Button shape comes from new tokens `--btn-h`, `--btn-pad-x`, `--btn-radius`, `--btn-font`, `--btn-weight`,
+  `--btn-border-w` (the primary buttons keep their values).
+- Alias Gaps cards put their actions in `.cand-card-foot` (shared with the Gap finder's footer) and inset their
+  note and quoted titles like a Gap finder card (`--card-pad-x`), so Approve no longer sits on the card's edge.
+
+### Web Admin: Coverage league rows are 48px tap targets (2026-12-07)
+
+- Coverage league rows were 33px tall. New token `--row-min-h` (48px, Material's list row) sets their minimum
+  height; padding drops to `--space-1` so a wrapped name still has room.
+
+### Web Admin: one disclosure arrow everywhere (2026-12-07)
+
+- Coverage rows, Channels competition headers and the Gap finder's `<details>` summary drew three different
+  arrows (10px, 12px, and the browser's own triangle). They are now one component, `.chev`
+  (`<span class="chev"><i class="fi-br-angle-right"></i></span>`), sized and coloured by `--chev-box`,
+  `--chev-size`, `--chev-color` (`--on-dark-50` on the black comp header), `--chev-rotate-open` and
+  `--motion-fast`. It turns on `.open` or inside an open `<details>`; no animation with reduced motion.
+- `<summary>` hides the browser marker in both engines (`::marker` and `::-webkit-details-marker`).
+
+### Web Admin: nothing widens the page on a phone (2026-12-07)
+
+- The Countries tab was 446px wide at 360-430px: the Gap finder meta line (generated date · units · partial)
+  couldn't wrap (`.cand-head-meta { white-space: nowrap }`). Section-head meta now wraps inside its head.
+- Coverage names, the competition-header channel input and the team-row channel / playlist inputs can shrink to
+  their row instead of being clipped at its edge; team rows grow (`min-height`) when their chips wrap.
+- Wide tables keep scrolling inside their own box; desktop is unchanged.
+
 ### Standings zones: 2025/26 resolved, 2026/27 checked against the 2027/28 access list (2026-12-07)
 
 - 2025/26 tables have no "possible" places any more: every cup cascade is settled from the real 2025/26 cup
