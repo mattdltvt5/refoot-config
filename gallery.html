@@ -86,6 +86,20 @@ function render() {
                 <div class="cand-card-foot"><div class="cand-team-actions"><button class="cand-approve-btn">Approve alias</button>
                     <button class="cand-reject-btn">Reject</button></div></div></div>`),
 
+        sec('Video block (videoBlock)',
+            'Thumbnail + quoted title (both open YouTube) + a meta line. Alias Gaps cards show up to 3, then a count of the rest; the Gap finder adds its checklist under the meta line.',
+            `<div class="cand-card alias-card"><div class="cand-card-head"><span class="cand-team-name">Real Sociedad de Fútbol</span>
+                <span class="cand-team-comp">LaLiga</span></div>
+                <div class="cand-flag-note">add title token <code>sociedad</code> · 4 video(s)</div>
+                <div class="video-block"><a class="video-thumb" href="#"></a><div class="video-body">
+                    <a class="video-title" href="#">“Betis 1-0 Sociedad | LaLiga Highlights”</a>
+                    <div class="gap-ev-meta">LALIGA EA SPORTS · added 2026-11-29</div></div></div>
+                <div class="video-block"><a class="video-thumb" href="#"></a><div class="video-body">
+                    <a class="video-title" href="#">“A deliberately long video title that has to wrap onto a second line on a phone”</a></div></div>
+                <div class="video-more">+2 more videos</div>
+                <div class="cand-card-foot"><div class="cand-team-actions"><button class="cand-approve-btn">Approve alias</button>
+                    <button class="cand-reject-btn">Reject</button></div></div></div>`),
+
         sec('Buttons - icon / text (.icon-btn)', 'Bare icon buttons: neutral, accent (blue), and danger (red) hovers.',
             row('', `<button class="wf-refresh"><i class="fi-br-refresh"></i></button>
                      <button class="cand-refresh"><i class="fi-br-refresh"></i></button>

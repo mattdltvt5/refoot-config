@@ -897,20 +897,24 @@
         /* Alias proposal evidence: the clip (thumbnail -> YouTube) next to the
            matcher's dry run with the alias added, so it can be checked before
            approving. */
-        .gap-verify { display: flex; gap: var(--space-3); align-items: flex-start; margin: var(--space-2) 14px;
-                      padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-card); }
-        .gap-thumb { flex: 0 0 auto; display: block; width: 128px; aspect-ratio: 16 / 9; border-radius: var(--radius-md);
-                     overflow: hidden; background: var(--bg); }
-        .gap-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .gap-verify-body { min-width: 0; font-size: var(--font-small, 13px); }
-        .gap-verify-title { color: var(--text); text-decoration: none; overflow-wrap: anywhere; font-weight: 500; }
-        .gap-verify-title:hover { text-decoration: underline; }
+        /* Video block (videoBlock): thumbnail + title (both open YouTube) + one meta
+           line, with room for extra content (the Gap finder's checklist). Shared by
+           Gap finder alias proposals and Alias Gaps cards. */
+        .video-block { display: flex; gap: var(--space-3); align-items: flex-start; margin: var(--space-2) var(--card-pad-x);
+                       padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-card); }
+        .video-thumb { flex: 0 0 auto; display: block; width: 128px; aspect-ratio: 16 / 9; border-radius: var(--radius-md);
+                       overflow: hidden; background: var(--bg); }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-body { min-width: 0; font-size: var(--font-small, 13px); }
+        .video-title { color: var(--text); text-decoration: none; overflow-wrap: anywhere; font-weight: 500; }
+        .video-title:hover { text-decoration: underline; }
+        .video-more { color: var(--muted); font-size: 12px; margin: 0 var(--card-pad-x) var(--space-1); }
         .gap-checks { list-style: none; margin-top: var(--space-1); }
         .gap-checks li { display: flex; gap: 6px; align-items: baseline; color: var(--text); line-height: 1.5; }
         .gap-checks li i { flex: 0 0 auto; }
         .gap-checks .ok i { color: var(--green); }
         .gap-checks .no i { color: var(--red); }
-        @media (max-width: 520px) { .gap-verify { flex-direction: column; } .gap-thumb { width: 100%; } }
+        @media (max-width: 520px) { .video-block { flex-direction: column; } .video-thumb { width: 100%; } }
         /* Card footer: the action row, inset from the card's edges (Alias Gaps + Gap finder). */
         .cand-card-foot, .gap-card-foot { display: flex; padding: var(--space-2) var(--card-pad-x) var(--space-3); }
         /* Alias Gaps card body: the same insets as a Gap finder card. */
@@ -2410,6 +2414,8 @@ function aliasEvidence(ev) {
     return { video_id: parts[0] || '', title: parts.slice(1).join(' | '), published: '', channel: '' };
 }
 
+const ALIAS_VIDEOS_SHOWN = 3;
+
 function makeAliasCard(comp, team, row) {
     const card = document.createElement('div');
     card.className = 'cand-card alias-card' + (aliasApproved(team, row.alias) ? ' approved' : '');
@@ -2426,12 +2432,23 @@ function makeAliasCard(comp, team, row) {
         + '<span style="color:var(--muted)">' + (row.current_tokens || []).join(', ') + '</span>';
     card.appendChild(info);
 
-    (row.evidence || []).slice(0, 3).forEach(ev => {
-        const e = document.createElement('div');
-        e.className = 'cand-evidence';
-        e.textContent = '“' + aliasEvidence(ev).title + '”';
-        card.appendChild(e);
+    // The videos that showed the gap: up to ALIAS_VIDEOS_SHOWN as video blocks
+    // (thumbnail + title open YouTube; channel and date when the file has them),
+    // then how many more there are.
+    const evs = (row.evidence || []).map(aliasEvidence);
+    evs.slice(0, ALIAS_VIDEOS_SHOWN).forEach(ev => {
+        if (!ev.video_id) {
+            const e = document.createElement('div');
+            e.className = 'cand-evidence';
+            e.textContent = '“' + ev.title + '”';
+            card.appendChild(e);
+            return;
+        }
+        const meta = [ev.channel, ev.published && 'added ' + ev.published].filter(Boolean).join(' · ');
+        card.appendChild(videoBlock(ev, meta).box);
     });
+    const more = Math.max(evs.length, row.occurrences || 0) - Math.min(evs.length, ALIAS_VIDEOS_SHOWN);
+    if (more > 0) card.appendChild(gapEl('div', 'video-more', '+' + more + ' more video' + (more === 1 ? '' : 's')));
 
     const actions = document.createElement('div');
     actions.className = 'cand-team-actions';
@@ -2732,11 +2749,13 @@ function regionPlays(region, cc) {
 
 // An alias proposal's clip with the gap finder's dry run: with the alias added,
 // would the matcher pair this clip with the match, and where would it play?
-function gapVerifyBlock(p, ev) {
-    const v = ev.verified;
+// One video: thumbnail (derived from the id, no API call) and quoted title, both
+// opening YouTube, then a meta line. Returns {box, body} so a caller can add more
+// under the meta line (the Gap finder's checklist).
+function videoBlock(ev, meta) {
     const url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(ev.video_id);
-    const box = gapEl('div', 'gap-verify');
-    const thumb = gapEl('a', 'gap-thumb');
+    const box = gapEl('div', 'video-block');
+    const thumb = gapEl('a', 'video-thumb');
     thumb.href = url; thumb.target = '_blank'; thumb.rel = 'noopener';
     thumb.title = 'Watch on YouTube';
     const img = document.createElement('img');
@@ -2745,11 +2764,18 @@ function gapVerifyBlock(p, ev) {
     thumb.appendChild(img);
     box.appendChild(thumb);
 
-    const body = gapEl('div', 'gap-verify-body');
-    const t = gapEl('a', 'gap-verify-title', '“' + ev.title + '”');
+    const body = gapEl('div', 'video-body');
+    const t = gapEl('a', 'video-title', '“' + ev.title + '”');
     t.href = url; t.target = '_blank'; t.rel = 'noopener';
     body.appendChild(t);
-    body.appendChild(gapEl('div', 'gap-ev-meta', ev.source + ' · added ' + ev.published + ' · ' + gapRegionText(ev.region)));
+    if (meta) body.appendChild(gapEl('div', 'gap-ev-meta', meta));
+    box.appendChild(body);
+    return { box, body };
+}
+
+function gapVerifyBlock(p, ev) {
+    const v = ev.verified;
+    const { box, body } = videoBlock(ev, ev.source + ' · added ' + ev.published + ' · ' + gapRegionText(ev.region));
 
     const m = (p.matches || []).find(x => x.key === ev.key) || {};
     const plays = (m.uncovered || []).filter(cc => regionPlays(ev.region, cc));
@@ -2769,7 +2795,6 @@ function gapVerifyBlock(p, ev) {
         ul.appendChild(li);
     });
     body.appendChild(ul);
-    box.appendChild(body);
     return box;
 }
 
