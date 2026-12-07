@@ -130,15 +130,17 @@ function render() {
             row('cand-tabs', `<div class="cand-tabs"><button class="cand-tab active">Pending</button><button class="cand-tab">Approved</button></div>`)),
 
         sec('Completed view (.decision-card)',
-            'Alias tab and Gap finder: the Pending / Completed switch, and one decided proposal per card, newest first.',
+            'Alias tab and Gap finder: the Pending / Completed switch, and one decided proposal per card, newest first. Alias decisions have Undo (second card: armed after the first tap).',
             row('', `<div style="width:100%">
                 <div class="cand-tabs" style="margin-bottom:var(--space-3)"><button class="cand-tab">Pending (2)</button><button class="cand-tab active">Completed (3)</button></div>
                 <div class="cand-card decision-card"><div class="cand-card-head"><span class="cand-team-name">Viktoria Plzeň</span>
                     <span class="cand-approved-badge decision-badge"><i class="fi-br-check"></i> Approved</span></div>
-                    <div class="gap-hint">Short form “plzen” · 2026-12-07</div></div>
+                    <div class="gap-hint">Short form “plzen” · 2026-12-07</div>
+                    <div class="decision-foot"><button class="cand-skip-btn decision-undo"><i class="fi-br-undo"></i> Undo</button></div></div>
                 <div class="cand-card decision-card"><div class="cand-card-head"><span class="cand-team-name">Eintracht Frankfurt</span>
                     <span class="cand-rejected-badge decision-badge"><i class="fi-br-cross-small"></i> Rejected</span></div>
-                    <div class="gap-hint">Short form “eintracht” · date not recorded</div></div></div>`)),
+                    <div class="gap-hint">Short form “eintracht” · date not recorded</div>
+                    <div class="decision-foot"><button class="cand-skip-btn decision-undo armed"><i class="fi-br-undo"></i> Tap again to undo</button></div></div></div>`)),
 
         sec('Badges / pills',
             'Status + count pills across surfaces.',

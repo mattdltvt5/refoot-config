@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Undo for completed alias decisions (2026-12-07)
+
+- Each alias decision in the Alias tab's **Completed** view has an **Undo** button. The first tap arms it ("Tap again
+  to undo", danger outline, disarms after 4 s); the second commits, so a stray tap on a phone does nothing.
+- Undo takes the short form out of `team-aliases.json` (an approval) or `alias-rejections.json` (a rejection) via
+  the same commit path as Approve / Reject (commit "Undo alias approval: Team → …"), and from this session's lists so
+  a reload can't bring it back. The proposal shows in Pending again while a report still lists it; the detectors may
+  propose it again on their next run. `team-aliases.json` `_changed` is left alone; a rejection's `_changed` entry
+  goes once the team has none left.
+- Gap finder (non-alias) decisions have no Undo yet. Guarded in `scripts/tests/test_admin_completed_views.py`.
+
 ### Web Admin: bigger, easier-to-tap controls on phones (2026-12-07)
 
 - Below 1024px (phones and tablets) every control is at least `--tap-min` (44px): channel / playlist /

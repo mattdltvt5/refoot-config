@@ -900,6 +900,10 @@
         .decision-card .cand-card-head { background: var(--white); }
         .decision-card .decision-badge { margin-left: auto; }
         .decision-card .gap-hint { padding-top: 0; }
+        /* Undo (alias decisions): a secondary outline button at the card's end. The
+           first tap arms it ("Tap again to undo"), the second commits. */
+        .decision-foot { display: flex; justify-content: flex-end; padding: 0 var(--card-pad-x) var(--space-2); }
+        .decision-undo.armed { border-color: var(--danger); color: var(--danger); }
         .cand-rejected-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10px;
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
         .cand-team-actions { gap: var(--space-2); }
@@ -2856,7 +2860,8 @@ function aliasDecisions() {
     const out = [];
     const add = (lists, state, at) => Object.keys(lists).forEach(team =>
         (lists[team] || []).forEach(alias => out.push({
-            title: team, detail: 'Short form “' + alias + '”', state, at: at[team] || '' })));
+            title: team, detail: 'Short form “' + alias + '”', state, at: at[team] || '',
+            kind: 'alias', team, alias })));
     add(aliasOverrides, 'approved', aliasApprovedAt);
     add(aliasRejections, 'rejected', aliasRejectedAt);
     return out;
@@ -2890,7 +2895,72 @@ function makeDecisionCard(d) {
     card.appendChild(head);
     const when = d.at ? d.at.slice(0, 10) : 'date not recorded';
     card.appendChild(gapEl('div', 'gap-hint', [d.detail, when].filter(Boolean).join(' · ')));
+    if (d.kind === 'alias') {
+        const foot = gapEl('div', 'decision-foot');
+        const undo = gapEl('button', 'cand-skip-btn decision-undo');
+        const idle = () => { undo.classList.remove('armed'); setIconLabel(undo, ' Undo', 'fi-br-undo', true); };
+        idle();
+        undo.title = 'Move this back to Pending (' + (d.state === 'approved' ? 'removes it from team-aliases.json' : 'removes it from alias-rejections.json') + ')';
+        // Two taps: a stray tap on a phone never commits on its own.
+        undo.addEventListener('click', () => {
+            if (!undo.classList.contains('armed')) {
+                undo.classList.add('armed');
+                setIconLabel(undo, ' Tap again to undo', 'fi-br-undo', true);
+                clearTimeout(undo._disarm);
+                undo._disarm = setTimeout(idle, 4000);
+                return;
+            }
+            clearTimeout(undo._disarm);
+            undoAliasDecision(d, card, undo);
+        });
+        foot.appendChild(undo);
+        card.appendChild(foot);
+    }
     return card;
+}
+
+// Undo an alias decision from the Completed view: take the short form out of
+// team-aliases.json (approved) or alias-rejections.json (rejected) with the same
+// commit path as Approve / Reject, drop it from this session's lists (so a reload
+// can't bring it back), and redraw. The proposal shows in Pending again while a
+// report still lists it; the detectors may propose it again on their next run.
+// team-aliases.json `_changed` is left alone (it only re-opens alternatives checks);
+// alias-rejections.json `_changed` loses the team once it has no rejections left.
+async function undoAliasDecision(d, card, btn) {
+    if (!ghPat) { toast('Enter your GitHub token to undo', 'error'); openDrawer('credentials'); return; }
+    const approved = d.state === 'approved';
+    const file = approved ? ALIAS_OVERRIDE_FILE : ALIAS_REJECT_FILE;
+    btn.disabled = true;
+    btn.textContent = 'Undoing…';
+    const commitMsg = 'Undo alias ' + (approved ? 'approval' : 'rejection') + ': ' + d.team + ' → "' + d.alias + '"';
+    const doWrite = async () => {
+        const { json, sha } = await ghReadJson(file, {});
+        const obj = (json && typeof json === 'object') ? json : {};
+        const list = (Array.isArray(obj[d.team]) ? obj[d.team] : []).filter(t => aliasNorm(t) !== aliasNorm(d.alias));
+        if (list.length) obj[d.team] = list; else delete obj[d.team];
+        if (!approved && !list.length && obj._changed && typeof obj._changed === 'object') delete obj._changed[d.team];
+        await ghWriteJson(file, obj, commitMsg, sha);
+    };
+    try {
+        try { await doWrite(); }
+        catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
+        const drop = m => {
+            if (!m[d.team]) return;
+            m[d.team] = m[d.team].filter(t => aliasNorm(t) !== aliasNorm(d.alias));
+            if (!m[d.team].length) delete m[d.team];
+        };
+        if (approved) { drop(aliasOverrides); drop(aliasSessionApproved); }
+        else { drop(aliasRejections); drop(aliasSessionRejected); if (!aliasRejections[d.team]) delete aliasRejectedAt[d.team]; }
+        toast('Undone: ' + d.team + ' → “' + d.alias + '” is back in Pending', 'success');
+        renderAliasGaps(aliasGapsData);
+        if (gapLoaded) renderGapFinder();
+        dbg(commitMsg + ' (committed to ' + file + ')', 'ok');
+    } catch (err) {
+        toast('Undo failed: ' + err.message, 'error');
+        btn.disabled = false;
+        btn.classList.remove('armed');
+        setIconLabel(btn, ' Undo', 'fi-br-undo', true);
+    }
 }
 
 function renderDecisions(body, list) {
