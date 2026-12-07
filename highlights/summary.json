@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:41:11Z",
+  "generated_at": "2026-12-07T19:46:24Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3304,7 +3304,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -3362,6 +3362,14 @@
               "away": "Parma Calcio 1913",
               "date": "2026-12-06",
               "covered": true
+            },
+            {
+              "match_id": 558506,
+              "home": "Venezia FC",
+              "away": "US Sassuolo Calcio",
+              "date": "2026-12-07",
+              "covered": false,
+              "pending": true
             }
           ]
         }
