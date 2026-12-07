@@ -4,6 +4,18 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Every alias proposal is in the Alias tab (2026-12-07)
+
+- Two daily jobs propose aliases: `detect_alias_gaps.py` (`highlights/alias-candidates.json`, 08:00 UTC) and the
+  country-aware `gap_finder.py` (`reports/gap-finder/latest.json`, 08:20 UTC). The Gap finder's `kind: "alias"`
+  proposals used to show only in Countries -> Gap finder, so a gap the detector misses (e.g. a match that already
+  has a clip in one country, or a Europa League team) never reached the Alias tab.
+- The admin's Alias tab now lists both, under "From the Gap finder · country gaps" for the second. A team + short
+  form both jobs propose shows once, as the Gap finder card (countries it fixes + dry-run checks). Rejected ones
+  stay hidden; nothing is auto-adopted.
+- The Gap finder no longer lists alias proposals; it links to the Alias tab with how many are open. Either tab
+  redraws the other after it loads and after an alias is approved or rejected.
+
 ### Alias Gaps cards show the videos (2026-12-07)
 
 - Each Alias Gaps card now shows up to **3 videos** that revealed the gap, each with its **thumbnail** and quoted
