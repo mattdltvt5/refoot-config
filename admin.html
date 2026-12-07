@@ -2754,6 +2754,7 @@ let gapLoaded = false;          // set once loadGapFinder has read its files
 let gapRejected = new Set();
 let gapRejectedInfo = {};        // gap-rejections.json: proposal id -> {rejected_at, summary}
 const gapSessionRejected = new Set();
+const gapSessionUndone = new Set();   // ids un-rejected this session (a stale CDN read can't bring them back)
 const GAP_KIND = {
     alias:       { label: 'Alias',       icon: 'fi-br-link-alt' },
     channel:     { label: 'Channel',     icon: 'fi-br-tv-music' },
@@ -2775,7 +2776,7 @@ async function loadGapFinder() {
             readConfigJson(ALIAS_REJECT_FILE),
         ]);
         gapData = res.ok ? await res.json() : null;
-        gapRejected = new Set([...Object.keys(rej || {}).filter(k => rej[k] && typeof rej[k] === 'object'),
+        gapRejected = new Set([...Object.keys(rej || {}).filter(k => rej[k] && typeof rej[k] === 'object' && !gapSessionUndone.has(k)),
                                ...gapSessionRejected]);
         const lists = raw => { const o = {}; Object.keys(raw || {}).forEach(k => { if (Array.isArray(raw[k])) o[k] = raw[k]; }); return o; };
         aliasOverrides = mergeLists(mergeLists(aliasOverrides, lists(ovrRaw)), aliasSessionApproved);
@@ -2783,7 +2784,7 @@ async function loadGapFinder() {
         aliasApprovedAt = { ...aliasApprovedAt, ...changedMap(ovrRaw) };
         aliasRejectedAt = { ...aliasRejectedAt, ...changedMap(aRejRaw) };
         gapRejectedInfo = { ...gapRejectedInfo };
-        Object.keys(rej || {}).forEach(k => { if (rej[k] && typeof rej[k] === 'object' && !Array.isArray(rej[k])) gapRejectedInfo[k] = rej[k]; });
+        Object.keys(rej || {}).forEach(k => { if (rej[k] && typeof rej[k] === 'object' && !Array.isArray(rej[k]) && !gapSessionUndone.has(k)) gapRejectedInfo[k] = rej[k]; });
         gapLoaded = true;
         renderGapFinder();
         if (aliasGapsLoaded) renderAliasGaps(aliasGapsData);
@@ -2835,7 +2836,9 @@ function gapDecided(p) {
 // ── Pending / Completed (Alias tab, Gap finder) ──────────
 // Completed is read from the decision files (team-aliases.json,
 // alias-rejections.json, gap-rejections.json), so it keeps every decision, not
-// only the ones still in today's proposal reports. Read-only: no undo here.
+// only the ones still in today's proposal reports. Each card has an Undo:
+// alias and gap rejections commit after two taps; an approved channel opens the
+// Channels editor with the field cleared, unsaved (its Save writes sources.json).
 const decisionView = { alias: 'pending', gap: 'pending' };
 
 function setDecisionView(which, view) {
@@ -2871,11 +2874,13 @@ function aliasDecisions() {
 // their date), plus channel proposals in today's report already in sources.json.
 function gapDecisions() {
     const out = Object.keys(gapRejectedInfo).map(id => ({
-        title: gapRejectedInfo[id].summary || id, detail: '', state: 'rejected', at: gapRejectedInfo[id].rejected_at || '' }));
+        title: gapRejectedInfo[id].summary || id, detail: '', state: 'rejected', at: gapRejectedInfo[id].rejected_at || '',
+        kind: 'gap', id }));
     ((gapData && gapData.proposals) || []).forEach(p => {
         if (p.kind === 'alias' || gapDecided(p) !== 'approved') return;
         const k = GAP_KIND[p.kind] || { label: p.kind };
-        out.push({ title: p.summary || p.id, detail: k.label + (p.competition ? ' · ' + p.competition : ''), state: 'approved', at: '' });
+        out.push({ title: p.summary || p.id, detail: k.label + (p.competition ? ' · ' + p.competition : ''), state: 'approved', at: '',
+                   kind: 'gap-channel', comp: p.competition, team: p.team, channel: p.channel_id });
     });
     return out;
 }
@@ -2895,12 +2900,23 @@ function makeDecisionCard(d) {
     card.appendChild(head);
     const when = d.at ? d.at.slice(0, 10) : 'date not recorded';
     card.appendChild(gapEl('div', 'gap-hint', [d.detail, when].filter(Boolean).join(' · ')));
-    if (d.kind === 'alias') {
+    if (d.kind === 'gap-channel') {
+        // Nothing is committed here: the editor's own Save does that, so one tap.
+        const foot = gapEl('div', 'decision-foot');
+        const undo = gapEl('button', 'cand-skip-btn decision-undo');
+        setIconLabel(undo, ' Undo in Channels', 'fi-br-undo', true);
+        undo.title = 'Open ' + d.team + '’s channel in the Channels editor, cleared - Save removes it from sources.json';
+        undo.addEventListener('click', () => prefillTeamChannel(d.comp, d.team, '',
+            'Cleared ' + d.team + '’s channel (was ' + d.channel + ') - review, then Save'));
+        foot.appendChild(undo);
+        card.appendChild(foot);
+    } else if (d.kind === 'alias' || d.kind === 'gap') {
         const foot = gapEl('div', 'decision-foot');
         const undo = gapEl('button', 'cand-skip-btn decision-undo');
         const idle = () => { undo.classList.remove('armed'); setIconLabel(undo, ' Undo', 'fi-br-undo', true); };
         idle();
-        undo.title = 'Move this back to Pending (' + (d.state === 'approved' ? 'removes it from team-aliases.json' : 'removes it from alias-rejections.json') + ')';
+        const file = d.kind === 'gap' ? GAP_REJECT_FILE : d.state === 'approved' ? ALIAS_OVERRIDE_FILE : ALIAS_REJECT_FILE;
+        undo.title = 'Move this back to Pending (removes it from ' + file + ')';
         // Two taps: a stray tap on a phone never commits on its own.
         undo.addEventListener('click', () => {
             if (!undo.classList.contains('armed')) {
@@ -2911,7 +2927,7 @@ function makeDecisionCard(d) {
                 return;
             }
             clearTimeout(undo._disarm);
-            undoAliasDecision(d, card, undo);
+            if (d.kind === 'gap') undoGapRejection(d, card, undo); else undoAliasDecision(d, card, undo);
         });
         foot.appendChild(undo);
         card.appendChild(foot);
@@ -2955,6 +2971,38 @@ async function undoAliasDecision(d, card, btn) {
         renderAliasGaps(aliasGapsData);
         if (gapLoaded) renderGapFinder();
         dbg(commitMsg + ' (committed to ' + file + ')', 'ok');
+    } catch (err) {
+        toast('Undo failed: ' + err.message, 'error');
+        btn.disabled = false;
+        btn.classList.remove('armed');
+        setIconLabel(btn, ' Undo', 'fi-br-undo', true);
+    }
+}
+
+// Undo a Gap finder rejection: take the proposal id out of gap-rejections.json
+// (same commit path as Dismiss / Reject) and out of this session's sets, then
+// redraw. It's back in Pending now if today's report still lists it (rejected
+// this session); otherwise the gap finder may propose it again on its next run.
+async function undoGapRejection(d, card, btn) {
+    if (!ghPat) { toast('Enter your GitHub token to undo', 'error'); openDrawer('credentials'); return; }
+    btn.disabled = true;
+    btn.textContent = 'Undoing…';
+    const commitMsg = 'Undo gap proposal rejection: ' + (d.title || d.id);
+    const doWrite = async () => {
+        const { json, sha } = await ghReadJson(GAP_REJECT_FILE, {});
+        const obj = (json && typeof json === 'object') ? json : {};
+        delete obj[d.id];
+        await ghWriteJson(GAP_REJECT_FILE, obj, commitMsg, sha);
+    };
+    try {
+        try { await doWrite(); }
+        catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
+        gapRejected.delete(d.id); gapSessionRejected.delete(d.id); gapSessionUndone.add(d.id);
+        delete gapRejectedInfo[d.id];
+        const listed = ((gapData && gapData.proposals) || []).some(p => p.id === d.id);
+        toast('Undone: ' + (d.title || d.id) + (listed ? ' is back in Pending' : ' - the gap finder may propose it again on its next run'), 'success');
+        renderGapFinder();
+        dbg(commitMsg + ' (committed to ' + GAP_REJECT_FILE + ')', 'ok');
     } catch (err) {
         toast('Undo failed: ' + err.message, 'error');
         btn.disabled = false;
@@ -3167,8 +3215,9 @@ function gapVerifyBlock(p, ev) {
 }
 
 // Channels tab, the competition opened, the team's channel field filled in and
-// marked unsaved: the editor's Save writes sources.json.
-function prefillTeamChannel(comp, team, channelId) {
+// marked unsaved: the editor's Save writes sources.json. An empty channelId
+// clears the field (Undo of an approved channel: Save drops it).
+function prefillTeamChannel(comp, team, channelId, message) {
     const inputs = [...document.querySelectorAll('.ch-input[data-team]')].filter(i => i.dataset.team === team);
     if (!inputs.length) { toast(team + ' is not in the Channels editor - add ' + channelId + ' by hand', 'error'); return; }
     location.hash = 'channels';
@@ -3181,8 +3230,11 @@ function prefillTeamChannel(comp, team, channelId) {
     inp.style.display = '';
     inp.value = channelId;
     inp.dispatchEvent(new Event('input', { bubbles: true }));
+    // Clearing: the team may be listed under several competitions, and Save keeps
+    // any non-empty copy, so clear every one of its fields.
+    if (!channelId) inputs.filter(i => i !== inp && i.value).forEach(i => { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); });
     setTimeout(() => { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }, 50);
-    toast('Prefilled ' + team + ' → ' + channelId + ' - review, then Save', 'success');
+    toast(message || 'Prefilled ' + team + ' → ' + channelId + ' - review, then Save', 'success');
 }
 
 async function rejectGapProposal(p, card, btn) {
@@ -3200,7 +3252,7 @@ async function rejectGapProposal(p, card, btn) {
     try {
         try { await doWrite(); }
         catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
-        gapRejected.add(p.id); gapSessionRejected.add(p.id);
+        gapRejected.add(p.id); gapSessionRejected.add(p.id); gapSessionUndone.delete(p.id);
         gapRejectedInfo[p.id] = { rejected_at: isoNow(), summary: p.summary || '' };
         card.classList.add('rejected');
         const actions = card.querySelector('.cand-team-actions');
