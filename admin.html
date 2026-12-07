@@ -85,6 +85,8 @@
             --btn-font: var(--font-base);
             --btn-weight: 500;
             --btn-border-w: var(--chip-border);
+            /* Tab count badge (items left to review on a tab). */
+            --tab-count-h: calc(var(--space-4) + var(--space-1));   /* 20px */
             /* Card content inset (head, evidence, footer of proposal cards). */
             --card-pad-x: 14px;
             /* Disclosure arrow (.chev): one size, box, colour, open angle and motion
@@ -512,6 +514,19 @@
             letter-spacing: clamp(0px, calc((100vw - 360px) / 100), 0.4px);   /* 0 at 360, 0.4px from 400 */
             white-space: nowrap;
         }
+        /* Count badge on a section tab: proposals left to review (approved, rejected
+           and dismissed ones excluded). Hidden at 0. Filled in the tab's accent; on the
+           selected (filled) tab it inverts. */
+        .tab-count {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: var(--tab-count-h); height: var(--tab-count-h); padding: 0 var(--space-1);
+            margin-left: var(--space-1); border-radius: var(--radius-pill);
+            background: var(--tab-count-bg, var(--blue)); color: var(--tab-count-fg, var(--white));
+            font-size: var(--font-small); font-weight: 600; line-height: 1; vertical-align: middle;
+            letter-spacing: 0; text-transform: none;
+        }
+        .tab-count[hidden] { display: none; }
+        .main-tabs .tab.active .tab-count { --tab-count-bg: var(--white); --tab-count-fg: var(--blue); }
         .tab-panel { display: none; }
         .tab-panel.active { display: block; }
         .drawer-tab {
@@ -1118,6 +1133,8 @@
             .main-tabs .tab { border-radius: var(--radius-chip); }
             .main-tabs .tab.active { background: var(--blue); color: var(--white); }
             .main-tabs .tab.active .tab-ico { color: var(--white); }
+            /* Sidebar rows: the count sits at the row's end. */
+            .main-tabs .tab .tab-count { margin-left: auto; }
         }
 
         /* Settings drawer tabs: the same pills. */
@@ -1450,9 +1467,9 @@
 <!-- Top-level section tabs (one per major section; controlled by JS + URL hash) -->
 <nav class="main-tabs" role="tablist" aria-label="Admin sections">
     <button class="tab active" id="tab-coverage"   role="tab" aria-selected="true"  aria-controls="panel-coverage"   data-tab="coverage"><i class="fi-br-chart-pie-alt tab-ico" aria-hidden="true"></i><span class="tab-label">Coverage</span></button>
-    <button class="tab"        id="tab-candidates" role="tab" aria-selected="false" aria-controls="panel-candidates" data-tab="candidates"><i class="fi-br-list-check tab-ico" aria-hidden="true"></i><span class="tab-label">Candidates</span></button>
-    <button class="tab"        id="tab-aliasgaps"  role="tab" aria-selected="false" aria-controls="panel-aliasgaps"  data-tab="aliasgaps"><i class="fi-br-link tab-ico" aria-hidden="true"></i><span class="tab-label">Alias</span></button>
-    <button class="tab"        id="tab-countries"  role="tab" aria-selected="false" aria-controls="panel-countries"  data-tab="countries"><i class="fi-br-globe tab-ico" aria-hidden="true"></i><span class="tab-label">Countries</span></button>
+    <button class="tab"        id="tab-candidates" role="tab" aria-selected="false" aria-controls="panel-candidates" data-tab="candidates"><i class="fi-br-list-check tab-ico" aria-hidden="true"></i><span class="tab-label">Candidates</span><span class="tab-count" id="count-candidates" aria-hidden="true" hidden></span></button>
+    <button class="tab"        id="tab-aliasgaps"  role="tab" aria-selected="false" aria-controls="panel-aliasgaps"  data-tab="aliasgaps"><i class="fi-br-link tab-ico" aria-hidden="true"></i><span class="tab-label">Alias</span><span class="tab-count" id="count-aliasgaps" aria-hidden="true" hidden></span></button>
+    <button class="tab"        id="tab-countries"  role="tab" aria-selected="false" aria-controls="panel-countries"  data-tab="countries"><i class="fi-br-globe tab-ico" aria-hidden="true"></i><span class="tab-label">Countries</span><span class="tab-count" id="count-countries" aria-hidden="true" hidden></span></button>
     <button class="tab"        id="tab-channels"   role="tab" aria-selected="false" aria-controls="panel-channels"   data-tab="channels"><i class="fi-br-tv-music tab-ico" aria-hidden="true"></i><span class="tab-label">Channels</span></button>
 </nav>
 
@@ -1975,6 +1992,58 @@ function updateCandTabCounts() {
     const a = document.getElementById('cand-tab-approved');
     if (p) p.textContent = 'Pending (' + pending + ')';
     if (a) a.textContent = 'Approved (' + approved + ')';
+    updateTabCounts();
+}
+
+// Channel candidates still to review: not approved, not skipped this session.
+function candPendingCount() {
+    const cands = (candidatesData && candidatesData.candidates) || {};
+    let n = 0;
+    Object.keys(cands).forEach(comp => Object.keys(cands[comp]).forEach(team => {
+        if (!candSkipped.has(comp + '::' + team) && !isTeamApproved(team)) n++;
+    }));
+    return n;
+}
+
+// Alias proposals still to review, as the Alias tab lists them: the detector's
+// (not rejected, not approved, not also a Gap finder proposal) + the Gap finder's
+// alias proposals that aren't approved (rejected ones are already left out).
+function aliasPendingCount() {
+    const gapAlias = gapAliasProposals();
+    const fromGap = new Set(gapAlias.map(p => aliasKey(p.team, p.alias)));
+    const cands = (aliasGapsData && aliasGapsData.candidates) || {};
+    let n = 0;
+    Object.keys(cands).forEach(comp => Object.keys(cands[comp]).forEach(team =>
+        (cands[comp][team] || []).forEach(row => {
+            if (aliasRejected(team, row.alias) || aliasApproved(team, row.alias)) return;
+            if (fromGap.has(aliasKey(team, row.alias))) return;
+            n++;
+        })));
+    return n + gapAlias.filter(p => gapDecided(p) !== 'approved').length;
+}
+
+// Gap finder proposals left on the Countries tab: every kind but alias (those
+// are on the Alias tab), neither approved nor rejected / dismissed.
+function countriesPendingCount() {
+    return ((gapData && gapData.proposals) || []).filter(p => p.kind !== 'alias' && !gapDecided(p)).length;
+}
+
+// The badges on the Candidates / Alias / Countries tabs. A tab whose data hasn't
+// loaded yet shows none. The count also goes into the tab's accessible name.
+function updateTabCounts() {
+    const set = (tab, n) => {
+        const b = document.getElementById('count-' + tab);
+        const t = document.getElementById('tab-' + tab);
+        if (!b || !t) return;
+        const label = (t.querySelector('.tab-label') || t).textContent.trim();
+        b.textContent = n > 0 ? String(n) : '';
+        b.hidden = !(n > 0);
+        if (n > 0) t.setAttribute('aria-label', label + ', ' + n + ' to review');
+        else t.removeAttribute('aria-label');
+    };
+    set('candidates', candidatesData ? candPendingCount() : 0);
+    set('aliasgaps', (aliasGapsLoaded || gapLoaded) ? aliasPendingCount() : 0);
+    set('countries', gapLoaded ? countriesPendingCount() : 0);
 }
 
 function setCandTab(tab) {
@@ -2395,6 +2464,7 @@ function renderAliasGaps(report) {
                 if (fromGap.has(aliasKey(team, row.alias))) return;
                 n++; body.appendChild(makeAliasCard(comp, team, row));
             })));
+    updateTabCounts();
     if (gapAlias.length) {
         const h = gapEl('div', 'section-header', 'From the Gap finder · country gaps');
         body.appendChild(h);
@@ -2517,6 +2587,7 @@ async function rejectAlias(team, alias, card, btn) {
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-rejected-badge'; setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
         toast('Rejected alias for ' + team + ' → “' + alias + '”', 'success');
+        updateTabCounts();
         if (gapLoaded) renderGapFinder();
         dbg('Rejected alias ' + team + ' → "' + alias + '" (committed to alias-rejections.json)', 'ok');
     } catch (err) {
@@ -2554,6 +2625,7 @@ async function approveAlias(team, alias, card, btn) {
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-approved-badge'; setIconLabel(b, 'Approved', 'fi-br-check'); actions.appendChild(b); }
         toast('Approved alias for ' + team + ' → “' + alias + '”', 'success');
+        updateTabCounts();
         if (gapLoaded) renderGapFinder();
         dbg('Approved alias ' + team + ' → "' + alias + '" (committed to team-aliases.json)', 'ok');
     } catch (err) {
@@ -2705,6 +2777,7 @@ function renderGapFinder() {
         a.addEventListener('click', e => { e.preventDefault(); location.hash = 'aliasgaps'; activateTab('aliasgaps'); });
         body.appendChild(a);
     }
+    updateTabCounts();
     if (!shown && !aliasOpen) body.appendChild(candEmpty(r.stop_reason === 'no_api_key'
         ? 'No proposals (the last run had no YouTube key).'
         : 'No proposals - nothing new found for the current gaps.'));
@@ -2883,6 +2956,7 @@ async function rejectGapProposal(p, card, btn) {
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.textContent = ''; const b = gapEl('span', 'cand-rejected-badge'); setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
         toast('Rejected: ' + (p.summary || p.id), 'success');
+        updateTabCounts();
         dbg('Rejected gap proposal ' + p.id + ' (committed to gap-rejections.json)', 'ok');
     } catch (err) {
         toast('Reject failed: ' + err.message, 'error');

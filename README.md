@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: count badges on Candidates, Alias and Countries (2026-12-07)
+
+- The Candidates, Alias and Countries tabs show how many proposals are left to review, as a badge (hidden at 0;
+  inverted on the selected tab; at the row's end in the desktop sidebar). The count is also in the tab's
+  accessible name ("Alias, 1 to review").
+- What counts (`updateTabCounts` in `admin.html`): Candidates = channel candidates neither approved nor skipped
+  (the same number as its Pending pill); Alias = every alias proposal the tab lists, minus approved and
+  rejected (a team + short form both jobs propose counts once); Countries = Gap finder proposals other than
+  aliases, minus approved and rejected / dismissed. Counts update after each load and each decision.
+
 ### Every alias proposal is in the Alias tab (2026-12-07)
 
 - Two daily jobs propose aliases: `detect_alias_gaps.py` (`highlights/alias-candidates.json`, 08:00 UTC) and the
