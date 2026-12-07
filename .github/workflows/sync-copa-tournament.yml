@@ -37,9 +37,23 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add tournament-groups/ highlights/apisports-quota-tracker.json
-          git diff --cached --quiet \
-            && echo "No changes to commit." \
-            || (
-                git commit -m "chore: sync Copa América tournament data [$(date -u +%Y-%m-%d)] [skip ci]" \
-                && git push
-               )
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: sync Copa América tournament data [$(date -u +%Y-%m-%d)] [skip ci]"
+          # Race-safe push (same pattern as fetch-highlights.yml): the ~5-min highlights
+          # run commits to main all day, so a plain push can be rejected ("fetch first";
+          # Standings sync failed that way on 2026-12-07). Re-pull and retry; on a
+          # conflict prefer THIS run's freshly generated data (-X theirs). Never force-push.
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash -X theirs origin main && git push; then
+              echo "Pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt hit a race; aborting rebase and retrying..."
+            git rebase --abort 2>/dev/null || true
+            sleep $(( (RANDOM % 4) + 2 ))
+          done
+          echo "ERROR: could not push after 5 attempts (persistent push race)" >&2
+          exit 1
