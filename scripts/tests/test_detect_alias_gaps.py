@@ -136,3 +136,86 @@ def test_admin_reads_decision_files_fresh_not_from_the_cdn():
         assert f"fetch(base + {f}" not in admin, f
     assert "mergeLists(lists(rejRaw), aliasSessionRejected)" in admin
     assert "mergeLists(lists(ovrRaw), aliasSessionApproved)" in admin
+
+
+# ── schema_version 2: structured evidence (video id, title, date, channel) ──
+
+def test_evidence_record_from_debug_record():
+    rec = {"title": "Union Berlin 2-1 Mainz | Highlights", "reason": "cross-match-guard:home-missing",
+           "published": "2026-11-29T18:04:11Z", "channel": "Bundesliga", "channel_id": "UCxyz"}
+    assert dag.evidence_record("abc123", rec) == {
+        "video_id": "abc123", "title": "Union Berlin 2-1 Mainz | Highlights",
+        "published": "2026-11-29", "channel": "Bundesliga", "channel_id": "UCxyz"}
+
+
+def test_evidence_record_missing_fields_are_empty_not_looked_up():
+    # Older debug records (or items without owner info) give empty strings;
+    # nothing is fetched to fill them in.
+    assert dag.evidence_record("v1", {"title": "T"}) == {
+        "video_id": "v1", "title": "T", "published": "", "channel": "", "channel_id": ""}
+
+
+def test_evidence_sorted_newest_first_then_id():
+    evs = [{"video_id": "b", "published": "2026-11-01"}, {"video_id": "a", "published": "2026-11-20"},
+           {"video_id": "c", "published": "2026-11-20"}]
+    assert [e["video_id"] for e in dag.evidence_sorted(evs)] == ["c", "a", "b"]
+
+
+def test_evidence_line_for_the_report():
+    ev = {"video_id": "v1", "title": "T", "published": "2026-11-29", "channel": "Bundesliga"}
+    assert dag.evidence_line(ev) == "v1 | T (Bundesliga · 2026-11-29)"
+    assert dag.evidence_line({"video_id": "v1", "title": "T"}) == "v1 | T"
+
+
+def test_payload_declares_schema_version_2():
+    from pathlib import Path
+    assert dag.SCHEMA_VERSION == 2
+    src = Path(dag.__file__).read_text(encoding="utf-8")
+    assert '"schema_version": SCHEMA_VERSION,' in src
+
+
+def test_search_playlist_debug_records_carry_date_and_channel():
+    """The playlist item already holds publishedAt + its owner channel; the
+    debug record keeps them so the detector needs no extra API call."""
+    from unittest.mock import MagicMock, patch
+    import highlights_common as H
+
+    class _Quota:
+        def increment(self, cap):
+            pass
+
+    fix = {"match_id": 1, "date": "2026-11-29", "kickoff": "2026-11-29T14:30:00Z",
+           "home_team": "1. FC Union Berlin", "home_short": "Union Berlin", "home_tla": "FCU",
+           "away_team": "1. FSV Mainz 05", "away_short": "Mainz", "away_tla": "M05"}
+    item = {"snippet": {"title": "Totally unrelated upload", "publishedAt": "2026-11-29T18:04:11Z",
+                        "resourceId": {"videoId": "vid1"},
+                        "videoOwnerChannelTitle": "Bundesliga", "videoOwnerChannelId": "UCbl"}}
+    resp = MagicMock(status_code=200, ok=True)
+    resp.json.return_value = {"items": [item], "nextPageToken": None}
+    sink: list = []
+    with patch("highlights_common.requests.get", return_value=resp):
+        H.search_playlist("PLx", "key", fix, "Bundesliga", _Quota(), 10**6, debug_sink=sink)
+    assert sink, "expected a debug record for the rejected item"
+    r = sink[0]
+    assert (r["published"], r["channel"], r["channel_id"]) == ("2026-11-29T18:04:11Z", "Bundesliga", "UCbl")
+
+
+def test_admin_reads_v1_and_v2_evidence():
+    import re, shutil, subprocess
+    from pathlib import Path
+    import pytest
+    admin = (Path(dag.__file__).resolve().parents[1] / "admin.html").read_text(encoding="utf-8")
+    assert "aliasEvidence(ev).title" in admin
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node not installed")
+    fn = re.search(r"function aliasEvidence\(ev\) \{[\s\S]*?\n\}", admin).group(0)
+    js = fn + """
+const a = aliasEvidence('vid1 | Union Berlin | Highlights');
+const b = aliasEvidence({video_id: 'vid2', title: 'T', published: '2026-11-29', channel: 'Bundesliga'});
+console.log(JSON.stringify([a, b]));"""
+    out = subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout
+    import json
+    a, b = json.loads(out)
+    assert a == {"video_id": "vid1", "title": "Union Berlin | Highlights", "published": "", "channel": ""}
+    assert b == {"video_id": "vid2", "title": "T", "published": "2026-11-29", "channel": "Bundesliga"}

@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Alias Gaps proposals keep each video's id, date and channel (2026-12-07)
+
+- `highlights/alias-candidates.json` is now **`schema_version: 2`**: each `evidence[]` item (and each flag's
+  `video`) is an object `{video_id, title, published, channel, channel_id}` instead of the v1 `"videoId | title"`
+  string. `published` is the date the clip was added to the playlist (`YYYY-MM-DD`); `channel` is its uploader.
+  Evidence is listed newest first.
+- Nothing extra is fetched: the matcher's debug records (`search_playlist` in `scripts/highlights_common.py`) now
+  carry the playlist item's `publishedAt` and `videoOwnerChannelTitle` / `videoOwnerChannelId`, which
+  `detect_alias_gaps.py` (`evidence_record`) keeps. A field the item didn't carry is an empty string. The
+  thumbnail is not stored (it follows from the video id).
+- The admin's Alias Gaps card reads both shapes (`aliasEvidence` in `admin.html`), so the file written before
+  this change still shows. Showing the video itself on the card is a separate change.
+
 ### Standings zones: 2025/26 resolved, 2026/27 checked against the 2027/28 access list (2026-12-07)
 
 - 2025/26 tables have no "possible" places any more: every cup cascade is settled from the real 2025/26 cup

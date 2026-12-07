@@ -2401,6 +2401,15 @@ function renderAliasGaps(report) {
     }
 }
 
+// One alias-candidates.json evidence item as {video_id, title, published, channel}.
+// schema_version 2 writes objects; v1 wrote "videoId | title" strings.
+function aliasEvidence(ev) {
+    if (ev && typeof ev === 'object') return {
+        video_id: ev.video_id || '', title: ev.title || '', published: ev.published || '', channel: ev.channel || '' };
+    const parts = String(ev || '').split(' | ');
+    return { video_id: parts[0] || '', title: parts.slice(1).join(' | '), published: '', channel: '' };
+}
+
 function makeAliasCard(comp, team, row) {
     const card = document.createElement('div');
     card.className = 'cand-card alias-card' + (aliasApproved(team, row.alias) ? ' approved' : '');
@@ -2420,7 +2429,7 @@ function makeAliasCard(comp, team, row) {
     (row.evidence || []).slice(0, 3).forEach(ev => {
         const e = document.createElement('div');
         e.className = 'cand-evidence';
-        e.textContent = '“' + ev.split(' | ').slice(1).join(' | ') + '”';
+        e.textContent = '“' + aliasEvidence(ev).title + '”';
         card.appendChild(e);
     });
 
