@@ -4,6 +4,14 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Standings zones: 2025/26 resolved, 2026/27 checked against the 2027/28 access list (2026-12-07)
+
+- 2025/26 tables have no "possible" places any more: every cup cascade is settled from the real 2025/26 cup
+  winners and the clubs that entered the 2026/27 UEFA competitions (6 places confirmed, 4 LaLiga places void).
+- 2026/27 blocks checked against UEFA's initial 2027/28 access list (Circular Letter No. 54): no zone changes.
+  The four Performance Spot notes now say the Europa League and Conference League places also move down one.
+- Pinned allocations updated in `scripts/tests/test_standings_zones.py`. Record and sources: "Standings zones" below.
+
 ### Standings zones per season, with Europa / Conference League and "possible" places (2026-12-06)
 
 - `standings-zones.json` v2: per competition `teams` + `standings_zones` keyed by season start year with a
@@ -804,14 +812,54 @@ they always agree. `standings-zones.json` (repo root) holds the lists, keyed by 
 - **Reaches the app** from `raw.githubusercontent.com` like `sources.json` (cached on the device, refreshed at
   launch): an edit here needs no app release and no Hosting redeploy.
 
-Allocations (verified against UEFA's 2026/27 access list, 2026-12-06):
+Allocations (2025/26 resolved from what happened, 2026/27 checked against the 2027/28 access list; record below):
 
 | Season | Premier League | LaLiga | Serie A | Bundesliga | Ligue 1 |
 |---|---|---|---|---|---|
-| 2025/26 | UCL 1-5, UEL 6, rel. 18-20; possible UEL 7, UECL 8 | UCL 1-5, UEL 6, UECL 7, rel. 18-20; possible UEL 7, UECL 8 | UCL 1-4, UEL 5, UECL 6, rel. 18-20; possible UEL 6, UECL 7 | as Serie A, rel. play-off 16, rel. 17-18 | UCL 1-3, UCL qualifying 4, UEL 5, UECL 6, rel. play-off 16, rel. 17-18; possible UEL 6, UECL 7 |
-| 2026/27 | UCL 1-4, UEL 5, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | UCL 1-4, UEL 5, UECL 6, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | as LaLiga | as LaLiga, rel. play-off 16, rel. 17-18 | 2025/26 plus possible UCL league phase at 4th (EPS) |
+| 2025/26 (final) | UCL 1-5, UEL 6-7, UECL 8, rel. 18-20 | UCL 1-5, UEL 6, UECL 7, rel. 18-20 | UCL 1-4, UEL 5-6, UECL 7, rel. 18-20 | as Serie A, rel. play-off 16, rel. 17-18 | UCL 1-3, UCL qualifying 4, UEL 5-6, UECL 7, rel. play-off 16, rel. 17-18 |
+| 2026/27 | UCL 1-4, UEL 5, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | UCL 1-4, UEL 5, UECL 6, rel. 18-20; possible UCL 5 (EPS), UEL 6, UECL 7 | as LaLiga | as LaLiga, rel. play-off 16, rel. 17-18 | UCL 1-3, UCL qualifying 4, UEL 5, UECL 6, rel. play-off 16, rel. 17-18; possible UCL league phase at 4th (EPS), UEL 6, UECL 7 |
 
 UCL / UEL league phase: round of 16 1-8, knockout play-offs 9-24, eliminated 25-36.
+
+**Verification record (2026-12-07).**
+
+- **2026/27 blocks, checked against the initial 2027/28 access list.** Re-check after UEFA's July circular letter,
+  which can rebalance places.
+  - **Official source:** UEFA Circular Letter No. 54 (9 Sep 2026), enclosure 2 "2027-28 access list"
+    (editorial.uefa.com, linked from uefa.com → Documents → Circular letters).
+    - Associations 1-4 (England, Italy, Spain, Germany): Champions League league phase for the champion and 2nd-4th.
+      Europa League league phase for the cup winner and 5th. Conference League play-off round for 6th.
+    - Association 5 (France): league phase for the champion, 2nd and 3rd; 4th enters the League Path third
+      qualifying round. Then the same Europa League and Conference League places as associations 1-4.
+    - Two Performance Spots go to the best two 2026/27 associations.
+    - Result: matches every 2026/27 block, so no zone changes.
+  - **Encyclopedic cross-checks:** Wikipedia "2027–28 UEFA Champions League" (association ranking: England,
+    Italy, Spain, Germany, France 1-5), "UEFA coefficient", and the 2026–27 season pages of each league for its
+    domestic rules and relegation places.
+    - Premier League 18-20, LaLiga 18-20, Serie A 18-20 (a play-off only on a points tie for 17th).
+    - Bundesliga and Ligue 1: play-off 16, relegated 17-18.
+    - The Bundesliga and Premier League pages describe the DFB-Pokal / FA Cup cascades and the Performance Spot move-down.
+  - **Premier League Conference League (7th, possible).** The EFL Cup winner's place is a UEFA special
+    permission and isn't on the access list. The 2026–27 Premier League page doesn't mention it either. The zone
+    stays conditional; re-check after UEFA's July circular letter.
+  - The four Performance Spot notes (Premier League, LaLiga, Serie A, Bundesliga) now say that the Europa League
+    and Conference League places also move down one. The schema can't express that move-down, so it stays in the note.
+- **2025/26: fully resolved.** The sources were the Wikipedia 2026 final pages for each cup, the 2026–27 UCL, UEL
+  and UECL team lists, and the cached final `standings/{slug}/2025.json` and UCL / UEL finals.
+  - FA Cup and EFL Cup: Man City (2nd), so the places passed to 7th (Europa League) and 8th (Conference League).
+  - Copa del Rey: Real Sociedad (10th), outside the European places, so LaLiga's possible 7th and 8th were removed.
+  - Coppa Italia: Inter (1st). DFB-Pokal: Bayern (1st). Coupe de France: Lens (2nd). In each of those leagues
+    the places passed to 6th (Europa League) and 7th (Conference League), which replaces the old guaranteed
+    Conference League 6th.
+  - The UCL winner (PSG, 1st in Ligue 1) and the UEL winner (Aston Villa, 4th in the Premier League) had already
+    qualified through their leagues. UEFA's rebalancing went to clubs from other associations, so no position
+    changed.
+  - Every 2025/26 zone matches the positions that actually entered 2026/27.
+- **Entries that league positions can't show.** These have no zone on purpose: a zone on the club's finishing
+  place would be wrong for that place in other seasons.
+  - Cup winners from outside the European places, e.g. Real Sociedad (10th) in the 2026/27 Europa League as
+    Copa del Rey winners.
+  - Title holders, e.g. Crystal Palace in the 2026/27 Europa League as Conference League winners.
 
 **Each summer** (once UEFA publishes the next access list, and before the August season boundary):
 

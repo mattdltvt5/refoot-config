@@ -98,25 +98,49 @@ class FileTests(unittest.TestCase):
                                    ("relegation_playoff", 16, 16), ("relegation", 17, 18)])
         self.assertEqual(possible(z), [("ucl", 4, 4), ("uel", 6, 6), ("uecl", 7, 7)])
 
-    # ── 2025/26: England and Spain earned the European Performance Spots ─────
+    def test_2026_performance_spot_notes_move_the_other_places_down(self):
+        for slug in ("premier-league", "laliga", "serie-a", "bundesliga"):
+            with self.subTest(slug=slug):
+                [eps] = [z for z in self.zones(slug, "2026") if z["conditional"] and z["id"] == "ucl"]
+                self.assertIn("Europa League and Conference League places also move down one",
+                              eps["note"])
 
-    def test_2025_premier_league_and_laliga_have_five_champions_league_places(self):
+    # ── 2025/26: finished and fully resolved (checked against the 2026/27 entrants) ──
+
+    def test_2025_is_fully_resolved(self):
+        # Every cup cascade and Performance Spot is decided: no "possible" places.
+        for slug in LEAGUES:
+            with self.subTest(slug=slug):
+                self.assertEqual(possible(self.zones(slug, "2025")), [])
+
+    def test_2025_premier_league(self):
+        # England's Performance Spot (5th); FA Cup and EFL Cup winner Man City (2nd)
+        # passed both cup places down: 6th-7th Europa League, 8th Conference League.
         self.assertEqual(base(self.zones("premier-league", "2025")),
-                         [("ucl", 1, 5), ("uel", 6, 6), ("relegation", 18, 20)])
+                         [("ucl", 1, 5), ("uel", 6, 7), ("uecl", 8, 8), ("relegation", 18, 20)])
+
+    def test_2025_laliga(self):
+        # Spain's Performance Spot (5th); Copa del Rey winner Real Sociedad (10th)
+        # took its own Europa League place, so nothing passed down.
         self.assertEqual(base(self.zones("laliga", "2025")),
                          [("ucl", 1, 5), ("uel", 6, 6), ("uecl", 7, 7), ("relegation", 18, 20)])
 
-    def test_2025_has_no_open_performance_spot(self):
-        # Decided at the end of 2025/26: no "possible" Champions League place.
-        for slug in LEAGUES:
-            with self.subTest(slug=slug):
-                ids = [i for i, _, _ in possible(self.zones(slug, "2025"))]
-                self.assertNotIn("ucl", ids)
+    def test_2025_serie_a(self):
+        # Coppa Italia winner Inter (1st): its places passed to 6th and 7th.
+        self.assertEqual(base(self.zones("serie-a", "2025")),
+                         [("ucl", 1, 4), ("uel", 5, 6), ("uecl", 7, 7), ("relegation", 18, 20)])
 
-    def test_2025_other_leagues_keep_their_base_allocation(self):
-        for slug in ("serie-a", "bundesliga", "ligue-1"):
-            with self.subTest(slug=slug):
-                self.assertEqual(base(self.zones(slug, "2025")), base(self.zones(slug, "2026")))
+    def test_2025_bundesliga(self):
+        # DFB-Pokal winner Bayern (1st): its places passed to 6th and 7th.
+        self.assertEqual(base(self.zones("bundesliga", "2025")),
+                         [("ucl", 1, 4), ("uel", 5, 6), ("uecl", 7, 7),
+                          ("relegation_playoff", 16, 16), ("relegation", 17, 18)])
+
+    def test_2025_ligue_1(self):
+        # Coupe de France winner Lens (2nd): its places passed to 6th and 7th.
+        self.assertEqual(base(self.zones("ligue-1", "2025")),
+                         [("ucl", 1, 3), ("ucl_qual", 4, 4), ("uel", 5, 6), ("uecl", 7, 7),
+                          ("relegation_playoff", 16, 16), ("relegation", 17, 18)])
 
     def test_league_phase_bands(self):
         for slug in ("ucl", "uel"):
