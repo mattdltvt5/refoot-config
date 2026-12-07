@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Standings, team-roster and Copa syncs re-pull before they push (2026-12-07)
+
+- Standings sync failed on 2026-12-07 20:36 UTC: its bare `git push` was rejected ("fetch first") because
+  the ~5-minute highlights run had committed to `main` in between. `sync-standings.yml`, `sync-teams.yml` and
+  `sync-copa-tournament.yml` (paused, manual only) now push the way `fetch-highlights.yml` does: up to 5 tries
+  of `git pull --rebase --autostash -X theirs origin main && git push`, aborting the rebase between tries and
+  preferring this run's freshly generated files on a conflict. Never a force-push. Commit messages unchanged.
+- `scripts/tests/test_workflow_push_race.py` fails on any workflow step that runs `git push` without a
+  `git pull --rebase` before it in the same step.
+
 ### Web Admin: Coverage "N missing" filter is a real tap target (2026-12-07)
 
 - The "N missing" filter on Coverage league rows was a 10px-text, ~16px-tall button. It is now a chip the size of
