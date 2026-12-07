@@ -134,6 +134,17 @@ function render() {
             row('', `<div class="cred-missing-banner" style="display:block">GitHub token is required to load and save data.</div>`) +
             row('', `<div class="comp-error">Failed to load teams for this competition.</div>`)),
 
+        sec('Coverage rows',
+            'Section label + league rows: each row is at least --row-min-h tall (a tap target); a long name wraps inside it.',
+            `<div id="status-bar"><div class="cov-section-hdr">Leagues</div>
+                <div class="cov-comp-row"><span class="chev"><i class="fi-br-angle-right"></i></span>
+                    <span class="cov-comp-name">Premier League</span><button class="cov-filter-btn">3 missing</button>
+                    <div class="cov-bar-wrap"><div class="cov-bar" style="width:80%;background:var(--green)"></div></div><span class="cov-ratio">40/50</span></div>
+                <div class="cov-comp-row"><span class="chev open"><i class="fi-br-angle-right"></i></span>
+                    <span class="cov-comp-name">A deliberately long competition name that has to wrap</span>
+                    <div class="cov-bar-wrap"><div class="cov-bar" style="width:40%;background:var(--yellow)"></div></div><span class="cov-ratio">8/20</span></div>
+             </div>`),
+
         sec('Disclosure arrow (.chev)',
             'One arrow for every expand / collapse: closed, open (.open or an open details), on the dark comp-header, and a details summary (no browser triangle).',
             row('Light', `<span class="chev"><i class="fi-br-angle-right"></i></span>

@@ -77,6 +77,7 @@
             --tap-min: 44px;          /* minimum touch target */
             --control-h: 40px;        /* buttons, selects */
             --icon-size: 22px;        /* header icons */
+            --row-min-h: 48px;        /* tappable list rows (Material's 48dp list row) */
             /* Disclosure arrow (.chev): one size, box, colour, open angle and motion
                everywhere - Coverage rows, Channels competition headers and <details>
                summaries. The values are the Coverage arrow's. */
@@ -255,9 +256,11 @@
             color: var(--muted); font-style: italic;
         }
         .cov-empty { padding: 14px var(--space-4); font-size: 13px; text-align: center; }
+        /* Coverage league rows are tap targets: at least --row-min-h tall; the small
+           vertical padding only matters when a long name wraps. */
         .cov-comp-row {
             display: flex; align-items: center; gap: var(--space-2);
-            padding: 7px var(--space-4); cursor: pointer; user-select: none;
+            min-height: var(--row-min-h); padding: var(--space-1) var(--space-4); cursor: pointer; user-select: none;
             border-bottom: 1px solid var(--border); transition: background 0.1s;
         }
         .cov-comp-row:hover { background: var(--bg); }
