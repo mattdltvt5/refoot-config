@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:56:07Z",
+  "generated_at": "2026-12-07T22:01:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -3304,7 +3304,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -3369,6 +3369,14 @@
               "away": "US Sassuolo Calcio",
               "date": "2026-12-07",
               "covered": true
+            },
+            {
+              "match_id": 558503,
+              "home": "ACF Fiorentina",
+              "away": "Cagliari Calcio",
+              "date": "2026-12-07",
+              "covered": false,
+              "pending": true
             }
           ]
         }
