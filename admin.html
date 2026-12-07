@@ -893,6 +893,11 @@
         .cand-reject-btn { cursor: pointer; font-family: inherit; white-space: nowrap; }
         .cand-reject-btn:disabled { opacity: .5; cursor: not-allowed; }
         .cand-card.rejected { opacity: .6; }
+        /* Completed view (Alias tab, Gap finder): one decided proposal per card,
+           newest first. Full opacity: it's a record, not a dimmed leftover. */
+        .decision-card .cand-card-head { background: var(--white); }
+        .decision-card .decision-badge { margin-left: auto; }
+        .decision-card .gap-hint { padding-top: 0; }
         .cand-rejected-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10px;
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
         .cand-team-actions { gap: var(--space-2); }
@@ -1560,6 +1565,10 @@
     <div id="aliasgaps-section">
         <div class="cand-head">
             <span class="cand-head-label"><i class="fi-br-link-alt"></i> Alias Gaps</span>
+            <div class="cand-tabs" id="alias-tabs" role="tablist" aria-label="Alias proposals">
+                <button class="cand-tab active" data-view="pending" role="tab" aria-selected="true">Pending</button>
+                <button class="cand-tab" data-view="completed" role="tab" aria-selected="false">Completed</button>
+            </div>
             <span class="cand-head-meta" id="aliasgaps-meta"></span>
             <button class="cand-refresh" id="aliasgaps-refresh-btn" title="Reload alias proposals"><i class="fi-br-refresh"></i></button>
         </div>
@@ -1607,6 +1616,10 @@
     <div id="gapfinder-section">
         <div class="cand-head">
             <span class="cand-head-label"><i class="fi-br-bulb"></i> Gap finder</span>
+            <div class="cand-tabs" id="gap-tabs" role="tablist" aria-label="Gap finder proposals">
+                <button class="cand-tab active" data-view="pending" role="tab" aria-selected="true">Pending</button>
+                <button class="cand-tab" data-view="completed" role="tab" aria-selected="false">Completed</button>
+            </div>
             <span class="cand-head-meta" id="gapfinder-meta"></span>
             <button class="cand-refresh" id="gapfinder-refresh-btn" title="Reload gap finder proposals"><i class="fi-br-refresh"></i></button>
         </div>
@@ -2066,11 +2079,13 @@ function updateTabCounts() {
     set('candidates', candidatesData ? candPendingCount() : 0);
     set('aliasgaps', (aliasGapsLoaded || gapLoaded) ? aliasPendingCount() : 0);
     set('countries', gapLoaded ? countriesPendingCount() : 0);
+    if (aliasGapsLoaded || gapLoaded) setDecisionTabCounts('alias', aliasPendingCount(), aliasDecisions().length);
+    if (gapLoaded) setDecisionTabCounts('gap', countriesPendingCount(), gapDecisions().length);
 }
 
 function setCandTab(tab) {
     candActiveTab = tab;
-    document.querySelectorAll('.cand-tab').forEach(b =>
+    document.querySelectorAll('#cand-tabs .cand-tab').forEach(b =>
         b.classList.toggle('active', b.dataset.tab === tab));
     renderCandidates(candidatesData);
 }
@@ -2372,6 +2387,15 @@ let aliasRejections = {};  // FD team name -> [rejected tokens]
 let aliasGapsData  = null;
 let aliasGapsLoaded = false;   // set once loadAliasGaps has read its files
 let aliasOverrides = {};   // FD team name -> [approved tokens]
+// When each team's alias decision was last made: the files' `_changed` maps
+// (team -> ISO time). team-aliases.json has had it since #101; alias-rejections.json
+// since the Completed view (earlier rejections have no date).
+let aliasApprovedAt = {};
+let aliasRejectedAt = {};
+function changedMap(raw) {
+    const c = raw && raw._changed;
+    return (c && typeof c === 'object' && !Array.isArray(c)) ? c : {};
+}
 
 // Authenticated read of any repo file -> {json, sha}; {json:fallback, sha:null} on 404.
 async function ghReadJson(path, fallback) {
@@ -2454,6 +2478,8 @@ async function loadAliasGaps() {
         };
         aliasOverrides = mergeLists(lists(ovrRaw), aliasSessionApproved);
         aliasRejections = mergeLists(lists(rejRaw), aliasSessionRejected);
+        aliasApprovedAt = { ...aliasApprovedAt, ...changedMap(ovrRaw) };
+        aliasRejectedAt = { ...aliasRejectedAt, ...changedMap(rejRaw) };
         aliasGapsLoaded = true;
         renderAliasGaps(aliasGapsData);
         if (gapLoaded) renderGapFinder();
@@ -2478,19 +2504,24 @@ function renderAliasGaps(report) {
     // countries it fixes and the dry-run checks).
     const gapAlias = gapAliasProposals();
     const fromGap = new Set(gapAlias.map(p => aliasKey(p.team, p.alias)));
+    updateTabCounts();
+    if (decisionView.alias === 'completed') { renderDecisions(body, aliasDecisions()); return; }
+    // Pending: undecided proposals only. A card decided a moment ago keeps its
+    // badge in place until the list redraws (Refresh, switching view, reload).
     let n = 0;
     Object.keys(cands).sort().forEach(comp =>
         Object.keys(cands[comp]).sort().forEach(team =>
             (cands[comp][team] || []).forEach(row => {
                 if (aliasRejected(team, row.alias)) return;
+                if (aliasApproved(team, row.alias)) return;
                 if (fromGap.has(aliasKey(team, row.alias))) return;
                 n++; body.appendChild(makeAliasCard(comp, team, row));
             })));
-    updateTabCounts();
-    if (gapAlias.length) {
+    const gapAliasShown = gapAlias.filter(p => gapDecided(p) !== 'approved');
+    if (gapAliasShown.length) {
         const h = gapEl('div', 'section-header', 'From the Gap finder · country gaps');
         body.appendChild(h);
-        gapAlias.forEach(p => { n++; body.appendChild(makeGapCard(p, gapDecided(p))); });
+        gapAliasShown.forEach(p => { n++; body.appendChild(makeGapCard(p, gapDecided(p))); });
     }
 
     if (n === 0 && flags.length === 0) {
@@ -2592,12 +2623,15 @@ async function rejectAlias(team, alias, card, btn) {
     card.querySelectorAll('.cand-approve-btn, .cand-reject-btn').forEach(b => b.disabled = true);
     btn.textContent = 'Rejecting…';
     const commitMsg = 'Reject alias: ' + team + ' → "' + alias + '"';
+    const decidedAt = isoNow();
     const doWrite = async () => {
         const { json, sha } = await ghReadJson(ALIAS_REJECT_FILE, {});
         const obj = (json && typeof json === 'object') ? json : {};
         const list = Array.isArray(obj[team]) ? obj[team] : [];
         if (!list.some(t => aliasNorm(t) === aliasNorm(alias))) list.push(alias);
         obj[team] = list;
+        // When (shown in the Completed view). Not a list, so the detectors ignore it.
+        obj._changed = { ...changedMap(obj), [team]: decidedAt };
         await ghWriteJson(ALIAS_REJECT_FILE, obj, commitMsg, sha);
     };
     try {
@@ -2605,6 +2639,7 @@ async function rejectAlias(team, alias, card, btn) {
         catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
         (aliasRejections[team] = aliasRejections[team] || []).push(alias);
         (aliasSessionRejected[team] = aliasSessionRejected[team] || []).push(alias);
+        aliasRejectedAt[team] = decidedAt;
         card.classList.add('rejected');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-rejected-badge'; setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
@@ -2624,6 +2659,7 @@ async function approveAlias(team, alias, card, btn) {
     card.querySelectorAll('.cand-approve-btn, .cand-reject-btn').forEach(b => b.disabled = true);
     btn.textContent = 'Approving…';
     const commitMsg = 'Approve alias: ' + team + ' → "' + alias + '"';
+    const decidedAt = isoNow();
     const doWrite = async () => {
         const { json, sha } = await ghReadJson(ALIAS_OVERRIDE_FILE, {});
         const obj = (json && typeof json === 'object') ? json : {};
@@ -2634,7 +2670,7 @@ async function approveAlias(team, alias, card, btn) {
         // once (highlight_alternatives.aliases_changed). Not a list, so
         // team_tokens() ignores it.
         const changed = (obj._changed && typeof obj._changed === 'object' && !Array.isArray(obj._changed)) ? obj._changed : {};
-        changed[team] = isoNow();
+        changed[team] = decidedAt;
         obj._changed = changed;
         await ghWriteJson(ALIAS_OVERRIDE_FILE, obj, commitMsg, sha);
     };
@@ -2643,6 +2679,7 @@ async function approveAlias(team, alias, card, btn) {
         catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
         (aliasOverrides[team] = aliasOverrides[team] || []).push(alias);
         (aliasSessionApproved[team] = aliasSessionApproved[team] || []).push(alias);
+        aliasApprovedAt[team] = decidedAt;
         card.classList.add('approved');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-approved-badge'; setIconLabel(b, 'Approved', 'fi-br-check'); actions.appendChild(b); }
@@ -2669,6 +2706,7 @@ const GAP_REJECT_FILE = 'gap-rejections.json';
 let gapData = null;
 let gapLoaded = false;          // set once loadGapFinder has read its files
 let gapRejected = new Set();
+let gapRejectedInfo = {};        // gap-rejections.json: proposal id -> {rejected_at, summary}
 const gapSessionRejected = new Set();
 const GAP_KIND = {
     alias:       { label: 'Alias',       icon: 'fi-br-link-alt' },
@@ -2696,6 +2734,10 @@ async function loadGapFinder() {
         const lists = raw => { const o = {}; Object.keys(raw || {}).forEach(k => { if (Array.isArray(raw[k])) o[k] = raw[k]; }); return o; };
         aliasOverrides = mergeLists(mergeLists(aliasOverrides, lists(ovrRaw)), aliasSessionApproved);
         aliasRejections = mergeLists(mergeLists(aliasRejections, lists(aRejRaw)), aliasSessionRejected);
+        aliasApprovedAt = { ...aliasApprovedAt, ...changedMap(ovrRaw) };
+        aliasRejectedAt = { ...aliasRejectedAt, ...changedMap(aRejRaw) };
+        gapRejectedInfo = { ...gapRejectedInfo };
+        Object.keys(rej || {}).forEach(k => { if (rej[k] && typeof rej[k] === 'object' && !Array.isArray(rej[k])) gapRejectedInfo[k] = rej[k]; });
         gapLoaded = true;
         renderGapFinder();
         if (aliasGapsLoaded) renderAliasGaps(aliasGapsData);
@@ -2744,6 +2786,76 @@ function gapDecided(p) {
     return null;
 }
 
+// ── Pending / Completed (Alias tab, Gap finder) ──────────
+// Completed is read from the decision files (team-aliases.json,
+// alias-rejections.json, gap-rejections.json), so it keeps every decision, not
+// only the ones still in today's proposal reports. Read-only: no undo here.
+const decisionView = { alias: 'pending', gap: 'pending' };
+
+function setDecisionView(which, view) {
+    decisionView[which] = view;
+    document.querySelectorAll('#' + which + '-tabs .cand-tab').forEach(b => {
+        const on = b.dataset.view === view;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (which === 'alias') renderAliasGaps(aliasGapsData); else renderGapFinder();
+}
+
+function setDecisionTabCounts(which, pending, completed) {
+    document.querySelectorAll('#' + which + '-tabs .cand-tab').forEach(b => {
+        b.textContent = b.dataset.view === 'completed' ? 'Completed (' + completed + ')' : 'Pending (' + pending + ')';
+    });
+}
+
+// Every alias decision: {title, detail, state, at}. A team's date is its latest
+// decision of that kind (the files keep one time per team).
+function aliasDecisions() {
+    const out = [];
+    const add = (lists, state, at) => Object.keys(lists).forEach(team =>
+        (lists[team] || []).forEach(alias => out.push({
+            title: team, detail: 'Short form “' + alias + '”', state, at: at[team] || '' })));
+    add(aliasOverrides, 'approved', aliasApprovedAt);
+    add(aliasRejections, 'rejected', aliasRejectedAt);
+    return out;
+}
+
+// Every non-alias Gap finder decision: rejections from gap-rejections.json (with
+// their date), plus channel proposals in today's report already in sources.json.
+function gapDecisions() {
+    const out = Object.keys(gapRejectedInfo).map(id => ({
+        title: gapRejectedInfo[id].summary || id, detail: '', state: 'rejected', at: gapRejectedInfo[id].rejected_at || '' }));
+    ((gapData && gapData.proposals) || []).forEach(p => {
+        if (p.kind === 'alias' || gapDecided(p) !== 'approved') return;
+        const k = GAP_KIND[p.kind] || { label: p.kind };
+        out.push({ title: p.summary || p.id, detail: k.label + (p.competition ? ' · ' + p.competition : ''), state: 'approved', at: '' });
+    });
+    return out;
+}
+
+// Newest first; undated ones (decided before dates were kept) last, by name.
+function sortDecisions(list) {
+    return [...list].sort((a, b) => (b.at || '').localeCompare(a.at || '') || a.title.localeCompare(b.title));
+}
+
+function makeDecisionCard(d) {
+    const card = gapEl('div', 'cand-card decision-card');
+    const head = gapEl('div', 'cand-card-head');
+    head.appendChild(gapEl('span', 'cand-team-name', d.title));
+    const badge = gapEl('span', (d.state === 'approved' ? 'cand-approved-badge' : 'cand-rejected-badge') + ' decision-badge');
+    setIconLabel(badge, d.state === 'approved' ? 'Approved' : 'Rejected', d.state === 'approved' ? 'fi-br-check' : 'fi-br-cross-small');
+    head.appendChild(badge);
+    card.appendChild(head);
+    const when = d.at ? d.at.slice(0, 10) : 'date not recorded';
+    card.appendChild(gapEl('div', 'gap-hint', [d.detail, when].filter(Boolean).join(' · ')));
+    return card;
+}
+
+function renderDecisions(body, list) {
+    if (!list.length) { body.appendChild(candEmpty('No decisions yet.')); return; }
+    sortDecisions(list).forEach(d => body.appendChild(makeDecisionCard(d)));
+}
+
 function renderGapFinder() {
     const body = document.getElementById('gapfinder-body');
     const meta = document.getElementById('gapfinder-meta');
@@ -2781,13 +2893,16 @@ function renderGapFinder() {
         body.appendChild(det);
     }
 
+    updateTabCounts();
+    if (decisionView.gap === 'completed') { renderDecisions(body, gapDecisions()); return; }
     // Alias proposals are reviewed in the Alias tab (with the detector's own),
-    // so they're counted here, not listed.
+    // so they're counted here, not listed. Pending: undecided ones (an approved
+    // channel moves to Completed).
     let shown = 0;
     (r.proposals || []).forEach(p => {
         if (p.kind === 'alias') return;
         const state = gapDecided(p);
-        if (state === 'rejected') return;
+        if (state) return;
         shown++;
         body.appendChild(makeGapCard(p, state));
     });
@@ -2974,6 +3089,7 @@ async function rejectGapProposal(p, card, btn) {
         try { await doWrite(); }
         catch (e) { if (/sha|does not match|409|422/i.test(e.message || '')) { await doWrite(); } else throw e; }
         gapRejected.add(p.id); gapSessionRejected.add(p.id);
+        gapRejectedInfo[p.id] = { rejected_at: isoNow(), summary: p.summary || '' };
         card.classList.add('rejected');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.textContent = ''; const b = gapEl('span', 'cand-rejected-badge'); setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
@@ -4485,8 +4601,12 @@ document.getElementById('aliasgaps-refresh-btn').addEventListener('click', e => 
 document.getElementById('countries-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadCountries));
 document.getElementById('gapfinder-refresh-btn').addEventListener('click', e => withSpin(e.currentTarget, loadGapFinder));
 document.getElementById('countries-save-btn').addEventListener('click', e => saveCountryStatuses(e.currentTarget));
-document.querySelectorAll('.cand-tab').forEach(btn =>
+document.querySelectorAll('#cand-tabs .cand-tab').forEach(btn =>
     btn.addEventListener('click', () => setCandTab(btn.dataset.tab)));
+document.querySelectorAll('#alias-tabs .cand-tab').forEach(btn =>
+    btn.addEventListener('click', () => setDecisionView('alias', btn.dataset.view)));
+document.querySelectorAll('#gap-tabs .cand-tab').forEach(btn =>
+    btn.addEventListener('click', () => setDecisionView('gap', btn.dataset.view)));
 document.getElementById('save-btn').addEventListener('click', saveData);
 
 // ── Accordion - one competition open at a time ────────────

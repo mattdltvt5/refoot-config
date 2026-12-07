@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Completed view for Alias and Gap finder decisions (2026-12-07)
+
+- The Alias tab and the Gap finder (Countries tab) have a **Pending / Completed** switch, like Candidates'
+  Pending / Approved, with counts. Decided proposals used to disappear after a reload.
+- **Completed** lists every decision, newest first, read from the decision files rather than today's reports:
+  approved aliases (`team-aliases.json`, date from `_changed`), rejected aliases (`alias-rejections.json`), and
+  rejected Gap finder proposals (`gap-rejections.json`, `rejected_at`), plus channel proposals already in
+  `sources.json`. It's read-only (no undo).
+- Rejecting an alias now also writes `_changed` (team → when) to `alias-rejections.json`. Older rejections show
+  "date not recorded". Both detectors ignore the map (not a list).
+- **Pending** lists undecided proposals only (an approved alias or channel used to linger there). A card you
+  just decided keeps its badge in place until the list redraws (Refresh, switching view, reload).
+- Guarded by `scripts/tests/test_admin_completed_views.py`.
+
 ### Web Admin: Pipeline runs read pipeline-jobs.json; Copa tournament shows Paused (2026-12-07)
 
 - The jobs the Pipeline runs panel monitors moved from the hard-coded `MONITORED_WORKFLOWS` list in `admin.html`
