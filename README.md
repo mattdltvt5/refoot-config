@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Undo for Gap finder decisions (2026-12-07)
+
+- A rejected or dismissed proposal in the Gap finder's **Completed** view has the same two-tap **Undo** as alias
+  decisions. It takes the proposal id out of `gap-rejections.json` (commit "Undo gap proposal rejection: ...").
+  If today's report still lists it (rejected this session), it's back in Pending at once; otherwise
+  `scripts/gap_finder.py` may propose it again on its next daily run, since it only skips rejected ids.
+- An approved channel is approved because it's in `sources.json`, so its **Undo in Channels** commits nothing: it opens
+  the Channels editor with that team's channel field cleared (every list the team is in) and marked unsaved. The
+  editor's Save removes it.
+- An id undone this session stays undone if a reload reads a stale CDN copy of `gap-rejections.json`.
+
 ### Web Admin: Undo for completed alias decisions (2026-12-07)
 
 - Each alias decision in the Alias tab's **Completed** view has an **Undo** button. The first tap arms it ("Tap again
