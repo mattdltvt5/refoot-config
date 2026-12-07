@@ -17,6 +17,7 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   is treated as `active`, with a console warning.
 - `scripts/tests/test_pipeline_jobs.py` keeps it honest: every listed workflow exists, a paused job has no live
   `schedule:`, an active scheduled job has one.
+
 ### Standings, team-roster and Copa syncs re-pull before they push (2026-12-07)
 
 - Standings sync failed on 2026-12-07 20:36 UTC: its bare `git push` was rejected ("fetch first") because
