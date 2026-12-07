@@ -2,7 +2,7 @@
 
 Opening a team's channel or playlist input used to squeeze `.team-name` to
 0px at 375px, because the row was `flex-wrap: nowrap`. The row now wraps: the
-name keeps at least `--team-name-min`, and the indicators (chips, inputs,
+name keeps at least `--row-name-min`, and the indicators (chips, inputs,
 play buttons) move to their own right-aligned line, where the input shrinks
 to fit instead of wrapping its play button onto a third line.
 """
@@ -19,8 +19,8 @@ def _rule(selector):
 
 
 def test_name_min_is_a_token_not_a_pixel_value():
-    assert "--team-name-min: calc(var(--space-6) * 3);" in ADMIN
-    assert "flex: 1 1 var(--team-name-min);" in _rule(".team-name")
+    assert "--row-name-min: calc(var(--space-6) * 3);" in ADMIN
+    assert "flex: 1 1 var(--row-name-min);" in _rule(".team-name")
 
 
 def test_row_wraps_instead_of_squeezing_the_name():
