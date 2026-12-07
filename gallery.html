@@ -134,11 +134,21 @@ function render() {
             row('', `<div class="cred-missing-banner" style="display:block">GitHub token is required to load and save data.</div>`) +
             row('', `<div class="comp-error">Failed to load teams for this competition.</div>`)),
 
+        sec('Disclosure arrow (.chev)',
+            'One arrow for every expand / collapse: closed, open (.open or an open details), on the dark comp-header, and a details summary (no browser triangle).',
+            row('Light', `<span class="chev"><i class="fi-br-angle-right"></i></span>
+                          <span class="chev open"><i class="fi-br-angle-right"></i></span>`) +
+            row('Dark', `<div class="comp-header surface-dark"><div class="comp-header-top">
+                          <span class="chev"><i class="fi-br-angle-right"></i></span>
+                          <span class="chev open"><i class="fi-br-angle-right"></i></span></div></div>`) +
+            row('Details', `<details class="gap-summary"><summary><span class="chev"><i class="fi-br-angle-right"></i></span><span>3 uncovered match(es)</span></summary>Rows...</details>
+                            <details class="gap-summary" open><summary><span class="chev"><i class="fi-br-angle-right"></i></span><span>Open</span></summary>Rows...</details>`)),
+
         sec('Cards - competition block',
             'The status-accented comp-block, with its dark comp-header (surface-dark) inside.',
             `<div class="comp-block status-green">
                 <div class="comp-header surface-dark">
-                    <div class="comp-header-top"><span class="chevron"><i class="fi-br-angle-right"></i></span>
+                    <div class="comp-header-top"><span class="chev"><i class="fi-br-angle-right"></i></span>
                         <span class="comp-name">PREMIER LEAGUE</span><span class="comp-badge">20 teams</span></div>
                     <div class="comp-ch-inline">${chip('Official Channel', true)}
                         <a class="yt-btn" href="#"><i class="fi-br-play"></i> Open</a></div>
