@@ -82,6 +82,8 @@
             --control-h: 40px;        /* buttons, selects */
             --icon-size: 22px;        /* header icons */
             --row-min-h: 48px;        /* tappable list rows (Material's 48dp list row) */
+            --input-font: 16px;       /* phone text inputs: 16px+ stops iOS Safari zooming the page on focus */
+            --touch-gap: var(--space-2); /* phone: room between neighbouring tap targets */
             /* Action buttons (primary + its danger outline variant): one size for both. */
             --btn-h: var(--tap-min);
             --btn-pad-x: var(--space-4);
@@ -1323,6 +1325,46 @@
         #countries-section:fullscreen .ctry-foot, #countries-section.ctry-pseudo-fs .ctry-foot { padding: var(--space-2) var(--space-1) 0; }
         #countries-section:fullscreen .ctry-table td, #countries-section.ctry-pseudo-fs .ctry-table td { padding-top: var(--space-1); padding-bottom: var(--space-1); }
         #countries-section:fullscreen .ctry-status, #countries-section.ctry-pseudo-fs .ctry-status { min-height: 32px; }
+
+        /* ── Phone / tablet touch layer (< 1024px) ─────────────────────────────
+           Every control is at least --tap-min (44px) on a touch screen, text a step
+           larger, and text inputs at --input-font so iOS doesn't zoom on focus.
+           Desktop (the >= 1024 sidebar layout) is untouched. */
+        @media (max-width: 1023px) {
+            :root {
+                --font-base: 16px;
+                --font-small: 14px;
+                --control-h: var(--tap-min);
+                --chip-height: var(--tap-min);
+            }
+            /* Text inputs (channel / playlist / broadcaster names, credentials). */
+            .input-compact, .ch-input, .pl-input, .bcast-name-input, .form-input, select {
+                min-height: var(--tap-min); font-size: var(--input-font);
+            }
+            /* Chips and the YouTube "Open" button. */
+            .field-chip, .yt-btn {
+                min-height: var(--tap-min); font-size: var(--font-small);
+                padding-left: var(--space-3); padding-right: var(--space-3);
+            }
+            .yt-btn { min-width: var(--tap-min); justify-content: center; }
+            .yt-btn [class^="fi-br-"]::before { font-size: var(--font-small); }
+            /* Bare icon buttons: delete, refresh, Go to. */
+            .icon-btn, .cov-goto-btn, .wf-refresh, .cand-refresh, .bcast-del-btn, .bcast-pl-del {
+                min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center;
+            }
+            .bcast-del-btn, .bcast-pl-del { font-size: var(--icon-size); }
+            /* Secondary buttons and the Pending / Approved / Completed pills. */
+            .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn, .cand-tab {
+                min-height: var(--tap-min); height: auto;
+            }
+            .cand-row-actions > * { min-height: var(--tap-min); }
+            /* Expandable summaries ("N uncovered matches", details rows). */
+            details > summary { min-height: var(--tap-min); display: flex; align-items: center; gap: var(--space-2); }
+            .gap-summary { font-size: var(--font-small); }
+            .ctry-status { min-height: var(--tap-min); }
+            /* Room between neighbours so a thumb doesn't hit the next one. */
+            .team-indicators, .cand-team-actions, .cand-tabs, .bcast-pl-entry { gap: var(--touch-gap); }
+        }
     </style>
 </head>
 <body>

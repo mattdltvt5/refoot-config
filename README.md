@@ -4,6 +4,18 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: bigger, easier-to-tap controls on phones (2026-12-07)
+
+- Below 1024px (phones and tablets) every control is at least `--tap-min` (44px): channel / playlist /
+  broadcaster inputs (were 28px), field chips (24px), the YouTube Open / play buttons (24px), delete ✕ buttons
+  (23px), refresh / Go to (40px), Skip / Clear / Clear log and the Pending / Approved / Completed pills (36px),
+  summaries (22px) and the Countries status selects.
+- Text inputs use `--input-font` (16px), so iOS Safari no longer zooms the page when you tap one. Text tokens
+  step up (`--font-base` 16px, `--font-small` 14px) and neighbouring buttons get `--touch-gap` between them.
+- Measured at 360px: 66 of 67 visible controls reach 44px (the exception: video-title text links, which sit
+  beside the full-width thumbnail that opens the same video). No horizontal page scroll. Desktop (>= 1024) is
+  unchanged. The gallery shows the layer at phone width. Guarded by `scripts/tests/test_admin_touch_layer.py`.
+
 ### Web Admin: Completed view for Alias and Gap finder decisions (2026-12-07)
 
 - The Alias tab and the Gap finder (Countries tab) have a **Pending / Completed** switch, like Candidates'
