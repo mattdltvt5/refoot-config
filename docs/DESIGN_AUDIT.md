@@ -89,6 +89,9 @@ translucent-on-blue (`.btn-ghost`, `.btn-icon`, `.drawer-close-btn`), outline/gh
 - `.bcast-row` (+`.editing`/`.dragging`/`.drag-over`) — broadcaster/playlist rows (draggable). **C** 471–486.
 - `.cand-row` (+`.primary`/`.approved`) — candidate channel rows. **C** 646–657.
 - `.wf-row` — pipeline run rows. **C** 613–614.
+  *Added 2026-12-07:* a **paused** state (`pipeline-jobs.json` `state: "paused"`): muted dot `--status-paused`,
+  `.wf-paused` text "Paused · reason · next: edition", the last run in `.wf-secondary`; `.wf-config-error` when the
+  config can't load. In the gallery's "Pipeline runs" section.
 
 ### 5.5 Form inputs / selects / checkboxes
 - Text inputs — **6 variants** with differing borders/widths:

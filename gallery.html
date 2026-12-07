@@ -136,6 +136,14 @@ function render() {
                      <span class="wf-overdue-badge">Overdue</span>`) +
             row('On dark (comp-badge)', `<span class="comp-badge">20 teams</span>`, 'gx-ondark')),
 
+        sec('Pipeline runs (.wf-row)',
+            'Active jobs: OK / Failed / Overdue. A paused job (pipeline-jobs.json state: paused) gets a muted dot and is never overdue.',
+            row('', `<div style="width:100%">
+                <div class="wf-row"><span class="status-dot" style="background:var(--green)"></span><span class="wf-name">Standings sync</span><span class="wf-detail">OK · 3h 12m ago (07:00 UTC)</span></div>
+                <div class="wf-row"><span class="status-dot" style="background:var(--red)"></span><span class="wf-name">Team rosters</span><span class="wf-detail"><span class="wf-overdue-badge">Overdue</span> no run in 9d 2h (last: success)</span></div>
+                <div class="wf-row"><span class="status-dot" style="background:var(--status-paused)"></span><span class="wf-name">Copa tournament</span><span class="wf-detail"><span class="wf-paused">Paused · Between editions; API-Sports account suspended · next: Copa América 2028 (9 Jun to 9 Jul 2028)</span> <span class="wf-secondary">(last run 2026-10-05, failed)</span></span></div>
+                <div class="wf-note wf-config-error">Couldn't load pipeline-jobs.json</div></div>`)),
+
         sec('Status dots',
             'Semantic dots (.dot-*) and cred status dots.',
             row('', `<span class="dot dot-green"></span><span class="dot dot-yellow"></span><span class="dot dot-red"></span>

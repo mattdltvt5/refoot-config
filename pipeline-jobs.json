@@ -1,0 +1,35 @@
+{
+  "_comment": "Pipeline jobs the Web Admin's Pipeline runs panel monitors (Coverage tab). state: active = expected to run every cadenceMin minutes (+ graceMin) or the row turns red OVERDUE; paused = deliberately off: shown muted as 'Paused · pausedReason · next: nextExpected' with the last run as secondary info, never overdue. Pausing or resuming is an edit here only - keep it in step with the workflow's schedule: (scripts/tests/test_pipeline_jobs.py checks). An unknown state is treated as active.",
+  "jobs": [
+    {
+      "file": "fetch-highlights.yml",
+      "label": "Highlights fetch",
+      "cadenceMin": 5,
+      "graceMin": 15,
+      "state": "active"
+    },
+    {
+      "file": "sync-standings.yml",
+      "label": "Standings sync",
+      "cadenceMin": 1440,
+      "graceMin": 180,
+      "state": "active"
+    },
+    {
+      "file": "sync-teams.yml",
+      "label": "Team rosters",
+      "cadenceMin": 10080,
+      "graceMin": 1440,
+      "state": "active"
+    },
+    {
+      "file": "sync-copa-tournament.yml",
+      "label": "Copa tournament",
+      "cadenceMin": 10080,
+      "graceMin": 1440,
+      "state": "paused",
+      "pausedReason": "Between editions; API-Sports account suspended",
+      "nextExpected": "Copa América 2028 (9 Jun to 9 Jul 2028)"
+    }
+  ]
+}

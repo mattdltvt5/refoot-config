@@ -38,6 +38,7 @@
             --success:   var(--green);   /* also-rans folded in: #388E3C, #2E7D32 */
             --danger:    var(--red);     /* also-rans folded in: #D32F2F, #C62828, #cc0000 */
             --warning:   var(--yellow);
+            --status-paused: var(--muted);  /* a deliberately-off job (pipeline-jobs.json state: paused): calm, not an alert */
 
             /* ── Light surface tints (recurring backgrounds / text from the audit) ── */
             --bg-subtle:      #FAFAFA;   /* subtle row/section bg; folds #F2F2F2, #FAFFFB */
@@ -816,6 +817,10 @@
         .wf-fail { color: var(--red); font-weight: 600; }
         .wf-overdue-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 9px; letter-spacing: .04em; padding: 1px 6px; border-radius: var(--radius-sm); text-transform: uppercase; }
         .wf-note { padding: 2px 0; }
+        /* Paused job (pipeline-jobs.json): the row stays muted; the last run is secondary info, not an alert. */
+        .wf-paused { color: var(--muted); }
+        .wf-secondary { color: var(--muted); font-size: var(--font-small); }
+        .wf-config-error { color: var(--danger); }
 
         /* ── Channel Candidates (review & approve) ─────────────── */
         #candidates-section { display: none; margin-bottom: var(--space-4); }
@@ -3264,20 +3269,49 @@ function renderNextFetch() {
 // (no token is ever placed in this client). fetch-highlights is triggered by an
 // external cron every ~5 min (workflow_dispatch), so overdue detection here also
 // catches the external dispatcher dying. Grace absorbs runner/scheduling jitter.
-const MONITORED_WORKFLOWS = [
-    { file: 'fetch-highlights.yml',     label: 'Highlights fetch',  cadenceMin: 5,     graceMin: 15   }, // external cron ~5 min
-    { file: 'sync-standings.yml',       label: 'Standings sync',    cadenceMin: 1440,  graceMin: 180  }, // daily 07:00 UTC
-    { file: 'sync-teams.yml',           label: 'Team rosters',      cadenceMin: 10080, graceMin: 1440 }, // weekly Mon 04:00
-    { file: 'sync-copa-tournament.yml', label: 'Copa tournament',   cadenceMin: 10080, graceMin: 1440 }, // weekly Mon 05:00
-];
+// Which jobs are monitored, and whether each is active or paused, lives in
+// pipeline-jobs.json (served next to this page): pausing or resuming a job is a
+// config edit only. A paused job is never overdue.
+const PIPELINE_JOBS_FILE   = 'pipeline-jobs.json';
+const PIPELINE_JOB_STATES  = ['active', 'paused'];
 let wfStatusCache = null; // last good [{cfg, run}]
 let wfRateLimited = false;
+let wfConfigError = false; // pipeline-jobs.json could not be loaded
+
+// One job entry with its state settled: missing -> active; unknown -> active + console warning.
+function normalizePipelineJob(job) {
+    const state = job.state == null ? 'active' : job.state;
+    if (!PIPELINE_JOB_STATES.includes(state)) {
+        console.warn('pipeline-jobs.json: unknown state "' + state + '" for ' + job.file + ' - treated as active');
+        return Object.assign({}, job, { state: 'active' });
+    }
+    return Object.assign({}, job, { state });
+}
+
+async function loadPipelineJobs() {
+    const res = await fetch(PIPELINE_JOBS_FILE + '?_=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const doc = await res.json();
+    if (!doc || !Array.isArray(doc.jobs)) throw new Error('no "jobs" list');
+    return doc.jobs.map(normalizePipelineJob);
+}
 
 async function loadWorkflowStatus() {
     const rowsEl = document.getElementById('wf-rows');
     if (!rowsEl) return;
+    let jobs;
     try {
-        const results = await Promise.all(MONITORED_WORKFLOWS.map(async cfg => {
+        jobs = await loadPipelineJobs();
+        wfConfigError = false;
+    } catch (e) {
+        dbg('Could not load ' + PIPELINE_JOBS_FILE + ' (' + e.message + ')', 'error');
+        wfConfigError = true;
+        wfStatusCache = null;
+        renderWorkflowStatus();
+        return;
+    }
+    try {
+        const results = await Promise.all(jobs.map(async cfg => {
             const url = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO
                       + '/actions/workflows/' + cfg.file + '/runs?per_page=1&_=' + Date.now();
             const res = await fetch(url);
@@ -3294,6 +3328,27 @@ async function loadWorkflowStatus() {
     renderWorkflowStatus();
 }
 
+function wfEsc(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Paused row text: "Paused · <reason> · next: <edition>" + the newest run as muted
+// secondary info ("last run 2026-10-05, failed").
+function wfPausedDetail(cfg, run) {
+    const parts = ['Paused'];
+    if (cfg.pausedReason) parts.push(wfEsc(cfg.pausedReason));
+    if (cfg.nextExpected) parts.push('next: ' + wfEsc(cfg.nextExpected));
+    let last = 'no runs yet';
+    if (run) {
+        const outcome = (run.status === 'queued' || run.status === 'in_progress') ? 'running'
+                      : ({ success: 'succeeded', failure: 'failed', cancelled: 'cancelled' }[run.conclusion]
+                         || run.conclusion || run.status);
+        last = 'last run ' + String(run.created_at).slice(0, 10) + ', ' + wfEsc(outcome);
+    }
+    return '<span class="wf-paused">' + parts.join(' · ') + '</span> '
+         + '<span class="wf-secondary">(' + last + ')</span>';
+}
+
 function wfFmtAgo(ms) {
     const m = Math.floor(ms / 60000);
     if (m < 60) return m + 'm';
@@ -3306,6 +3361,14 @@ function wfFmtAgo(ms) {
 function renderWorkflowStatus() {
     const rowsEl = document.getElementById('wf-rows');
     if (!rowsEl) return;
+    if (wfConfigError) {
+        rowsEl.innerHTML = '';
+        const err = document.createElement('div');
+        err.className = 'wf-note wf-config-error';
+        err.textContent = "Couldn't load " + PIPELINE_JOBS_FILE;
+        rowsEl.appendChild(err);
+        return;
+    }
     if (!wfStatusCache) {
         rowsEl.innerHTML = wfRateLimited
             ? '<div class="wf-note">GitHub API rate limit reached - try Refresh in a few minutes.</div>'
@@ -3316,7 +3379,11 @@ function renderWorkflowStatus() {
     rowsEl.innerHTML = '';
     wfStatusCache.forEach(({ cfg, run }) => {
         let dot = 'var(--muted)', detail = '';
-        if (!run) {
+        if (cfg.state === 'paused') {
+            // Deliberately off: never overdue, never an alert colour.
+            dot = 'var(--status-paused)';
+            detail = wfPausedDetail(cfg, run);
+        } else if (!run) {
             detail = '<span class="wf-note">no runs found</span>';
         } else {
             const created = new Date(run.created_at).getTime();
@@ -3346,7 +3413,7 @@ function renderWorkflowStatus() {
         const row = document.createElement('div');
         row.className = 'wf-row';
         row.innerHTML = '<span class="status-dot" style="background:' + dot + '"></span>'
-            + '<span class="wf-name">' + cfg.label + '</span><span class="wf-detail">' + detail + '</span>';
+            + '<span class="wf-name">' + wfEsc(cfg.label) + '</span><span class="wf-detail">' + detail + '</span>';
         rowsEl.appendChild(row);
     });
     if (wfRateLimited) {
