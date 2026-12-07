@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:11:17Z",
+  "generated_at": "2026-12-07T08:01:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1023,7 +1023,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 10,
-          "covered": 8,
+          "covered": 10,
           "matches": [
             {
               "match_id": 560676,
@@ -1079,14 +1079,14 @@
               "home": "Everton FC",
               "away": "Fulham FC",
               "date": "2026-12-06",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560675,
               "home": "Newcastle United FC",
               "away": "Sunderland AFC",
               "date": "2026-12-06",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 560672,
@@ -2191,8 +2191,8 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 8,
-          "covered": 8,
+          "total": 9,
+          "covered": 9,
           "matches": [
             {
               "match_id": 564770,
@@ -2247,6 +2247,13 @@
               "match_id": 564774,
               "home": "Getafe CF",
               "away": "Valencia CF",
+              "date": "2026-12-06",
+              "covered": true
+            },
+            {
+              "match_id": 564771,
+              "home": "Club Atlético de Madrid",
+              "away": "Real Betis Balompié",
               "date": "2026-12-06",
               "covered": true
             }
@@ -3297,8 +3304,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 7,
-          "covered": 7,
+          "total": 8,
+          "covered": 8,
           "matches": [
             {
               "match_id": 558502,
@@ -3346,6 +3353,13 @@
               "match_id": 558500,
               "home": "Juventus FC",
               "away": "Udinese Calcio",
+              "date": "2026-12-06",
+              "covered": true
+            },
+            {
+              "match_id": 558505,
+              "home": "AC Milan",
+              "away": "Parma Calcio 1913",
               "date": "2026-12-06",
               "covered": true
             }
@@ -4142,7 +4156,7 @@
           "gameweek": "GW12",
           "stem": "gameweek-12",
           "total": 9,
-          "covered": 6,
+          "covered": 9,
           "matches": [
             {
               "match_id": 565882,
@@ -4156,7 +4170,7 @@
               "home": "1. FC Union Berlin",
               "away": "Hamburger SV",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 565877,
@@ -4170,7 +4184,7 @@
               "home": "RB Leipzig",
               "away": "1. FSV Mainz 05",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 565881,
@@ -4184,7 +4198,7 @@
               "home": "FC Augsburg",
               "away": "1. FC Köln",
               "date": "2026-12-05",
-              "covered": false
+              "covered": true
             },
             {
               "match_id": 565878,
@@ -5070,8 +5084,8 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 8,
-          "covered": 8,
+          "total": 9,
+          "covered": 9,
           "matches": [
             {
               "match_id": 559609,
@@ -5126,6 +5140,13 @@
               "match_id": 559608,
               "home": "Stade Rennais FC 1901",
               "away": "Stade Brestois 29",
+              "date": "2026-12-06",
+              "covered": true
+            },
+            {
+              "match_id": 559607,
+              "home": "Olympique de Marseille",
+              "away": "OGC Nice",
               "date": "2026-12-06",
               "covered": true
             }

@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-06T19:16:12Z",
+  "generated_at": "2026-12-07T08:01:34Z",
   "matches": [
     {
       "match_id": 558502,
@@ -170,14 +170,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "WZVTk7Jj3jU",
+          "title": "WOLTEMADE, ALAJBEGOVIC & BOGA ON FIRE! 🔥 | Juventus 4-0 Udinese | Highlights Serie A",
+          "published_at": "2026-12-06",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-06T19:16:23Z",
+        "checks": 2,
+        "last": "2026-12-07T08:01:21Z",
         "sources": "25975ed60b",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -192,6 +204,21 @@
           "UCbz89vmhZ0uerNuVKxur9lA"
         ]
       }
+    },
+    {
+      "match_id": 558505,
+      "home_team": "AC Milan",
+      "away_team": "Parma Calcio 1913",
+      "date": "2026-12-06",
+      "videos": [
+        {
+          "video_id": "wBZeRQZlGAQ",
+          "title": "Highlights | Milan-Parma | Serie A Enilive 2026/27",
+          "published_at": "2026-12-06",
+          "tier_used": 1,
+          "region": {}
+        }
+      ]
     }
   ]
 }
