@@ -677,7 +677,14 @@
             .is-refreshing .fi-br-refresh::before { animation: refresh-pulse 1.2s ease-in-out infinite; }
         }
         /* Icon + text inside badges / links / labels (UIcons glyph sits on the text baseline). */
-        .icon-inline { display: inline-flex; align-items: center; gap: 4px; }
+        .icon-inline { display: inline-flex; align-items: center; gap: var(--space-1); }
+        /* A UIcons glyph's em box has no descent: it sits wholly above the text
+           baseline, so in a line box it rides about 0.14em above the capitals (1-2px
+           high in every badge, button and label). As an inline-flex box the <i> is
+           exactly the glyph's 1em, so a flex parent's align-items: center puts it on
+           the text's centre; in plain inline text it still sits on the baseline.
+           :where() keeps it at zero specificity, so any display rule still wins. */
+        :where(i[class^="fi-br-"], i[class*=" fi-br-"]) { display: inline-flex; }
         #loading-text { font-size: 14px; color: var(--muted); }
 
         /* ── Toast ───────────────────────────────────────── */
@@ -702,6 +709,7 @@
         }
         .bcast-row.editing { align-items: flex-start; padding-top: 10px; padding-bottom: 10px; }
         .bcast-grip {
+            display: flex; align-items: center;
             cursor: grab; color: var(--muted); padding-right: var(--space-1);
             font-size: 15px; flex-shrink: 0; user-select: none;
             opacity: 0.45; transition: opacity 0.15s; line-height: 1;
@@ -810,7 +818,7 @@
         /* Pipeline workflow run-status panel */
         #workflow-status { padding: var(--space-2) var(--space-4); border-bottom: 1px solid var(--border); font-size: 11px; }
         .wf-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
-        .wf-head-label { color: var(--text); font-weight: 600; }
+        .wf-head-label { color: var(--text); font-weight: 600; display: inline-flex; align-items: center; gap: var(--space-1); }
         .wf-head-label i { color: var(--muted); }
         .wf-refresh { font-size: 13px; }
         .wf-refresh:hover { background: var(--bg); color: var(--text); }
