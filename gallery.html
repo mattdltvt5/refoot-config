@@ -75,6 +75,17 @@ function render() {
                      <button class="cand-skip-btn">Skip</button>
                      <button class="debug-clear-btn">Clear log</button>`)),
 
+        sec('Buttons - danger outline (.cand-reject-btn)',
+            'Same size and shape as the primary button, outlined in the danger colour. Shown beside its primary, in a proposal card footer (.cand-card-foot).',
+            row('', `<button class="cand-approve-btn">Approve alias</button><button class="cand-reject-btn">Reject</button>
+                     <button class="cand-reject-btn">Dismiss</button><button class="cand-reject-btn" disabled>Disabled</button>`) +
+            `<div class="cand-card alias-card"><div class="cand-card-head"><span class="cand-team-name">1. FC Union Berlin</span>
+                <span class="cand-team-comp">Bundesliga</span></div>
+                <div class="cand-flag-note">add title token <code>berlin</code> · 1 video(s)</div>
+                <div class="cand-evidence">A quoted video title</div>
+                <div class="cand-card-foot"><div class="cand-team-actions"><button class="cand-approve-btn">Approve alias</button>
+                    <button class="cand-reject-btn">Reject</button></div></div></div>`),
+
         sec('Buttons - icon / text (.icon-btn)', 'Bare icon buttons: neutral, accent (blue), and danger (red) hovers.',
             row('', `<button class="wf-refresh"><i class="fi-br-refresh"></i></button>
                      <button class="cand-refresh"><i class="fi-br-refresh"></i></button>
