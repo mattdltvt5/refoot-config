@@ -18,7 +18,7 @@ def test_alias_tab_lists_gap_finder_alias_proposals_once():
     assert "function aliasKey(team, alias)" in ADMIN
     # A key both jobs propose shows once (the Gap finder card).
     assert "if (fromGap.has(aliasKey(team, row.alias))) return;" in ADMIN
-    assert "gapAlias.forEach(p => { n++; body.appendChild(makeGapCard(p, gapDecided(p))); });" in ADMIN
+    assert "gapAliasShown.forEach(p => { n++; body.appendChild(makeGapCard(p, gapDecided(p))); });" in ADMIN
 
 
 def test_gap_finder_counts_alias_proposals_instead_of_listing_them():
