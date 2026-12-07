@@ -78,6 +78,15 @@
             --control-h: 40px;        /* buttons, selects */
             --icon-size: 22px;        /* header icons */
             --row-min-h: 48px;        /* tappable list rows (Material's 48dp list row) */
+            /* Action buttons (primary + its danger outline variant): one size for both. */
+            --btn-h: var(--tap-min);
+            --btn-pad-x: var(--space-4);
+            --btn-radius: var(--radius-chip);
+            --btn-font: var(--font-base);
+            --btn-weight: 500;
+            --btn-border-w: var(--chip-border);
+            /* Card content inset (head, evidence, footer of proposal cards). */
+            --card-pad-x: 14px;
             /* Disclosure arrow (.chev): one size, box, colour, open angle and motion
                everywhere - Coverage rows, Channels competition headers and <details>
                summaries. The values are the Coverage arrow's. */
@@ -812,7 +821,7 @@
         .cand-card.approved { border-color: var(--green); }
         .cand-card.skipped  { opacity: .55; }
         .cand-row.approved  { background: var(--success-soft); }
-        .cand-card-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg); }
+        .cand-card-head { display: flex; align-items: center; gap: 10px; padding: 10px var(--card-pad-x); background: var(--bg); }
         .cand-team-flag { width: 20px; height: 20px; object-fit: contain; border-radius: var(--radius-sm); }
         .cand-team-name { font-weight: 600; font-size: 14px; }
         .cand-team-comp { color: var(--muted); font-size: 12px; }
@@ -842,10 +851,9 @@
             font-size: 12px; padding: 6px 14px; border-radius: var(--radius-md); white-space: nowrap; }
         .cand-approve-btn:hover { filter: brightness(0.95); }
         .cand-approve-btn:disabled { opacity: .5; cursor: not-allowed; }
-        /* Reject (alias proposals): outline in the danger colour, beside Approve. */
-        .cand-reject-btn { background: none; color: var(--red); border: 1px solid var(--red); cursor: pointer;
-            font-weight: 600; font-size: 12px; padding: 5px 13px; border-radius: var(--radius-md); white-space: nowrap; }
-        .cand-reject-btn:hover { background: var(--danger-soft); }
+        /* Reject (alias + Gap finder proposals): its size, shape and danger outline
+           come from the button group in the app-alignment layer below. */
+        .cand-reject-btn { cursor: pointer; font-family: inherit; white-space: nowrap; }
         .cand-reject-btn:disabled { opacity: .5; cursor: not-allowed; }
         .cand-card.rejected { opacity: .6; }
         .cand-rejected-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10px;
@@ -882,7 +890,7 @@
         .gap-recovers { font-size: 12px; padding: 8px 14px 6px; color: var(--text); }
         .gap-recovers strong { color: var(--green); }
         .gap-matches { font-size: 12px; color: var(--muted); padding: 0 14px 6px; line-height: 1.5; }
-        .gap-ev { display: block; margin: 0 14px var(--space-1); text-decoration: none; overflow-wrap: anywhere; }
+        .gap-ev { display: block; margin: 0 var(--card-pad-x) var(--space-1); text-decoration: none; overflow-wrap: anywhere; }
         .gap-ev:hover { background: var(--blue-bg); }
         .gap-ev-meta { color: var(--muted); }
         .gap-hint { font-size: 12px; color: var(--muted); padding: 0 14px 6px; overflow-wrap: anywhere; }
@@ -903,7 +911,11 @@
         .gap-checks .ok i { color: var(--green); }
         .gap-checks .no i { color: var(--red); }
         @media (max-width: 520px) { .gap-verify { flex-direction: column; } .gap-thumb { width: 100%; } }
-        .gap-card-foot { display: flex; padding: 6px 14px 10px; }
+        /* Card footer: the action row, inset from the card's edges (Alias Gaps + Gap finder). */
+        .cand-card-foot, .gap-card-foot { display: flex; padding: var(--space-2) var(--card-pad-x) var(--space-3); }
+        /* Alias Gaps card body: the same insets as a Gap finder card. */
+        .alias-card > .cand-flag-note { padding: var(--space-2) var(--card-pad-x) var(--space-1); }
+        .alias-card > .cand-evidence { margin: 0 var(--card-pad-x) var(--space-1); }
         .gap-card-head { flex-wrap: wrap; row-gap: 4px; }
         .gap-card-head .cand-team-name { overflow-wrap: anywhere; }
         .gap-summary { margin-bottom: var(--space-3); font-size: 12px; }
@@ -1151,13 +1163,17 @@
         .gate-card { border-radius: var(--radius-card); }
 
         /* Buttons: pill-shaped like the app's chips; primary = the app accent. */
-        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn {
-            border-radius: var(--radius-chip); min-height: var(--chip-height);
-            padding: 0 var(--space-4); font-weight: 500;
+        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn, .cand-reject-btn {
+            border-radius: var(--btn-radius); min-height: var(--chip-height);
+            padding: 0 var(--btn-pad-x); font-weight: var(--btn-weight);
             display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
         }
         .cand-approve-btn { background: var(--blue); }
         .cand-approve-btn:hover:not(:disabled) { background: var(--blue-dark); filter: none; }
+        /* Danger outline variant (Reject / Dismiss): the primary's size and shape,
+           outlined in the danger colour. */
+        .cand-reject-btn { background: transparent; color: var(--danger); border: var(--btn-border-w) solid var(--danger); }
+        .cand-reject-btn:hover:not(:disabled) { background: var(--danger-soft); }
         .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn {
             border: var(--chip-border) solid var(--blue); border-radius: var(--radius-chip);
             color: var(--blue); min-height: 30px; padding: 0 var(--space-3);
@@ -1230,7 +1246,7 @@
         .cand-tab { height: 36px; font-size: var(--font-small); padding: 0 var(--space-4); }
 
         /* Buttons and form controls. */
-        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn { min-height: var(--tap-min); font-size: 15px; }
+        .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn, .cand-reject-btn { min-height: var(--btn-h); font-size: var(--btn-font); }
         .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn { min-height: 36px; font-size: var(--font-small); }
         select, .form-input { font-size: 15px; }
 
@@ -2387,7 +2403,7 @@ function renderAliasGaps(report) {
 
 function makeAliasCard(comp, team, row) {
     const card = document.createElement('div');
-    card.className = 'cand-card' + (aliasApproved(team, row.alias) ? ' approved' : '');
+    card.className = 'cand-card alias-card' + (aliasApproved(team, row.alias) ? ' approved' : '');
 
     const head = document.createElement('div');
     head.className = 'cand-card-head';
@@ -2427,7 +2443,10 @@ function makeAliasCard(comp, team, row) {
         rej.addEventListener('click', () => rejectAlias(team, row.alias, card, rej));
         actions.appendChild(rej);
     }
-    card.appendChild(actions);
+    const foot = document.createElement('div');
+    foot.className = 'cand-card-foot';
+    foot.appendChild(actions);
+    card.appendChild(foot);
     return card;
 }
 
