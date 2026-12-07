@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Pipeline runs read pipeline-jobs.json; Copa tournament shows Paused (2026-12-07)
+
+- The jobs the Pipeline runs panel monitors moved from the hard-coded `MONITORED_WORKFLOWS` list in `admin.html`
+  to `pipeline-jobs.json` (repo root, served next to the admin). Each job has `file`, `label`, `cadenceMin`,
+  `graceMin`, `state` (`active` / `paused`) and optional `pausedReason` / `nextExpected`.
+- A `paused` job is never OVERDUE: its row has a muted dot (`--status-paused`) and reads
+  "Paused · reason · next: edition", with the newest run as muted secondary info ("last run 2026-10-05, failed").
+  Copa tournament is paused (its cron has been off since #47: API-Sports account suspended, Copa 2024 complete),
+  next: Copa América 2028 (9 Jun to 9 Jul 2028). The other jobs behave as before.
+- If `pipeline-jobs.json` can't be loaded, the panel shows "Couldn't load pipeline-jobs.json". An unknown `state`
+  is treated as `active`, with a console warning.
+- `scripts/tests/test_pipeline_jobs.py` keeps it honest: every listed workflow exists, a paused job has no live
+  `schedule:`, an active scheduled job has one.
 ### Standings, team-roster and Copa syncs re-pull before they push (2026-12-07)
 
 - Standings sync failed on 2026-12-07 20:36 UTC: its bare `git push` was rejected ("fetch first") because
@@ -1763,6 +1776,7 @@ Champions League (in that order, via `job_order`), then the Europa League.
 |---|---|
 | `sources.json` | YouTube channel/playlist IDs for all tiers (read by the app at runtime) |
 | `admin.html` | Browser-based admin panel for managing `sources.json` |
+| `pipeline-jobs.json` | Jobs the admin's Pipeline runs panel monitors: cadence, grace, `active` / `paused` (+ reason, next expected) |
 | `uicons/` | Flaticon UIcons Bold Rounded webfont (used by the admin panel) |
 | `highlights/` | Pre-built video metadata written by the fetch-highlights Action (`{slug}/{season}/{stem}.json`) |
 | `fixtures/` | Per-league fixture artifacts (`{slug}/{season}.json`) — all match statuses, GroupMatch shape, written by the incremental run (every 5 minutes via cron-job.org `workflow_dispatch`) |
@@ -2998,6 +3012,9 @@ Per workflow it shows a colored status dot + state:
 - **OVERDUE** (red badge) — the newest run is older than the workflow's expected cadence
   **plus a grace margin** (for runner scheduling jitter). This catches a run that never
   fired — not a stale “last known good” readout.
+- **Paused** (muted dot) — the job is deliberately off (`state: "paused"` in `pipeline-jobs.json`):
+  "Paused · reason · next: edition", plus the newest run's date and result as muted secondary info.
+  Never OVERDUE.
 
 Monitored workflows and overdue thresholds:
 
@@ -3006,14 +3023,22 @@ Monitored workflows and overdue thresholds:
 | `fetch-highlights.yml` | ~5 min (external cron via `workflow_dispatch`) | 15 min | 20 min |
 | `sync-standings.yml` | daily (07:00 UTC) | 3 h | 27 h |
 | `sync-teams.yml` | weekly (Mon 04:00 UTC) | 1 day | 8 days |
-| `sync-copa-tournament.yml` | weekly (Mon 05:00 UTC) | 1 day | 8 days |
+| `sync-copa-tournament.yml` | **paused** (cron off since #47; was weekly Mon 05:00 UTC) | 1 day | never (paused) |
 
 Because `fetch-highlights` is triggered by the external cron-job.org dispatcher (not a
 GitHub `schedule:` cron), its OVERDUE state doubles as a **dead-dispatcher alarm**. The
 unauthenticated API limit (60/hr per IP) is handled: one request per workflow on load, a
 manual refresh button, the last good response cached, “age” re-rendered every 60 s
-without re-fetching, and a clear note on a 403. Config lives in `MONITORED_WORKFLOWS` in
-`admin.html`. (This supersedes the older `renderNextFetch()` “next in 4h” line, which is
+without re-fetching, and a clear note on a 403. Config lives in `pipeline-jobs.json` (repo root), re-read on
+every load and Refresh.
+
+**Pausing or resuming a job** is a config edit only (merging it to `main` redeploys the admin):
+
+- Pause: comment out the workflow's `schedule:`, and in `pipeline-jobs.json` set `"state": "paused"` with a
+  `pausedReason` and, if known, `nextExpected` (e.g. the next edition of a seasonal tournament).
+- Resume: uncomment the `schedule:` and set `"state": "active"` (`pausedReason` / `nextExpected` are ignored).
+- `scripts/tests/test_pipeline_jobs.py` fails if the two disagree, or if a listed workflow file is missing.
+  `fetch-highlights.yml` is the one active job without `schedule:` (an external cron dispatches it). (This supersedes the older `renderNextFetch()` “next in 4h” line, which is
 stale since the GitHub cron was removed.)
 
 ## Admin Panel — Highlights Coverage dashboard
