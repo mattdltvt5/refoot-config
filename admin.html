@@ -77,6 +77,14 @@
             --tap-min: 44px;          /* minimum touch target */
             --control-h: 40px;        /* buttons, selects */
             --icon-size: 22px;        /* header icons */
+            /* Disclosure arrow (.chev): one size, box, colour, open angle and motion
+               everywhere - Coverage rows, Channels competition headers and <details>
+               summaries. The values are the Coverage arrow's. */
+            --chev-box: var(--space-3);                    /* 12px square */
+            --chev-size: calc(var(--space-3) * 5 / 6);     /* 10px glyph */
+            --chev-color: var(--muted);
+            --chev-rotate-open: 90deg;
+            --motion-fast: 0.2s;
 
             /* ── Elevation / overlay (black-alpha) ── */
             --shadow-10: rgba(0,0,0,0.1);
@@ -253,11 +261,25 @@
             border-bottom: 1px solid var(--border); transition: background 0.1s;
         }
         .cov-comp-row:hover { background: var(--bg); }
-        .cov-comp-chevron {
-            font-size: 10px; color: var(--muted);
-            transition: transform 0.2s; width: 12px; flex-shrink: 0;
+        /* ── Disclosure arrow: the one component for every expand / collapse arrow.
+           Markup: <span class="chev"><i class="fi-br-angle-right"></i></span>.
+           Turns when it (or its row) gets .open, or when its <details> is open. ── */
+        .chev {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: var(--chev-box); height: var(--chev-box); flex-shrink: 0;
+            font-size: var(--chev-size); line-height: 1; color: var(--chev-color);
+            transition: transform var(--motion-fast);
         }
-        .cov-comp-chevron.open { transform: rotate(90deg); }
+        .chev [class^="fi-br-"]::before { font-size: inherit; line-height: 1; }
+        .chev.open, details[open] > summary .chev { transform: rotate(var(--chev-rotate-open)); }
+        @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+        /* On the black comp-header the arrow takes the on-dark ramp. */
+        .surface-dark { --chev-color: var(--on-dark-50); }
+        /* <details> summaries use .chev instead of the browser's own triangle
+           (Chromium: ::marker; WebKit / Safari: ::-webkit-details-marker). */
+        summary { list-style: none; }
+        summary::marker { content: ''; }
+        summary::-webkit-details-marker { display: none; }
         .cov-comp-flag { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
         .cov-comp-name { font-size: 13px; font-weight: 500; flex: 1; min-width: 0; overflow-wrap: anywhere; }
         .cov-bar-wrap { width: 72px; height: 5px; background: var(--border); border-radius: var(--radius-sm); flex-shrink: 0; }
@@ -352,8 +374,6 @@
             padding: 2px var(--space-2); border-radius: var(--radius-pill); color: var(--on-dark-75);
             min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex-shrink: 1;
         }
-        .chevron { color: var(--on-dark-50); font-size: 10px; transition: transform 0.2s; flex-shrink: 0; }
-        .chevron.open { transform: rotate(90deg); }
         /* Dark surface: the base input / button / chip on the black comp-header,
            via the on-dark ramp. A `.surface-dark` ancestor (the comp-header) is the
            only difference - no separate "-dark" component class. */
@@ -574,7 +594,6 @@
         .btn-icon [class*=" fi-br-"]::before { font-size: 18px; }
         .btn-ghost [class^="fi-br-"]::before,
         .btn-ghost [class*=" fi-br-"]::before { font-size: 14px; vertical-align: middle; }
-        .chevron { font-size: 12px; }
         .debug-header [class^="fi-br-"]::before { font-size: 13px; margin-right: var(--space-1); }
         .add-team-btn [class^="fi-br-"]::before,
         .add-bcast-btn [class^="fi-br-"]::before { font-size: 14px; }
@@ -885,7 +904,8 @@
         .gap-card-head { flex-wrap: wrap; row-gap: 4px; }
         .gap-card-head .cand-team-name { overflow-wrap: anywhere; }
         .gap-summary { margin-bottom: var(--space-3); font-size: 12px; }
-        .gap-summary > summary { cursor: pointer; color: var(--text); font-weight: 600; padding: var(--space-1) 0; }
+        .gap-summary > summary { cursor: pointer; color: var(--text); font-weight: 600; padding: var(--space-1) 0;
+            display: flex; align-items: center; gap: var(--space-2); }
         .gap-table-wrap { overflow-x: auto; }
         .gap-table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
         .gap-table th, .gap-table td { padding: 3px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
@@ -2561,7 +2581,10 @@ function renderGapFinder() {
     const rows = r.gaps || [];
     if (rows.length) {
         const det = gapEl('details', 'gap-summary');
-        det.appendChild(gapEl('summary', null, (r.targets || 0) + ' uncovered match(es) · ' + rows.length + ' competition and country gaps'));
+        const sum = gapEl('summary');
+        sum.innerHTML = '<span class="chev"><i class="fi-br-angle-right"></i></span>';
+        sum.appendChild(gapEl('span', null, (r.targets || 0) + ' uncovered match(es) · ' + rows.length + ' competition and country gaps'));
+        det.appendChild(sum);
         const wrap = gapEl('div', 'gap-table-wrap');
         const table = gapEl('table', 'gap-table');
         const head = gapEl('tr');
@@ -3184,7 +3207,7 @@ function renderCoverage(data) {
             compRow.className = 'cov-comp-row';
 
             const chev = document.createElement('span');
-            chev.className = 'cov-comp-chevron';
+            chev.className = 'chev';
             chev.innerHTML = '<i class="fi-br-angle-right"></i>';
             // Hide expand arrow when there are no match rows to show
             if (!comp || allGws.length === 0) chev.style.visibility = 'hidden';
@@ -3572,7 +3595,7 @@ function buildUI() {
             const hdrTop = document.createElement('div');
             hdrTop.className = 'comp-header-top';
             hdrTop.dataset.slug = comp.slug;
-            hdrTop.innerHTML = '<span class="chevron" id="chev-' + comp.slug + '"><i class="fi-br-angle-right"></i></span>'
+            hdrTop.innerHTML = '<span class="chev" id="chev-' + comp.slug + '"><i class="fi-br-angle-right"></i></span>'
                 + '<img class="comp-flag" src="' + FLAGS[comp.name] + '" alt="">'
                 + '<span class="comp-name" title="' + comp.name.toUpperCase() + '">' + comp.name.toUpperCase() + '</span>'
                 + '<span class="comp-badge">' + allTeams.length + ' teams</span>'
