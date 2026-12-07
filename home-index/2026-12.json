@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T21:51:11Z",
+  "generated_at": "2026-12-07T21:56:21Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -2221,7 +2221,7 @@
               "tla": "MAL",
               "crest": "https://crests.football-data.org/84.png"
             },
-            "homeScore": 5,
+            "homeScore": 6,
             "awayScore": 1,
             "status": "IN_PLAY",
             "utcDate": "2026-12-07T20:00:00Z"
@@ -2259,6 +2259,14 @@
                 "region": {
                   "allowed": [
                     "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "MpTPWGuoWnk",
+                "region": {
+                  "blocked": [
+                    "IT"
                   ]
                 }
               }
