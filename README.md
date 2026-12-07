@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Alias Gaps cards show the videos (2026-12-07)
+
+- Each Alias Gaps card now shows up to **3 videos** that revealed the gap, each with its **thumbnail** and quoted
+  title (both open the video on YouTube) and, when the proposal has them, the uploader and the date it was added;
+  then "+N more videos" when the detector saw more. Proposals written before `schema_version: 2` show the
+  thumbnail and title only.
+- The block is the Gap finder's, extracted as `videoBlock(ev, meta)` in `admin.html` (`.video-block`,
+  `.video-thumb`, `.video-title`); the Gap finder's alias checklist is built on it. The thumbnail URL is derived
+  from the video id - no API call.
+
 ### Alias Gaps proposals keep each video's id, date and channel (2026-12-07)
 
 - `highlights/alias-candidates.json` is now **`schema_version: 2`**: each `evidence[]` item (and each flag's

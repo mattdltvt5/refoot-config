@@ -205,7 +205,7 @@ def test_admin_reads_v1_and_v2_evidence():
     from pathlib import Path
     import pytest
     admin = (Path(dag.__file__).resolve().parents[1] / "admin.html").read_text(encoding="utf-8")
-    assert "aliasEvidence(ev).title" in admin
+    assert "(row.evidence || []).map(aliasEvidence)" in admin
     node = shutil.which("node")
     if not node:
         pytest.skip("node not installed")
@@ -219,3 +219,15 @@ console.log(JSON.stringify([a, b]));"""
     a, b = json.loads(out)
     assert a == {"video_id": "vid1", "title": "Union Berlin | Highlights", "published": "", "channel": ""}
     assert b == {"video_id": "vid2", "title": "T", "published": "2026-11-29", "channel": "Bundesliga"}
+
+
+def test_alias_card_shows_videos_with_the_shared_block():
+    """Alias Gaps cards show up to 3 videos with the Gap finder's video block
+    (thumbnail + title + meta), then '+N more'."""
+    from pathlib import Path
+    admin = (Path(dag.__file__).resolve().parents[1] / "admin.html").read_text(encoding="utf-8")
+    assert "function videoBlock(ev, meta)" in admin
+    assert "const ALIAS_VIDEOS_SHOWN = 3;" in admin
+    assert "card.appendChild(videoBlock(ev, meta).box);" in admin
+    assert "const { box, body } = videoBlock(ev," in admin   # Gap finder builds on the same block
+    assert "'+' + more + ' more video'" in admin
