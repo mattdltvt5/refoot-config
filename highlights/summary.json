@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:01:22Z",
+  "generated_at": "2026-12-07T22:06:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2191,8 +2191,8 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 9,
-          "covered": 9,
+          "total": 10,
+          "covered": 10,
           "matches": [
             {
               "match_id": 564770,
@@ -2255,6 +2255,13 @@
               "home": "Club Atlético de Madrid",
               "away": "Real Betis Balompié",
               "date": "2026-12-06",
+              "covered": true
+            },
+            {
+              "match_id": 564769,
+              "home": "Sevilla FC",
+              "away": "Málaga CF",
+              "date": "2026-12-07",
               "covered": true
             }
           ]
