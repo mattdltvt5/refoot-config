@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-07T19:46:24Z",
+  "generated_at": "2026-12-07T19:51:19Z",
   "matches": [
     {
       "match_id": 558502,
@@ -225,7 +225,39 @@
       "home_team": "Venezia FC",
       "away_team": "US Sassuolo Calcio",
       "date": "2026-12-07",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "UZWBxgVY7A4",
+          "title": "Venezia vs. Sassuolo: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-07",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-07T19:51:19Z",
+        "sources": "25975ed60b",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCnEHLZTZugy5GHk8yhTH1JA",
+          "UCok6j2Pw2VsM-QYP_bmwU6g"
+        ]
+      }
     }
   ]
 }
