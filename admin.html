@@ -259,7 +259,7 @@
         }
         .cov-comp-chevron.open { transform: rotate(90deg); }
         .cov-comp-flag { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
-        .cov-comp-name { font-size: 13px; font-weight: 500; flex: 1; }
+        .cov-comp-name { font-size: 13px; font-weight: 500; flex: 1; min-width: 0; overflow-wrap: anywhere; }
         .cov-bar-wrap { width: 72px; height: 5px; background: var(--border); border-radius: var(--radius-sm); flex-shrink: 0; }
         .cov-bar { height: 100%; border-radius: var(--radius-sm); }
         .cov-ratio { font-size: 12px; font-weight: 600; color: var(--muted); min-width: 32px; text-align: right; flex-shrink: 0; }
@@ -336,7 +336,7 @@
             min-width: 0; overflow: hidden;
         }
         .comp-header-top:hover { opacity: 0.9; }
-        .comp-ch-inline { display: flex; align-items: center; gap: var(--space-2); margin-left: var(--space-3); flex-shrink: 0; }
+        .comp-ch-inline { display: flex; align-items: center; gap: var(--space-2); margin-left: var(--space-3); flex-shrink: 1; min-width: 0; }
         .section-header {
             font-size: 11px; font-weight: 600; color: var(--muted);
             text-transform: uppercase; letter-spacing: 0.8px;
@@ -378,7 +378,7 @@
         .team-list.open { display: block; }
         .team-row {
             display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
-            padding: 0 var(--space-4); height: 52px;
+            padding: 0 var(--space-4); min-height: 52px;
             border-bottom: 1px solid var(--border);
             background: var(--white); transition: background 0.1s;
         }
@@ -396,6 +396,9 @@
             color: var(--text); font-size: 12px; font-family: inherit;
             padding: 6px var(--space-2); outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
+            /* The set widths below are the preferred size; in a narrow row the input
+               shrinks to the space left rather than pushing past the row's edge. */
+            max-width: 100%; min-width: 0; flex-shrink: 1;
         }
         .ch-input { width: 210px; }
         .ch-input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--accent-ring); }
@@ -641,7 +644,7 @@
         .bcast-row.editing .bcast-grip { opacity: 0.15; cursor: default; pointer-events: none; }
         .bcast-row.dragging { opacity: 0.35; }
         .bcast-row.drag-over { box-shadow: inset 0 2px 0 var(--blue); }
-        .bcast-name-input { width: 120px; flex-shrink: 0; }
+        .bcast-name-input { width: 120px; }
         .bcast-name-input:focus { border-color: var(--muted); }
         .bcast-name-input::placeholder { color: var(--muted); }
         .bcast-del-btn { font-size: 14px; flex-shrink: 0; }
@@ -681,7 +684,7 @@
         .chip-edit-icon { font-size: 9px; opacity: 0.4; margin-left: 1px; }
 
         /* Compact inputs inside a team row */
-        .team-indicators { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex-shrink: 0; }
+        .team-indicators { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex-shrink: 1; min-width: 0; }
         .ch-input.sm { width: 175px; }
         .pl-input.sm { width: 210px; }
 
@@ -761,7 +764,9 @@
             border-bottom: none; }
         .cand-head-label { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
         .cand-head-label i { color: var(--blue); }
-        .cand-head-meta { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
+        /* The meta line (generated date, units, partial…) wraps inside the head on a
+           narrow screen instead of making the head - and the page - wider. */
+        .cand-head-meta { color: var(--muted); font-size: 12px; margin-left: auto; min-width: 0; overflow-wrap: anywhere; }
         .cand-tabs { display: inline-flex; gap: var(--space-3); }
         .cand-tab { padding: 5px 0; font-size: 12px; font-weight: 600; }
         .cand-refresh { font-size: 13px; }
