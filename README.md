@@ -4,6 +4,13 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Channels team names stay readable on phones (2026-12-07)
+
+- Opening a team's channel or playlist input no longer squeezes the team name to nothing on a phone. The row
+  now wraps: the name keeps at least `--team-name-min` (a new token, 3 × `--space-6`) and the chips, input and
+  play buttons move to their own right-aligned line, where the input shrinks to fit. Closed rows and desktop
+  are unchanged. Guarded by `scripts/tests/test_admin_team_row_wrap.py`.
+
 ### Web Admin: count badges on Candidates, Alias and Countries (2026-12-07)
 
 - The Candidates, Alias and Countries tabs show how many proposals are left to review, as a badge (hidden at 0;

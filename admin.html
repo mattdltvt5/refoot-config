@@ -58,6 +58,8 @@
             --space-4: 16px;
             --space-5: 20px;
             --space-6: 24px;
+            /* Smallest width a Channels team name keeps before the row wraps its inputs below it. */
+            --team-name-min: calc(var(--space-6) * 3);
 
             /* ── App alignment: values hand-ported from refoot_flutter's ThemeData
                (lib/app.dart: kPrimary #2196F3 = --blue, Material 2, Roboto) and its
@@ -411,15 +413,18 @@
         .team-list { display: none; }
         .team-list.open { display: block; }
         .team-row {
-            display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
-            padding: 0 var(--space-4); min-height: 52px;
+            /* Wraps on phones: an open channel/playlist input moves the indicators
+               to a second line instead of squeezing .team-name to zero. */
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            row-gap: var(--space-2);
+            padding: var(--space-1) var(--space-4); min-height: 52px;
             border-bottom: 1px solid var(--border);
             background: var(--white); transition: background 0.1s;
         }
         .team-row:last-child { border-bottom: none; }
         .team-row:hover { background: var(--bg); }
         .team-name {
-            flex: 1; font-size: 14px;
+            flex: 1 1 var(--team-name-min); font-size: 14px;
             min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
         }
 
@@ -730,7 +735,7 @@
         .chip-edit-icon { font-size: 9px; opacity: 0.4; margin-left: 1px; }
 
         /* Compact inputs inside a team row */
-        .team-indicators { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex-shrink: 1; min-width: 0; }
+        .team-indicators { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; flex-shrink: 1; min-width: 0; margin-left: auto; }
         .ch-input.sm { width: 175px; }
         .pl-input.sm { width: 210px; }
 
