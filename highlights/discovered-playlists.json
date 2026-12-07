@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T18:36:01Z",
+  "generated_at": "2026-12-07T18:41:26Z",
   "current_season": 2026,
   "resolved": {
     "2026": {
@@ -330,6 +330,20 @@
       "owner_channel": "DAZN Football"
     },
     {
+      "competition": "Europa League",
+      "source": "DAZN Football",
+      "mapped_id": "PLXhdA6kkbl90",
+      "reason": "no_confident_match_kept_last_known_good",
+      "owner_channel": "DAZN Football"
+    },
+    {
+      "competition": "Europa League",
+      "source": "DAZN Football",
+      "mapped_id": "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK",
+      "reason": "no_confident_match_kept_last_known_good",
+      "owner_channel": "DAZN Football"
+    },
+    {
       "competition": "Premier League",
       "source": "team:Fulham FC",
       "mapped_id": "PLY8T1xH7hxoqgrkF1OIxjZpum7ylgr9g_",
@@ -409,11 +423,6 @@
     },
     {
       "competition": "Champions League",
-      "team": "Feyenoord Rotterdam",
-      "covered_via_other_tier": true
-    },
-    {
-      "competition": "Champions League",
       "team": "LASK Linz",
       "covered_via_other_tier": true
     },
@@ -438,5 +447,5 @@
       "covered_via_other_tier": true
     }
   ],
-  "estimated_units": 227
+  "estimated_units": 229
 }
