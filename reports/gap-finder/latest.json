@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T17:14:31Z",
+  "generated_at": "2026-12-07T21:57:48Z",
   "countries": [
     "US",
     "GB",
@@ -13,7 +13,7 @@
   "units_used": 139,
   "partial": true,
   "stop_reason": "scan_budget",
-  "targets": 181,
+  "targets": 168,
   "proposals": [
     {
       "id": "title:allowlist:UUzHCZXmqIdjqRnpdp0l_T6g",
@@ -462,6 +462,48 @@
         "GB": 1,
         "IE": 1,
         "CA": 1,
+        "ES": 1,
+        "FR": 1
+      },
+      "recovers_total": 1
+    },
+    {
+      "id": "title:allowlist:UUBN-bb-hE7jYlcp4exwXRsQ",
+      "kind": "title_rule",
+      "rule": "allowlist",
+      "competition": "Europa League",
+      "summary": "Celtic FC titles carry no allowlist word",
+      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
+      "matches": [
+        {
+          "key": "uel/2026/1002594850",
+          "competition": "Europa League",
+          "date": "2026-11-05",
+          "home": "Celtic FC",
+          "away": "Beşiktaş JK",
+          "uncovered": [
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "ES",
+            "FR"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "IqXbFVRLvG0",
+          "title": "Unique Angle: Celtic 3-2 Beşiktaş. | Durán Durán double wins it for Celtic in five-goal thriller",
+          "published": "2026-11-06",
+          "key": "uel/2026/1002594850",
+          "source": "Celtic FC",
+          "source_kind": "team_channel",
+          "playlist_id": "UUBN-bb-hE7jYlcp4exwXRsQ",
+          "region": {}
+        }
+      ],
+      "recovers": {
         "ES": 1,
         "FR": 1
       },
@@ -1234,74 +1276,14 @@
   ],
   "gaps": [
     {
-      "competition": "Bundesliga",
-      "country": "US",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "GB",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "IE",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "CA",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "ES",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "FR",
-      "uncovered": 3,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 3
-    },
-    {
       "competition": "Champions League",
       "country": "CA",
       "uncovered": 7,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
-      "no_candidate": 3,
-      "not_scanned": 4
+      "no_candidate": 5,
+      "not_scanned": 2
     },
     {
       "competition": "Champions League",
@@ -1310,8 +1292,8 @@
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 1,
-      "no_candidate": 5,
-      "not_scanned": 13
+      "no_candidate": 8,
+      "not_scanned": 10
     },
     {
       "competition": "Champions League",
@@ -1320,8 +1302,8 @@
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 1,
-      "no_candidate": 5,
-      "not_scanned": 13
+      "no_candidate": 8,
+      "not_scanned": 10
     },
     {
       "competition": "Copa America",
@@ -1330,8 +1312,8 @@
       "recoverable": 0,
       "pending": 3,
       "region_blocked": 28,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "no_candidate": 1,
+      "not_scanned": 0
     },
     {
       "competition": "Copa America",
@@ -1340,8 +1322,8 @@
       "recoverable": 0,
       "pending": 3,
       "region_blocked": 28,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "no_candidate": 1,
+      "not_scanned": 0
     },
     {
       "competition": "Copa America",
@@ -1360,8 +1342,8 @@
       "recoverable": 0,
       "pending": 3,
       "region_blocked": 28,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "no_candidate": 1,
+      "not_scanned": 0
     },
     {
       "competition": "Copa America",
@@ -1370,8 +1352,8 @@
       "recoverable": 0,
       "pending": 3,
       "region_blocked": 28,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "no_candidate": 1,
+      "not_scanned": 0
     },
     {
       "competition": "Euro Cup",
@@ -1390,8 +1372,8 @@
       "recoverable": 0,
       "pending": 1,
       "region_blocked": 7,
-      "no_candidate": 0,
-      "not_scanned": 2
+      "no_candidate": 2,
+      "not_scanned": 0
     },
     {
       "competition": "Euro Cup",
@@ -1410,8 +1392,8 @@
       "recoverable": 0,
       "pending": 1,
       "region_blocked": 29,
-      "no_candidate": 7,
-      "not_scanned": 14
+      "no_candidate": 20,
+      "not_scanned": 1
     },
     {
       "competition": "Euro Cup",
@@ -1420,8 +1402,8 @@
       "recoverable": 0,
       "pending": 1,
       "region_blocked": 29,
-      "no_candidate": 7,
-      "not_scanned": 14
+      "no_candidate": 20,
+      "not_scanned": 1
     },
     {
       "competition": "Europa League",
@@ -1430,8 +1412,8 @@
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
-      "no_candidate": 9,
-      "not_scanned": 6
+      "no_candidate": 11,
+      "not_scanned": 3
     },
     {
       "competition": "Europa League",
@@ -1441,7 +1423,7 @@
       "pending": 0,
       "region_blocked": 7,
       "no_candidate": 16,
-      "not_scanned": 1
+      "not_scanned": 0
     },
     {
       "competition": "Europa League",
@@ -1451,7 +1433,7 @@
       "pending": 0,
       "region_blocked": 7,
       "no_candidate": 16,
-      "not_scanned": 1
+      "not_scanned": 0
     },
     {
       "competition": "Europa League",
@@ -1460,92 +1442,42 @@
       "recoverable": 1,
       "pending": 0,
       "region_blocked": 5,
-      "no_candidate": 12,
+      "no_candidate": 13,
+      "not_scanned": 1
+    },
+    {
+      "competition": "Europa League",
+      "country": "ES",
+      "uncovered": 60,
+      "recoverable": 4,
+      "pending": 0,
+      "region_blocked": 8,
+      "no_candidate": 18,
       "not_scanned": 3
     },
     {
       "competition": "Europa League",
-      "country": "ES",
-      "uncovered": 60,
-      "recoverable": 3,
-      "pending": 0,
-      "region_blocked": 8,
-      "no_candidate": 16,
-      "not_scanned": 6
-    },
-    {
-      "competition": "Europa League",
       "country": "FR",
       "uncovered": 60,
-      "recoverable": 6,
+      "recoverable": 7,
       "pending": 0,
       "region_blocked": 7,
-      "no_candidate": 16,
-      "not_scanned": 6
-    },
-    {
-      "competition": "LaLiga",
-      "country": "US",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "LaLiga",
-      "country": "CA",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "LaLiga",
-      "country": "ES",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
-    },
-    {
-      "competition": "Ligue 1",
-      "country": "US",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 1
+      "no_candidate": 18,
+      "not_scanned": 3
     },
     {
       "competition": "Ligue 1",
       "country": "GB",
-      "uncovered": 8,
+      "uncovered": 1,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 8
+      "not_scanned": 1
     },
     {
       "competition": "Ligue 1",
       "country": "IE",
-      "uncovered": 8,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 8
-    },
-    {
-      "competition": "Ligue 1",
-      "country": "CA",
       "uncovered": 1,
       "recoverable": 0,
       "pending": 0,
@@ -1556,80 +1488,20 @@
     {
       "competition": "Ligue 1",
       "country": "ES",
-      "uncovered": 8,
+      "uncovered": 1,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 0,
-      "not_scanned": 8
+      "not_scanned": 1
     },
     {
       "competition": "Ligue 1",
       "country": "FR",
-      "uncovered": 10,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
       "region_blocked": 1,
-      "no_candidate": 0,
-      "not_scanned": 9
-    },
-    {
-      "competition": "Premier League",
-      "country": "US",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 2
-    },
-    {
-      "competition": "Premier League",
-      "country": "GB",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 2
-    },
-    {
-      "competition": "Premier League",
-      "country": "IE",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 2
-    },
-    {
-      "competition": "Premier League",
-      "country": "CA",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 2
-    },
-    {
-      "competition": "Premier League",
-      "country": "ES",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 2
-    },
-    {
-      "competition": "Premier League",
-      "country": "FR",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
       "no_candidate": 0,
       "not_scanned": 2
     },
@@ -1685,7 +1557,7 @@
     }
   ],
   "channels_found": [],
-  "sources_planned": 122,
+  "sources_planned": 88,
   "sources_scanned": {
     "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-05",
     "PLRlbVVd4wIDU": "2026-12-05",
@@ -1730,9 +1602,34 @@
     "UUMFquwSP3FdDEL2hMN4o_9A": "2026-12-06",
     "UUXHDsxBi-EPSQB_OSL_YxrQ": "2026-12-06",
     "UUdQhkwKtR4mFnFQILvYz-Rg": "2026-12-06",
-    "UUdQuDaRww5NkKpQQ1BJBWww": "2026-12-06"
+    "UUdQuDaRww5NkKpQQ1BJBWww": "2026-12-06",
+    "UUdzz38PI9PKi2JVOPoij0AA": "2026-12-07",
+    "UUqNNxN4yHqIg-jB9fqc5Ang": "2026-12-07",
+    "UUtH7VXC4kowqhH2-RMq0F-Q": "2026-12-07",
+    "UUthNI7cE3k5nTodcga2yBZg": "2026-12-07",
+    "UU2PsLB2Uva-vviwxqQtWHRw": "2026-12-07",
+    "UU2lzyKjfyh3FN_f_iYmXlCA": "2026-12-07",
+    "UUBN-bb-hE7jYlcp4exwXRsQ": "2026-12-07",
+    "UUFlGSuyqfui9DwttuET8MzQ": "2026-12-07",
+    "UUNjHTx_URHNiZvjW-uzIf4Q": "2026-12-07",
+    "UUNxt1bkoAGqGjf0G7YwO-_w": "2026-12-07",
+    "UUPrcVYq9ieF4rZ4UycQlzsQ": "2026-12-07",
+    "UUYnzpk_ECf4E2QWc9DBWjBQ": "2026-12-07",
+    "UUZNXXPxDaNbc1mzr7g_nBSg": "2026-12-07",
+    "UUftIBC9eGA55-o0f6tOVLpQ": "2026-12-07",
+    "UUhaFW_N-7dndut-HC4Exe-g": "2026-12-07",
+    "UUl3ws3H-mW0Ug9cWJEfBn3Q": "2026-12-07",
+    "UUq06HI-Jn-tXiAZJcGle8Wg": "2026-12-07",
+    "UUsqWbe1Tp3ZkobTmcKqZmjg": "2026-12-07"
   },
-  "unreachable": [],
+  "unreachable": [
+    {
+      "playlist_id": "UUthNI7cE3k5nTodcga2yBZg",
+      "label": "Romania",
+      "status": "error",
+      "http": 500
+    }
+  ],
   "probes": {
     "Anderlecht": {
       "checked": "2026-12-05T17:17:07Z",
@@ -1838,6 +1735,60 @@
         "@ferencvarostc",
         "@ferencvarostcfc",
         "@ferencvarosofficial"
+      ],
+      "found": null
+    },
+    "GNK Dinamo Zagreb": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@dinamozagreb",
+        "@dinamozagrebfc",
+        "@gnkdinamozagreb"
+      ],
+      "found": null
+    },
+    "Hapoel Be'er Sheva": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@hapoelbeersheva",
+        "@hapoelbeershevafc",
+        "@hapoelofficial"
+      ],
+      "found": null
+    },
+    "Jagiellonia Białystok": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@jagielloniabiałystok",
+        "@jagielloniabiałystokfc",
+        "@jagielloniaofficial"
+      ],
+      "found": null
+    },
+    "Stade Rennais FC 1901": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@staderennais",
+        "@staderennaisfc",
+        "@staderennaisfc1901"
+      ],
+      "found": null
+    },
+    "AZ Alkmaar": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@azalkmaar",
+        "@azalkmaarfc",
+        "@azofficial"
+      ],
+      "found": null
+    },
+    "LASK Linz": {
+      "checked": "2026-12-07T21:57:48Z",
+      "handles": [
+        "@lasklinz",
+        "@lasklinzfc",
+        "@laskofficial"
       ],
       "found": null
     }
@@ -4813,6 +4764,23 @@
       "quality": "ok"
     },
     {
+      "key": "uel/2026/1002594833",
+      "video_id": "HAgfA6Yrb-M",
+      "title": "Danke für Euren Support 💙🤍 Voller Fokus auf Sonntag 👊 #Hoffenheim #Besiktas #EuropaLeague",
+      "published": "2026-10-15T21:44:56Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "TSG 1899 Hoffenheim",
+        "playlist_id": "UUYnzpk_ECf4E2QWc9DBWjBQ",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist:voller",
+      "seen": "2026-12-07",
+      "region": {},
+      "quality": "short"
+    },
+    {
       "key": "uel/2026/1002594834",
       "video_id": "8DSYBn8Ge_c",
       "title": "MINI RESUMEN: Hoffenheim vs. Sturm #shorts",
@@ -5007,6 +4975,23 @@
           "US"
         ]
       },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594850",
+      "video_id": "IqXbFVRLvG0",
+      "title": "Unique Angle: Celtic 3-2 Beşiktaş. | Durán Durán double wins it for Celtic in five-goal thriller",
+      "published": "2026-11-06T00:00:03Z",
+      "source": {
+        "kind": "team_channel",
+        "label": "Celtic FC",
+        "playlist_id": "UUBN-bb-hE7jYlcp4exwXRsQ",
+        "window": 3
+      },
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-07",
+      "region": {},
       "quality": "ok"
     },
     {
