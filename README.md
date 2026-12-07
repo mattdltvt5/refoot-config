@@ -4,6 +4,15 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: icons centred on their text (2026-12-07)
+
+- Every UIcons icon sat 1-2px above the middle of its text (most visible: the check / cross in the Approved and
+  Rejected pills). A UIcons glyph has no descent, so in a normal line it rides above the capitals. Every `fi-br-` `<i>`
+  is now an inline-flex box (`:where(...)`, zero specificity), exactly the glyph's 1em, so the flex rows it sits in
+  centre it: badges, buttons, chips, card headers, icon-only buttons (the expand chevron was 5px off). In plain
+  inline text it still sits on the baseline. The Pipeline runs heading and the broadcaster drag handle became flex
+  rows too. Checked across all five tabs by measuring each glyph's centre against its text: all within 0.5px.
+
 ### Web Admin: Undo for Gap finder decisions (2026-12-07)
 
 - A rejected or dismissed proposal in the Gap finder's **Completed** view has the same two-tap **Undo** as alias
