@@ -58,8 +58,9 @@
             --space-4: 16px;
             --space-5: 20px;
             --space-6: 24px;
-            /* Smallest width a Channels team name keeps before the row wraps its inputs below it. */
-            --team-name-min: calc(var(--space-6) * 3);
+            /* Smallest width a row's name keeps (Channels team rows, Coverage league rows)
+               before the row wraps its chips / inputs onto a second line. */
+            --row-name-min: calc(var(--space-6) * 3);
 
             /* ── App alignment: values hand-ported from refoot_flutter's ThemeData
                (lib/app.dart: kPrimary #2196F3 = --blue, Material 2, Roboto) and its
@@ -273,6 +274,7 @@
            vertical padding only matters when a long name wraps. */
         .cov-comp-row {
             display: flex; align-items: center; gap: var(--space-2);
+            flex-wrap: wrap; row-gap: var(--space-1);
             min-height: var(--row-min-h); padding: var(--space-1) var(--space-4); cursor: pointer; user-select: none;
             border-bottom: 1px solid var(--border); transition: background 0.1s;
         }
@@ -297,16 +299,30 @@
         summary::marker { content: ''; }
         summary::-webkit-details-marker { display: none; }
         .cov-comp-flag { width: 18px; height: 18px; object-fit: contain; flex-shrink: 0; }
-        .cov-comp-name { font-size: 13px; font-weight: 500; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .cov-comp-name { font-size: 13px; font-weight: 500; flex: 1 1 var(--row-name-min); min-width: 0; overflow-wrap: anywhere; }
+        /* On a phone the chips and bar can wrap below the name; they stay right-aligned. */
+        .cov-comp-row > .cov-filter-btn, .cov-comp-row > .cov-awaiting-chip, .cov-comp-row > .cov-bar-wrap { margin-left: auto; }
         .cov-bar-wrap { width: 72px; height: 5px; background: var(--border); border-radius: var(--radius-sm); flex-shrink: 0; }
         .cov-bar { height: 100%; border-radius: var(--radius-sm); }
         .cov-ratio { font-size: 12px; font-weight: 600; color: var(--muted); min-width: 32px; text-align: right; flex-shrink: 0; }
+        /* Coverage row chips ("N missing" filter, "N awaiting"): SelectionChip-sized.
+           The filter is a button, so an invisible ::after stretches its hit area to
+           --tap-min without making the chip itself taller. */
+        .cov-filter-btn, .cov-awaiting-chip {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: var(--chip-height); padding: 0 var(--space-3);
+            font-size: var(--font-small); font-weight: 500; color: var(--muted);
+            background: var(--bg); border: var(--chip-border) solid var(--border);
+            border-radius: var(--radius-chip); white-space: nowrap; flex-shrink: 0;
+        }
         .cov-filter-btn {
-            font-size: 10px; font-weight: 500; color: var(--muted);
-            background: var(--bg); border: 1px solid var(--border);
-            border-radius: var(--radius-sm); padding: 1px 6px; white-space: nowrap; flex-shrink: 0;
+            position: relative; cursor: pointer;
             text-transform: none; letter-spacing: 0;
             transition: background 0.1s, color 0.1s, border-color 0.1s;
+        }
+        .cov-filter-btn::after {
+            content: ''; position: absolute; left: 0; right: 0; top: 50%;
+            min-width: var(--tap-min); height: var(--tap-min); transform: translateY(-50%);
         }
         .cov-filter-btn:hover { background: var(--warning-soft); border-color: var(--yellow); color: var(--yellow); }
         .cov-filter-btn.active { background: var(--danger-soft); border-color: var(--red); color: var(--red); }
@@ -315,11 +331,7 @@
         .cov-matches.filter-missing .cov-gw-hdr.all-covered { display: none; }
         .cov-matches.filter-missing .cov-gw-hdr.no-missing { display: none; }
         /* "Awaiting" = finished within the highlight grace window (not a real gap). */
-        .cov-awaiting-chip {
-            font-size: 10px; font-weight: 500; color: var(--muted);
-            background: var(--bg); border: 1px dashed var(--border);
-            border-radius: var(--radius-sm); padding: 1px 6px; white-space: nowrap; flex-shrink: 0;
-        }
+        .cov-awaiting-chip { border-style: dashed; }
         .cov-awaiting-label { margin-left: auto; font-size: 11px; color: var(--muted); font-style: italic; flex-shrink: 0; }
         /* Group separator inside the coverage panel */
         .cov-section-hdr {
@@ -424,7 +436,7 @@
         .team-row:last-child { border-bottom: none; }
         .team-row:hover { background: var(--bg); }
         .team-name {
-            flex: 1 1 var(--team-name-min); font-size: 14px;
+            flex: 1 1 var(--row-name-min); font-size: 14px;
             min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
         }
 

@@ -4,6 +4,16 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Coverage "N missing" filter is a real tap target (2026-12-07)
+
+- The "N missing" filter on Coverage league rows was a 10px-text, ~16px-tall button. It is now a chip the size of
+  the app's SelectionChip (`--chip-height`, `--font-small`, `--radius-chip`), with an invisible hit area that reaches
+  `--tap-min`; the "N awaiting" chip beside it is the same size.
+- With both chips a phone row would squeeze the league name to nothing, so the row wraps like the Channels team
+  rows: the name keeps at least `--row-name-min` (renamed from `--team-name-min`, now shared by both) and the
+  chips and bar move below it, right-aligned. Desktop rows stay on one 48px line.
+  Guarded by `scripts/tests/test_admin_coverage_chips.py`.
+
 ### Web Admin: Channels team names stay readable on phones (2026-12-07)
 
 - Opening a team's channel or playlist input no longer squeezes the team name to nothing on a phone. The row
