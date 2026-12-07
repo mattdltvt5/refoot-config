@@ -178,6 +178,36 @@ def propose_alias(missing_fd_name, title, current_tokens):
     return None, False
 
 
+# alias-candidates.json schema. 2: each evidence item (and each flag's video) is
+# an object instead of the v1 "videoId | title" string.
+SCHEMA_VERSION = 2
+
+
+def evidence_record(video_id, rec):
+    """One evidence item from a matcher debug record: the video id, its title,
+    the date it was added to the playlist and the uploading channel. Everything
+    comes from the playlist item already fetched - no extra API call. Fields the
+    item didn't carry are empty strings."""
+    return {
+        "video_id":   video_id or "",
+        "title":      rec.get("title", ""),
+        "published":  (rec.get("published") or "")[:10],
+        "channel":    rec.get("channel", ""),
+        "channel_id": rec.get("channel_id", ""),
+    }
+
+
+def evidence_sorted(evs):
+    """Newest first, then by video id (stable output between runs)."""
+    return sorted(evs, key=lambda e: (e.get("published", ""), e["video_id"]), reverse=True)
+
+
+def evidence_line(ev):
+    """Report line for one evidence item."""
+    extra = " · ".join(x for x in (ev.get("channel"), ev.get("published")) if x)
+    return f"{ev['video_id']} | {ev['title']}" + (f" ({extra})" if extra else "")
+
+
 def unique_alias(alias, missing_fd_name):
     """Single-word alias must belong to exactly one tracked team."""
     return _team_word_index().get(alias, set()) <= {missing_fd_name}
@@ -210,7 +240,7 @@ def main():
         gw_cache: dict = {}
         config = apply_discovered_overrides(load_sources())
         rejections = load_rejections()  # admin-rejected (team, alias) pairs: never re-proposed
-        agg: dict = {}         # team -> {alias -> set(video "id | title")}
+        agg: dict = {}         # comp -> team -> {alias -> {video_id -> evidence_record}}
         seen_flag = set()
         try:
             for comp, slug, fix in no_hl:
@@ -233,7 +263,8 @@ def main():
                 by_vid = {}
                 for rec in sink:
                     v = rec.get("video_id")
-                    by_vid.setdefault(v, {"title": rec.get("title", ""), "reasons": []})
+                    by_vid.setdefault(v, {"title": rec.get("title", ""), "reasons": [],
+                                          "ev": evidence_record(v, rec)})
                     by_vid[v]["reasons"].append(rec.get("reason", ""))
                 for vid, info in by_vid.items():
                     if not is_alias_miss(info["reasons"]):
@@ -242,7 +273,7 @@ def main():
                     fd_name = fix[f"{side}_team"]
                     cur = set(team_tokens(fd_name, fix[f"{side}_short"], fix[f"{side}_tla"]))
                     alias, is_multi = propose_alias(fd_name, info["title"], cur)
-                    ev = f"{vid} | {info['title']}"
+                    ev = info["ev"]
                     if alias is not None and is_rejected(rejections, fd_name, alias):
                         continue  # a person rejected this in the admin
                     if alias is None:
@@ -252,7 +283,7 @@ def main():
                         continue
                     if is_multi or unique_alias(alias, fd_name):
                         agg.setdefault(comp, {}).setdefault(fd_name, {}) \
-                           .setdefault(alias, set()).add(ev)
+                           .setdefault(alias, {})[vid] = ev
                     else:
                         key = (fd_name, alias)
                         if key not in seen_flag:
@@ -268,7 +299,7 @@ def main():
             for team, aliases in teams.items():
                 rows = []
                 for alias, evs in sorted(aliases.items(), key=lambda kv: -len(kv[1])):
-                    evl = sorted(evs)
+                    evl = evidence_sorted(evs.values())
                     rows.append({
                         "alias": alias,
                         "occurrences": len(evl),
@@ -279,6 +310,7 @@ def main():
 
     # ---- write proposals file (mirror channel-candidates.json) -----------
     payload = {
+        "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "season": SEASON,
         "estimated_youtube_units": quota_used,
@@ -310,13 +342,13 @@ def main():
                     out.append(f"- **{comp} · {team}** -> add alias `{r['alias']}` "
                                f"({r['occurrences']} video(s)); current: {r['current_tokens']}")
                     for e in r["evidence"]:
-                        out.append(f"    - {e}")
+                        out.append(f"    - {evidence_line(e)}")
         if flags:
             out.append(f"\n## {len(flags)} flag(s) needing manual judgement\n")
             for fl in flags:
                 out.append(f"- **{fl['competition']} · {fl['team']}** — {fl['reason']}"
                            + (f" (proposed `{fl['proposed']}`)" if fl['proposed'] else "")
-                           + f"\n    - {fl['video']}")
+                           + f"\n    - {evidence_line(fl['video'])}")
         if quota_note:
             out.append(f"\n> {quota_note}")
 

@@ -2657,6 +2657,9 @@ def search_playlist(
     # _emit_debug_block() (fetch_highlights.py) is a separate, lower limit.
     _sink_start          = len(debug_sink) if debug_sink is not None else 0
     _MAX_DEBUG_RECS: int = 30
+    # The playlist item being matched: its publish time and owner channel ride
+    # along on every debug record (read-only detectors show them to a person).
+    _item_meta: dict = {}
 
     def _rec(v_id: str, raw_title: str, norm: str, why: str) -> None:
         if debug_sink is not None and (len(debug_sink) - _sink_start) < _MAX_DEBUG_RECS:
@@ -2667,6 +2670,9 @@ def search_playlist(
                 "reason":      why,
                 "playlist_id": playlist_id,
                 "tier":        None,  # patched by _try() after the call returns
+                "published":   _item_meta.get("published", ""),
+                "channel":     _item_meta.get("channel", ""),
+                "channel_id":  _item_meta.get("channel_id", ""),
             })
 
     newest_first = playlist_id.startswith("UU")
@@ -2683,6 +2689,9 @@ def search_playlist(
 
             if not video_id or not pub_str or video_id in seen_ids:
                 continue
+            _item_meta.update(published=pub_str,
+                              channel=snippet.get("videoOwnerChannelTitle", ""),
+                              channel_id=snippet.get("videoOwnerChannelId", ""))
 
             pub_str_date = pub_str[:10]
             try:
