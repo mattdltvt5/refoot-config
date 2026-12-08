@@ -848,6 +848,8 @@
         .wf-row { display: flex; align-items: center; gap: var(--space-2); padding: 3px 0; color: var(--muted); flex-wrap: wrap; }
         .wf-row .wf-name { color: var(--text); min-width: 110px; }
         .wf-fail { color: var(--red); font-weight: 600; }
+        .wf-run-link { display: inline-flex; align-items: center; gap: var(--space-1); color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+        .wf-run-link.wf-fail { color: var(--red); }
         .wf-overdue-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 9px; letter-spacing: .04em; padding: 1px 6px; border-radius: var(--radius-sm); text-transform: uppercase; }
         .wf-note { padding: 2px 0; }
         /* Paused job (pipeline-jobs.json): the row stays muted; the last run is secondary info, not an alert. */
@@ -936,6 +938,9 @@
            first tap arms it ("Tap again to undo"), the second commits. */
         .decision-foot { display: flex; justify-content: flex-end; padding: 0 var(--card-pad-x) var(--space-2); }
         .decision-undo.armed { border-color: var(--danger); color: var(--danger); }
+        .decision-search { padding: 0 0 var(--space-2); }
+        .decision-search-input { width: 100%; box-sizing: border-box; }
+        .decision-more { display: flex; margin: var(--space-2) auto 0; }
         .cand-rejected-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10px;
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
         .cand-team-actions { gap: var(--space-2); }
@@ -1045,6 +1050,12 @@
         .ctry-foot { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-1); }
         .ctry-legend { color: var(--muted); font-size: 12px; line-height: 1.5; padding: 0 var(--space-1) var(--space-2); }
         .cand-flag-note { color: var(--muted); font-size: 12px; padding: var(--space-1) var(--space-1) 10px; line-height: 1.5; }
+        /* A panel's explainer, folded under "How this works" (open state remembered per panel). */
+        .explain > summary { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer;
+            color: var(--blue); font-weight: 600; padding: var(--space-1) 0; }
+        .explain > summary .chev { --chev-color: var(--blue); }
+        .explain-body { padding-top: var(--space-1); }
+        @media (max-width: 1023px) { .explain > summary { min-height: var(--tap-min); font-size: var(--font-small); padding: 0; } }
 
         /* ── Auth gate (passphrase unlock) ─────────────────────── */
         #auth-gate { position: fixed; inset: 0; z-index: 2000; display: none;
@@ -1275,10 +1286,12 @@
         body { font-size: var(--font-base); }
 
         /* Top tabs (phone / tablet): 44px pills at the app's text size. When they
-           don't all fit, the row scrolls sideways (no wrapping, no shrinking) with
-           clean edges - no fade: a masked edge let the content scrolling under the
-           sticky bar show through as a dark smear. The selected tab is scrolled into
-           view by activateTab(). */
+           don't all fit, the row scrolls sideways (no wrapping, no shrinking). The
+           selected tab is scrolled into view by activateTab(). A side with more tabs
+           off-screen gets a fade drawn in the bar's own solid colour (sticky
+           pseudo-elements, toggled by updateTabFades) - never a mask: a masked edge
+           made the bar see-through, and the content scrolling under the sticky bar
+           showed through as a dark smear. */
         @media (max-width: 1023px) {
             .main-tabs {
                 justify-content: flex-start; gap: var(--space-2);
@@ -1292,6 +1305,17 @@
                 padding: 0 var(--space-4); font-size: var(--tab-font);
             }
             .main-tabs .tab:active { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
+            .main-tabs { --tabs-fade: calc(var(--space-6) + var(--space-2)); }
+            .main-tabs::before, .main-tabs::after {
+                content: ''; position: sticky; z-index: 1; flex: 0 0 var(--tabs-fade); align-self: stretch;
+                pointer-events: none; opacity: 0; transition: opacity var(--motion-fast);
+            }
+            /* Negative margins cancel the fade's width and the row gap, so the tabs don't move. */
+            .main-tabs::before { left: 0; margin-right: calc(-1 * (var(--tabs-fade) + var(--space-2)));
+                background: linear-gradient(to right, var(--white), transparent); }
+            .main-tabs::after { right: 0; margin-left: calc(-1 * (var(--tabs-fade) + var(--space-2)));
+                background: linear-gradient(to left, var(--white), transparent); }
+            .main-tabs.more-start::before, .main-tabs.more-end::after { opacity: 1; }
         }
         @media (min-width: 1024px) {
             .main-tabs .tab { font-size: var(--tab-font); }
@@ -1650,12 +1674,15 @@
             <span class="cand-head-meta" id="aliasgaps-meta"></span>
             <button class="cand-refresh" id="aliasgaps-refresh-btn" title="Reload alias proposals"><i class="fi-br-refresh"></i></button>
         </div>
-        <div class="cand-flag-note">
+        <details class="cand-flag-note explain" data-explain="aliasgaps">
+            <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
+            <div class="explain-body">
             Every alias proposal, from both daily jobs: the alias-gap detector and the Gap finder (country
             gaps; those cards show the countries a clip would fix and its dry-run checks). Each team and short
             form appears once. Approving appends the short form to <code>team-aliases.json</code>; the next fetch
             re-joins the fixture. Rejected ones are never proposed again. Nothing is auto-adopted.
-        </div>
+            </div>
+        </details>
         <div class="cand-body" id="aliasgaps-body">
             <div class="cand-empty">Loading alias proposals…</div>
         </div>
@@ -1673,13 +1700,16 @@
                 <button class="cand-refresh" id="countries-refresh-btn" title="Reload country coverage"><i class="fi-br-refresh"></i></button>
             </span>
         </div>
-        <div class="ctry-legend">
+        <details class="ctry-legend explain" data-explain="countries">
+            <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
+            <div class="explain-body">
             Share of each competition's latest-season matches with at least one highlight that plays in
             that country (from <code>reports/country-coverage.json</code>, rebuilt by every fetch run).
             <strong>Live</strong> countries are offered in the app's Highlights country list;
             <strong>Testing</strong> ones are worked on but not offered; <strong>Hidden</strong> are measured only.
             Registry = entries in <code>rights/&lt;season&gt;.json</code> (approved / total).
-        </div>
+            </div>
+        </details>
         <div class="cand-body ctry-wrap" id="countries-body">
             <div class="cand-empty">Loading country coverage…</div>
         </div>
@@ -1701,12 +1731,15 @@
             <span class="cand-head-meta" id="gapfinder-meta"></span>
             <button class="cand-refresh" id="gapfinder-refresh-btn" title="Reload gap finder proposals"><i class="fi-br-refresh"></i></button>
         </div>
-        <div class="cand-flag-note">
+        <details class="cand-flag-note explain" data-explain="gapfinder">
+            <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
+            <div class="explain-body">
             Fixes the daily gap finder proposes for matches with no highlight that plays in a live or testing
             country, with the clips that show it. Alias proposals are reviewed in the Alias tab (approving writes
             <code>team-aliases.json</code>; the next alternatives check re-searches that team's matches); a channel opens a prefilled edit in Channels; title
             rules and date windows need a code change. Rejected proposals are never proposed again. Nothing is auto-adopted.
-        </div>
+            </div>
+        </details>
         <div class="cand-body" id="gapfinder-body">
             <div class="cand-empty">Loading gap finder proposals…</div>
         </div>
@@ -2607,7 +2640,7 @@ function renderAliasGaps(report) {
     const gapAlias = gapAliasProposals();
     const fromGap = new Set(gapAlias.map(p => aliasKey(p.team, p.alias)));
     updateTabCounts();
-    if (decisionView.alias === 'completed') { renderDecisions(body, aliasDecisions()); return; }
+    if (decisionView.alias === 'completed') { renderDecisions(body, aliasDecisions(), 'alias'); return; }
     // Pending: undecided proposals only. A card decided a moment ago keeps its
     // badge in place until the list redraws (Refresh, switching view, reload).
     let n = 0;
@@ -3069,9 +3102,44 @@ async function undoGapRejection(d, card, btn) {
     }
 }
 
-function renderDecisions(body, list) {
+// Completed lists grow forever: a search box (over 5 decisions) and the newest
+// DECISION_PAGE first, with "Show more". Query and page survive a redraw (Undo).
+const DECISION_PAGE = 20;
+const decisionFilter = { alias: '', gap: '' };
+const decisionShown = { alias: DECISION_PAGE, gap: DECISION_PAGE };
+
+function renderDecisions(body, list, which) {
     if (!list.length) { body.appendChild(candEmpty('No decisions yet.')); return; }
-    sortDecisions(list).forEach(d => body.appendChild(makeDecisionCard(d)));
+    const results = gapEl('div', 'decision-results');
+    let input = null;
+    if (list.length > 5) {
+        const box = gapEl('div', 'decision-search');
+        input = document.createElement('input');
+        input.type = 'search';
+        input.className = 'ch-input decision-search-input';
+        input.placeholder = 'Search ' + list.length + ' decisions';
+        input.setAttribute('aria-label', 'Search completed decisions');
+        input.value = decisionFilter[which] || '';
+        input.addEventListener('input', () => { decisionFilter[which] = input.value; decisionShown[which] = DECISION_PAGE; draw(); });
+        box.appendChild(input);
+        body.appendChild(box);
+    }
+    body.appendChild(results);
+    function draw() {
+        results.textContent = '';
+        const q = input ? input.value.trim().toLowerCase() : '';
+        const hits = sortDecisions(list).filter(d => !q || [d.title, d.detail, d.state].join(' ').toLowerCase().includes(q));
+        if (!hits.length) { results.appendChild(candEmpty('No decisions match “' + input.value.trim() + '”.')); return; }
+        const n = Math.min(hits.length, decisionShown[which] || DECISION_PAGE);
+        hits.slice(0, n).forEach(d => results.appendChild(makeDecisionCard(d)));
+        if (hits.length > n) {
+            const left = hits.length - n;
+            const more = gapEl('button', 'cand-skip-btn decision-more', 'Show ' + Math.min(DECISION_PAGE, left) + ' more (' + left + ' left)');
+            more.addEventListener('click', () => { decisionShown[which] = n + DECISION_PAGE; draw(); });
+            results.appendChild(more);
+        }
+    }
+    draw();
 }
 
 function renderGapFinder() {
@@ -3081,7 +3149,7 @@ function renderGapFinder() {
     body.textContent = '';
     const r = gapData;
     if (!r) { if (meta) meta.textContent = ''; body.appendChild(candEmpty('No gap finder report yet (it runs daily at 08:20 UTC).')); return; }
-    if (meta) meta.textContent = 'generated ' + String(r.generated_at || '').replace('T', ' ').slice(0, 16) + ' UTC · '
+    if (meta) meta.textContent = 'generated ' + fmtUtcLocal(r.generated_at, true) + ' · '
         + (r.units_used || 0) + '/' + (r.budget || 0) + ' units' + (r.partial ? ' · partial (' + (r.stop_reason || '?') + ')' : '');
 
     // Where the gaps stand, per competition x country (collapsed).
@@ -3112,7 +3180,7 @@ function renderGapFinder() {
     }
 
     updateTabCounts();
-    if (decisionView.gap === 'completed') { renderDecisions(body, gapDecisions()); return; }
+    if (decisionView.gap === 'completed') { renderDecisions(body, gapDecisions(), 'gap'); return; }
     // Alias proposals are reviewed in the Alias tab (with the detector's own),
     // so they're counted here, not listed. Pending: undecided ones (an approved
     // channel moves to Completed).
@@ -3370,7 +3438,7 @@ function renderCountries() {
     const comps = (countryReport && countryReport.competitions) || {};
     const slugs = Object.keys(comps);
     if (meta) meta.textContent = countryReport && countryReport.generated_at
-        ? 'updated ' + countryReport.generated_at.replace('T', ' ').slice(0, 16) + ' UTC' : 'no report yet';
+        ? 'updated ' + fmtUtcLocal(countryReport.generated_at, true) : 'no report yet';
 
     const table = document.createElement('table');
     table.className = 'ctry-table';
@@ -3559,7 +3627,7 @@ function renderFetchLog(log) {
     const diffH = Math.floor(diffMs / 3600000);
     const diffM = Math.floor((diffMs % 3600000) / 60000);
     const ago = diffH > 0 ? diffH + 'h ' + diffM + 'm ago' : diffM + 'm ago';
-    const timeStr = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+    const timeStr = fmtUtcLocal(dt);
 
     const additions = log.additions || [];
     const statusPart = additions.length === 0
@@ -3599,7 +3667,7 @@ function renderNextFetch() {
     const diffH = Math.floor(diffMs / 3600000);
     const diffM = Math.floor((diffMs % 3600000) / 60000);
     const inStr = diffH > 0 ? 'in ' + diffH + 'h ' + diffM + 'm' : 'in ' + diffM + 'm';
-    const timeStr = next.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+    const timeStr = fmtUtcLocal(next);
     el.textContent = 'Next: ' + inStr + ' (' + timeStr + ')';
 }
 
@@ -3688,6 +3756,32 @@ function wfPausedDetail(cfg, run) {
          + '<span class="wf-secondary">(' + last + ')</span>';
 }
 
+// A run's GitHub Actions page (its log), opened in a new tab; plain text when
+// the API gave no github.com URL.
+// "23:46 UTC", plus the viewer's own time when their zone isn't UTC then
+// ("23:46 UTC · 18:46 local"; the local part names the weekday when its date
+// differs). withDate adds the UTC date ("2026-12-07 08:20 UTC · ...").
+function fmtUtcLocal(when, withDate) {
+    const d = when instanceof Date ? when : new Date(when);
+    if (isNaN(d.getTime())) return String(when || '');
+    const hm = { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
+    const utcDay = d.toISOString().slice(0, 10);
+    const utc = (withDate ? utcDay + ' ' : '') + d.toLocaleTimeString('en-GB', { ...hm, timeZone: 'UTC' }) + ' UTC';
+    if (d.getTimezoneOffset() === 0) return utc;
+    const pad = n => String(n).padStart(2, '0');
+    const localDay = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const local = (localDay === utcDay ? '' : d.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ')
+        + d.toLocaleTimeString('en-GB', hm);
+    return utc + ' · ' + local + ' local';
+}
+
+function wfRunLink(run, html, cls) {
+    const url = run && typeof run.html_url === 'string' && /^https:\/\/github\.com\//.test(run.html_url) ? run.html_url : '';
+    if (!url) return cls ? '<span class="' + cls + '">' + html + '</span>' : html;
+    return '<a class="wf-run-link' + (cls ? ' ' + cls : '') + '" href="' + wfEsc(url) + '" target="_blank" rel="noopener"'
+         + ' title="Open this run\'s log on GitHub">' + html + ' <i class="fi-br-arrow-up-right-from-square" aria-hidden="true"></i></a>';
+}
+
 function wfFmtAgo(ms) {
     const m = Math.floor(ms / 60000);
     if (m < 60) return m + 'm';
@@ -3727,15 +3821,14 @@ function renderWorkflowStatus() {
         } else {
             const created = new Date(run.created_at).getTime();
             const ageMs = now - created;
-            const timeStr = new Date(created).toLocaleTimeString('en-GB',
-                { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
+            const timeStr = fmtUtcLocal(new Date(created));
             const running = run.status === 'in_progress' || run.status === 'queued';
             const overdue = !running && ageMs > (cfg.cadenceMin + cfg.graceMin) * 60000;
             if (overdue) {
                 dot = 'var(--red)';
                 detail = '<span class="wf-overdue-badge">Overdue</span> '
                     + 'no run in ' + wfFmtAgo(ageMs)
-                    + ' (last: ' + (run.conclusion || run.status) + ')';
+                    + ' (' + wfRunLink(run, 'last: ' + wfEsc(run.conclusion || run.status)) + ')';
             } else if (run.status === 'queued') {
                 dot = 'var(--yellow)'; detail = 'Queued';
             } else if (run.status === 'in_progress') {
@@ -3744,7 +3837,7 @@ function renderWorkflowStatus() {
                 dot = 'var(--green)'; detail = 'OK · ' + wfFmtAgo(ageMs) + ' ago (' + timeStr + ')';
             } else if (run.conclusion === 'failure' || run.conclusion === 'timed_out' || run.conclusion === 'startup_failure') {
                 dot = 'var(--red)';
-                detail = '<span class="wf-fail">Failed</span> · ' + wfFmtAgo(ageMs) + ' ago (' + timeStr + ')';
+                detail = wfRunLink(run, 'Failed', 'wf-fail') + ' · ' + wfFmtAgo(ageMs) + ' ago (' + timeStr + ')';
             } else {
                 dot = 'var(--muted)'; detail = (run.conclusion || run.status) + ' · ' + wfFmtAgo(ageMs) + ' ago';
             }
@@ -4947,6 +5040,30 @@ function activateTab(name) {
 
 // Phone / tablet: the tab row scrolls sideways when the pills don't fit. Keep
 // the selected pill fully in view.
+// Which sides of the phone tab bar have tabs off-screen (their fade shows).
+// "How this works" explainers: closed by default, each remembers being opened.
+document.querySelectorAll('details.explain[data-explain]').forEach(d => {
+    const key = 'rf_explain_' + d.dataset.explain;
+    try { d.open = localStorage.getItem(key) === '1'; } catch (e) {}
+    d.addEventListener('toggle', () => { try { localStorage.setItem(key, d.open ? '1' : '0'); } catch (e) {} });
+});
+
+function updateTabFades() {
+    const bar = document.querySelector('.main-tabs');
+    if (!bar) return;
+    const max = bar.scrollWidth - bar.clientWidth;
+    bar.classList.toggle('more-start', max > 1 && bar.scrollLeft > 1);
+    bar.classList.toggle('more-end', max > 1 && bar.scrollLeft < max - 1);
+}
+(() => {
+    const bar = document.querySelector('.main-tabs');
+    if (!bar) return;
+    bar.addEventListener('scroll', updateTabFades, { passive: true });
+    window.addEventListener('resize', updateTabFades);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateTabFades);
+    updateTabFades();
+})();
+
 function revealActiveTab(tab) {
     const bar = document.querySelector('.main-tabs');
     if (!bar || !tab || bar.scrollWidth <= bar.clientWidth) return;
@@ -4959,6 +5076,7 @@ function revealActiveTab(tab) {
     else if (t.right > b.right - pad) left += t.right - (b.right - pad);
     const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     bar.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
+    updateTabFades();
 }
 (function initTabs() {
     const tabs = [...document.querySelectorAll('.main-tabs .tab')];

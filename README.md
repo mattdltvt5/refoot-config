@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: tab-bar fades, run links, Completed search, folded explainers, local times (2026-12-07)
+
+- **Phone tab bar:** a side with tabs off-screen gets a fade (sticky pseudo-elements in the bar's own white,
+  toggled by `updateTabFades` on scroll / resize). Not a mask, which made the bar see-through before.
+- **Pipeline runs:** "Failed" (and an overdue row's "last: failure") links to that run's GitHub Actions page
+  (`run.html_url`, github.com only), in a new tab.
+- **Completed views:** over 5 decisions, a search box (title, detail, state). The newest 20 show first, then
+  "Show 20 more (N left)". The query and page survive a redraw (an Undo).
+- **Explainers:** the Alias, Gap finder and Countries paragraphs fold under "How this works" (44px on phones),
+  closed by default. Each remembers being opened (`localStorage` `rf_explain_<panel>`).
+- **Times:** every "HH:MM UTC" also shows your own time when your zone isn't UTC ("23:56 UTC · 18:56 local", the
+  weekday added when the local date differs): last fetch, next fetch, Pipeline runs, Gap finder and Countries reports.
+
 ### Web Admin: audit fixes - paused-job text, Undo in the toast, inline Add team (2026-12-07)
 
 - **Pipeline runs:** a paused job's "(last run ..., failed)" used `--font-small` (13px, 14px in the phone touch layer),

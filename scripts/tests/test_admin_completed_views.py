@@ -55,8 +55,8 @@ def test_pending_lists_undecided_only():
     assert "if (aliasApproved(team, row.alias)) return;" in ADMIN
     assert "const gapAliasShown = gapAlias.filter(p => gapDecided(p) !== 'approved');" in ADMIN
     assert "        if (state) return;" in ADMIN
-    assert "if (decisionView.alias === 'completed') { renderDecisions(body, aliasDecisions()); return; }" in ADMIN
-    assert "if (decisionView.gap === 'completed') { renderDecisions(body, gapDecisions()); return; }" in ADMIN
+    assert "if (decisionView.alias === 'completed') { renderDecisions(body, aliasDecisions(), 'alias'); return; }" in ADMIN
+    assert "if (decisionView.gap === 'completed') { renderDecisions(body, gapDecisions(), 'gap'); return; }" in ADMIN
 
 
 def test_reject_alias_records_when():
