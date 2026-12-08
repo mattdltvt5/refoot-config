@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:06:21Z",
+  "generated_at": "2026-12-08T20:11:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6958,15 +6958,32 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 2,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 575413,
               "home": "Villarreal CF",
               "away": "Sabah FK",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575414,
