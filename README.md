@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: audit round 4 - Countries cards, touch reorder, Undo, shortcuts, full-width Countries (2026-12-08)
+
+- **Countries under 1024px is a card per country**: name + status pill on top, then every column as a labelled
+  value (`data-label`), so nothing scrolls sideways and the column names can't scroll out of view (they did after
+  #148 removed the table's own scroll box). Full screen keeps the table.
+- **Broadcaster reorder works on touch and keyboard**: drag the grip with a finger (pointer events; the page scrolls
+  near the edges), or focus it and press the up / down arrow keys. The grip is a 44px target on touch screens. Mouse
+  keeps HTML5 drag and drop.
+- **Deleting a broadcaster offers Undo** in the toast; it puts the row back where it was.
+- **Leaving with unsaved country statuses asks first**, like unsaved Channels edits already did.
+- **Pipeline runs**: one row per job on phones/tablets: dot + name, its status underneath.
+- **Small print one step up on touch screens**: Coverage times, pipeline details, section labels, evidence lines
+  (11px -> `--font-small` / `--font-xs`).
+- **Desktop shortcuts**: Ctrl / Cmd+S saves what's unsaved (Channels first, else country statuses); `/` focuses the
+  open tab's search box.
+- **Desktop Countries uses the full width** (`--content-max-wide`, 1600px) and its column names wrap, so all 14
+  columns fit at 1440px. The table keeps its own scroll box on desktop, so its headers stay pinned.
+
 ### Web Admin: mobile pass - status pills, bottom tab bar, Save bar, one scroll at a time (2026-12-07)
 
 - **Countries status** is a coloured pill (Live green, Testing blue, Hidden grey) with a visible border and a

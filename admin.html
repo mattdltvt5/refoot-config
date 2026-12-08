@@ -739,11 +739,12 @@
         .bcast-row.editing { align-items: flex-start; padding-top: 10px; padding-bottom: 10px; }
         .bcast-grip {
             display: flex; align-items: center;
-            cursor: grab; color: var(--muted); padding-right: var(--space-1);
+            cursor: grab; color: var(--muted); padding-right: var(--space-1); touch-action: none;
             font-size: 15px; flex-shrink: 0; user-select: none;
             opacity: 0.45; transition: opacity 0.15s; line-height: 1;
         }
-        .bcast-grip:hover { opacity: 1; }
+        .bcast-grip:hover, .bcast-grip:focus-visible { opacity: 1; }
+        .bcast-grip:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--radius-sm); }
         .bcast-row.editing .bcast-grip { opacity: 0.15; cursor: default; pointer-events: none; }
         .bcast-row.dragging { opacity: 0.35; }
         .bcast-row.drag-over { box-shadow: inset 0 2px 0 var(--blue); }
@@ -1155,11 +1156,16 @@
             :root {
                 --sidebar-w: clamp(232px, 20vw, 300px);
                 --content-max: 960px;
+                --content-max-wide: 1600px;   /* the Countries tab: its coverage table */
                 --header-h: 56px;
                 --side-row-h: 44px;
             }
             body { padding-left: var(--sidebar-w); }
             main { max-width: var(--content-max); }
+            /* Countries: the coverage table gets the whole width beside the sidebar. */
+            body:has(#panel-countries.active) { --content-max: var(--content-max-wide); }
+            /* ...and its column names wrap ("Champions League / 2026"), so the columns fit without sideways scrolling. */
+            .ctry-table th:not(.ctry-name):not(.ctry-stat) { white-space: normal; min-width: calc(var(--space-6) * 2.5); vertical-align: bottom; }
 
             /* Plain header aligned with the content column (brand lives in the sidebar). */
             /* z-index above the sidebar list: the brand + Settings below are
@@ -1478,6 +1484,18 @@
             .add-bcast-btn, .add-team-btn { min-height: var(--tap-min); font-size: var(--font-small); }
             .wf-run-link { min-height: var(--tap-min); }
 
+            /* Broadcaster grip: a thumb-sized handle (drag it, or focus + arrow keys). */
+            .bcast-grip { min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center; padding-right: 0; opacity: 0.7; }
+
+            /* Pipeline runs: one row per job - dot + name on top, its status under the name. */
+            .wf-row { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-2); row-gap: 0; padding: var(--space-1) 0; }
+            .wf-row .wf-name { min-width: 0; font-weight: 600; }
+            .wf-row .wf-detail { grid-column: 2; }
+
+            /* Coverage and Countries small print one step up (11px -> --font-small / --font-xs). */
+            #workflow-status, #last-saved, #fetch-log-bar, .cand-evidence, .gap-ev-meta { font-size: var(--font-small); }
+            #cov-topbar-label, .cov-section-hdr, .section-header, .comp-badge, .wf-head-label, .wf-overdue-badge { font-size: var(--font-xs); }
+
             /* One scroll at a time: the Countries table scrolls sideways only; the
                page scrolls it up and down (a box that scrolls inside a scrolling page
                catches the swipe meant for the page). Full screen keeps its own box. */
@@ -1511,6 +1529,40 @@
         /* ── Phone chrome: action bar, Back to top, bottom tab bar ─────────────
            Its own block, after the touch layer so it wins ties with it. */
         #action-bar, #to-top { display: none; }
+
+        /* ── Countries under 1024px: a card per country ──────────────────────
+           Name + status pill on top, then every column as a labelled value
+           (data-label, set in renderCountries), so nothing scrolls sideways and
+           the column names never scroll out of view. Full screen keeps the table. */
+        @media (max-width: 1023px) {
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-wrap { overflow: visible; box-shadow: none; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table, #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tbody { display: block; width: auto; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tr:has(> th) { display: none; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tr {
+                display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: var(--space-3) var(--space-3); align-items: start;
+                padding: var(--space-3) var(--space-1); border-bottom: var(--hairline) solid var(--border);
+            }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tr:last-child { border-bottom: none; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td {
+                display: block; padding: 0; border: none; text-align: left; white-space: normal;
+                position: static; background: none; box-shadow: none; min-width: 0;
+            }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td.ctry-name { align-self: center; font-size: var(--font-base); overflow-wrap: anywhere; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td.ctry-stat { justify-self: end; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td[data-label]:not(.ctry-name):not(.ctry-stat)::before {
+                content: attr(data-label); display: block; margin-bottom: calc(var(--space-1) / 2);
+                color: var(--muted); font-size: var(--font-xs); font-weight: 600;
+                text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere;
+            }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table .ctry-pct { padding: 0; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tr > :last-child { padding-right: 0; }
+        }
+        @media (min-width: 601px) and (max-width: 1023px) {
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table tr { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td.ctry-name { grid-column: 1 / 4; }
+            #countries-section:not(:fullscreen):not(.ctry-pseudo-fs) .ctry-table td.ctry-stat { grid-column: 4; }
+        }
         @media (max-width: 1023px) { #action-bar:not([hidden]), #to-top:not([hidden]) { display: flex; } }
 
         /* ── Phone (<= 600px): the section tabs become a bottom tab bar ──────────
@@ -1697,7 +1749,7 @@
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
     <div class="header-right">
-        <button class="btn-ghost" id="save-btn" disabled aria-label="Save to GitHub" title="Save changes to GitHub (sources.json)"><i class="fi-br-disk"></i> <span class="btn-txt">Save</span></button>
+        <button class="btn-ghost" id="save-btn" disabled aria-label="Save to GitHub" aria-keyshortcuts="Control+S Meta+S" title="Save changes to GitHub (sources.json) - Ctrl+S"><i class="fi-br-disk"></i> <span class="btn-txt">Save</span></button>
         <button class="btn-ghost" id="reload-btn" aria-label="Reload data" title="Reload data from GitHub"><i class="fi-br-refresh"></i> <span class="btn-txt">Reload</span></button>
         <button class="btn-icon" id="lock-btn" title="Lock (sign out)" style="display:none"><i class="fi-br-lock"></i></button>
         <div class="settings-btn-wrap">
@@ -3568,7 +3620,10 @@ function renderCountries() {
     const table = document.createElement('table');
     table.className = 'ctry-table';
     const head = document.createElement('tr');
-    const th = (txt, cls) => { const c = document.createElement('th'); c.textContent = txt; if (cls) c.className = cls; head.appendChild(c); };
+    // Column names, also stamped on each cell (data-label): the phone / tablet
+    // card layout shows them above each value (the header row is hidden there).
+    const labels = [];
+    const th = (txt, cls) => { const c = document.createElement('th'); c.textContent = txt; if (cls) c.className = cls; head.appendChild(c); labels.push(txt); };
     th('Country', 'ctry-name'); th('Status', 'ctry-stat'); th('All');
     slugs.forEach(s => th(comps[s].competition + ' ' + comps[s].season));
     th('Registry');
@@ -3579,7 +3634,7 @@ function renderCountries() {
         const tr = document.createElement('tr');
         const status = countryEdits[c.code] || c.status;
         if (status === 'live') tr.className = 'ctry-live';
-        const td = (node, cls) => { const d = document.createElement('td'); if (cls) d.className = cls; if (typeof node === 'string') d.textContent = node; else d.appendChild(node); tr.appendChild(d); return d; };
+        const td = (node, cls) => { const d = document.createElement('td'); if (cls) d.className = cls; const lbl = labels[tr.children.length]; if (lbl) d.dataset.label = lbl; if (typeof node === 'string') d.textContent = node; else d.appendChild(node); tr.appendChild(d); return d; };
         td(c.name + ' (' + c.code + ')', 'ctry-name');
 
         const sel = document.createElement('select');
@@ -4714,7 +4769,10 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     const gripEl = document.createElement('span');
     gripEl.className = 'bcast-grip';
     gripEl.innerHTML = '<i class="fi-br-grip-dots-vertical"></i>';
-    gripEl.title = 'Drag to reorder';
+    gripEl.title = 'Drag to reorder (or focus it and use the arrow keys)';
+    gripEl.tabIndex = 0;
+    gripEl.setAttribute('role', 'button');
+    gripEl.setAttribute('aria-label', 'Reorder ' + (bcastName || 'broadcaster') + ': drag, or press the up and down arrow keys');
 
     row.appendChild(gripEl);
     row.appendChild(viewEl);
@@ -4740,6 +4798,57 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     });
     gripEl.addEventListener('mousedown', () => { row.draggable = true; });
     gripEl.addEventListener('mouseup',   () => { row.draggable = false; });
+
+    // Keyboard: the focused grip moves its row up / down one place.
+    gripEl.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        e.preventDefault();
+        const up = e.key === 'ArrowUp';
+        const sib = up ? row.previousElementSibling : row.nextElementSibling;
+        if (!sib || !sib.classList.contains('bcast-row')) return;
+        section.insertBefore(row, up ? sib : sib.nextSibling);
+        gripEl.focus();
+        markUnsaved();
+    });
+
+    // Touch / pen: drag from the grip with pointer events (HTML5 drag and drop
+    // only works with a mouse). Same drop rule as the mouse path
+    // (_bcastDragTarget); the page scrolls when the finger nears an edge.
+    gripEl.addEventListener('pointerdown', e => {
+        if (e.pointerType === 'mouse' || row.classList.contains('editing')) return;
+        e.preventDefault();
+        try { gripEl.setPointerCapture(e.pointerId); } catch (_) { /* pointer already gone */ }
+        row.classList.add('dragging');
+        let target = null, moved = false, lastY = e.clientY;
+        const others = () => [...section.querySelectorAll('.bcast-row:not(.dragging)')];
+        const mark = y => {
+            const rows = others();
+            rows.forEach(r => r.classList.remove('drag-over'));
+            target = _bcastDragTarget(rows, y);
+            if (target) target.classList.add('drag-over');
+        };
+        const scroller = setInterval(() => {
+            if (!moved) return;
+            const edge = window.innerHeight * 0.15;
+            const dir = lastY < edge ? -1 : lastY > window.innerHeight - edge ? 1 : 0;
+            if (dir) { window.scrollBy(0, dir * 12); mark(lastY); }
+        }, 16);
+        const onMove = ev => { moved = true; lastY = ev.clientY; mark(lastY); };
+        const finish = ev => {
+            gripEl.removeEventListener('pointermove', onMove);
+            gripEl.removeEventListener('pointerup', finish);
+            gripEl.removeEventListener('pointercancel', finish);
+            clearInterval(scroller);
+            others().forEach(r => r.classList.remove('drag-over'));
+            row.classList.remove('dragging');
+            if (ev.type !== 'pointerup' || !moved) return;
+            const anchor = target || section.querySelector('.add-bcast-btn');
+            if (anchor !== row && anchor !== row.nextSibling) { section.insertBefore(row, anchor); markUnsaved(); }
+        };
+        gripEl.addEventListener('pointermove', onMove);
+        gripEl.addEventListener('pointerup', finish);
+        gripEl.addEventListener('pointercancel', finish);
+    });
 
     // ── Sync view chip + play button from current edit state
     function syncView() {
@@ -4821,7 +4930,18 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     nameInp.addEventListener('focus', cancelCollapse);
     nameInp.addEventListener('input', markUnsaved);
     nameInp.addEventListener('keydown', e => { if (e.key === 'Enter') nameInp.blur(); });
-    delBtn.addEventListener('click', () => { row.remove(); markUnsaved(); });
+    // Removed at once, with Undo in the toast (puts the row back where it was).
+    delBtn.addEventListener('click', () => {
+        const parent = row.parentNode, next = row.nextSibling;
+        const label = nameInp.value.trim() || 'broadcaster';
+        row.remove();
+        markUnsaved();
+        toast('Removed ' + label, '', { label: 'Undo', icon: 'fi-br-undo', onClick: () => {
+            parent.insertBefore(row, next && next.parentNode === parent ? next : parent.querySelector('.add-bcast-btn'));
+            markUnsaved();
+            toast('Restored ' + label, 'success');
+        } });
+    });
 }
 
 // Every team name the admin knows (synced rosters of all competitions + teams
@@ -5213,7 +5333,32 @@ document.getElementById('competitions-container').addEventListener('click', e =>
         if (chev) chev.classList.add('open');
     }
 });
-window.addEventListener('beforeunload', e => { if(unsaved){e.preventDefault();e.returnValue='';} });
+// Unsaved Channels edits or country statuses: the browser asks before leaving / reloading.
+window.addEventListener('beforeunload', e => {
+    if (unsaved || Object.keys(countryEdits).length) { e.preventDefault(); e.returnValue = ''; }
+});
+
+// Keyboard (desktop): Ctrl / Cmd+S saves what's unsaved (Channels first, else
+// country statuses); "/" jumps to the open tab's search box, when it has one.
+document.addEventListener('keydown', e => {
+    const k = (e.key || '').toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && k === 's') {
+        e.preventDefault();
+        const save = document.getElementById('save-btn');
+        const csave = document.getElementById('countries-save-btn');
+        if (unsaved && save && !save.disabled) save.click();
+        else if (csave && !csave.disabled) csave.click();
+        else toast('Nothing to save');
+        return;
+    }
+    if (k === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        const panel = document.querySelector('.tab-panel.active');
+        const box = panel && [...panel.querySelectorAll('input[type="search"]')].find(i => i.offsetParent !== null);
+        if (box) { e.preventDefault(); box.focus(); box.select(); }
+    }
+});
 
 // ── Top-level section tabs ───────────────────────────────
 // Presentation-only: shows one section panel at a time and mirrors the active
