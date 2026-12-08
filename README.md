@@ -4,6 +4,34 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Region and embed clean-ups read the YouTube API, not watch pages (2026-12-08)
+
+- **`scripts/strip_region_restricted.py`** (drops geo-locked clips when the match has a global one) now
+  reads `contentDetails.regionRestriction` from `videos.list` (`part=contentDetails`). Before, it scraped
+  each watch page's `regionsAllowed` meta tag.
+- **`scripts/prune_non_embeddable.py`** (drops embed-disabled clips when the match has an embeddable one)
+  now reads `status.embeddable` and `status.privacyStatus` from `videos.list` (`part=status`). Before, it
+  probed oEmbed.
+- How they ask: 50 ids per call (1 unit), through the shared quota tracker, as jobs
+  `strip-region-restricted` and `prune-non-embeddable` (100 units each in `quota-config.json`).
+- Over budget, they stop cleanly and leave the remaining clips alone.
+- Shared helper: **`scripts/video_status.py`**. Each video comes back in one of three states:
+  - found;
+  - **missing**, when the batch worked but the video wasn't returned. It counts as removed: locked for the
+    region pass, not embeddable for the embed pass;
+  - **unknown**, when its batch failed or the budget ran out.
+- A match with any clip in an unknown state is skipped, so an API error or a budget stop never removes,
+  restricts or prunes a clip.
+- Region rule = the pipeline's (`region_is_restricted`):
+  - an `allowed` list is locked, and an **empty** one plays nowhere;
+  - a non-empty `blocked` list is locked;
+  - no restriction, or an empty `blocked` list, is global.
+- The output lines and the highlight file format are unchanged. Three counters are added at the end:
+  removed, unknown and skipped.
+- Neither script runs in a workflow. Run them locally with `YOUTUBE_API_KEY`, `--dry-run` first, then
+  commit the units with `python scripts/quota_sync.py`.
+- No script reads YouTube watch pages or oEmbed any more, and `test_video_status_cleanups.py` guards that.
+
 ### One shared YouTube quota tracker, per-job budgets, schedules clear of the reset (2026-12-08)
 
 - **Every YouTube-spending script records its units in `highlights/quota-tracker.json`**, by quota day, job
@@ -1981,6 +2009,9 @@ Champions League (in that order, via `job_order`), then the Europa League.
 | `.github/workflows/source-health-scan.yml` | Weekly scan (Mondays 10:00 UTC) + `workflow_dispatch`; commits only the report files and its quota units |
 | `scripts/youtube_quota.py` | The shared YouTube quota tracker: Pacific quota day, units per job and method, check-before-call (job budget, daily limit, fetch reserve) |
 | `scripts/quota_sync.py` | Last step of every YouTube workflow: adds this run's units to `highlights/quota-tracker.json` on main (`[skip ci]`, 5 retries) |
+| `scripts/video_status.py` | `videos.list` in batches of 50 through the quota tracker; each id found / missing (removed) / unknown (failed or budget) |
+| `scripts/strip_region_restricted.py` | Manual clean-up: drop geo-locked clips where the match has a global one (`videos.list` `contentDetails`) |
+| `scripts/prune_non_embeddable.py` | Manual clean-up: drop embed-disabled, private or removed clips where the match has an embeddable one (`videos.list` `status`) |
 | `quota-config.json` | YouTube daily limit, fetch reserve, per-job budgets and unit costs |
 
 ## Admin Panel
@@ -2779,6 +2810,7 @@ budget, all jobs / daily limit, this run, left) and exits 0.
 | `discover-playlists-readonly` | 200 | One-off diagnostic (a few dozen units) |
 | `gap-finder` | 150 | Its `--budget` default |
 | `verify-playlist-owners` | 50 | 1 unit per new playlist ID (typically 1 to 3) |
+| `strip-region-restricted` / `prune-non-embeddable` | 100 each | Manual clean-ups: 1 unit per 50 clips; a full pass over today's cache is ~52 calls |
 
 Fetch's units are its own: other jobs spending doesn't lower its 8,000, only the daily limit does. A pre-v2
 tracker's units (no per-job breakdown) are kept as job `unattributed`, method `unknown`, and count toward fetch

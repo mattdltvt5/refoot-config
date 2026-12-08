@@ -1,0 +1,13 @@
+{
+  "_comment": "videos.list part=status fields=items(id,status/embeddable,status/privacyStatus) response, in the API's documented shape. vidGone0001 was requested but is not returned (removed video).",
+  "kind": "youtube#videoListResponse",
+  "etag": "fixture-etag-status",
+  "items": [
+    {"kind": "youtube#video", "etag": "s1", "id": "vidEmbedOk1", "status": {"privacyStatus": "public", "embeddable": true}},
+    {"kind": "youtube#video", "etag": "s2", "id": "vidNoEmbed1", "status": {"privacyStatus": "public", "embeddable": false}},
+    {"kind": "youtube#video", "etag": "s3", "id": "vidPrivate1", "status": {"privacyStatus": "private", "embeddable": true}},
+    {"kind": "youtube#video", "etag": "s4", "id": "vidUnlisted", "status": {"privacyStatus": "unlisted", "embeddable": true}},
+    {"kind": "youtube#video", "etag": "s5", "id": "vidEmbedOk2", "status": {"privacyStatus": "public", "embeddable": true}}
+  ],
+  "pageInfo": {"totalResults": 5, "resultsPerPage": 5}
+}

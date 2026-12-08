@@ -377,6 +377,8 @@ SCRIPT_JOBS = {
     "find_channel_candidates.py": "find-channel-candidates",
     "audit_no_highlight_buckets.py": "audit-no-highlight-buckets",
     "discover_playlists_readonly.py": "discover-playlists-readonly",
+    "strip_region_restricted.py": "strip-region-restricted",
+    "prune_non_embeddable.py": "prune-non-embeddable",
 }
 
 
