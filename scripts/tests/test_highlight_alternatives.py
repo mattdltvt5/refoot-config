@@ -101,6 +101,8 @@ def test_skip_broadcasters_and_accept_move_past_refused_tiers(monkeypatch):
 
     def fake_search(playlist_id, *a, **k):
         searched.append(playlist_id)
+        if playlist_id in k.get("exclude_ids", ()):
+            return []                                # refused last round: nothing new
         return [{"video_id": playlist_id, "title": "Arsenal v Chelsea | Highlights",
                  "published_at": "2026-11-21"}]
 
@@ -115,7 +117,8 @@ def test_skip_broadcasters_and_accept_move_past_refused_tiers(monkeypatch):
         FIX, "Premier League", _config(), "k", object(), 10**9,
         skip_broadcasters=True, accept=ha.make_accept([vid("old", US_ONLY)]))
     assert "PLbroadcaster" not in searched
-    assert searched == ["UUcomp", "UUhome"]          # US-only comp clip refused → next tier
+    # US-only comp clip refused → searched once more past it (nothing new) → next tier
+    assert list(dict.fromkeys(searched)) == ["UUcomp", "UUhome"]
     assert [v["video_id"] for v in got] == ["UUhome"] and got[0]["region"] == {}
 
 
@@ -259,6 +262,8 @@ def test_broadcaster_clip_taken_only_when_it_adds_a_missing_country(monkeypatch)
 
     def fake_search(playlist_id, *a, **k):
         searched.append(playlist_id)
+        if playlist_id in k.get("exclude_ids", ()):
+            return []
         return [{"video_id": playlist_id, "title": f"Arsenal v Chelsea | Highlights {playlist_id}",
                  "published_at": "2026-11-21"}]
 
@@ -280,8 +285,97 @@ def test_broadcaster_clip_taken_only_when_it_adds_a_missing_country(monkeypatch)
     missing_gb = [vid("cbs", US_ONLY)]
     got = hc.resolve_videos_for_fixture(FIX, "Premier League", _config(), "k", object(), 10**9,
                                         accept=ha.make_accept(missing_gb))
-    assert searched == ["UUcomp", "PLbroadcaster", "UUhome"]   # US-only clips refused
+    assert list(dict.fromkeys(searched)) == ["UUcomp", "PLbroadcaster", "UUhome"]   # US-only clips refused
     assert [v["video_id"] for v in got] == ["UUhome"]
+
+
+COPA_FIX = {"date": "2024-06-21", "home_team": "Argentina", "home_short": "Argentina", "home_tla": "",
+            "away_team": "Canada", "away_short": "Canada", "away_tla": ""}
+CA_ONLY = {"allowed": ["CA"]}
+
+
+def _copa_config():
+    return {"team_playlists": {}, "competition_channels": {},
+            "competition_playlists": {"Copa America": {"TSN": ["PLtsn"]}}, "team_channels": {}}
+
+
+def _details(regions, calls=None):
+    def fake(ids, *a):
+        if calls is not None:
+            calls.append(list(ids))
+        return {i: {"duration_seconds": 300, "is_portrait": False, "is_embeddable": True,
+                    "is_region_restricted": bool(regions[i]), "is_playable_nowhere": False,
+                    "region_restriction": regions[i] or None} for i in ids}
+    return fake
+
+
+def test_accept_runs_before_the_region_preference(monkeypatch):
+    """Copa 2024 Argentina v Canada: TSN's playlist returns an interview that plays
+    everywhere with its Canada-only highlights. Preferring the unrestricted
+    interview first, then refusing it (no highlight word), lost the CA clip."""
+    regions = {"interview": GLOBAL, "full": CA_ONLY}
+    monkeypatch.setattr(hc, "search_playlist", lambda pl, *a, **k: [
+        {"video_id": "interview", "title": "Should Canada be happy with the result against Argentina?",
+         "published_at": "2024-06-21"},
+        {"video_id": "full", "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
+         "published_at": "2024-06-21"},
+    ])
+    monkeypatch.setattr(hc, "find_gameweek_playlist", lambda *a, **k: None)
+    monkeypatch.setattr(hc, "fetch_video_details", _details(regions))
+    fox = [vid("fox", US_ONLY, "Argentina vs. Canada Highlights | 2024 Copa América")]
+    got = hc.resolve_videos_for_fixture(COPA_FIX, "Copa America", _copa_config(), "k", object(), 10**9,
+                                        accept=ha.make_accept(fox))
+    assert [v["video_id"] for v in got] == ["full"] and got[0]["region"] == CA_ONLY
+
+    # The main fetch (no accept) is unchanged: the clip that plays everywhere wins.
+    got = hc.resolve_videos_for_fixture(COPA_FIX, "Copa America", _copa_config(), "k", object(), 10**9)
+    assert [v["video_id"] for v in got] == ["interview"]
+
+
+def test_refused_candidates_do_not_hide_a_later_page(monkeypatch):
+    """Copa 2024 Uruguay v Bolivia: search_playlist stops at the first page with a
+    candidate; when accept refuses all of them ("GAME IN 25", no highlight word),
+    the tier searches again past them and finds the highlights further on."""
+    regions = {"game25": CA_ONLY, "full": CA_ONLY}
+    excludes = []
+
+    def fake_search(pl, *a, **k):
+        excludes.append(set(k.get("exclude_ids", ())))
+        if "game25" not in k.get("exclude_ids", ()):
+            return [{"video_id": "game25", "title": "GAME IN 25: Argentina vs. Canada | Copa America",
+                     "published_at": "2024-06-21"}]
+        return [{"video_id": "full", "title": "Argentina vs. Canada FULL HIGHLIGHTS | Copa America",
+                 "published_at": "2024-06-21"}]
+
+    calls = []
+    monkeypatch.setattr(hc, "search_playlist", fake_search)
+    monkeypatch.setattr(hc, "find_gameweek_playlist", lambda *a, **k: None)
+    monkeypatch.setattr(hc, "fetch_video_details", _details(regions, calls))
+    fox = [vid("fox", US_ONLY, "Argentina vs. Canada Highlights | 2024 Copa América")]
+    got = hc.resolve_videos_for_fixture(COPA_FIX, "Copa America", _copa_config(), "k", object(), 10**9,
+                                        accept=ha.make_accept(fox))
+    assert [v["video_id"] for v in got] == ["full"]
+    assert excludes == [set(), {"game25"}]
+    assert calls == [["game25"], ["full"]]          # one videos.list per round
+
+
+def test_search_playlist_pages_on_past_excluded_ids():
+    """exclude_ids: skipped as if absent, so the search reads the next page (from
+    the run's page cache here: no request, no quota)."""
+    def item(vid_id, title):
+        return {"snippet": {"title": title, "publishedAt": "2024-06-21T03:00:00Z",
+                            "resourceId": {"videoId": vid_id}}}
+    cache = {
+        ("PLtsn", ""): {"items": [item("game25", "GAME IN 25: Argentina vs. Canada")],
+                        "nextPageToken": "p2"},
+        ("PLtsn", "p2"): {"items": [item("full", "Argentina vs. Canada FULL HIGHLIGHTS")]},
+    }
+    kw = dict(requires_both_teams=True, bypass_highlight_allowlist=True, page_cache=cache)
+    first = hc.search_playlist("PLtsn", "k", COPA_FIX, "Copa America", object(), 10**9, **kw)
+    assert [v["video_id"] for v in first] == ["game25"]          # stops at page 1
+    later = hc.search_playlist("PLtsn", "k", COPA_FIX, "Copa America", object(), 10**9,
+                               exclude_ids={"game25"}, **kw)
+    assert [v["video_id"] for v in later] == ["full"]
 
 
 def test_fixture_index_matches_the_matchers_shape(tmp_path):

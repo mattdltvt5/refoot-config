@@ -2525,6 +2525,7 @@ def search_playlist(
     bypass_highlight_allowlist: bool = False,
     required_terms: "list[str] | tuple[str, ...]" = (),
     page_cache: "dict | None" = None,
+    exclude_ids: "frozenset[str] | set[str]" = frozenset(),
 ) -> list[dict]:
     """
     Search a playlist for videos matching the given fixture.
@@ -2551,6 +2552,8 @@ def search_playlist(
     ``page_cache`` (one dict per run, shared across fixtures) memoises fetched pages
     by (playlist_id, page_token): a page another fixture already fetched this run
     costs no quota and no request.
+    ``exclude_ids``: videos to skip as if absent (alternatives mode: candidates
+    an earlier round refused), so the search pages on past them.
     Calls quota.increment(cap) per page fetched — raises QuotaCapReached if cap hit.
     Raises QuotaCapReached on HTTP 403 (YouTube's own quota exhaustion) so callers can
     save state and exit cleanly rather than crashing with a non-zero exit code.
@@ -2606,7 +2609,7 @@ def search_playlist(
             video_id = snippet.get("resourceId", {}).get("videoId", "")
             pub_str  = snippet.get("publishedAt", "")
 
-            if not video_id or not pub_str or video_id in seen_ids:
+            if not video_id or not pub_str or video_id in seen_ids or video_id in exclude_ids:
                 continue
             _item_meta.update(published=pub_str,
                               channel=snippet.get("videoOwnerChannelTitle", ""),
@@ -2803,7 +2806,11 @@ def resolve_videos_for_fixture(
     home    = fixture["home_team"]
     away    = fixture["away_team"]
 
-    def _try(
+    # The raw candidates of the last _try_once search (alternatives mode re-searches
+    # past them when every one is refused; see _try).
+    last_candidates: list[str] = []
+
+    def _try_once(
         playlist_id: str,
         tier: int,
         comp_filter: bool = False,
@@ -2813,12 +2820,15 @@ def resolve_videos_for_fixture(
         comp_exclusion_kws: "tuple[str, ...] | list[str]" = (),
         highlight_playlist: bool = False,
         required_terms: "list[str] | tuple[str, ...]" = (),
+        exclude_ids: "frozenset[str]" = frozenset(),
     ) -> list[dict] | None:
+        last_candidates.clear()
         if not playlist_id:
             return None
         # Track where this call starts in the shared sink so we can retroactively
         # tag the tier number on all records that search_playlist() appends.
         _sink_start = len(debug_sink) if debug_sink is not None else 0
+        search_kw = {"exclude_ids": exclude_ids} if exclude_ids else {}
         vids = search_playlist(
             playlist_id, yt_key, fixture, comp_name, quota, cap,
             requires_competition_filter=comp_filter,
@@ -2829,12 +2839,14 @@ def resolve_videos_for_fixture(
             bypass_highlight_allowlist=highlight_playlist,
             required_terms=required_terms,
             page_cache=page_cache,
+            **search_kw,
         )
         if debug_sink is not None:
             for rec in debug_sink[_sink_start:]:
                 rec["tier"] = tier
         if not vids:
             return None
+        last_candidates.extend(v["video_id"] for v in vids)
 
         # Competition-exclusion filter: drop videos that belong to a different
         # competition (cups, knockout rounds) when an exclusion list is provided.
@@ -2942,6 +2954,21 @@ def resolve_videos_for_fixture(
                     continue
             filtered.append(v)
 
+        # Alternatives mode: keep only clips that add something (accept) BEFORE the
+        # region preference, so a clip accept refuses can't knock out one it would
+        # take - e.g. TSN's Copa America playlist mixes interviews that play
+        # everywhere with its Canada-only "FULL HIGHLIGHTS": preferring the
+        # unrestricted interview, then refusing it, lost the Canada clip.
+        if accept is not None:
+            filtered = [
+                v for v in filtered
+                if accept({**v, "tier_used": tier,
+                           **({"region": compact_region(details[v["video_id"]].get("region_restriction"))}
+                              if v["video_id"] in details else {})})
+            ]
+            if not filtered:
+                return None
+
         # Region preference (applied FIRST — a geo-locked clip is a silent black
         # box with no fallback, the most severe block): when this batch has any
         # globally-available clip, drop the region-locked ones. If every clip is
@@ -2974,16 +3001,6 @@ def resolve_videos_for_fixture(
         # its IFrame player. If every clip is non-embeddable, keep them (a clip
         # that still plays on youtube.com — via the app's "Watch on YouTube"
         # fallback — beats no highlight). Uses the details already fetched above.
-        if accept is not None:
-            filtered = [
-                v for v in filtered
-                if accept({**v, "tier_used": tier,
-                           **({"region": compact_region(details[v["video_id"]].get("region_restriction"))}
-                              if v["video_id"] in details else {})})
-            ]
-            if not filtered:
-                return None
-
         kept, dropped = prefer_embeddable(filtered, details)
         for v in dropped:
             if debug_sink is not None:
@@ -3009,6 +3026,24 @@ def resolve_videos_for_fixture(
                 if v["video_id"] in details else {})}
             for v in filtered
         ] if filtered else None
+
+    def _try(playlist_id: str, tier: int, **kw) -> list[dict] | None:
+        """_try_once; in alternatives mode (accept), a search whose candidates are
+        all dropped (by accept or an earlier filter) is repeated past them, so a
+        refused clip on an earlier page can't hide an acceptable one on a later
+        page (search_playlist stops at the first page with a candidate). Pages
+        come from page_cache; each extra round costs one videos.list unit.
+        Stops when a round finds nothing new, or after MAX_YT_PAGES rounds."""
+        if accept is None:
+            return _try_once(playlist_id, tier, **kw)
+        refused: set[str] = set()
+        for _ in range(MAX_YT_PAGES):
+            result = _try_once(playlist_id, tier, exclude_ids=frozenset(refused), **kw)
+            new = set(last_candidates) - refused
+            if result or not new:
+                return result
+            refused |= new
+        return None
 
     # publishedAt in playlistItems.list = date item was added to the playlist, not
     # video publication date.  Applies to all curated playlists: tier 1c/1d team
