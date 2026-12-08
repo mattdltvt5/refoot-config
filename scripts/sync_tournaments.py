@@ -522,10 +522,6 @@ def graft_video_ids(out_dir="."):
 # ── Per-season archive ─────────────────────────────────────────────────────────
 
 
-def _without_timestamp(d):
-    return {k: v for k, v in d.items() if k != "generated_at"}
-
-
 def archive_season(slug, out_dir="."):
     """Copy tournament-groups/{slug}.json to tournament-groups/{slug}/{season}.json.
 
@@ -539,8 +535,15 @@ def archive_season(slug, out_dir="."):
     overwrite the previous one (UCL 2025/26 knockouts were lost that way on
     2026-08-29). Archiving every run keeps each season's last state; once FD
     moves on, that season's archive simply stops changing and the app reads it
-    for past seasons. Written only when the content (ignoring generated_at)
-    differs, so it adds no commit churn. Returns the archive path, or None.
+    for past seasons. Returns the archive path, or None when nothing changed.
+
+    The copy is EXACT, generated_at included: the app's 7-day freshness gate
+    reads generated_at on the current season's file, so a copy that kept an
+    older stamp (skipping timestamp-only rewrites, as this did at first) would
+    read as stale during a quiet stretch (the UCL/UEL winter break) while
+    {slug}.json reads as fresh. It adds no commits of its own: commit_gate
+    skips a run whose only changes are timestamps, and {slug}.json changes in
+    the same runs anyway.
     """
     src = pathlib.Path(out_dir) / "tournament-groups" / f"{slug}.json"
     try:
@@ -554,7 +557,7 @@ def archive_season(slug, out_dir="."):
     if dst.exists():
         try:
             prev = json.loads(dst.read_text(encoding="utf-8"))
-            if _without_timestamp(prev) == _without_timestamp(data):
+            if prev == data:
                 return None
         except Exception:
             pass

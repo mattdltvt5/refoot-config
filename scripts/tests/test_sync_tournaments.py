@@ -755,15 +755,25 @@ class TestSeasonArchive(unittest.TestCase):
                                  "the 2025 archive must survive the rollover")
             self.assertTrue(os.path.exists(self._archive(tmp, "ucl", 2026)))
 
-    def test_unchanged_content_not_rewritten(self):
+    def test_unchanged_file_not_rewritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
             self._write(tmp, "ucl", data)
             self.assertIsNotNone(archive_season("ucl", out_dir=tmp))
-            # Same content, new generated_at only → no write (no commit churn).
+            self.assertIsNone(archive_season("ucl", out_dir=tmp))
+
+    def test_new_generated_at_is_copied(self):
+        # The app's freshness gate reads generated_at on the current season's
+        # file: the copy must never lag the flat file's stamp.
+        with tempfile.TemporaryDirectory() as tmp:
+            data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
+            self._write(tmp, "ucl", data)
+            archive_season("ucl", out_dir=tmp)
             data["generated_at"] = "2099-01-01T00:00:00Z"
             self._write(tmp, "ucl", data)
-            self.assertIsNone(archive_season("ucl", out_dir=tmp))
+            self.assertIsNotNone(archive_season("ucl", out_dir=tmp))
+            with open(self._archive(tmp, "ucl", 2026), encoding="utf-8") as f:
+                self.assertEqual(json.load(f)["generated_at"], "2099-01-01T00:00:00Z")
 
     def test_no_season_no_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
