@@ -4,6 +4,14 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Notification short names read per-season standings (2026-12-08)
+
+- **`push_events.standings_short_names()` reads `tournament-groups/{slug}/{season}.json` first**, newest season
+  first, then the flat `tournament-groups/{slug}.json` while it still exists. Before, it read only the flat
+  files, which #155 retires. Once those were gone, UCL/UEL `short_display` would have quietly fallen back to
+  full names ("Manchester City FC").
+- A new test covers per-season-only files and newest-season precedence. No change to events or triggers.
+
 ### Enriched notification events (2026-12-08)
 
 - **`scripts/push_events.py` events carry more data, for later notification copy.** The change only adds
@@ -12,7 +20,8 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 - **On every event, each team (`home` / `away`) gains `short_display`**: a short name, always set when the
   team has a name. Sources in order, all local cached files:
   1. the home index's `shortName`, when it differs from the full name and has no number;
-  2. the `shortName` in the standings tables of `tournament-groups/{slug}.json` (same rule). UCL and UEL
+  2. the `shortName` in the standings tables of `tournament-groups/{slug}/{season}.json` (newest first, then
+     the flat `{slug}.json`; same rule). UCL and UEL
      match entries have no short name, but their standings do: "Man City", "Barça";
   3. the curated name in `team-display-names.json`;
   4. the full name.
