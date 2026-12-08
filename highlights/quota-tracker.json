@@ -1,6 +1,24 @@
 {
+  "schema_version": 2,
   "date": "2026-12-08",
   "day_basis": "America/Los_Angeles",
-  "units_used": 31,
-  "last_updated": "2026-12-08T15:01:39Z"
+  "units_used": 79,
+  "last_updated": "2026-12-08T19:06:43Z",
+  "jobs": {
+    "fetch-highlights": {
+      "units": 48,
+      "methods": {
+        "playlistItems.list": 42,
+        "playlists.list": 1,
+        "videos.list": 5
+      }
+    },
+    "unattributed": {
+      "units": 31,
+      "methods": {
+        "unknown": 31
+      }
+    }
+  },
+  "history": {}
 }
