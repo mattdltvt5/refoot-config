@@ -133,7 +133,7 @@ class TestDetect(unittest.TestCase):
     def test_event_payload_has_teams_and_timing(self):
         e = detect({}, {1: _m("IN_PLAY", 1, 0)}, _at(21), {})[0]
         self.assertEqual(e["key"], "1:goal:1-0")
-        self.assertEqual(e["home"], {"id": 62, "name": "Everton FC"})
+        self.assertEqual(e["home"], {"id": 62, "name": "Everton FC", "short_display": "Everton FC"})
         self.assertEqual(e["away"]["id"], 397)
         self.assertEqual(e["competition"], "premier-league")
         self.assertEqual(e["minutes_after_kickoff"], 21)
@@ -408,3 +408,94 @@ class GoalCountTests(unittest.TestCase):
                                        {575353: {**base, "homeScore": 0, "awayScore": 2}}, now, {})
         goal = [e for e in events if e["type"] == "goal"][0]
         self.assertEqual((goal["scorer"], goal["goals"]), ("away", {"home": 0, "away": 2}))
+
+class EnrichedPayloadTests(unittest.TestCase):
+    """Additive fields for the Cloud Function's future copy: before/after scores
+    on goal / disallowed events and a short display name per team on every
+    event. Existing fields (score, scorer, goals, home/away name/short) are
+    unchanged."""
+
+    def setUp(self):
+        # Standings short names as if read from tournament-groups/*.json.
+        patcher = mock.patch.object(push_events, "_standings_short", {"65": "Man City", "81": "Barça"})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.now = datetime(2026, 12, 8, 21, 36, tzinfo=timezone.utc)
+        self.base = {"match_id": 575415, "competition": "ucl", "status": "IN_PLAY",
+                     "utcDate": "2026-12-08T20:00:00Z",
+                     # UCL match entries: shortName == name (the home index fallback).
+                     "homeTeam": {"id": 81, "name": "FC Barcelona", "shortName": "FC Barcelona"},
+                     "awayTeam": {"id": 65, "name": "Manchester City FC",
+                                  "shortName": "Manchester City FC"}}
+
+    def _state(self, h, a, **extra):
+        return {575415: {**self.base, "homeScore": h, "awayScore": a, **extra}}
+
+    def test_goal_carries_before_and_after_as_ints(self):
+        events, _ = push_events.detect(self._state(1, 0), self._state(1, 1), self.now, {})
+        goal = [e for e in events if e["type"] == "goal"][0]
+        self.assertEqual({k: goal[k] for k in ("home_before", "home_after", "away_before", "away_after")},
+                         {"home_before": 1, "home_after": 1, "away_before": 0, "away_after": 1})
+        for k in ("home_before", "home_after", "away_before", "away_after"):
+            self.assertIs(type(goal[k]), int)
+        # Existing fields untouched.
+        self.assertEqual((goal["score"], goal["scorer"], goal["goals"]), ([1, 1], "away", {"home": 0, "away": 1}))
+
+    def test_zero_is_a_real_score(self):
+        events, _ = push_events.detect(self._state(0, 0), self._state(0, 1), self.now, {})
+        goal = events[0]
+        self.assertEqual((goal["home_before"], goal["home_after"], goal["away_before"], goal["away_after"]),
+                         (0, 0, 0, 1))
+
+    def test_no_previous_state_counts_as_nil_nil(self):
+        events, _ = push_events.detect({}, self._state(1, 0), self.now, {})
+        goal = events[0]
+        self.assertEqual((goal["home_before"], goal["away_before"], goal["home_after"]), (0, 0, 1))
+        events, _ = push_events.detect(self._state(None, None, status="TIMED"), self._state(1, 0), self.now, {})
+        self.assertEqual((events[0]["home_before"], events[0]["away_before"]), (0, 0))
+
+    def test_goal_ruled_out_goes_down_without_clamping(self):
+        events, _ = push_events.detect(self._state(2, 1), self._state(1, 1), self.now, {})
+        self.assertEqual([e["type"] for e in events], ["disallowed"])
+        e = events[0]
+        self.assertEqual((e["home_before"], e["home_after"], e["away_before"], e["away_after"]), (2, 1, 1, 1))
+        self.assertEqual(e["score"], [1, 1])
+
+    def test_short_display_from_standings_on_every_event(self):
+        finished = self._state(2, 1, status="FINISHED", videoId="abc")
+        later = self.now + FINAL_SETTLE + timedelta(minutes=1)
+        _, marks = push_events.detect(self._state(2, 1), finished, self.now, {})
+        events, _ = push_events.detect(self._state(2, 1), finished, later, marks)
+        self.assertEqual(sorted(e["type"] for e in events), ["final", "highlights"])
+        goal = push_events.detect(self._state(1, 1), self._state(2, 1), self.now, {})[0][0]
+        for e in events + [goal]:
+            self.assertEqual(e["home"]["short_display"], "Barça")
+            self.assertEqual(e["away"]["short_display"], "Man City")
+            self.assertEqual(e["competition"], "ucl")
+            # What the Cloud Function shows today is unchanged.
+            self.assertEqual(e["away"]["short"], "Manchester City FC")
+            self.assertEqual(e["away"]["name"], "Manchester City FC")
+        self.assertNotIn("home_before", events[0])
+
+    def test_short_display_order_and_fallback(self):
+        sd = push_events._short_display
+        # The home index's own shortName wins.
+        self.assertEqual(sd({"id": 65, "name": "Manchester City FC", "shortName": "Man. City"}), "Man. City")
+        # A number in the shortName: the curated display name.
+        self.assertEqual(sd({"id": 1, "name": "1. FC Köln", "shortName": "1. FC Köln"}), "FC Köln")
+        # Nothing short anywhere: the full name.
+        self.assertEqual(sd({"id": 62, "name": "Everton FC"}), "Everton FC")
+        self.assertIsNone(sd(None))
+
+
+class StandingsShortNamesTests(unittest.TestCase):
+    """standings_short_names reads only the local tournament-groups files."""
+
+    def test_reads_standings_tables(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "ucl.json").write_text(json.dumps({"standings": [{"table": [
+                {"team": {"id": 65, "name": "Manchester City FC", "shortName": "Man City"}},
+                {"team": {"id": 9, "name": "No Short"}}]}]}), encoding="utf-8")
+            Path(d, "broken.json").write_text("{", encoding="utf-8")
+            with mock.patch.object(push_events, "TOURNAMENT_GROUPS_DIR", Path(d)),                     mock.patch.object(push_events, "_standings_short", None):
+                self.assertEqual(push_events.standings_short_names(), {"65": "Man City"})

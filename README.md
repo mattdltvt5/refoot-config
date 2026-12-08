@@ -4,6 +4,32 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Enriched notification events (2026-12-08)
+
+- **`scripts/push_events.py` events carry more data, for later notification copy.** The change only adds
+  fields. The Cloud Function (`refoot_flutter/functions/push.js`) doesn't read them yet, so every
+  notification's title and body is unchanged. No trigger, window, cadence or event type changed.
+- **On every event, each team (`home` / `away`) gains `short_display`**: a short name, always set when the
+  team has a name. Sources in order, all local cached files:
+  1. the home index's `shortName`, when it differs from the full name and has no number;
+  2. the `shortName` in the standings tables of `tournament-groups/{slug}.json` (same rule). UCL and UEL
+     match entries have no short name, but their standings do: "Man City", "Barça";
+  3. the curated name in `team-display-names.json`;
+  4. the full name.
+
+  The home index doesn't have standings, so (2) reads the same `tournament-groups` files the home index
+  builds its tournament matches from.
+- **Goal and goal-ruled-out events gain four integer fields**: `home_before`, `home_after`, `away_before` and
+  `away_after`.
+  - "Before" is the previous run's committed home index and "after" is this run's.
+  - A missing score (no previous state, or the match hadn't kicked off) counts as 0. A 0 is always a real 0.
+  - For a goal ruled out, "after" is below "before". Nothing is clamped.
+- **`competition`** (the slug, e.g. `ucl`, `uel`) was already on every event and is unchanged. A later
+  change can map it to a label, e.g. to add the missing Europa League name.
+- Existing fields (`score`, `scorer`, `goals`, `home/away.name`, `short`, `official`) are untouched. A trace
+  of the UCL Barcelona v Man City goal, ruled-out, final and highlights events, plus a Premier League goal, gave
+  identical `notificationFor` output with and without the new fields.
+
 ### Audit reports moved to `docs/` (2026-12-08)
 
 - **The four audit reports from 2026-12-08 are now committed under `docs/`.** Before, they sat uncommitted
