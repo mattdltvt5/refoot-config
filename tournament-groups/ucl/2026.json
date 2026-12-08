@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:46:30.446828Z",
+  "generated_at": "2026-12-08T19:51:35.332950Z",
   "slug": "ucl",
   "standings": [
     {
@@ -288,9 +288,9 @@
           "draw": 0,
           "lost": 3,
           "points": 9,
-          "goalsFor": 12,
+          "goalsFor": 13,
           "goalsAgainst": 16,
-          "goalDifference": -4
+          "goalDifference": -3
         },
         {
           "position": 16,
@@ -390,6 +390,25 @@
         {
           "position": 21,
           "team": {
+            "id": 5720,
+            "name": "Viking FK",
+            "shortName": "Viking",
+            "tla": "VIK",
+            "crest": "https://crests.football-data.org/5720.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 12,
+          "goalsAgainst": 14,
+          "goalDifference": -2
+        },
+        {
+          "position": 22,
+          "team": {
             "id": 5721,
             "name": "FK Bodø/Glimt",
             "shortName": "Bodø/Glimt",
@@ -407,7 +426,7 @@
           "goalDifference": -4
         },
         {
-          "position": 22,
+          "position": 23,
           "team": {
             "id": 2016,
             "name": "LASK Linz",
@@ -426,7 +445,7 @@
           "goalDifference": 0
         },
         {
-          "position": 23,
+          "position": 24,
           "team": {
             "id": 503,
             "name": "FC Porto",
@@ -445,7 +464,7 @@
           "goalDifference": 0
         },
         {
-          "position": 24,
+          "position": 25,
           "team": {
             "id": 721,
             "name": "RB Leipzig",
@@ -464,7 +483,7 @@
           "goalDifference": -4
         },
         {
-          "position": 25,
+          "position": 26,
           "team": {
             "id": 100,
             "name": "AS Roma",
@@ -481,25 +500,6 @@
           "goalsFor": 12,
           "goalsAgainst": 10,
           "goalDifference": 2
-        },
-        {
-          "position": 26,
-          "team": {
-            "id": 5720,
-            "name": "Viking FK",
-            "shortName": "Viking",
-            "tla": "VIK",
-            "crest": "https://crests.football-data.org/5720.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 1,
-          "draw": 2,
-          "lost": 3,
-          "points": 5,
-          "goalsFor": 12,
-          "goalsAgainst": 15,
-          "goalDifference": -3
         },
         {
           "position": 27,
@@ -580,25 +580,6 @@
         {
           "position": 31,
           "team": {
-            "id": 675,
-            "name": "Feyenoord Rotterdam",
-            "shortName": "Feyenoord",
-            "tla": "FEY",
-            "crest": "https://crests.football-data.org/675.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 1,
-          "draw": 1,
-          "lost": 4,
-          "points": 4,
-          "goalsFor": 7,
-          "goalsAgainst": 15,
-          "goalDifference": -8
-        },
-        {
-          "position": 32,
-          "team": {
             "id": 1899,
             "name": "PAE AEK",
             "shortName": "PAE AEK",
@@ -616,6 +597,25 @@
           "goalDifference": -7
         },
         {
+          "position": 32,
+          "team": {
+            "id": 675,
+            "name": "Feyenoord Rotterdam",
+            "shortName": "Feyenoord",
+            "tla": "FEY",
+            "crest": "https://crests.football-data.org/675.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 1,
+          "draw": 0,
+          "lost": 5,
+          "points": 3,
+          "goalsFor": 6,
+          "goalsAgainst": 15,
+          "goalDifference": -9
+        },
+        {
           "position": 33,
           "team": {
             "id": 10233,
@@ -631,8 +631,8 @@
           "lost": 5,
           "points": 3,
           "goalsFor": 7,
-          "goalsAgainst": 17,
-          "goalDifference": -10
+          "goalsAgainst": 18,
+          "goalDifference": -11
         },
         {
           "position": 34,

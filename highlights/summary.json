@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:46:23Z",
+  "generated_at": "2026-12-08T19:51:28Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6951,6 +6951,30 @@
               "away": "Manchester United FC",
               "date": "2026-11-25",
               "covered": true
+            }
+          ]
+        },
+        {
+          "gameweek": "MD6",
+          "stem": "matchday-6",
+          "total": 2,
+          "covered": 0,
+          "matches": [
+            {
+              "match_id": 575413,
+              "home": "Villarreal CF",
+              "away": "Sabah FK",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 575414,
+              "home": "Viking FK",
+              "away": "Feyenoord Rotterdam",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
             }
           ]
         }
