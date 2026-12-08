@@ -4,6 +4,39 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: country flags, status filter, Channels in the Coverage style (2026-12-08)
+
+- **Status filter (top of every tab): All / Live / Testing / Hidden.** Multi-select; the default is
+  **Live + Testing**. The choice is saved in `localStorage` (`refootAdmin.statusFilter`), so it holds across
+  tabs and reloads. Picking All, or clearing every chip, shows all statuses.
+  - **Countries:** only countries with a selected status are listed. The totals row is labelled with the
+    filter (e.g. "Live + Testing (6)") and pools the shown countries' matches; the per-country numbers are
+    unchanged.
+  - **Gap finder:** gaps and proposals for countries outside the filter are left out.
+  - **Never silent:** whenever something is left out, a note says how many ("11 countries not shown,
+    showing Live + Testing") with a one-click **Show all**. A country with an unsaved status change always
+    stays in view.
+  - **Not filtered:** anything without a country status: competitions, channels, broadcasters, aliases,
+    candidates and Coverage. A country missing from `countries.json`, or with no status, is always shown.
+- **Round flags, stored locally in `flags/{code}.svg`** (lower-case ISO code; the UK is `gb.svg`). They are the
+  same circle_flags art as the app (MIT, see `flags/LICENSE`), drawn with the channel avatars' round
+  style. `pages.yml` publishes `flags/`. No emoji flags and no external images; a code without a file shows a
+  neutral round placeholder with the code.
+  - **Adding a country:** add it to `countries.json`, then copy its SVG from circle_flags
+    (`assets/svg/{code}.svg`) to `flags/{code}.svg`. `test_admin_flags_status_filter.py` fails if a country
+    has no flag file.
+- **Channels now match Coverage:** the black competition headers are white with a hairline border, the
+  competition names are no longer upper-case, the team counts are neutral chips, and the white-only
+  competition icons are inverted so they stay visible. The unused `--surface-dark-bg` token is gone; the
+  `--on-dark-*` ramp stays for the blue header and toasts.
+- **Phones (≤600px):** text is at least 14px (`--font-small` is 14px under 1024px; only the small upper-case section
+  labels stay at 12px), flags and competition icons are 28px
+  (`--flag-size`), and tap targets are at least 44px (`--tap-min`). These rules sit in one final
+  `@media (max-width: 600px)` block, so they win over the base rules above them.
+- **Shared styles:** flags (`.ctry-flag`), code chips (`.cc-chip`), filter chips (`.sf-chip`) and the
+  filter note (`.ctry-filter-note`, `.link-btn`) use only the existing tokens.
+- **No dark mode:** the admin has no dark theme, so it was checked in light only.
+
 ### Per-season tournament files keep the flat file's `generated_at` (2026-12-08)
 
 - **`tournament-groups/{slug}/{season}.json` is now an exact copy of `tournament-groups/{slug}.json`,

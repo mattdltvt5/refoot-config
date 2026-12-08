@@ -1,7 +1,7 @@
 name: Deploy admin site (GitHub Pages)
 
 # Publishes the static site - admin.html, privacy.html, terms.html, gallery.html,
-# the admin icons/manifest and the uicons font - to
+# the admin icons/manifest, the uicons font and flags/ (round country flags) - to
 # https://mattdltvt5.github.io/refoot-config/.
 #
 # Replaces the legacy "deploy from branch" Pages build, which re-ran on EVERY
@@ -11,7 +11,7 @@ name: Deploy admin site (GitHub Pages)
 #
 # Triggers only when the site itself changes: root-level files ('*' does not
 # match subfolders, so highlights/, fixtures/, tournament-groups/ ... data
-# commits never trigger it), the uicons font, or this workflow. Pages source
+# commits never trigger it), the uicons font, flags/, or this workflow. Pages source
 # must be set to "GitHub Actions" (Settings → Pages, or the API: build_type=workflow).
 
 on:
@@ -20,6 +20,7 @@ on:
     paths:
       - '*'
       - 'uicons/**'
+      - 'flags/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -41,13 +42,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Site = every root-level file + uicons/. The data folders stay out of the
+      # Site = every root-level file + uicons/ + flags/ (the admin's round country flags). The data folders stay out of the
       # artifact (they're served from raw.githubusercontent.com, not Pages).
       - name: Assemble site
         run: |
           mkdir _site
           find . -maxdepth 1 -type f ! -name '.*' -exec cp {} _site/ \;
           cp -r uicons _site/
+          cp -r flags _site/
           ls _site
 
       - uses: actions/configure-pages@v5
