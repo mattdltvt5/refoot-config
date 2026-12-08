@@ -1092,6 +1092,74 @@
         .sf-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
         .status-filter-scope { color: var(--muted); font-size: var(--font-small); }
 
+        /* Coverage country picker (Coverage tab only, under the status filter): one
+           country's numbers, or All countries = the competitions x countries grid. */
+        .cov-country-bar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3); }
+        .cov-country-bar[hidden] { display: none; }
+        .cov-country-label { color: var(--muted); font-size: var(--font-small); font-weight: 600; }
+        .cov-country-pick { position: relative; }
+        .cov-country-btn {
+            display: inline-flex; align-items: center; gap: var(--space-2);
+            min-height: var(--chip-height); padding: 0 var(--space-3) 0 var(--space-1); cursor: pointer;
+            font: inherit; font-size: var(--font-small); font-weight: 600; color: var(--text);
+            background: var(--white); border: var(--chip-border) solid var(--control-border); border-radius: var(--radius-chip);
+        }
+        .cov-country-btn .cov-dn { color: var(--muted); display: inline-flex; }
+        .cov-country-btn:focus-visible, .cov-country-opt:focus-visible, .cov-grid-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+        .cov-country-menu {
+            position: absolute; z-index: 30; top: calc(100% + var(--space-1)); left: 0;
+            min-width: calc(var(--tap-min) * 6); max-height: 60vh; overflow-y: auto; padding: var(--space-1) 0;
+            background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
+        }
+        .cov-country-menu[hidden] { display: none; }
+        .cov-country-opt {
+            display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--tap-min);
+            padding: 0 var(--space-3); font: inherit; font-size: var(--font-small); color: var(--text);
+            background: none; border: none; text-align: left; cursor: pointer;
+        }
+        .cov-country-opt:hover { background: var(--bg-subtle); }
+        .cov-country-opt[aria-checked="true"] { color: var(--blue-dark); font-weight: 600; }
+        .cov-country-opt .opt-status { margin-left: auto; color: var(--muted); font-size: var(--font-xs); font-weight: 500; }
+        .cov-country-opt .opt-check { visibility: hidden; color: var(--blue-dark); display: inline-flex; }
+        .cov-country-opt[aria-checked="true"] .opt-check { visibility: visible; }
+        .cov-all-icon { width: var(--flag-inline); height: var(--flag-inline); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex-shrink: 0; }
+        .cov-updated { color: var(--muted); font-size: var(--font-small); margin-left: auto; }
+        .cov-ratio.cov-nodata { color: var(--muted); font-weight: 500; }
+        .cov-note { color: var(--muted); font-size: var(--font-small); padding: var(--space-2) var(--space-1); }
+        /* All countries: competitions (rows) x countries (columns); the competition
+           column stays put while the countries scroll sideways. */
+        .cov-grid-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); }
+        .cov-grid { border-collapse: separate; border-spacing: 0; width: 100%; font-size: var(--font-small); }
+        .cov-grid th, .cov-grid td { padding: var(--space-1); border-bottom: 1px solid var(--border); text-align: center; white-space: nowrap; }
+        .cov-grid tr:last-child > * { border-bottom: none; }
+        .cov-grid thead th { color: var(--muted); font-weight: 600; background: var(--bg-subtle); }
+        .cov-grid thead th .cc-chip { flex-direction: column; gap: 2px; }
+        .cov-grid .cov-grid-comp {
+            position: sticky; left: 0; z-index: 1; text-align: left; font-weight: 600; color: var(--text);
+            background: var(--white); border-right: 1px solid var(--border); padding: var(--space-1) var(--space-2);
+        }
+        .cov-grid thead .cov-grid-comp { background: var(--bg-subtle); color: var(--muted); z-index: 2; }
+        .cov-grid .cov-grid-comp .ctry-name-in img { width: var(--flag-inline); height: var(--flag-inline); object-fit: contain; }
+        .cov-grid .cov-grid-comp .ctry-name-in img.coverage-icon { filter: invert(1); }
+        .cov-grid tr.cov-grid-all td { background: var(--bg-subtle); }
+        .cov-grid tr.cov-grid-group > * { background: var(--white); }
+        .cov-grid tr.cov-grid-group th { text-align: left; color: var(--muted); font-size: var(--font-xs); font-weight: 600;
+            letter-spacing: 0.04em; text-transform: uppercase; background: var(--white); padding: var(--space-2) var(--space-2) var(--space-1); }
+        .cov-grid-cell {
+            width: 100%; min-width: var(--tap-min); min-height: var(--tap-min); padding: 0 var(--space-1); cursor: pointer;
+            font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; border: none; border-radius: var(--radius-sm); background: none;
+        }
+        .cov-grid-cell.good { color: var(--green); background: var(--success-soft); }
+        .cov-grid-cell.mid  { color: var(--warning-strong); background: var(--warning-soft); }
+        .cov-grid-cell.bad  { color: var(--red); background: var(--danger-soft); }
+        .cov-grid-cell.none { color: var(--muted); font-weight: 500; cursor: default; }
+        .cov-grid-legend { display: flex; flex-wrap: wrap; gap: var(--space-3); color: var(--muted); font-size: var(--font-small); padding: var(--space-2) var(--space-1); }
+        .cov-grid-legend span::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; margin-right: var(--space-1); vertical-align: -0.05em; }
+        .cov-grid-legend .good::before { background: var(--green); }
+        .cov-grid-legend .mid::before  { background: var(--warning-strong); }
+        .cov-grid-legend .bad::before  { background: var(--red); }
+        .cov-grid-legend .none::before { background: var(--border); }
+
         /* Status: a pill in the status's colour with a visible border and chevron
            (the browser's own arrow is hidden). Still a native <select>, so a phone
            opens its own picker. An unsaved change gets the focus-ring halo. */
@@ -1621,6 +1689,8 @@
             .status-filter { flex-wrap: nowrap; gap: var(--space-1); }
             .status-filter-label { display: none; }
             .sf-chip { flex: 1 1 auto; padding: 0 var(--space-2); }
+            .cov-grid .cov-grid-comp { white-space: normal; min-width: 7.5em; }
+            .cov-updated { margin-left: 0; flex-basis: 100%; }
         }
     </style>
 </head>
@@ -1807,6 +1877,16 @@
         <button type="button" class="sf-chip" data-status="live" aria-pressed="false"><i class="fi-br-check" aria-hidden="true"></i>Live</button>
         <button type="button" class="sf-chip" data-status="testing" aria-pressed="false"><i class="fi-br-check" aria-hidden="true"></i>Testing</button>
         <button type="button" class="sf-chip" data-status="hidden" aria-pressed="false"><i class="fi-br-check" aria-hidden="true"></i>Hidden</button>
+    </div>
+    <!-- Coverage country (Coverage tab only; covCountry, remembered in localStorage). -->
+    <div class="cov-country-bar" id="cov-country-bar">
+        <span class="cov-country-label" id="cov-country-label">Coverage for</span>
+        <div class="cov-country-pick">
+            <button type="button" class="cov-country-btn" id="cov-country-btn" aria-haspopup="menu" aria-expanded="false"
+                    aria-controls="cov-country-menu" aria-describedby="cov-country-label"></button>
+            <div class="cov-country-menu" id="cov-country-menu" role="menu" aria-label="Coverage for" hidden></div>
+        </div>
+        <span class="cov-updated" id="cov-updated"></span>
     </div>
     <!-- CORS warning (shown when opened as file://) -->
     <div id="cors-banner">
@@ -3719,6 +3799,7 @@ function setStatusFilter(next) {
     syncStatusChips();
     if (countriesDoc) renderCountries();
     if (typeof gapLoaded !== 'undefined' && gapLoaded) renderGapFinder();
+    if (typeof covSummary !== 'undefined') { renderCovCountryBar(); if (covSummary) renderCoverage(covSummary); }
 }
 document.querySelectorAll('#status-filter .sf-chip').forEach(b => b.addEventListener('click', () => {
     const st = b.dataset.status;
@@ -3764,6 +3845,9 @@ async function loadCountries() {
         countryRights = gRes.ok ? ((await gRes.json()).entries || []) : [];
         countryEdits = {};
         renderCountries();
+        // The Coverage tab's per-country numbers and grid come from the same report.
+        renderCovCountryBar();
+        if (covSummary) renderCoverage(covSummary);
     } catch (e) {
         body.innerHTML = '<div class="cand-empty">Could not load country coverage (' + (e.message || e) + ').</div>';
     }
@@ -4257,14 +4341,298 @@ function renderWorkflowStatus() {
     }
 }
 
+// ── Coverage country: one country's numbers, or All countries (the grid) ──
+// Per-country numbers come from reports/country-coverage.json (the Countries
+// tab's report, the same formula for every country: matches with a clip whose
+// cached `region` plays there / finished matches). The match rows use
+// summary.json's per-match `not_in` (countries none of its clips plays in).
+const COV_ALL = 'ALL';
+const COV_COUNTRY_KEY = 'refootAdmin.coverageCountry';
+let covCountry = (() => {
+    try { const v = localStorage.getItem(COV_COUNTRY_KEY); if (v && /^([A-Z]{2}|ALL)$/.test(v)) return v; } catch (_) {}
+    return 'US';
+})();
+let covSummary = null;          // highlights/summary.json as last rendered
+
+function covCountryList() { return (countriesDoc && countriesDoc.countries) || []; }
+function covCountryName(code) {
+    if (code === COV_ALL) return 'All countries';
+    const c = covCountryList().find(x => String(x.code).toUpperCase() === code);
+    return c ? c.name : code;
+}
+// The report's numbers for one competition (by name) in one country:
+// { n, d } (playable / finished-or-matches), or null = no data.
+function covReportCell(compName, cc) {
+    const rep = countryReport;
+    if (!rep || !rep.competitions || !(rep.countries || []).includes(cc)) return null;
+    const r = Object.values(rep.competitions).find(x => x.competition === compName);
+    if (!r || !r.playable || !(cc in r.playable)) return null;
+    const d = r.finished || r.matches;
+    return d ? { n: r.playable[cc], d } : null;
+}
+function covReportTotal(cc) {
+    const rep = countryReport;
+    if (!rep || !rep.playable || !(cc in rep.playable)) return null;
+    const d = rep.finished || rep.matches;
+    return d ? { n: rep.playable[cc], d } : null;
+}
+
+function syncCovCountryBarVisibility() {
+    const bar = document.getElementById('cov-country-bar');
+    const panel = document.getElementById('panel-coverage');
+    if (bar && panel) bar.hidden = !panel.classList.contains('active');
+}
+
+function renderCovCountryBar() {
+    const btn = document.getElementById('cov-country-btn');
+    const menu = document.getElementById('cov-country-menu');
+    const upd = document.getElementById('cov-updated');
+    if (!btn || !menu) return;
+    // A stored country that left countries.json falls back to the US.
+    if (countriesDoc && covCountry !== COV_ALL
+        && !covCountryList().some(c => String(c.code).toUpperCase() === covCountry)) covCountry = 'US';
+    syncCovCountryBarVisibility();
+    btn.innerHTML = '';
+    if (covCountry === COV_ALL) {
+        const ic = document.createElement('span');
+        ic.className = 'cov-all-icon';
+        ic.innerHTML = '<i class="fi-br-globe" aria-hidden="true"></i>';
+        btn.appendChild(ic);
+    } else btn.appendChild(countryFlag(covCountry, true));
+    btn.appendChild(document.createTextNode(covCountryName(covCountry)));
+    const dn = document.createElement('span');
+    dn.className = 'cov-dn';
+    dn.innerHTML = '<i class="fi-br-angle-small-down" aria-hidden="true"></i>';
+    btn.appendChild(dn);
+
+    menu.innerHTML = '';
+    const opt = (code, label, icon, status) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cov-country-opt';
+        b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', code === covCountry ? 'true' : 'false');
+        b.dataset.code = code;
+        b.appendChild(icon);
+        b.appendChild(document.createTextNode(label));
+        if (status) { const st = document.createElement('span'); st.className = 'opt-status'; st.textContent = status; b.appendChild(st); }
+        const ck = document.createElement('span');
+        ck.className = 'opt-check'; ck.innerHTML = '<i class="fi-br-check" aria-hidden="true"></i>';
+        b.appendChild(ck);
+        b.addEventListener('click', () => { closeCovCountryMenu(true); setCovCountry(code); });
+        menu.appendChild(b);
+    };
+    const allIc = document.createElement('span');
+    allIc.className = 'cov-all-icon';
+    allIc.innerHTML = '<i class="fi-br-globe" aria-hidden="true"></i>';
+    opt(COV_ALL, 'All countries', allIc, '');
+    // Countries the status filter shows, plus the selected one (never hidden silently).
+    const list = covCountryList();
+    if (!list.length) opt('US', 'United States', countryFlag('US', true), '');
+    list.forEach(c => {
+        const code = String(c.code).toUpperCase();
+        if (!countryShown(code) && code !== covCountry) return;
+        opt(code, c.name || code, countryFlag(code, true), c.status ? c.status[0].toUpperCase() + c.status.slice(1) : '');
+    });
+    const off = list.filter(c => !countryShown(String(c.code).toUpperCase())
+                                  && String(c.code).toUpperCase() !== covCountry).length;
+    if (off) {
+        const n = filterNote(off, off === 1 ? 'country' : 'countries');
+        n.classList.add('cov-note');
+        menu.appendChild(n);
+    }
+
+    if (upd) {
+        const t = countryReport && countryReport.generated_at;
+        upd.textContent = t ? 'Country report updated ' + fmtUtcLocal(t, true) : (countriesDoc ? 'No country report yet' : '');
+        upd.title = covSummary && covSummary.generated_at ? 'Match list updated ' + fmtUtcLocal(covSummary.generated_at, true) : '';
+    }
+}
+
+function openCovCountryMenu() {
+    const btn = document.getElementById('cov-country-btn');
+    const menu = document.getElementById('cov-country-menu');
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const cur = menu.querySelector('[aria-checked="true"]') || menu.querySelector('.cov-country-opt');
+    if (cur) cur.focus();
+}
+function closeCovCountryMenu(refocus) {
+    const btn = document.getElementById('cov-country-btn');
+    const menu = document.getElementById('cov-country-menu');
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+}
+(() => {
+    const btn = document.getElementById('cov-country-btn');
+    const menu = document.getElementById('cov-country-menu');
+    if (!btn || !menu) return;
+    btn.addEventListener('click', () => { if (menu.hidden) openCovCountryMenu(); else closeCovCountryMenu(false); });
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); openCovCountryMenu(); } });
+    menu.addEventListener('keydown', e => {
+        const opts = [...menu.querySelectorAll('.cov-country-opt')];
+        const i = opts.indexOf(document.activeElement);
+        if (e.key === 'Escape') { e.preventDefault(); closeCovCountryMenu(true); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+        else if (e.key === 'Tab') closeCovCountryMenu(false);
+    });
+    document.addEventListener('click', e => { if (!e.target.closest('.cov-country-pick')) closeCovCountryMenu(false); });
+    renderCovCountryBar();
+})();
+
+// Switch the Coverage tab to [code] (a country or COV_ALL); with [focusComp],
+// open that competition's match rows (a tap on an All countries cell).
+function setCovCountry(code, focusComp) {
+    covCountry = code;
+    try { localStorage.setItem(COV_COUNTRY_KEY, code); } catch (_) {}
+    renderCovCountryBar();
+    if (covSummary) renderCoverage(covSummary);
+    if (focusComp) {
+        const row = [...document.querySelectorAll('#coverage-panel .cov-comp-row')].find(r => r.dataset.comp === focusComp);
+        if (row) {
+            const list = row.nextElementSibling;
+            if (list && list.classList.contains('cov-matches') && list.style.display === 'none') row.click();
+            row.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        }
+    } else {
+        const bar = document.getElementById('cov-country-bar');
+        if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
+    }
+}
+
+// All countries: rows = competitions (COV_GROUPS order), columns = the countries
+// the status filter shows; a cell opens that country's view of that competition.
+function renderCoverageGrid(panel) {
+    if (!countryReport || !countriesDoc) {
+        const e = document.createElement('div');
+        e.className = 'cov-empty';
+        e.textContent = countriesDoc && !countryReport ? 'No country coverage report yet - it is rebuilt by every fetch run.' : 'Loading country coverage…';
+        panel.appendChild(e);
+        return;
+    }
+    const list = covCountryList();
+    const cols = list.filter(c => countryShown(String(c.code).toUpperCase())).map(c => String(c.code).toUpperCase());
+    const wrap = document.createElement('div');
+    wrap.className = 'cov-grid-wrap';
+    const table = document.createElement('table');
+    table.className = 'cov-grid';
+    table.setAttribute('aria-label', 'Highlight coverage by competition and country');
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    const h0 = document.createElement('th');
+    h0.className = 'cov-grid-comp'; h0.scope = 'col'; h0.textContent = 'Competition';
+    hr.appendChild(h0);
+    cols.forEach(cc => {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.title = covCountryName(cc);
+        th.appendChild(countryChip(cc));
+        hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+    const tbody = document.createElement('tbody');
+
+    const cell = (cc, num, compName, label) => {
+        const td = document.createElement('td');
+        const b = document.createElement('button');
+        b.type = 'button';
+        if (!num) {
+            b.className = 'cov-grid-cell none';
+            b.textContent = 'no data';
+            b.disabled = !compName;
+            b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no data');
+        } else {
+            const p = Math.round(100 * num.n / num.d);
+            b.className = 'cov-grid-cell ' + pctClass(p);
+            b.textContent = p + '%';
+            b.title = num.n + ' / ' + num.d + ' matches';
+            b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': ' + p + '%, ' + num.n + ' of ' + num.d + ' matches');
+        }
+        b.addEventListener('click', () => setCovCountry(cc, compName || null));
+        td.appendChild(b);
+        return td;
+    };
+    const allRow = document.createElement('tr');
+    allRow.className = 'cov-grid-all';
+    const a0 = document.createElement('th');
+    a0.className = 'cov-grid-comp'; a0.scope = 'row'; a0.textContent = 'All competitions';
+    allRow.appendChild(a0);
+    cols.forEach(cc => allRow.appendChild(cell(cc, covReportTotal(cc), null, 'All competitions')));
+    tbody.appendChild(allRow);
+
+    COV_GROUPS.forEach(group => {
+        const gr = document.createElement('tr');
+        gr.className = 'cov-grid-group';
+        const gh = document.createElement('th');
+        // The label sits in the pinned column, so it stays in view while the countries scroll.
+        gh.className = 'cov-grid-comp'; gh.scope = 'colgroup'; gh.textContent = group.label;
+        gr.appendChild(gh);
+        if (cols.length) { const gf = document.createElement('td'); gf.colSpan = cols.length; gr.appendChild(gf); }
+        tbody.appendChild(gr);
+        group.names.forEach(compName => {
+            const tr = document.createElement('tr');
+            const th = document.createElement('th');
+            th.className = 'cov-grid-comp'; th.scope = 'row';
+            const nm = document.createElement('span');
+            nm.className = 'ctry-name-in';
+            const ic = document.createElement('img');
+            ic.className = COV_WHITE_ICONS.has(compName) ? 'coverage-icon' : '';
+            ic.src = FLAGS[compName] || ''; ic.alt = '';
+            nm.appendChild(ic);
+            nm.appendChild(document.createTextNode(compName));
+            th.appendChild(nm);
+            tr.appendChild(th);
+            cols.forEach(cc => tr.appendChild(cell(cc, covReportCell(compName, cc), compName, compName)));
+            tbody.appendChild(tr);
+        });
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    panel.appendChild(wrap);
+
+    const legend = document.createElement('div');
+    legend.className = 'cov-grid-legend';
+    legend.innerHTML = '<span class="good">90% or more</span><span class="mid">60-89%</span>'
+                     + '<span class="bad">Under 60%</span><span class="none">No data</span>';
+    panel.appendChild(legend);
+    const off = list.length - cols.length;
+    if (off) panel.appendChild(filterNote(off, off === 1 ? 'country' : 'countries'));
+    if (!cols.length) {
+        const e = document.createElement('div');
+        e.className = 'cov-empty';
+        e.textContent = 'No country has the selected status.';
+        panel.appendChild(e);
+    }
+}
+
 function renderCoverage(data) {
     const panel = document.getElementById('coverage-panel');
     if (!panel) return;
     panel.innerHTML = '';
+    covSummary = data || null;
+    renderCovCountryBar();
 
     if (!data) {
         panel.innerHTML = '<div class="cov-empty">No highlights data yet - run the fetch-highlights workflow first.</div>';
         return;
+    }
+    if (covCountry === COV_ALL) { renderCoverageGrid(panel); return; }
+
+    // One country. Match rows: a covered match counts only when one of its
+    // clips plays here (summary.json `not_in`). A summary.json written before
+    // the per-country fields has no `countries`: say so and show any clip.
+    const cc = covCountry;
+    const ccDetail = Array.isArray(data.countries) && data.countries.includes(cc);
+    const playsHere = m => !!m.covered && !(ccDetail && (m.not_in || []).includes(cc));
+    if (!ccDetail) {
+        const n = document.createElement('div');
+        n.className = 'cov-note';
+        n.textContent = 'Match rows show a clip in any country until the next fetch run adds per-country detail for '
+                      + covCountryName(cc) + '. The counts are ' + covCountryName(cc) + "'s.";
+        panel.appendChild(n);
     }
 
     // Build a name → comp lookup from whatever summary.json returned
@@ -4281,23 +4649,29 @@ function renderCoverage(data) {
         group.names.forEach(compName => {
             const comp    = byName[compName] || null;
             const allGws  = comp ? (comp.gameweeks || []) : [];
-            const total   = allGws.reduce((s, gw) => s + gw.total,   0);
-            const covered = allGws.reduce((s, gw) => s + gw.covered, 0);
+            const listTotal   = allGws.reduce((s, gw) => s + gw.total, 0);
+            const listCovered = allGws.reduce((s, gw) => s + gw.matches.filter(playsHere).length, 0);
             // A just-finished fixture (pending) is "awaiting", not "missing":
             // exclude it from the missing count so the pipeline has time to catch up.
             const pendingCount = allGws.reduce((s, gw) =>
                 s + gw.matches.filter(m => !m.covered && m.pending).length, 0);
-            const missingCount = total - covered - pendingCount;
+            const missingCount = listTotal - listCovered - pendingCount;
+            // The headline is the country report's (the Countries tab's and the
+            // grid's formula); the match list's own count when the report has none.
+            const rep = covReportCell(compName, cc);
+            const noData = !rep && !!countryReport && listTotal > 0 && !ccDetail;
+            const covered = rep ? rep.n : listCovered;
+            const total   = rep ? rep.d : listTotal;
             const pct     = total > 0 ? Math.round(covered / total * 100) : 0;
-            // grey = no data yet, green = complete, yellow = partial, red = low
-            const barColor = total === 0     ? 'var(--border)'
-                           : pct === 100     ? 'var(--green)'
-                           : pct >= 50       ? 'var(--yellow)'
-                           : 'var(--red)';
+            // grey = no data yet; otherwise the Countries tab's bands (90 / 60).
+            const band    = total === 0 || noData ? '' : pctClass(pct);
+            const barColor = band === 'good' ? 'var(--green)' : band === 'mid' ? 'var(--yellow)'
+                           : band === 'bad' ? 'var(--red)' : 'var(--border)';
 
             // ── Competition row ──────────────────────────────────
             const compRow = document.createElement('div');
             compRow.className = 'cov-comp-row';
+            compRow.dataset.comp = compName;
 
             const chev = document.createElement('span');
             chev.className = 'chev';
@@ -4325,11 +4699,12 @@ function renderCoverage(data) {
             barWrap.appendChild(bar);
 
             const ratio = document.createElement('span');
-            ratio.className   = 'cov-ratio';
-            ratio.textContent = covered + '/' + total;
+            ratio.className   = 'cov-ratio' + (noData ? ' cov-nodata' : '');
+            ratio.textContent = noData ? 'no data' : covered + '/' + total;
+            if (!noData && total > 0) ratio.title = pct + '% of ' + total + ' matches have a clip that plays in ' + covCountryName(cc);
             // Text, not a fill: the bar's orange (--yellow) is too light to read, so a
             // partial count uses the orange text shade.
-            ratio.style.color = total === 0 ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
+            ratio.style.color = total === 0 || noData ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
 
             let filterBtn = null;
             if (missingCount > 0 && total > 0) {
@@ -4374,18 +4749,20 @@ function renderCoverage(data) {
             matchesEl.style.display = 'none';
 
             allGws.forEach(gw => {
-                const allGwCovered = gw.matches.every(m => m.covered);
-                const gwHasMissing = gw.matches.some(m => !m.covered && !m.pending);
+                const gwCovered    = gw.matches.filter(playsHere).length;
+                const allGwCovered = gwCovered === gw.matches.length;
+                const gwHasMissing = gw.matches.some(m => !playsHere(m) && !m.pending);
                 const hdr = document.createElement('div');
                 hdr.className   = 'cov-gw-hdr' + (allGwCovered ? ' all-covered' : '')
                                  + (gwHasMissing ? '' : ' no-missing');
-                hdr.textContent = gw.gameweek + '  ·  ' + gw.covered + '/' + gw.total + ' covered';
+                hdr.textContent = gw.gameweek + '  ·  ' + gwCovered + '/' + gw.total + ' covered';
                 matchesEl.appendChild(hdr);
 
                 gw.matches.forEach(m => {
                     // Three states: covered (green), pending/awaiting (grey clock,
                     // finished within the grace window), missing (red, a real gap).
-                    const state = m.covered ? 'covered' : (m.pending ? 'pending' : 'missing');
+                    // A match with clips that don't play here is missing for this country.
+                    const state = playsHere(m) ? 'covered' : (!m.covered && m.pending ? 'pending' : 'missing');
                     const mRow = document.createElement('div');
                     mRow.className = 'cov-match-row'
                         + (state === 'covered' ? ' is-covered' : state === 'pending' ? ' is-pending' : '');
@@ -5601,6 +5978,7 @@ function activateTab(name) {
     const switching = prev && prev.id !== 'panel-' + name;
     if (switching) scrollMemo[prev.id] = window.scrollY;
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    syncCovCountryBarVisibility();
     if (switching) window.scrollTo(0, scrollMemo['panel-' + name] || 0);
     revealActiveTab(active);
     return true;
