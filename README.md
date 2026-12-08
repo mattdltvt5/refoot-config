@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: audit fixes - paused-job text, Undo in the toast, inline Add team (2026-12-07)
+
+- **Pipeline runs:** a paused job's "(last run ..., failed)" used `--font-small` (13px, 14px in the phone touch layer),
+  bigger than the 11px panel it sits in. It now inherits the row's size and stays muted.
+- **Undo in the toast:** approving or rejecting an alias (Alias tab or Gap finder) and rejecting / dismissing a Gap
+  finder proposal shows an **Undo** button in the confirmation toast. One tap runs the same Undo as the Completed view
+  (`undoAliasDecision` / `undoGapRejection`) and reports back in the toast. A toast with an action is tappable (44px
+  button), wraps instead of running off a phone screen, stays 6 s (longer under the pointer); plain toasts are
+  unchanged. Toasts are now announced to screen readers (`role="status"`, `aria-live="polite"`).
+- **Channels → Add team:** the browser `prompt()` / `alert()` became an inline form in the list: a name field that
+  suggests every team name from the synced rosters, Add / Cancel, Enter / Escape, and a message under it (empty
+  name, already in this list, or "Not in any synced roster" as a spelling hint). No `prompt()` / `alert()` is left.
+
 ### Web Admin: icons centred on their text (2026-12-07)
 
 - Every UIcons icon sat 1-2px above the middle of its text (most visible: the check / cross in the Approved and
