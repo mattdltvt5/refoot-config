@@ -916,7 +916,8 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "South Korea":                 ["South Korea", "Korea Republic"],
     "Sweden":                      ["Sweden"],
     "Tunisia":                     ["Tunisia"],
-    "United States":               ["United States", "USA"],
+    "United States":               ["United States", "USA", "Estados Unidos",
+                                    "EE.UU", "EE. UU", "EEUU", "USMNT"],
     "Uruguay":                     ["Uruguay"],
     "Uzbekistan":                  ["Uzbekistan"],
 
@@ -931,7 +932,10 @@ TEAM_TITLE_ALIASES: dict[str, list[str]] = {
     "Jamaica":                     ["Jamaica"],
     "Peru":                        ["Peru", "Perú"],
     "USA":                         ["United States", "USA",
-                                    "Estados Unidos"],   # API-Sports returns "USA"; TUDN: "Estados Unidos"
+                                    "Estados Unidos",    # API-Sports returns "USA"; TUDN: "Estados Unidos"
+                                    # Spanish-language short forms ("EE.UU.", "EE. UU.", "EEUU") and
+                                    # the English "USMNT" (COPA_COVERAGE_AUDIT.md fix 10).
+                                    "EE.UU", "EE. UU", "EEUU", "USMNT"],
     "Venezuela":                   ["Venezuela"],
 }
 

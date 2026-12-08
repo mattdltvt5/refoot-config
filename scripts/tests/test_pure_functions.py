@@ -301,6 +301,20 @@ def test_uel_short_forms_and_misspellings_match():
     for title, home, away in pairs:
         assert _names_both(title, home, away), title
 
+def test_usa_short_forms_match():
+    """Spanish-language "EE.UU." / "EE. UU." / "EEUU" and the English "USMNT"
+    name the US team, under both names the fixture data uses."""
+    titles = [
+        "Resumen | EE.UU. vs Bolivia | Copa América 2024",
+        "EE. UU. 2-0 Bolivia | Copa América 2024 | Resumen",
+        "EEUU vs Bolivia: goles y resumen | Copa América",
+        "USMNT vs Bolivia Highlights | Copa América 2024",
+    ]
+    for team in ("USA", "United States"):
+        for title in titles:
+            assert _names_both(title, team, "Bolivia"), (team, title)
+
+
 
 def test_bare_az_matches_only_as_a_whole_word():
     norm = _normalize("Lazio vs Azerbaijan XI | Highlights")
