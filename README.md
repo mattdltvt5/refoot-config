@@ -32,6 +32,29 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   commit the units with `python scripts/quota_sync.py`.
 - No script reads YouTube watch pages or oEmbed any more, and `test_video_status_cleanups.py` guards that.
 
+### Web Admin: correct next-fetch time, every scheduled job monitored, docs match the pipeline (2026-12-08)
+
+- **Next fetch** (Fetch log card): the time comes from the latest `fetch-highlights` run plus its cadence in
+  `pipeline-jobs.json` (5 minutes, the cron-job.org dispatch). It shows "running now" or "due now" when that
+  applies. Before, it assumed a GitHub cron every 4 hours, which hasn't existed since the external
+  dispatcher took over.
+- **Pipeline runs** now also monitors the four scheduled YouTube jobs, with the cadence their crons really
+  have:
+  - `detect-alias-gaps` and `gap-finder`: daily, 3 h grace;
+  - `discover-season-playlists` and `source-health-scan`: weekly, 1 day grace.
+
+  `test_pipeline_jobs.py` now fails if any workflow with a live `schedule:` is missing from
+  `pipeline-jobs.json`, or is listed with the wrong cadence.
+- **Docs fixed** (README + `CLAUDE.md`):
+  - fetch runs every ~5 minutes, not every 4 hours;
+  - adding a country is a `countries.json` edit (the admin's Countries tab), not a code change;
+  - `search.list` is used only by the capped, propose-only candidate finder;
+  - the two retired clean-up workflows are gone from the docs;
+  - the YouTube quota resets at midnight Pacific.
+- **Not changed:** the admin's channel-URL lookup still calls `channels.list` from the browser, with the
+  key you enter at sign-in. It is an interactive lookup, so the options for moving it are in the PR, not
+  built here. No YouTube key is in `admin.html` or was ever committed.
+
 ### One shared YouTube quota tracker, per-job budgets, schedules clear of the reset (2026-12-08)
 
 - **Every YouTube-spending script records its units in `highlights/quota-tracker.json`**, by quota day, job
@@ -1993,15 +2016,12 @@ Champions League (in that order, via `job_order`), then the Europa League.
 | `scripts/poll_backoff.py` | Round backoff for the incremental run: tiers, `highlights/poll-state.json`, newest-first ordering |
 | `scripts/backfill_highlights.py` | Full-season backfill script (manual trigger only) |
 | `scripts/backfill_copa_america.py` | Copa America 2024 backfill script — fetches fixtures from API-Sports, finds highlights on YouTube (manual trigger only) |
-| `scripts/clean_highlights.py` | One-time cleanup script — re-evaluates existing JSON files and removes false positives |
-| `scripts/clean_wrong_fixture_videos.py` | Retroactive cleanup — removes videos stored for the wrong fixture (both-teams rule) |
+| `scripts/clean_highlights.py` | Manual LaLiga tier-2 clean-up: re-applies the title gate to cached videos (run locally; no workflow) |
 | `scripts/debug_match.py` | Dry-run diagnostic — tests the fixture↔title matcher over cached data without hitting the YouTube API |
 | `diagnostics/apisports_probe.py` | **Manual-only** API-Sports probe — verifies season coverage and captures round-string formats; see [Diagnostics](#diagnostics) |
 | `.github/workflows/fetch-highlights.yml` | GitHub Action that runs the incremental script (every 5 minutes via cron-job.org `workflow_dispatch`; no GitHub `schedule:`) |
 | `.github/workflows/backfill-highlights.yml` | GitHub Action for the manual backfill (workflow_dispatch only) |
 | `.github/workflows/backfill-copa-america.yml` | GitHub Action for the Copa America backfill (workflow_dispatch only) |
-| `.github/workflows/clean-highlights.yml` | GitHub Action for the manual false-positive cleanup (workflow_dispatch only) |
-| `.github/workflows/clean-wrong-fixture-videos.yml` | GitHub Action for the retroactive both-teams cleanup (workflow_dispatch only) |
 | `rights/{season}.json` + `rights/rights.schema.json` | Rights registry (config, hand-edited): broadcasters holding live/highlight rights per competition, country and season |
 | `scripts/rights_registry.py` | `load_registry(season)`, `active_entries(competition, country, on_date)`, `resolve_season(competition, on_date)` |
 | `scripts/source_health_scan.py` | Weekly read-only source health scan → `reports/source-health/{season}/` |
@@ -2186,7 +2206,8 @@ config (`sources.json`, `team-aliases.json`). Splitting by season mirrors `fixtu
 **Adding things** (registry or config edits only, no code):
 - **Season:** add `rights/{year}.json`. Placeholders for unknown pairs (`holder: null`, a "To confirm" note)
   keep the gaps visible.
-- **Country:** add it to `LAUNCH_COUNTRIES` in `highlights_common.py` and add its entries.
+- **Country:** add it to `countries.json` (the Web Admin's Countries tab: `testing` to work on it, `live` to
+  offer it; `LAUNCH_COUNTRIES` is read from that file), then add its entries here.
 - **Competition:** use its `COMPETITION_SLUG_MAP` slug in entries. The scan checks every competition in
   `sources.json`. Registry checks run only for competitions that have at least one entry in that season's
   file.
@@ -2407,7 +2428,7 @@ The workflow is **manual-only** (`workflow_dispatch`).  It has no `schedule:` tr
 
 Before the incremental job can cover the full season, trigger the backfill once manually from the **Actions** tab → **Backfill highlights cache** → **Run workflow**. It will fetch all finished fixtures for the current season. If the daily cap is hit, re-trigger the next day — it resumes exactly where it stopped.
 
-The incremental job runs automatically every 15 minutes and keeps new results flowing once the backfill is complete.
+The incremental job runs automatically every ~5 minutes (cron-job.org dispatch) and keeps new results flowing once the backfill is complete.
 
 ### Directory structure
 
@@ -2596,9 +2617,9 @@ Videos from the **LaLiga official channel** (tier 2 — both per-matchday playli
 
 ### False-positive cleanup
 
-If a filter update causes previously accepted videos to become false positives, run the **Clean highlights** workflow from the Actions tab:
-
-**Actions → Clean highlights (false-positive removal) → Run workflow**
+If a filter update causes previously accepted videos to become false positives, run the script locally:
+`python scripts/clean_highlights.py`, then commit the changed `highlights/` files with `[skip ci]`. (Its
+`clean-highlights.yml` workflow was retired on 2026-06-07.)
 
 The script (`scripts/clean_highlights.py`) applies the **source-scoped LaLiga gate**:
 1. Iterates all LaLiga `gameweek-*.json` files
@@ -2609,22 +2630,12 @@ The script (`scripts/clean_highlights.py`) applies the **source-scoped LaLiga ga
 
 Safe to re-run at any time. Fixtures that lose all videos stay in the JSON as empty `videos: []` — the app shows them as "Highlight not available yet".
 
-### Wrong-fixture video cleanup
+### Wrong-fixture video cleanup (retired)
 
-If videos from other fixtures were stored (e.g. a "Rennais vs Nantes" recap stored against a "PSG vs Nantes" fixture because only one team name matched), run the **Clean wrong-fixture videos** workflow:
-
-**Actions → Clean wrong-fixture videos (retroactive both-teams cleanup) → Run workflow**
-
-The script (`scripts/clean_wrong_fixture_videos.py`):
-1. Iterates every gameweek/matchday JSON file for all competitions
-2. For each fixture, derives keyword sets for the home team and away team from the stored full names (strips year codes, org suffixes; adds known abbreviations from a built-in alias map)
-3. Removes any video whose title does not contain at least one keyword for **both** the home team **and** the away team
-4. Regenerates `highlights/summary.json`
-5. Commits and pushes the changed files with `[skip ci]`
-
-Safe to re-run at any time. Fixtures that lose all videos will show as "Highlight not available yet" placeholders in the app — which is correct behaviour when the only stored video was for the wrong match.
-
-> **Note:** The live pipeline (`search_playlist()`) now requires both team names for tier 2 and tier 4 sources, so this cleanup script only needs to be run once for historical data. Re-run if the alias map in the script is extended to cover additional teams.
+`scripts/clean_wrong_fixture_videos.py` and its `clean-wrong-fixture-videos.yml` workflow were a one-time
+fix for videos stored against the wrong fixture (a "Rennais vs Nantes" recap on "PSG vs Nantes"). Both were
+removed on 2026-06-07 (`dabf228`): the live pipeline (`search_playlist()`) requires both team names for tier 2
+and tier 4 sources, so the historical data was cleaned once and new data can't get that way.
 
 ### Team name matching and diacritic normalisation
 
@@ -2752,7 +2763,9 @@ guard (`youtube-quota`, shared with the backfill), overlapping runs serialize an
 
 ### Quota budget
 
-Only `playlistItems.list` is used (**1 unit per page**). `search.list` (100 units/call) is never called.
+The fetch uses `playlistItems.list` (**1 unit per page**) plus `videos.list` (1 unit per 50 clips) for the
+quality and region checks. `search.list` (100 units/call) is used **only** by the manual, propose-only
+candidate finder (`find_channel_candidates.py`, at most 50 searches a run). No other job calls it.
 
 | Scenario | Units |
 |---|---|
@@ -3068,7 +3081,7 @@ Euro Cup, World Cup, Champions League, and Copa América each write a JSON file 
 ### Writers
 
 `fetch-highlights.yml` is the **single refresher of the FD tournament cache** — on
-its **~15-minute** cadence it rebuilds the *whole* match write (standings + knockout
+its **~5-minute** cadence it rebuilds the *whole* match write (standings + knockout
 **scores + status** + group fixtures) and grafts `video_id`s, all via
 `scripts/sync_tournaments.py`.  `sync-teams.yml` is now purely weekly roster /
 TeamLists work (`sources.json`) and **no longer writes `tournament-groups/`**.
@@ -3082,7 +3095,9 @@ TeamLists work (`sources.json`) and **no longer writes `tournament-groups/`**.
 > populates its score **within one highlights cycle** instead of on the next
 > Monday.
 
-> **Cadence: every 15 minutes (was 30 min → was 4 h `0 */4 * * *`).**  Budget
+> **Cadence: every ~5 minutes today** (cron-job.org `workflow_dispatch`; was 15 min → 30 min → 4 h
+> `0 */4 * * *`). The budget note below was written at 15 min; at 5 min the FD calls are ~4,300/day, still
+> under the free tier's 10 req/min with no daily cap.  Budget
 > analysis cleared it against both APIs: **football-data.org** (free tier —
 > 10 req/min, **no daily cap**) is respected by the in-run `FD_SLEEP_SECONDS=6`
 > throttle regardless of cadence (15 FD calls/run over ~90 s; ~1,440 calls/day
@@ -3093,8 +3108,8 @@ TeamLists work (`sources.json`) and **no longer writes `tournament-groups/`**.
 > against that plan's daily cap.)_
 >
 > **Concurrency guard (`cancel-in-progress: false`).**  A `concurrency:` block
-> (group `fetch-highlights`) prevents overlapping runs by construction — if a run
-> is in progress when the next 15-min slot fires, the new run queues rather than
+> (group `youtube-quota` since 2026-12-08, shared with the backfill; was `fetch-highlights`) prevents
+> overlapping runs by construction — if a run is in progress when the next dispatch fires, the new run queues rather than
 > cancelling the active one.  At most one queued run exists at a time (later
 > triggers replace the pending slot, not the active one), so the FD 10-req/min
 > guarantee is never broken by two concurrent runs and no commit is interrupted
@@ -3103,11 +3118,11 @@ TeamLists work (`sources.json`) and **no longer writes `tournament-groups/`**.
 
 | Slug | What is written | Pipeline | Schedule |
 |---|---|---|---|
-| `euro-cup` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~15 minutes** |
-| `world-cup` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~15 minutes** |
-| `ucl` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~15 minutes** |
+| `euro-cup` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~5 minutes** |
+| `world-cup` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~5 minutes** |
+| `ucl` | Full structure (standings + knockout scores/status + group fixtures) + `video_id` graft | `fetch-highlights.yml` → `scripts/sync_tournaments.py` (FD `/standings` + `/matches`) | **Every ~5 minutes** |
 | `copa-america` | Full structure (standings + fixtures + scores) | `scripts/sync_copa_tournament.py` (API-Sports `/fixtures`) | Monday 05:00 UTC |
-| `copa-america` | `video_id` graft only (scores untouched) | `fetch-highlights.yml` → `sync_tournaments.py` (local reads, no API calls) | Every ~15 minutes |
+| `copa-america` | `video_id` graft only (scores untouched) | `fetch-highlights.yml` → `sync_tournaments.py` (local reads, no API calls) | Every ~5 minutes |
 | _(roster / TeamLists in `sources.json` — not `tournament-groups/`)_ | Team lists | `sync-teams.yml` (FD `/teams`) | Monday 04:00 UTC |
 
 `sync_tournaments.py` makes only football-data.org calls (2 per FD tournament —
@@ -3173,7 +3188,7 @@ One entry per knockout match.  Consumed by the Flutter app's Knockout tab, which
 **`video_id`** — YouTube video ID embedded at sync time by cross-referencing the match `id` against the corresponding `highlights/{slug}/{stem}.json` file. `null` when no highlight has been found yet.  The Flutter app renders a "Highlights" affordance on finished ties that carry a non-null `video_id`; tapping it navigates to `MatchHighlightScreen`.  Ties with `video_id: null` show "No highlights yet."
 
 The entire knockout write — **scores, status, and `video_id`s** — is refreshed
-inside `fetch-highlights.yml` (via `scripts/sync_tournaments.py`) on every ~15-minute
+inside `fetch-highlights.yml` (via `scripts/sync_tournaments.py`) on every ~5-minute
 run, so both a finished game's scoreline and its matched video become visible in
 the app within one highlights cycle.  `sync_tournaments.py` preserves any
 `video_id`s already on disk while rebuilding from FD, then re-grafts them from the
@@ -3341,8 +3356,11 @@ every load and Refresh.
   `pausedReason` and, if known, `nextExpected` (e.g. the next edition of a seasonal tournament).
 - Resume: uncomment the `schedule:` and set `"state": "active"` (`pausedReason` / `nextExpected` are ignored).
 - `scripts/tests/test_pipeline_jobs.py` fails if the two disagree, or if a listed workflow file is missing.
-  `fetch-highlights.yml` is the one active job without `schedule:` (an external cron dispatches it). (This supersedes the older `renderNextFetch()` “next in 4h” line, which is
-stale since the GitHub cron was removed.)
+  `fetch-highlights.yml` is the one active job without `schedule:` (an external cron dispatches it).
+- Every workflow with a live `schedule:` must be listed, with `cadenceMin` matching its cron (daily 1440,
+  weekly 10080); the test checks this too.
+- The Fetch log card's **Next:** time is the latest fetch run's start + its `cadenceMin` (`renderNextFetch()`).
+  It replaced an older "next in 4h" line that assumed a GitHub cron.
 
 ## Admin Panel — Highlights Coverage dashboard
 

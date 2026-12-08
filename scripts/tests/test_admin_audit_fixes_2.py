@@ -54,7 +54,7 @@ def test_times_show_local_beside_utc():
     assert "if (d.getTimezoneOffset() === 0) return utc;" in ADMIN
     assert "return utc + ' · ' + local + ' local';" in ADMIN
     assert "const timeStr = fmtUtcLocal(dt);" in ADMIN
-    assert "const timeStr = fmtUtcLocal(next);" in ADMIN
+    assert "fmtUtcLocal(new Date(next))" in ADMIN          # next fetch (renderNextFetch)
     assert "const timeStr = fmtUtcLocal(new Date(created));" in ADMIN
     assert "'generated ' + fmtUtcLocal(r.generated_at, true)" in ADMIN
     assert "'updated ' + fmtUtcLocal(countryReport.generated_at, true)" in ADMIN

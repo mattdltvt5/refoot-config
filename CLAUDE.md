@@ -57,7 +57,7 @@ Common icons already in use in this project:
 - `uicons/` — Flaticon UIcons Bold Rounded webfont (local, no CDN dependency)
 - `highlights/` — pre-built video metadata written by GitHub Actions
 - `scripts/highlights_common.py` — shared utilities for both highlight scripts
-- `scripts/fetch_highlights.py` — incremental update (runs every 4 hours via Actions)
+- `scripts/fetch_highlights.py` — incremental update (every ~5 minutes: cron-job.org dispatches `fetch-highlights.yml`; no GitHub `schedule:`)
 - `scripts/backfill_highlights.py` — full-season backfill (manual `workflow_dispatch` only)
 - `rights/{season}.json` — rights registry (config, hand-edited; schema `rights/rights.schema.json`); read by `scripts/rights_registry.py` and the weekly `scripts/source_health_scan.py`, which writes `reports/source-health/{season}/` and never edits config or cache
 - `.github/workflows/` — 16 workflows; check each file's `on:` for its trigger. Main ones:
@@ -83,6 +83,8 @@ nothing is tracked. Rules (search details in `refoot_flutter/SEO.md`), enforced 
 ## Git / commit rules
 
 - Always commit with `[skip ci]` in the message for any commit that touches `highlights/` or other data files, to prevent the fetch-highlights Action from re-triggering and burning YouTube quota
+- **YouTube quota resets at midnight Pacific** (`America/Los_Angeles`: 08:00 UTC in winter, 07:00 UTC in summer), never at UTC midnight. Every YouTube call goes through `scripts/youtube_quota.py` with a job budget in `quota-config.json`; schedule YouTube jobs at 08:30 UTC or later. `search.list` is used only by the capped, propose-only `find_channel_candidates.py`.
+- Adding a country is a `countries.json` edit (Web Admin → Countries tab), not a code change.
 - Never force-push to `main`
 - Use `gh` CLI (at `D:\4_Programs\gh.exe`) for GitHub operations
 

@@ -71,6 +71,36 @@ def test_active_scheduled_jobs_have_a_live_schedule():
     assert not unscheduled, f"active but no schedule: {unscheduled} - pause them or restore the cron"
 
 
+def cron_cadence_min(workflow_text: str) -> "int | None":
+    """Minutes between runs of the workflow's live cron(s): 1440 for a daily
+    `M H * * *`, 10080 for a weekly `M H * * D`; None when not scheduled."""
+    crons = []
+    for raw in workflow_text.splitlines():
+        code = re.sub(r"(^|\s)#.*$", "", raw)
+        m = re.search(r"-\s*cron:\s*['\"]([^'\"]+)['\"]", code)
+        if m:
+            crons.append(m.group(1).split())
+    if not crons:
+        return None
+    assert len(crons) == 1, f"several crons: {crons} - extend cron_cadence_min"
+    minute, hour, dom, month, dow = crons[0]
+    assert minute.isdigit() and hour.isdigit() and dom == "*" and month == "*", crons[0]
+    return 1440 if dow == "*" else 10080
+
+
+def test_every_scheduled_workflow_is_monitored_with_its_real_cadence():
+    """The Pipeline runs panel watches every workflow GitHub runs on a schedule,
+    at the cadence its cron really has (plus fetch, dispatched externally)."""
+    listed = {j["file"]: j for j in JOBS}
+    for wf in sorted(WORKFLOWS.glob("*.yml")):
+        text = wf.read_text(encoding="utf-8")
+        if not has_live_schedule(text):
+            continue
+        assert wf.name in listed, f"{wf.name} runs on a schedule but is not in pipeline-jobs.json"
+        assert listed[wf.name]["cadenceMin"] == cron_cadence_min(text), wf.name
+    assert listed["fetch-highlights.yml"]["cadenceMin"] == 5   # cron-job.org dispatch
+
+
 def test_copa_is_paused_until_the_next_edition():
     copa = next(j for j in JOBS if j["file"] == "sync-copa-tournament.yml")
     assert copa["state"] == "paused"
