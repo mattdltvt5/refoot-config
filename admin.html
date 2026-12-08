@@ -1992,7 +1992,9 @@
             that country (from <code>reports/country-coverage.json</code>, rebuilt by every fetch run).
             <strong>Live</strong> countries are offered in the app's Highlights country list;
             <strong>Testing</strong> ones are worked on but not offered; <strong>Hidden</strong> are measured only.
-            Registry = entries in <code>rights/&lt;season&gt;.json</code> (approved / total).
+            Registry = entries in <code>rights/&lt;season&gt;.json</code> for the season each column shows
+            (approved / total): a tournament's edition year (Copa América 2024 → <code>rights/2024.json</code>),
+            the league season for the rest.
             </div>
         </details>
         <div class="cand-body ctry-wrap" id="countries-body">
@@ -3821,7 +3823,33 @@ function filterNote(n, what) {
     return note;
 }
 let countryReport = null;       // reports/country-coverage.json
-let countryRights = [];         // rights/<season>.json entries
+let countryRights = [];         // rights/<season>.json entries matching the report (+ season)
+
+// The rights/<season>.json files the Registry column needs: each competition's own
+// season in the coverage report (tournaments: their edition year - Copa America and
+// Euro 2024 live in rights/2024.json), plus the league season for the rest.
+function registrySeasons(report, leagueSeason) {
+    const seasons = new Set([leagueSeason]);
+    Object.values((report && report.competitions) || {}).forEach(c => { if (Number.isInteger(c.season)) seasons.add(c.season); });
+    return [...seasons].sort((a, b) => a - b);
+}
+
+// Registry entries for the seasons the report shows: an entry of rights/<season>.json
+// counts when the report measures its competition in that season (a competition the
+// report doesn't list counts from the league season's file). Each entry keeps its season.
+function rightsForReport(filesBySeason, report, leagueSeason) {
+    const comps = (report && report.competitions) || {};
+    const out = [];
+    Object.keys(filesBySeason || {}).forEach(k => {
+        const season = Number(k);
+        (filesBySeason[k] || []).forEach(e => {
+            const c = comps[e.competition];
+            const want = c && Number.isInteger(c.season) ? c.season : leagueSeason;
+            if (season === want) out.push({ ...e, season });
+        });
+    });
+    return out;
+}
 
 function pctClass(p) { return p >= 90 ? 'good' : p >= 60 ? 'mid' : 'bad'; }
 
@@ -3834,15 +3862,20 @@ async function loadCountries() {
         const season = leagueSeasonOf(new Date());
         // countries.json is edited here: read it fresh. The report and the
         // registry are pipeline output / hand-edited elsewhere: CDN is fine.
-        const [cJson, rRes, gRes] = await Promise.all([
+        const [cJson, rRes] = await Promise.all([
             readConfigJson(COUNTRIES_FILE),
             fetchFirstOk([base + countryReportSeasonFile(season) + bust,
                           base + COUNTRY_REPORT_FILE + bust]),
-            fetch(base + 'rights/' + season + '.json' + bust),
         ]);
         countriesDoc  = cJson;
         countryReport = rRes.ok ? await rRes.json() : null;
-        countryRights = gRes.ok ? ((await gRes.json()).entries || []) : [];
+        // The registry file of each season the report shows (a missing one: no entries).
+        const seasons = registrySeasons(countryReport, season);
+        const files = await Promise.all(seasons.map(s => fetch(base + 'rights/' + s + '.json' + bust)
+            .then(r => r.ok ? r.json() : null).catch(() => null)));
+        const bySeason = {};
+        seasons.forEach((s, i) => { bySeason[s] = (files[i] && files[i].entries) || []; });
+        countryRights = rightsForReport(bySeason, countryReport, season);
         countryEdits = {};
         renderCountries();
         // The Coverage tab's per-country numbers and grid come from the same report.
@@ -3932,7 +3965,7 @@ function renderCountries() {
         r.className = 'ctry-reg';
         if (!reg.length) r.textContent = 'none';
         else setIconLabel(r, ok + ' / ' + reg.length, ok ? 'fi-br-check' : null);
-        r.title = reg.map(e => e.competition + ': ' + (e.holder || 'to confirm') + ' (' + e.status + ')').join('\n');
+        r.title = reg.map(e => e.competition + ' ' + e.season + ': ' + (e.holder || 'to confirm') + ' (' + e.status + ')').join('\n');
         td(r, 'ctry-reg');
         table.appendChild(tr);
     });
