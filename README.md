@@ -4,6 +4,43 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: Coverage per country + All countries grid (2026-12-08)
+
+- **Why only one view before:** the Coverage tab wasn't hard-coded to the US. It counted a match as
+  covered when it had *any* clip, wherever that clip plays, because `highlights/summary.json` had no
+  per-country data and the tab had no country selector. `reports/country-coverage.json` already had
+  every country's numbers per competition, but only the Countries tab used them.
+- **Coverage for [country]:** a picker under the status filter, shown on the Coverage tab only. It lists
+  each country the status filter shows, with its round flag, plus the selected country even when the
+  filter would hide it (a note says how many are left out, with **Show all**). The default is the US.
+  The choice is saved in `localStorage` (`refootAdmin.coverageCountry`), so it holds across tabs and
+  reloads. A stored country that leaves `countries.json` falls back to the US.
+  - **Competition rows** show that country's numbers from `reports/country-coverage.json`, with the
+    same formula as the Countries tab (and `COPA_COVERAGE_AUDIT.md` section 1): matches with at least one
+    clip whose cached `region` plays there ÷ finished matches. A country the report doesn't have yet
+    shows **no data**, never 0%. Bar colours use the Countries tab's bands: green 90%+, orange 60-89%,
+    red under 60%.
+  - **Match rows:** a match counts as covered only when one of its clips plays in that country. Until the
+    first fetch run after this change rewrites `summary.json`, a note says the rows still show a clip in
+    any country.
+  - **Country report updated …** (the report's `generated_at`) is shown next to the picker. Hover it for
+    the match list's time.
+- **All countries:** a grid with competitions as rows (plus an All competitions row) and the
+  status-filtered countries as columns. Each cell shows the percentage in the same colour bands, or
+  grey **no data**. Tap a cell to open that country's view with that competition's match rows expanded.
+  On phones the grid scrolls sideways while the competition column stays in place.
+- **`summary.json` per-country fields** (`highlights_common.generate_summary`, cache only, no API):
+  - top-level `countries`: every code in `countries.json`, any status;
+  - per covered match, `not_in`: the countries where none of its clips plays, omitted when empty, from
+    the same `region_is_playable_in` as the report.
+
+  An uncovered match carries no list, because it plays nowhere. Nothing else reads these fields (the
+  Flutter app doesn't read `summary.json`).
+- **New countries appear on their own:** add the country to `countries.json` (and its `flags/{code}.svg`).
+  The next fetch run measures it in both files, and the picker and grid list it with no code change.
+- **Not shown separately:** a competition with no rights holder in a country. Nothing in the config
+  records that yet (see `COPA_COVERAGE_AUDIT.md`), so it shows as a normal low percentage.
+
 ### Web Admin: country flags, status filter, Channels in the Coverage style (2026-12-08)
 
 - **Status filter (top of every tab): All / Live / Testing / Hidden.** Multi-select; the default is
@@ -3472,7 +3509,7 @@ every load and Refresh.
 
 ## Admin Panel — Highlights Coverage dashboard
 
-The coverage panel at the top of the admin page shows real-time highlights coverage loaded from `highlights/summary.json`. Competitions are displayed in two labelled groups that mirror the section separators in the Leagues panel below:
+The coverage panel at the top of the admin page shows highlights coverage **for one country at a time** (the **Coverage for** picker, default US; or **All countries**, a competitions × countries grid). The per-competition numbers come from `reports/country-coverage.json` (playable there ÷ finished, the same for every country); the match rows come from `highlights/summary.json`, whose per-match `not_in` lists the countries none of its clips plays in. Competitions are displayed in two labelled groups that mirror the section separators in the Leagues panel below:
 
 | Group | Competitions |
 |---|---|
@@ -3481,8 +3518,8 @@ The coverage panel at the top of the admin page shows real-time highlights cover
 
 Each row shows:
 - A competition icon (Champions League uses `filter: invert(1)` via `.coverage-icon` to render its white-on-transparent PNG as dark/black on the light card background — the dark Leagues panel is unaffected)
-- A progress bar: **green** = fully covered, **orange** = partially covered, **grey** = no data yet
-- A covered/total fraction (e.g. `8/10`)
+- A progress bar: **green** = 90%+, **orange** = 60-89%, **red** = under 60%, **grey** = no data yet
+- A covered/total fraction for the selected country (e.g. `8/10`), or **no data** when the report doesn't measure that country yet
 - A GW or MD badge for the most recent gameweek/matchday in the data
 
 Competitions that have no data in `summary.json` yet (Euro Cup, Copa America, World Cup) render with a grey bar and `0/0` until the backfill workflow writes their files.

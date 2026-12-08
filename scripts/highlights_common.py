@@ -3295,16 +3295,25 @@ def generate_summary() -> None:
                   "covered": 8,
                   "matches": [
                     {"match_id": 1, "home": "...", "away": "...",
-                     "date": "...", "covered": true}
+                     "date": "...", "covered": true, "not_in": ["IT"]}
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "countries": ["US", "GB", ...]
         }
+
+    ``countries`` = every country in countries.json (any status), so the Web
+    Admin's Coverage tab can show one country at a time. ``not_in`` (covered
+    matches only, omitted when empty) = those countries where none of the
+    match's clips plays, from the cached per-video ``region``
+    (``region_is_playable_in``, the same test as reports/country-coverage.json).
+    An uncovered match plays nowhere, so it carries no list. Cache only, no API.
     """
     competitions: list[dict] = []
     _now = datetime.now(timezone.utc)
+    countries = _summary_countries()
 
     for comp_name, slug in COMPETITION_SLUG_MAP.items():
         season   = season_for_competition(comp_name)
@@ -3336,6 +3345,8 @@ def generate_summary() -> None:
                         "away":     m["away_team"],
                         "date":     m.get("date", ""),
                         "covered":  bool(m.get("videos")),
+                        **({"not_in": not_in}
+                           if (not_in := _not_playable_in(m.get("videos"), countries)) else {}),
                         # `pending` = finished < grace window ago; the admin shows
                         # these as "awaiting", not "missing". Omitted when False.
                         **({"pending": True}
@@ -3359,8 +3370,31 @@ def generate_summary() -> None:
         {
             "generated_at": utc_now_iso(),
             "competitions": competitions,
+            "countries":    countries,
         },
     )
+
+
+def _summary_countries() -> list[str]:
+    """countries.json's codes (live, testing, hidden), in file order; [] when
+    the file is missing or unreadable (the summary then carries no per-country
+    data and the admin says so)."""
+    try:
+        from country_coverage import load_countries
+        return [c["code"] for c in load_countries()]
+    except Exception as exc:  # never let the summary fail over countries.json
+        log.warning(f"summary.json: countries.json unreadable ({exc}); no per-country data")
+        return []
+
+
+def _not_playable_in(videos: "list | None", countries: list[str]) -> list[str]:
+    """Countries where none of [videos] plays. [] when there are no videos (an
+    uncovered match is implicitly missing everywhere) or every country can play
+    one of them."""
+    if not videos:
+        return []
+    return [cc for cc in countries
+            if not any(region_is_playable_in(v.get("region"), cc) for v in videos)]
 
 
 # ── Playlist owner verification ───────────────────────────────────────────────
