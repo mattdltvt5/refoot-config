@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:26:30.292270Z",
+  "generated_at": "2026-12-08T21:31:35.703046Z",
   "slug": "ucl",
   "standings": [
     {
@@ -257,25 +257,6 @@
         {
           "position": 14,
           "team": {
-            "id": 66,
-            "name": "Manchester United FC",
-            "shortName": "Man United",
-            "tla": "MUN",
-            "crest": "https://crests.football-data.org/66.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 3,
-          "draw": 1,
-          "lost": 2,
-          "points": 10,
-          "goalsFor": 11,
-          "goalsAgainst": 10,
-          "goalDifference": 1
-        },
-        {
-          "position": 15,
-          "team": {
             "id": 108,
             "name": "FC Internazionale Milano",
             "shortName": "Inter",
@@ -293,7 +274,7 @@
           "goalDifference": 4
         },
         {
-          "position": 16,
+          "position": 15,
           "team": {
             "id": 94,
             "name": "Villarreal CF",
@@ -312,7 +293,7 @@
           "goalDifference": -3
         },
         {
-          "position": 17,
+          "position": 16,
           "team": {
             "id": 5,
             "name": "FC Bayern München",
@@ -327,8 +308,27 @@
           "lost": 2,
           "points": 8,
           "goalsFor": 15,
-          "goalsAgainst": 10,
-          "goalDifference": 5
+          "goalsAgainst": 11,
+          "goalDifference": 4
+        },
+        {
+          "position": 17,
+          "team": {
+            "id": 66,
+            "name": "Manchester United FC",
+            "shortName": "Man United",
+            "tla": "MUN",
+            "crest": "https://crests.football-data.org/66.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 2,
+          "lost": 2,
+          "points": 8,
+          "goalsFor": 11,
+          "goalsAgainst": 11,
+          "goalDifference": 0
         },
         {
           "position": 18,
@@ -409,6 +409,25 @@
         {
           "position": 22,
           "team": {
+            "id": 721,
+            "name": "RB Leipzig",
+            "shortName": "RB Leipzig",
+            "tla": "RBL",
+            "crest": "https://crests.football-data.org/721.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 9,
+          "goalsAgainst": 13,
+          "goalDifference": -4
+        },
+        {
+          "position": 23,
+          "team": {
             "id": 5721,
             "name": "FK Bodø/Glimt",
             "shortName": "Bodø/Glimt",
@@ -426,7 +445,7 @@
           "goalDifference": -4
         },
         {
-          "position": 23,
+          "position": 24,
           "team": {
             "id": 100,
             "name": "AS Roma",
@@ -445,7 +464,7 @@
           "goalDifference": 2
         },
         {
-          "position": 24,
+          "position": 25,
           "team": {
             "id": 2016,
             "name": "LASK Linz",
@@ -464,7 +483,7 @@
           "goalDifference": 0
         },
         {
-          "position": 25,
+          "position": 26,
           "team": {
             "id": 503,
             "name": "FC Porto",
@@ -481,25 +500,6 @@
           "goalsFor": 7,
           "goalsAgainst": 7,
           "goalDifference": 0
-        },
-        {
-          "position": 26,
-          "team": {
-            "id": 721,
-            "name": "RB Leipzig",
-            "shortName": "RB Leipzig",
-            "tla": "RBL",
-            "crest": "https://crests.football-data.org/721.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 0,
-          "lost": 4,
-          "points": 6,
-          "goalsFor": 8,
-          "goalsAgainst": 13,
-          "goalDifference": -5
         },
         {
           "position": 27,
@@ -554,9 +554,9 @@
           "draw": 1,
           "lost": 4,
           "points": 4,
-          "goalsFor": 8,
+          "goalsFor": 9,
           "goalsAgainst": 12,
-          "goalDifference": -4
+          "goalDifference": -3
         },
         {
           "position": 30,
@@ -6345,7 +6345,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:51Z",
       "video_id": null
     },
     {
@@ -6373,7 +6373,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:26:03Z",
+      "lastUpdated": "2026-12-08T21:30:19Z",
       "video_id": null
     },
     {
@@ -6397,11 +6397,11 @@
       "score": {
         "fullTime": {
           "home": 2,
-          "away": 3
+          "away": 4
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:51Z",
       "video_id": null
     },
     {
@@ -6429,7 +6429,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:19Z",
       "video_id": null
     },
     {
@@ -6457,7 +6457,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:51Z",
       "video_id": null
     },
     {
@@ -6481,11 +6481,11 @@
       "score": {
         "fullTime": {
           "home": 1,
-          "away": 0
+          "away": 1
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:51Z",
       "video_id": null
     },
     {
@@ -6513,7 +6513,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T21:25:31Z",
+      "lastUpdated": "2026-12-08T21:30:51Z",
       "video_id": null
     },
     {
