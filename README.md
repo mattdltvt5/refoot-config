@@ -4,6 +4,22 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: mobile pass - status pills, bottom tab bar, Save bar, one scroll at a time (2026-12-07)
+
+- **Countries status** is a coloured pill (Live green, Testing blue, Hidden grey) with a visible border and a
+  chevron; an unsaved change gets a halo. It's still a native select, so a phone opens its own picker.
+- **Control borders**: text inputs and selects use `--control-border` (#8C8C8C, 3.4:1 on white) instead of
+  `--border` (1.3:1), meeting WCAG 1.4.11 for controls.
+- **One scroll at a time** under 1024px: the Countries table scrolls sideways only; the page scrolls it up and down
+  (full screen keeps its own box).
+- **Phone (<= 600px) bottom tab bar**: the five sections sit at the bottom as icon-over-label tabs within thumb reach,
+  with their badges; no sideways scrolling.
+- **Save bar** (under 1024px): while there are unsaved Channels edits or country statuses, a bar above the tab bar
+  says so and saves ("Save to GitHub" / "Save statuses"), pressing the real button. Toast and Back to top sit above it.
+- **Tabs remember their scroll position**; a section you haven't visited starts at the top.
+- **Channel / playlist ID inputs** don't autocapitalise, autocorrect or spell-check on a phone keyboard.
+- **Back to top** button once you're two screens down (phone / tablet).
+
 ### Web Admin: audit round 3 - unique team rows, readable phone headers, AA contrast, labels (2026-12-07)
 
 - **Team rows** had per-team ids (`dot-<team>`, `inp-<team>`), duplicated for every team in two competitions (88
