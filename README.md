@@ -4,6 +4,26 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League in the alias-gap detector; ASCII channel-handle guesses (2026-12-08)
+
+README entries for #159 and #160, which were merged without one. Both came out of the Europa League US
+audit (`UEL_US_COVERAGE_AUDIT.md`).
+
+- **`detect_alias_gaps.py` now scans the Europa League** (#159). `TOURNAMENTS` lacked `uel`, so a UEL match
+  with no clip was never checked for a team-name alias gap. A test now checks that every tournament slug
+  maps to its `COMPETITION_SLUG_MAP` name.
+  - **Recovers:** nothing today. None of the 15 US UEL gaps is an alias problem; their rights holders never
+    published those matches.
+  - **Adds:** the 8 UEL matches with no clip at all to each daily run, at most about 70 units per run within
+    the job's 500.
+  - **Proposals:** they still need approval in the Alias tab.
+- **Gap finder channel guesses are ASCII** (#160). `handle_guesses()` kept letters that Unicode
+  decomposition can't strip, so Jagiellonia Białystok was probed as `@jagielloniabiałystok`, a handle that
+  can't exist. It now spells out ł, ø, đ, ð, ħ, ı, ŀ, ß, æ, œ and þ, and drops any other non-ASCII letter.
+  - ASCII names keep the same guesses.
+  - Tests cover Białystok, Lillestrøm, Beşiktaş, Ferencváros and Đorđe.
+  - The quota budget is unchanged.
+
 ### Alternatives pass: accept before the region preference, page past refused clips (2026-12-08)
 
 - **What was lost:** 4 Copa América matches had no clip in Canada (found by `COPA_COVERAGE_AUDIT.md`),
