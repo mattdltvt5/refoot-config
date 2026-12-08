@@ -91,6 +91,7 @@ from highlights_common import (
     LAUNCH_COUNTRIES,
     QuotaCapReached,
     SUMMER_TOURNAMENT_COMPS,
+    SUMMER_TOURNAMENT_CYCLE,
     TEAM_ALIASES_JSON,
     is_highlight_title,
     load_json_file,
@@ -428,6 +429,22 @@ def fixture_index(slug: str, season: int, fixtures_dir: Path = FIXTURES_DIR,
     return out
 
 
+def alt_seasons(comp: str, slug_dir: Path, now: datetime) -> list[int]:
+    """Seasons of [comp] the pass checks, newest first: the current season, plus
+    ALT_PAST_SEASONS more unless ALT_CURRENT_SEASON_ONLY. A summer tournament
+    keeps its last edition until the next one has highlights: on 1 January of
+    an edition year season_for_competition moves on (Copa America 2028 from
+    2028-01-01), months before that edition's first clip, and without this the
+    pass would stop checking the 2024 matches that still miss countries."""
+    current = season_for_competition(comp, now)
+    past = 0 if comp in ALT_CURRENT_SEASON_ONLY else ALT_PAST_SEASONS
+    seasons = list(range(current, current - past - 1, -1))
+    cycle = SUMMER_TOURNAMENT_CYCLE.get(comp)
+    if cycle and not (slug_dir / str(current)).is_dir():
+        seasons = [current - cycle[1]]
+    return seasons
+
+
 def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path | None" = None,
                 fingerprints: "dict[str, str] | None" = None,
                 team_channels: "dict[str, str] | None" = None):
@@ -441,9 +458,7 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
         if not slug:
             continue
         fp = fingerprints.get(comp)
-        current = season_for_competition(comp, now)
-        past = 0 if comp in ALT_CURRENT_SEASON_ONLY else ALT_PAST_SEASONS
-        for season in range(current, current - past - 1, -1):
+        for season in alt_seasons(comp, root / slug, now):
             season_dir = root / slug / str(season)
             if not season_dir.is_dir():
                 continue

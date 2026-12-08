@@ -681,3 +681,40 @@ def test_finished_match_without_any_clip_gets_one_catch_up_search(tmp_path, monk
         {**old, "match_id": 3, "home_team": "C", "away_team": "D"}]}), encoding="utf-8")   # 3: no fixture
     _, catchup = ha._candidates(tmp_path / "highlights", tmp_path / "fixtures", now, tg)
     assert [it[3]["match_id"] for it in catchup] == [1]
+
+
+def test_summer_tournament_keeps_last_edition_until_the_next_has_clips(tmp_path):
+    """Copa America moves to 2028 on 2028-01-01, months before any 2028 clip:
+    the pass keeps checking 2024 until highlights/copa-america/2028/ exists."""
+    root = tmp_path / "copa-america"
+    (root / "2024").mkdir(parents=True)
+    march_2028 = datetime(2028, 3, 1, tzinfo=timezone.utc)
+    assert ha.alt_seasons("Copa America", root, march_2028) == [2024]
+    (root / "2028").mkdir()
+    assert ha.alt_seasons("Copa America", root, march_2028) == [2028]
+    assert ha.alt_seasons("Copa America", root, datetime(2026, 12, 8, tzinfo=timezone.utc)) == [2024]
+
+
+def test_league_seasons_are_unchanged(tmp_path, monkeypatch):
+    monkeypatch.setattr(ha, "season_for_competition", lambda comp, now=None: 2026)
+    assert ha.alt_seasons("Serie A", tmp_path / "serie-a", NOW) == [2026, 2025]
+    assert ha.alt_seasons("Champions League", tmp_path / "ucl", NOW) == [2026]
+
+
+def test_candidates_read_the_last_copa_edition_in_the_next_edition_year(tmp_path, monkeypatch):
+    monkeypatch.setattr(ha, "ALT_COMPS", {"Copa America"})
+    tg = tmp_path / "tournament-groups" / "copa-america"
+    tg.mkdir(parents=True)
+    (tg / "2024.json").write_text(json.dumps({"season": 2024, "matches": [], "groupMatches": [
+        {"match_id": 9, "status": "FINISHED", "utcDate": "",
+         "homeTeam": {"name": "Argentina"}, "awayTeam": {"name": "Canada"},
+         "score": {"fullTime": {"home": 2, "away": 0}}}]}), encoding="utf-8")
+    d = tmp_path / "highlights" / "copa-america" / "2024"
+    d.mkdir(parents=True)
+    (d / "matchday-1.json").write_text(json.dumps({"matches": [
+        {"match_id": 9, "home_team": "Argentina", "away_team": "Canada", "date": "2024-06-21",
+         "videos": [vid("fox", {"allowed": ["US"]})]}]}), encoding="utf-8")
+    now = datetime(2028, 3, 1, tzinfo=timezone.utc)
+    _, catchup = ha._candidates(tmp_path / "highlights", tmp_path / "fixtures", now,
+                                tmp_path / "tournament-groups")
+    assert [it[3]["match_id"] for it in catchup] == [9]
