@@ -231,6 +231,56 @@ def test_allowlist_misspelling_becomes_a_title_rule(repo, monkeypatch):
     assert rule["id"] == "title:allowlist:higlights"
 
 
+def test_alternatives_only_matches_have_a_clip_or_are_past_the_fetch_window():
+    t = lambda date, have: {"comp": "World Cup", "have": have, "fixture": {"date": date}}
+    assert g.alternatives_only(t("2026-06-25", ["fox"]), NOW)        # has a clip: fetch keeps it
+    assert not g.alternatives_only(t("2026-06-25", []), NOW)         # no clip, 5 days: fetch still searches
+    assert g.alternatives_only(t("2026-06-16", []), NOW)             # 14 days: backfill / alternatives only
+
+
+def test_pending_needs_a_title_the_alternatives_pass_would_take(repo):
+    """Copa 2024: TSN's playlist mixes interviews that play everywhere with its
+    Canada-only highlights. The curated-playlist gate takes any title, but the
+    alternatives pass (the only one that fills a match that has a clip) refuses a
+    broadcaster clip that doesn't read as highlights - so it isn't "Pending"."""
+    interview = [item("int4", "Should Argentina be happy after beating Algeria?", "2026-06-19T10:00:00Z")]
+    r = run(repo, FakeClient(pages={(PL_FIFA, ""): page(interview)}, details={"int4": detail()}))
+    gaps = {g_["country"]: g_ for g_ in r["gaps"]}
+    assert gaps["GB"]["pending"] == 0 and gaps["FR"]["pending"] == 0
+    assert not [n for n in r["near_misses"] if n["video_id"] == "int4"]
+    assert not [p for p in r["proposals"] if p["kind"] == "title_rule"]   # rightly refused
+
+    highlights = [item("hl4", "Argentina 2-0 Algeria | Highlights", "2026-06-19T10:00:00Z")]
+    r = run(repo, FakeClient(pages={(PL_FIFA, ""): page(highlights)}, details={"hl4": detail()}))
+    gaps = {g_["country"]: g_ for g_ in r["gaps"]}
+    assert gaps["GB"]["pending"] == 1 and gaps["FR"]["pending"] == 1
+
+
+def test_a_scoreline_title_the_alternatives_pass_refuses_is_a_title_rule(repo):
+    """RTÉ's Euro 2024 "Yamal makes history ... | Spain 2-1 France" names the score
+    but no highlight word: refused by the alternatives pass, worth a rule review."""
+    items = [item("rte4", "Messi makes history as Argentina beat Algeria | Argentina 2-0 Algeria",
+                  "2026-06-19T10:00:00Z")]
+    r = run(repo, FakeClient(pages={(PL_FIFA, ""): page(items)}, details={"rte4": detail()}))
+    rule = next(p for p in r["proposals"] if p["kind"] == "title_rule")
+    assert rule["id"] == f"title:allowlist:{PL_FIFA}" and rule["recovers"] == {"GB": 1, "FR": 1}
+    assert {g_["country"]: g_ for g_ in r["gaps"]}["GB"]["pending"] == 0
+
+
+def test_recent_match_without_a_clip_keeps_the_playlist_gate(repo):
+    """Within the fetch's back-off window a match with no clip is still searched by
+    the fetch, whose curated-playlist gate skips the allowlist: still Pending."""
+    soon = datetime(2026, 6, 20, 9, 0, tzinfo=timezone.utc)
+    items = [item("int2", "Should France be happy after beating Senegal?", "2026-06-16T22:00:00Z")]
+    r = g.run(client=FakeClient(pages={(PL_FIFA, ""): page(items)}, details={"int2": detail()}),
+              quota=ScanQuota(FakeTracker(), 150, 8000), now=soon, countries=["US", "GB", "FR"],
+              coverage=repo["coverage"], config=repo["config"], root=repo["root"],
+              fixtures_dir=repo["fixtures"], groups_dir=repo["groups"],
+              rejections=set(), alias_rejections={})
+    assert [n["class"] for n in r["near_misses"] if n["video_id"] == "int2"] == ["matchable"]
+    assert {g_["country"]: g_ for g_ in r["gaps"]}["GB"]["pending"] == 1
+
+
 def test_rejections_are_never_proposed_again(repo):
     client = FakeClient(pages={(PL_FIFA, ""): page(FIFA_ITEMS)}, details=FIFA_DETAILS)
     r = run(repo, client, rejections={f"window:{PL_FIFA}"},

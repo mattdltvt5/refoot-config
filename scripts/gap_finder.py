@@ -29,7 +29,10 @@ highlights cache.
      * date_window - both teams + title OK, but added after the source's window;
      * matchable   - would match: region-blocked in the country (no fix: rights),
                      or it plays there and the next alternatives check should
-                     pick it up (``pending``).
+                     pick it up (``pending``). "Would match" is judged by the
+                     gate of the pass that can still take it (gate_passes): for
+                     a match only the alternatives pass fills, a broadcaster-
+                     playlist clip must also read as highlights (make_accept).
    videos.list (1 unit per 50 clips) gives each near-miss's region, so a
    proposal only counts a match as recovered in countries where the clip plays.
 4. Probes (optional): clubs of target matches with no channel in sources.json,
@@ -96,6 +99,7 @@ from highlights_common import (  # noqa: E402
     extract_title_scorelines,
     fetch_video_details,
     has_required_term,
+    is_highlight_title,
     is_youth_reserve_title,
     load_json_file,
     load_sources,
@@ -116,6 +120,7 @@ from highlight_alternatives import (  # noqa: E402
 from country_coverage import COUNTRIES_JSON, REPORT_PATH as COVERAGE_PATH, load_countries  # noqa: E402
 from playlist_discovery import apply_discovered_overrides  # noqa: E402
 from source_health_scan import ScanQuota, title_passes  # noqa: E402
+from poll_backoff import backoff_config  # noqa: E402
 
 log = logging.getLogger("gap_finder")
 
@@ -451,6 +456,35 @@ def _fail_reason(kind: str, comp: str, title: str, required: list[str]) -> "str 
     return f"allowlist:{word}" if word else "allowlist"
 
 
+def alternatives_only(target: dict, now: datetime) -> bool:
+    """Whether only the alternatives pass can still add a clip to this match: it
+    has a clip already (the fetch keeps a match with clips as it is), or it is
+    past the fetch's last back-off tier (poll_backoff: 14 days by default), after
+    which only the alternatives catch-up searches it."""
+    if target.get("have"):
+        return True
+    tiers = backoff_config(target["comp"]).get("tiers") or []
+    day = _date(target["fixture"].get("date", ""))
+    if not tiers or day is None:
+        return True
+    return now - day >= timedelta(hours=tiers[-1]["max_age_hours"])
+
+
+def gate_passes(target: dict, source: dict, comp: str, title: str, required: list[str]) -> bool:
+    """The title gate the pass that would take this clip applies. The matcher's
+    curated broadcaster playlists skip the highlight-word allowlist, but the
+    alternatives pass's make_accept() refuses a broadcaster (tier 4) clip whose
+    title doesn't read as highlights - so for a match only it can still fill, an
+    interview or a "GAME IN 25" condensed match in TSN's Copa playlist is no
+    "Pending" clip (it never would be taken)."""
+    if not title_passes(source["kind"], comp, title, required):
+        return False
+    if (source["kind"] == "broadcaster_playlist" and target.get("alt_only")
+            and not is_highlight_title(title)):
+        return False
+    return True
+
+
 def _required_terms(source: dict, comp: str) -> list[str]:
     if source["kind"] == "broadcaster_channel":
         return list(source.get("required_terms") or [])
@@ -482,7 +516,7 @@ def classify(target: dict, source: dict, item: dict) -> "dict | None":
     if not (home_hit or away_hit):
         return None
     required = _required_terms(source, comp)
-    gate_ok = title_passes(source["kind"], comp, title, required)
+    gate_ok = gate_passes(target, source, comp, title, required)
     late_days = (pub - day).days
     in_window = late_days <= source.get("window", VIDEO_WINDOW_DAYS)
     rec = {"key": target["key"], "video_id": item["video_id"], "title": title,
@@ -508,11 +542,12 @@ def classify(target: dict, source: dict, item: dict) -> "dict | None":
         return None
     return {**rec, "class": "alias", "team": fx[f"{side}_team"], "alias": alias,
             "verified": verify_alias(fx, comp, source, title, item.get("published", ""), side, alias,
-                                     home_tok, away_tok, required)}
+                                     home_tok, away_tok, required, title_ok=gate_ok)}
 
 
 def verify_alias(fx: dict, comp: str, source: dict, title: str, published: str, side: str, alias: str,
-                 home_tok: list[str], away_tok: list[str], required: list[str]) -> dict:
+                 home_tok: list[str], away_tok: list[str], required: list[str],
+                 title_ok: "bool | None" = None) -> dict:
     """Dry run of the matcher's checks for this clip with [alias] added to the
     [side] team's tokens: what the admin shows before approving ("with this
     alias, this clip pairs with Home vs Away"). Region / plays-in is per country,
@@ -527,7 +562,8 @@ def verify_alias(fx: dict, comp: str, source: dict, title: str, published: str, 
         "pairs_with": f'{fx["home_team"]} vs {fx["away_team"]}',
         "match_date": fx["date"],
         "both_teams": all(any(title_has_token(norm, t) for t in toks[s]) for s in ("home", "away")),
-        "title_ok": bool(title_passes(source["kind"], comp, title, required)),
+        "title_ok": bool(title_passes(source["kind"], comp, title, required)
+                         if title_ok is None else title_ok),
         "days_after": days_after,
         "window": window,
         "in_window": days_after is not None and 0 <= days_after <= window,
@@ -564,6 +600,8 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
     alias_rejections = load_alias_rejections() if alias_rejections is None else alias_rejections
 
     targets, cached_ids = collect_targets(countries, coverage, root, fixtures_dir, groups_dir)
+    for t in targets:
+        t["alt_only"] = alternatives_only(t, now)
     by_key = {t["key"]: t for t in targets}
     stop_reason: "str | None" = None
 
