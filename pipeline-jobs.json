@@ -30,6 +30,34 @@
       "state": "paused",
       "pausedReason": "Between editions; API-Sports account suspended",
       "nextExpected": "Copa América 2028 (9 Jun to 9 Jul 2028)"
+    },
+    {
+      "file": "detect-alias-gaps.yml",
+      "label": "Alias gap detector",
+      "cadenceMin": 1440,
+      "graceMin": 180,
+      "state": "active"
+    },
+    {
+      "file": "gap-finder.yml",
+      "label": "Gap finder",
+      "cadenceMin": 1440,
+      "graceMin": 180,
+      "state": "active"
+    },
+    {
+      "file": "discover-season-playlists.yml",
+      "label": "Season playlist discovery",
+      "cadenceMin": 10080,
+      "graceMin": 1440,
+      "state": "active"
+    },
+    {
+      "file": "source-health-scan.yml",
+      "label": "Source health scan",
+      "cadenceMin": 10080,
+      "graceMin": 1440,
+      "state": "active"
     }
   ]
 }

@@ -3837,23 +3837,50 @@ function renderFetchLog(log) {
     }
 }
 
-// ── Next scheduled fetch (cron: "0 */4 * * *" UTC) ───────────────────────
-function nextFetchTimeUTC() {
-    const now = new Date();
-    const base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
-    return new Date(base + ((Math.floor(now.getUTCHours() / 4) + 1) * 4) * 3600000);
+// ── Next fetch ────────────────────────────────────────────────────────────
+// fetch-highlights.yml has no GitHub `schedule:`: cron-job.org dispatches it
+// every cadenceMin minutes (pipeline-jobs.json, 5 today). So the next run is
+// the latest run's start + that cadence, read from the Pipeline runs data;
+// before that data has loaded, the next cadence boundary. Nothing here assumes
+// a fixed cron any more (it used to say every 4 hours).
+const FETCH_WORKFLOW_FILE = 'fetch-highlights.yml';
+
+// Pure: next expected fetch start (ms) from now, the latest run's start (ms or
+// null) and the cadence in minutes. Returns null when the cadence is unknown.
+function nextFetchTime(nowMs, lastRunMs, cadenceMin) {
+    if (!(cadenceMin > 0)) return null;
+    const step = cadenceMin * 60000;
+    if (lastRunMs == null || isNaN(lastRunMs)) return Math.ceil(nowMs / step) * step;
+    return lastRunMs + step;   // may be in the past: a dispatch is due / late
+}
+
+function fetchJobStatus() {
+    return (wfStatusCache || []).find(r => r.cfg && r.cfg.file === FETCH_WORKFLOW_FILE) || null;
 }
 
 function renderNextFetch() {
     const el = document.getElementById('fetch-log-next');
     if (!el) return;
-    const next = nextFetchTimeUTC();
-    const diffMs = next.getTime() - Date.now();
+    const status = fetchJobStatus();
+    const cfg = status ? status.cfg : (wfJobsCache || []).find(j => j.file === FETCH_WORKFLOW_FILE);
+    const run = status ? status.run : null;
+    const cadence = cfg ? cfg.cadenceMin : null;
+    const now = Date.now();
+    if (run && (run.status === 'in_progress' || run.status === 'queued')) {
+        el.textContent = 'Next: running now (every ' + cadence + ' min)';
+        return;
+    }
+    const next = nextFetchTime(now, run ? new Date(run.created_at).getTime() : null, cadence);
+    if (next == null) { el.textContent = ''; return; }
+    const diffMs = next - now;
+    if (diffMs <= 0) {
+        el.textContent = 'Next: due now (every ' + cadence + ' min)';
+        return;
+    }
     const diffH = Math.floor(diffMs / 3600000);
-    const diffM = Math.floor((diffMs % 3600000) / 60000);
+    const diffM = Math.max(1, Math.ceil((diffMs % 3600000) / 60000));
     const inStr = diffH > 0 ? 'in ' + diffH + 'h ' + diffM + 'm' : 'in ' + diffM + 'm';
-    const timeStr = fmtUtcLocal(next);
-    el.textContent = 'Next: ' + inStr + ' (' + timeStr + ')';
+    el.textContent = 'Next: ' + inStr + ' (' + fmtUtcLocal(new Date(next)) + ', every ' + cadence + ' min)';
 }
 
 // ── Pipeline workflow run status ──────────────────────────────────────────
@@ -3867,6 +3894,7 @@ function renderNextFetch() {
 const PIPELINE_JOBS_FILE   = 'pipeline-jobs.json';
 const PIPELINE_JOB_STATES  = ['active', 'paused'];
 let wfStatusCache = null; // last good [{cfg, run}]
+let wfJobsCache = null;   // last loaded pipeline-jobs.json jobs (next-fetch cadence)
 let wfRateLimited = false;
 let wfConfigError = false; // pipeline-jobs.json could not be loaded
 
@@ -3894,6 +3922,7 @@ async function loadWorkflowStatus() {
     let jobs;
     try {
         jobs = await loadPipelineJobs();
+        wfJobsCache = jobs;
         wfConfigError = false;
     } catch (e) {
         dbg('Could not load ' + PIPELINE_JOBS_FILE + ' (' + e.message + ')', 'error');
@@ -3918,6 +3947,7 @@ async function loadWorkflowStatus() {
         // Rate-limited or network error: keep last good cache and flag it in the render.
     }
     renderWorkflowStatus();
+    renderNextFetch();
 }
 
 function wfEsc(text) {
@@ -5097,7 +5127,7 @@ async function loadAll() {
         loadCountries();          // async - country coverage + statuses
         loadGapFinder();          // async - gap finder proposals (Countries tab)
         loadFetchLog();           // async - does not block the main UI
-        renderNextFetch();        // sync - computed from cron schedule + current time
+        renderNextFetch();        // sync - from the latest fetch run + its cadence (pipeline-jobs.json), once loaded
         setInterval(renderNextFetch, 60000); // keep countdown live
         loadWorkflowStatus();     // async: GitHub Actions API (public repo, no token)
         if (!workflowTimer) workflowTimer = setInterval(renderWorkflowStatus, 60000); // re-render age/overdue without refetching; once, however often loadAll runs
