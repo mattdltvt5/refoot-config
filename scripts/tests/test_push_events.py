@@ -499,3 +499,15 @@ class StandingsShortNamesTests(unittest.TestCase):
             Path(d, "broken.json").write_text("{", encoding="utf-8")
             with mock.patch.object(push_events, "TOURNAMENT_GROUPS_DIR", Path(d)),                     mock.patch.object(push_events, "_standings_short", None):
                 self.assertEqual(push_events.standings_short_names(), {"65": "Man City"})
+
+    def test_reads_per_season_files_newest_first(self):
+        # After the flat paths are retired only {slug}/{season}.json remain.
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "ucl").mkdir()
+            Path(d, "ucl", "2025.json").write_text(json.dumps({"standings": [{"table": [
+                {"team": {"id": 65, "shortName": "Man. City"}},
+                {"team": {"id": 5, "shortName": "Bayern"}}]}]}), encoding="utf-8")
+            Path(d, "ucl", "2026.json").write_text(json.dumps({"standings": [{"table": [
+                {"team": {"id": 65, "shortName": "Man City"}}]}]}), encoding="utf-8")
+            with mock.patch.object(push_events, "TOURNAMENT_GROUPS_DIR", Path(d)),                     mock.patch.object(push_events, "_standings_short", None):
+                self.assertEqual(push_events.standings_short_names(), {"65": "Man City", "5": "Bayern"})

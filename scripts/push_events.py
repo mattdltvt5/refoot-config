@@ -181,15 +181,20 @@ _standings_short: dict[str, str] | None = None
 
 def standings_short_names() -> dict[str, str]:
     """{team id: shortName} from the standings tables of the cached
-    tournament-groups/{slug}.json files (the current season of UCL / UEL /
-    World Cup / Euro / Copa), the same files build_home_index reads the
-    tournament matches from. Their match entries carry no shortName (so the
-    home index falls back to the full name), but the standings do ("Man City").
-    Local files only; a missing or malformed file adds nothing."""
+    tournament-groups files (UCL / UEL / World Cup / Euro / Copa), the same
+    files build_home_index reads the tournament matches from. Their match
+    entries carry no shortName (so the home index falls back to the full
+    name), but the standings do ("Man City"). Reads the per-season files
+    ``{slug}/{season}.json``, newest season first, then the flat
+    ``{slug}.json`` while it still exists, so the lookup keeps working once
+    the flat paths are retired. Local files only; a missing or malformed file
+    adds nothing."""
     global _standings_short
     if _standings_short is None:
         out: dict[str, str] = {}
-        for path in sorted(TOURNAMENT_GROUPS_DIR.glob("*.json")):
+        per_season = sorted(TOURNAMENT_GROUPS_DIR.glob("*/*.json"),
+                            key=lambda q: (q.stem, q.parent.name), reverse=True)
+        for path in per_season + sorted(TOURNAMENT_GROUPS_DIR.glob("*.json")):
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
