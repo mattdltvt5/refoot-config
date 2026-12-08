@@ -699,6 +699,19 @@
         #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         #toast.success { background: var(--success); }
         #toast.error   { background: var(--danger); }
+        /* With an action (Undo): tappable while shown, wraps instead of running off a phone screen. */
+        #toast.has-action {
+            pointer-events: auto; display: flex; align-items: center; gap: var(--space-3);
+            white-space: normal; width: max-content; max-width: calc(100vw - 2 * var(--space-4));
+            padding-top: var(--space-1); padding-bottom: var(--space-1); padding-right: var(--space-2);
+        }
+        .toast-action {
+            flex-shrink: 0; min-height: var(--tap-min); padding: 0 var(--space-3);
+            background: transparent; color: var(--white); border: 1px solid var(--on-dark-60);
+            border-radius: var(--radius-sm); font: inherit; font-weight: 700; cursor: pointer;
+        }
+        .toast-action:hover, .toast-action:focus-visible { background: var(--on-dark-12); }
+        .toast-action:disabled { opacity: 0.6; cursor: default; }
 
         /* ── Broadcaster playlist rows ───────────────────── */
         .bcast-section { border-bottom: 1px solid var(--border); }
@@ -788,6 +801,16 @@
             text-align: left; font-family: inherit;
         }
         .add-team-btn:hover { background: var(--blue-bg); }
+        /* Inline Add team form (replaces the browser prompt): name field with roster
+           suggestions, Add / Cancel, and a message line under it. */
+        .add-team-form {
+            display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+            padding: var(--space-2) var(--space-4); border-top: 1px solid var(--border);
+        }
+        .add-team-form .ch-input { flex: 1 1 12em; width: auto; min-width: 0; }
+        .add-team-msg { flex-basis: 100%; font-size: var(--font-small); color: var(--muted); }
+        .add-team-msg.bad { color: var(--danger); }
+        .add-team-msg:empty { display: none; }
 
         /* ── Mobile - defaults (hidden on desktop) ──────── */
         .team-count-mobile { display: none; }
@@ -829,7 +852,8 @@
         .wf-note { padding: 2px 0; }
         /* Paused job (pipeline-jobs.json): the row stays muted; the last run is secondary info, not an alert. */
         .wf-paused { color: var(--muted); }
-        .wf-secondary { color: var(--muted); font-size: var(--font-small); }
+        /* Same size as its row (the panel's own size): --font-small is larger than the panel, and larger still in the touch layer. */
+        .wf-secondary { color: var(--muted); font-size: inherit; }
         .wf-config-error { color: var(--danger); }
 
         /* ── Channel Candidates (review & approve) ─────────────── */
@@ -1695,7 +1719,7 @@
     </div><!-- /panel-channels -->
 </main>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <!-- Firebase (compat SDK) - Google account sign-in + per-account token sync.
      The web config below is public by design; access is gated by Firebase Auth,
@@ -1872,11 +1896,35 @@ function dbg(msg, type = 'info') {
 
 // ── Toast ────────────────────────────────────────────────
 let toastTimer;
-function toast(msg, type = '') {
+// action (optional): { label, icon, onClick(btn) } adds a button (Undo after an
+// approve / reject). Such a toast stays 6 s, longer while the pointer is on it,
+// and a tap on its button keeps it up so the action can report back in it.
+function toast(msg, type = '', action) {
     const el = document.getElementById('toast');
-    el.textContent = msg; el.className = 'show ' + type;
+    const hide = () => { el.className = ''; };
+    el.textContent = msg;
+    el.className = 'show ' + type + (action ? ' has-action' : '');
+    el.onpointerenter = el.onpointerleave = null;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.className = '', 3500);
+    if (action) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'toast-action';
+        setIconLabel(b, ' ' + action.label, action.icon || 'fi-br-undo', true);
+        b.addEventListener('click', () => { clearTimeout(toastTimer); el.onpointerleave = null; action.onClick(b); });
+        el.appendChild(b);
+        el.onpointerenter = () => clearTimeout(toastTimer);
+        el.onpointerleave = () => { clearTimeout(toastTimer); toastTimer = setTimeout(hide, 2500); };
+    }
+    toastTimer = setTimeout(hide, action ? 6000 : 3500);
+}
+
+// The Undo a just-made alias / gap decision offers in its toast: the same
+// commit path as the Completed view's Undo (one tap here - it reverses what
+// was tapped a moment ago, and the result shows in the same toast).
+function decisionUndoAction(d) {
+    return { label: 'Undo', icon: 'fi-br-undo',
+             onClick: btn => (d.kind === 'gap' ? undoGapRejection(d, null, btn) : undoAliasDecision(d, null, btn)) };
 }
 
 // ── Loading helpers ──────────────────────────────────────
@@ -2697,7 +2745,8 @@ async function rejectAlias(team, alias, card, btn) {
         card.classList.add('rejected');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-rejected-badge'; setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
-        toast('Rejected alias for ' + team + ' → “' + alias + '”', 'success');
+        toast('Rejected alias for ' + team + ' → “' + alias + '”', 'success',
+              decisionUndoAction({ kind: 'alias', state: 'rejected', team, alias }));
         updateTabCounts();
         if (gapLoaded) renderGapFinder();
         dbg('Rejected alias ' + team + ' → "' + alias + '" (committed to alias-rejections.json)', 'ok');
@@ -2737,7 +2786,8 @@ async function approveAlias(team, alias, card, btn) {
         card.classList.add('approved');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.innerHTML = ''; const b = document.createElement('span'); b.className = 'cand-approved-badge'; setIconLabel(b, 'Approved', 'fi-br-check'); actions.appendChild(b); }
-        toast('Approved alias for ' + team + ' → “' + alias + '”', 'success');
+        toast('Approved alias for ' + team + ' → “' + alias + '”', 'success',
+              decisionUndoAction({ kind: 'alias', state: 'approved', team, alias }));
         updateTabCounts();
         if (gapLoaded) renderGapFinder();
         dbg('Approved alias ' + team + ' → "' + alias + '" (committed to team-aliases.json)', 'ok');
@@ -2976,7 +3026,7 @@ async function undoAliasDecision(d, card, btn) {
         if (approved) { drop(aliasOverrides); drop(aliasSessionApproved); }
         else { drop(aliasRejections); drop(aliasSessionRejected); if (!aliasRejections[d.team]) delete aliasRejectedAt[d.team]; }
         toast('Undone: ' + d.team + ' → “' + d.alias + '” is back in Pending', 'success');
-        renderAliasGaps(aliasGapsData);
+        if (aliasGapsLoaded) renderAliasGaps(aliasGapsData);
         if (gapLoaded) renderGapFinder();
         dbg(commitMsg + ' (committed to ' + file + ')', 'ok');
     } catch (err) {
@@ -3265,7 +3315,8 @@ async function rejectGapProposal(p, card, btn) {
         card.classList.add('rejected');
         const actions = card.querySelector('.cand-team-actions');
         if (actions) { actions.textContent = ''; const b = gapEl('span', 'cand-rejected-badge'); setIconLabel(b, 'Rejected', 'fi-br-cross-small'); actions.appendChild(b); }
-        toast('Rejected: ' + (p.summary || p.id), 'success');
+        toast('Rejected: ' + (p.summary || p.id), 'success',
+              decisionUndoAction({ kind: 'gap', id: p.id, title: p.summary || p.id }));
         updateTabCounts();
         dbg('Rejected gap proposal ' + p.id + ' (committed to gap-rejections.json)', 'ok');
     } catch (err) {
@@ -4481,24 +4532,85 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     delBtn.addEventListener('click', () => { row.remove(); markUnsaved(); });
 }
 
+// Every team name the admin knows (synced rosters of all competitions + teams
+// with a channel): the Add team field's suggestions.
+function knownTeamNames() {
+    const names = new Set(Object.keys((sourcesData && sourcesData.teams) || {}));
+    Object.values((sourcesData && sourcesData.teamLists) || {}).forEach(l => (Array.isArray(l) ? l : [])
+        .forEach(e => { const n = typeof e === 'string' ? e : (e && e.name); if (n) names.add(n); }));
+    return [...names].sort((a, b) => a.localeCompare(b));
+}
+
+// Add team: an inline form in place of the button (a browser prompt / alert is
+// clumsy on a phone). Enter adds, Escape cancels; an empty name or one already
+// in this list is refused with a message under the field. A name no roster
+// knows is allowed, with a spelling hint (it must match football-data.org).
 function addTeam(slug, compName, list, addBtn) {
-    const name = prompt('Enter exact team name (as used by football-data.org):');
-    if (!name || !name.trim()) return;
-    const teamName = name.trim();
+    if (list.querySelector('.add-team-form')) { list.querySelector('.add-team-form input').focus(); return; }
+    const inList = () => new Set([...list.querySelectorAll('.ch-input[data-team]')].map(i => i.dataset.team));
+    const form = document.createElement('div');
+    form.className = 'add-team-form';
+    const input = document.createElement('input');
+    input.className = 'ch-input';
+    input.type = 'text';
+    input.placeholder = 'Exact team name (football-data.org)';
+    input.setAttribute('aria-label', 'Team name to add to ' + compName);
+    input.autocomplete = 'off';
+    const dl = document.createElement('datalist');
+    dl.id = 'add-team-names-' + slug;
+    const taken = inList();
+    knownTeamNames().filter(n => !taken.has(n)).forEach(n => { const o = document.createElement('option'); o.value = n; dl.appendChild(o); });
+    input.setAttribute('list', dl.id);
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'cand-approve-btn';
+    add.textContent = 'Add';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'cand-skip-btn';
+    cancel.textContent = 'Cancel';
+    const msg = document.createElement('div');
+    msg.className = 'add-team-msg';
+    msg.setAttribute('aria-live', 'polite');
+    form.append(input, dl, add, cancel, msg);
 
-    for (const inp of list.querySelectorAll('.ch-input[data-team]')) {
-        if (inp.dataset.team === teamName) { alert('Team already in list.'); return; }
-    }
+    const close = () => { form.remove(); addBtn.style.display = ''; addBtn.focus(); };
+    const check = () => {
+        const name = input.value.trim();
+        msg.classList.remove('bad');
+        if (!name) { msg.textContent = ''; return null; }
+        if (inList().has(name)) { msg.textContent = name + ' is already in this list.'; msg.classList.add('bad'); return null; }
+        msg.textContent = knownTeamNames().includes(name) ? '' : 'Not in any synced roster - check it matches football-data.org exactly.';
+        return name;
+    };
+    const submit = () => {
+        const teamName = check();
+        if (!teamName) {
+            if (!input.value.trim()) { msg.textContent = 'Enter a team name.'; msg.classList.add('bad'); }
+            input.focus();
+            return;
+        }
+        const compCh  = (sourcesData.competitions||{})[compName] || '';
+        const compPls = (sourcesData.playlists||{})[compName] || {};
+        const hasComp = compCh.length > 0 || Object.values(compPls).some(v => toPlArray(v).length > 0);
+        const note = list.querySelector('.empty-note');
+        if (note) note.remove();
+        list.insertBefore(makeTeamRow(teamName, '', '', hasComp, compName), addBtn);
+        markUnsaved();
+        toast('Added ' + teamName + ' to ' + compName + ' - Save to keep it', 'success');
+        close();
+    };
+    input.addEventListener('input', check);
+    input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); submit(); }
+        else if (e.key === 'Escape') { e.preventDefault(); close(); }
+    });
+    add.addEventListener('click', submit);
+    cancel.addEventListener('click', close);
 
-    const compCh  = (sourcesData.competitions||{})[compName] || '';
-    const compPls = (sourcesData.playlists||{})[compName] || {};
-    const hasComp = compCh.length > 0 || Object.values(compPls).some(v => toPlArray(v).length > 0);
-
-    const note = list.querySelector('.empty-note');
-    if (note) note.remove();
-
-    list.insertBefore(makeTeamRow(teamName, '', '', hasComp, compName), addBtn);
-    markUnsaved();
+    addBtn.style.display = 'none';
+    list.insertBefore(form, addBtn);
+    input.focus();
 }
 
 // ── Collect ──────────────────────────────────────────────
