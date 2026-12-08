@@ -7,6 +7,10 @@ pipeline just built (``build_home_index.build_index()`` in memory - leagues
 plus UCL / World Cup / Euro) with the state committed at ``HEAD``
 (``home-index/{YYYY-MM}.json``) and turns the differences into events:
 
+  * ``kickoff``    - a match is live (IN_PLAY / PAUSED) within KICKOFF_WINDOW
+                     of its scheduled kickoff and still goalless. Needs a live
+                     status, so sources without one (TheSportsDB: UEL) never
+                     produce it.
   * ``goal``       - a match's total score went up (live, or just finished).
   * ``disallowed`` - a match's total score went DOWN (VAR / data correction).
   * ``final``      - FINISHED with the same score for FINAL_SETTLE (15 min).
@@ -70,6 +74,7 @@ SEND_CHUNK = 100
 # An unsent event is dropped once it's this stale: a goal alert an hour late is
 # noise, a highlights alert a few hours late is still useful.
 PENDING_MAX_AGE = {
+    "kickoff": timedelta(minutes=15),
     "goal": timedelta(minutes=30),
     "disallowed": timedelta(minutes=30),
     "final": timedelta(hours=2),
@@ -81,6 +86,9 @@ FINISHED = "FINISHED"
 
 # Only matches that kicked off within these windows produce events.
 GOAL_WINDOW = timedelta(hours=6)        # goals / corrections / final result
+# A kickoff alert only while the start is news: the first live sighting can lag
+# the scheduled time (data delay, a late start), but not by more than this.
+KICKOFF_WINDOW = timedelta(minutes=30)
 HIGHLIGHTS_WINDOW = timedelta(hours=72)  # clips can arrive many hours later
 # How long a final score must stay unchanged before the result is announced.
 FINAL_SETTLE = timedelta(minutes=15)
@@ -313,6 +321,11 @@ def detect(prev: dict[int, dict], curr: dict[int, dict], now: datetime,
         def emit(kind: str, key: str, **extra) -> None:
             if key not in ledger:
                 events.append({**_event(kind, key, m, now), **extra})
+
+        # Kickoff: live, recent and goalless (a first sighting that already has
+        # a goal gets the goal alert instead). One per match (ledger key).
+        if status in LIVE and age <= KICKOFF_WINDOW and not _total(m):
+            emit("kickoff", f"{mid}:kickoff")
 
         if age <= GOAL_WINDOW:
             t_now, t_prev = _total(m), _total(p)

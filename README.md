@@ -4,6 +4,21 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Kick-off notification events (2026-12-08)
+
+- **`scripts/push_events.py` emits a new `kickoff` event**, keyed `{id}:kickoff` (one per match). It fires
+  when a match shows live (IN_PLAY or PAUSED), within 30 min of its scheduled kickoff (`KICKOFF_WINDOW`),
+  and still goalless.
+  - If the first live sighting already has a goal, it gets the goal alert only.
+  - An unsent kickoff event expires after 15 min (`PENDING_MAX_AGE`).
+  - It carries the same fields as every event, including `short_display`.
+- **Delay:** football-data's live-status lag plus up to one run (~5 min).
+  - The UEL (TheSportsDB, no live statuses) never produces one.
+- `refoot_flutter` #303 adds the kind to the Cloud Function and an opt-in Kick-off toggle in the app.
+  - Deploy order: Functions first, then merge this.
+  - Until Functions knows `kickoff`, it counts those events as invalid and skips them.
+- `privacy.html` lists kick-off among the notification choices, in step with `refoot_flutter/web/privacy.html`.
+
 ### Notification short names read per-season standings (2026-12-08)
 
 - **`push_events.standings_short_names()` reads `tournament-groups/{slug}/{season}.json` first**, newest season
