@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:11:37Z",
+  "generated_at": "2026-12-08T22:16:45Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6958,7 +6958,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 9,
-          "covered": 4,
+          "covered": 5,
           "matches": [
             {
               "match_id": 575413,
@@ -7050,8 +7050,24 @@
               "home": "SSC Napoli",
               "away": "Club Brugge KV",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575419,
