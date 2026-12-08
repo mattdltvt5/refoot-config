@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Coverage tab: no-source pairs are n/a for a single country too (2026-12-08)
+
+- **Before:** #170 made the Countries tab and the All countries grid show **n/a** for a competition the
+  rights registry lists under `no_source` for a country (report `excluded`), e.g. Copa América in GB.
+  The Coverage tab's **Coverage for [country]** view (#158) missed it, so it showed a red **0/32** with
+  **32 missing**.
+- **Now** that row shows a muted **n/a**, with no "missing" button and a grey bar. Its tooltip gives the
+  count and says the pair is left out of All. The match rows still list each match.
+- **Grid legend:** adds an **n/a** key, which shared the grey of **No data** before; n/a cells are italic.
+- **Unchanged:** the numbers and the formula.
+
 ### No-source pairs: n/a in the Countries tab, out of All, skipped by the Gap finder (2026-12-08)
 
 Fix 4 of `COPA_COVERAGE_AUDIT.md`. Copa América 2024 at 0% in GB, IE, ES and FR pulled their All share down

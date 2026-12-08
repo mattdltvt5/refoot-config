@@ -115,3 +115,16 @@ def test_admin_all_countries_grid():
     sticky = ADMIN[ADMIN.index(".cov-grid .cov-grid-comp {"):]
     assert "position: sticky" in sticky[:sticky.index("}")]
     assert ".cov-grid-wrap { overflow-x: auto;" in ADMIN
+
+
+def test_admin_single_country_view_shows_no_source_as_na():
+    """A no_source pair (report `excluded`) is n/a in the Coverage tab's
+    one-country view too, as in the grid and the Countries tab - never a red
+    "N missing"."""
+    cov = ADMIN[ADMIN.index("function renderCoverage("):ADMIN.index("function gotoComp(")]
+    assert "const na = !!(rep && rep.na);" in cov
+    assert "na ? 'n/a'" in cov
+    assert "missingCount > 0 && total > 0 && !na" in cov
+    assert "noData || na ? '' : pctClass(pct)" in cov
+    grid = ADMIN[ADMIN.index("function renderCoverageGrid"):ADMIN.index("function renderCoverage(")]
+    assert '<span class="na">n/a' in grid

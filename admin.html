@@ -1160,6 +1160,8 @@
         .cov-grid-legend .mid::before  { background: var(--warning-strong); }
         .cov-grid-legend .bad::before  { background: var(--red); }
         .cov-grid-legend .none::before { background: var(--border); }
+        .cov-grid-legend .na::before { content: none; }
+        .cov-grid-cell.na, .cov-grid-legend .na { font-style: italic; }
 
         /* Status: a pill in the status's colour with a visible border and chevron
            (the browser's own arrow is hidden). Still a native <select>, so a phone
@@ -4599,7 +4601,7 @@ function renderCoverageGrid(panel) {
             b.disabled = !compName;
             b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no data');
         } else if (num.na) {
-            b.className = 'cov-grid-cell none';
+            b.className = 'cov-grid-cell none na';
             b.textContent = 'n/a';
             b.title = 'No highlight source in this country (rights registry no_source): ' + num.n + ' / ' + num.d + ' matches, left out of All';
             b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no highlight source, left out of All');
@@ -4655,7 +4657,8 @@ function renderCoverageGrid(panel) {
     const legend = document.createElement('div');
     legend.className = 'cov-grid-legend';
     legend.innerHTML = '<span class="good">90% or more</span><span class="mid">60-89%</span>'
-                     + '<span class="bad">Under 60%</span><span class="none">No data</span>';
+                     + '<span class="bad">Under 60%</span><span class="none">No data</span>'
+                     + '<span class="na">n/a: no highlight source there (rights registry), left out of All</span>';
     panel.appendChild(legend);
     const off = list.length - cols.length;
     if (off) panel.appendChild(filterNote(off, off === 1 ? 'country' : 'countries'));
@@ -4719,11 +4722,15 @@ function renderCoverage(data) {
             // grid's formula); the match list's own count when the report has none.
             const rep = covReportCell(compName, cc);
             const noData = !rep && !!countryReport && listTotal > 0 && !ccDetail;
+            // Rights registry no_source (report `excluded`): no highlight source
+            // exists here, so n/a - not a red "missing" - and left out of All, as in
+            // the Countries tab and the All countries grid.
+            const na = !!(rep && rep.na);
             const covered = rep ? rep.n : listCovered;
             const total   = rep ? rep.d : listTotal;
             const pct     = total > 0 ? Math.round(covered / total * 100) : 0;
             // grey = no data yet; otherwise the Countries tab's bands (90 / 60).
-            const band    = total === 0 || noData ? '' : pctClass(pct);
+            const band    = total === 0 || noData || na ? '' : pctClass(pct);
             const barColor = band === 'good' ? 'var(--green)' : band === 'mid' ? 'var(--yellow)'
                            : band === 'bad' ? 'var(--red)' : 'var(--border)';
 
@@ -4758,15 +4765,17 @@ function renderCoverage(data) {
             barWrap.appendChild(bar);
 
             const ratio = document.createElement('span');
-            ratio.className   = 'cov-ratio' + (noData ? ' cov-nodata' : '');
-            ratio.textContent = noData ? 'no data' : covered + '/' + total;
-            if (!noData && total > 0) ratio.title = pct + '% of ' + total + ' matches have a clip that plays in ' + covCountryName(cc);
+            ratio.className   = 'cov-ratio' + (noData || na ? ' cov-nodata' : '');
+            ratio.textContent = noData ? 'no data' : na ? 'n/a' : covered + '/' + total;
+            if (na) ratio.title = 'No highlight source in ' + covCountryName(cc) + ' (rights registry no_source): '
+                                + covered + ' / ' + total + ' matches, left out of All';
+            else if (!noData && total > 0) ratio.title = pct + '% of ' + total + ' matches have a clip that plays in ' + covCountryName(cc);
             // Text, not a fill: the bar's orange (--yellow) is too light to read, so a
             // partial count uses the orange text shade.
-            ratio.style.color = total === 0 || noData ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
+            ratio.style.color = total === 0 || noData || na ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
 
             let filterBtn = null;
-            if (missingCount > 0 && total > 0) {
+            if (missingCount > 0 && total > 0 && !na) {
                 filterBtn = document.createElement('button');
                 filterBtn.className   = 'cov-filter-btn';
                 filterBtn.textContent = missingCount + ' missing';
