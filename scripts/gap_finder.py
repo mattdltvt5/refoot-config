@@ -760,9 +760,20 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
     }
 
 
+# Letters NFKD can't decompose, so _normalize keeps them ("Białystok",
+# "Lillestrøm"). YouTube handles are ASCII, so a guess keeping them can never
+# exist: spell them out the way clubs do in their handles.
+_HANDLE_TRANSLIT = str.maketrans({
+    "ł": "l", "ø": "o", "đ": "d", "ð": "d", "ħ": "h", "ı": "i", "ŀ": "l",
+    "ß": "ss", "æ": "ae", "œ": "oe", "þ": "th",
+})
+
+
 def handle_guesses(team: str) -> list[str]:
-    """Up to PROBE_HANDLES_PER_TEAM @handle guesses for a club's name."""
-    words = _WORD_RE.findall(_normalize(team))
+    """Up to PROBE_HANDLES_PER_TEAM @handle guesses for a club's name, ASCII
+    only (accents dropped, ł/ø/ß... transliterated, other letters skipped)."""
+    ascii_name = _normalize(team).translate(_HANDLE_TRANSLIT).encode("ascii", "ignore").decode()
+    words = _WORD_RE.findall(ascii_name)
     core = [w for w in words if w not in _LEADING_ORG_ABBREVS and not w.isdigit()]
     out = []
     for g in ("".join(core), "".join(core) + "fc", "".join(words), (core[0] if core else "") + "official"):
