@@ -4,6 +4,29 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Alternatives pass: accept before the region preference, page past refused clips (2026-12-08)
+
+- **What was lost:** 4 Copa América matches had no clip in Canada (found by `COPA_COVERAGE_AUDIT.md`),
+  and Euro 2024 shows the same pattern. TSN's Canada-only highlights existed and passed the title check,
+  but the filters threw them away:
+  - **Filter order** (1189120 Argentina v Canada, 1189122 Peru v Canada, 1189124 Canada v Chile): in
+    `resolve_videos_for_fixture`, the region preference ran before `accept`. It kept only TSN's
+    interviews, which play everywhere, and dropped the Canada-only "FULL HIGHLIGHTS". `accept` then
+    refused the interviews, so the broadcaster tier returned nothing. Now `accept` runs first, and the
+    region preference only chooses among clips that would be taken.
+  - **Page stop** (1146311 Uruguay v Bolivia, inferred): `search_playlist` stops at the first page with
+    any candidate. When `accept` refused everything on it (a "GAME IN 25" clip), later pages were never
+    read. In alternatives mode, `_try` now searches again past the refused candidates
+    (`search_playlist(exclude_ids=...)`). It stops when a round finds nothing new, or after
+    `MAX_YT_PAGES` rounds.
+- **Quota:** pages already fetched in the run come from `page_cache`. An extra round costs at most one
+  `videos.list` unit, plus any further playlist pages, all within the alternatives pass's existing
+  budget. The normal fetch (no `accept`) is unchanged.
+- **Every match gets one re-check:** `ACCEPT_VERSION` is now 3 (part of the sources fingerprint), so the
+  alternatives pass looks at every checked match once more, spread over runs by its budget as with
+  version 2, and these 4 matches re-open.
+- **Not changed:** what counts as a highlight. "MATCH IN 25" / "GAME IN 25" condensed matches are still
+  refused (`TITLE_ALLOWLIST`); whether they should count is a product call (audit section 3).
 ### Web Admin: Coverage per country + All countries grid (2026-12-08)
 
 - **Why only one view before:** the Coverage tab wasn't hard-coded to the US. It counted a match as

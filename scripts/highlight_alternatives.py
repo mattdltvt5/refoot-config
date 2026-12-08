@@ -118,8 +118,11 @@ ALT_CURRENT_SEASON_ONLY = {"Champions League", "Europa League"} | set(SUMMER_TOU
 SOURCES_CHANGED_UNSTAMPED = {"Champions League"}
 # Bumped when make_accept's rules change, so every checked match is looked at once
 # more (it is part of sources_fingerprint). 2: club / competition clips no longer
-# re-checked against the generic highlight-title allowlist (2026-12-03).
-ACCEPT_VERSION = 2
+# re-checked against the generic highlight-title allowlist (2026-12-03). 3: accept
+# runs before the region preference, and a tier whose candidates are all refused
+# searches on past them (TSN's Copa America / Euro Canada clips lost to interviews
+# that play everywhere, or to a refused clip on an earlier page), 2026-12-08.
+ACCEPT_VERSION = 3
 # Per-competition version of the title rules (aliases, blocklist) its matches are
 # matched with, part of that competition's sources_fingerprint only: bumping one
 # re-checks that competition's matches once, whenever a run gets to them.
