@@ -140,15 +140,18 @@ def test_archive_dual_writes_world_cup_under_its_tournament_year(tmp_path):
     assert _read(Path(dst)) == _read(flat)      # identical content
 
 
-def test_archive_skips_timestamp_only_changes_and_follows_real_ones(tmp_path):
+def test_archive_follows_every_change_including_generated_at(tmp_path):
     flat = tmp_path / "tournament-groups" / "world-cup.json"
     _write(flat, _wc())
     st.archive_season("world-cup", str(tmp_path))
+    assert st.archive_season("world-cup", str(tmp_path)) is None  # nothing changed
+    # A timestamp-only change is copied too: the app's 7-day freshness gate
+    # reads generated_at on the current season's file.
     _write(flat, _wc(generated="2026-07-21T00:00:00Z"))
-    assert st.archive_season("world-cup", str(tmp_path)) is None
-    _write(flat, _wc(generated="2026-07-22T00:00:00Z", score=2))
     dst = Path(st.archive_season("world-cup", str(tmp_path)))
-    assert _read(dst) == _read(flat)
+    assert dst.read_bytes() == flat.read_bytes()
+    _write(flat, _wc(generated="2026-07-22T00:00:00Z", score=2))
+    assert Path(st.archive_season("world-cup", str(tmp_path))).read_bytes() == flat.read_bytes()
 
 
 def test_archive_ucl_keeps_its_league_season(tmp_path):

@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Per-season tournament files keep the flat file's `generated_at` (2026-12-08)
+
+- **`tournament-groups/{slug}/{season}.json` is now an exact copy of `tournament-groups/{slug}.json`,
+  `generated_at` included.** At first it skipped timestamp-only rewrites, so its stamp lagged the flat
+  file's (`uel/2026.json` was 17.5 hours behind on 2026-12-08).
+- **Why it matters:** the app treats a current-season tournament file older than 7 days as stale and goes to
+  the live API. Once the app reads the per-season file, a lagging stamp would turn UCL/UEL "stale" during a
+  quiet stretch such as the winter break, while the flat file still reads fresh.
+- **No extra commits:** `commit_gate` skips runs whose only changes are timestamps, and the flat file
+  changes in the same runs anyway. Past seasons' files stop changing once the flat file moves on, as before.
+- The Home index and country-coverage copies already carried the flat file's stamp; they are unchanged.
+- **Files:** `scripts/sync_tournaments.py` (`archive_season`), `scripts/tests/test_sync_tournaments.py`,
+  `scripts/tests/test_per_season_files.py`.
+
 ### Region and embed clean-ups read the YouTube API, not watch pages (2026-12-08)
 
 - **`scripts/strip_region_restricted.py`** (drops geo-locked clips when the match has a global one) now
@@ -80,7 +94,8 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
     way it prunes the flat ones.
   - `country_coverage.py` keeps the per-season copy equal to the flat report, and creates it once even when
     the numbers did not change (the first run, or the first run of a new season).
-  - All three skip writes when only `generated_at` would change, so there's no extra commit churn.
+  - All three skip writes when nothing changed, so there's no extra commit churn. (The tournament copy
+    first skipped timestamp-only changes too; it now copies `generated_at` as well, see above.)
 - **Web Admin:** the Countries tab reads `reports/country-coverage/{season}.json` first and falls back to
   the flat report.
 - **`fetch-highlights.yml`** also commits `reports/country-coverage/`. `tournament-groups/` and `home-index/`
