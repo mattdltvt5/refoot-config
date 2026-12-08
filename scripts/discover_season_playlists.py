@@ -16,8 +16,10 @@ competitions): Europa League and Copa América are skipped today (no fixtures to
 attach highlights to) and auto-include if that changes.
 
 READ path: playlists.list only (owner resolve + channel listing). NEVER
-search.list. Quota is trivial (a few dozen–low-hundreds units), counted and
-printed. WRITE: only discovered-playlists.json (committed with [skip ci] by the
+search.list. Quota is trivial (a few dozen–low-hundreds units), recorded in the
+shared tracker under job "discover-season-playlists" (budget in
+quota-config.json; scripts/youtube_quota.py) and printed. When the budget runs
+out the run stops, keeps what it resolved and writes it as usual. WRITE: only discovered-playlists.json (committed with [skip ci] by the
 workflow).
 """
 
@@ -33,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from highlights_common import (
     SOURCES_JSON,
+    QuotaCapReached,
+    QuotaTracker,
     fetch_playlist_owner,
     load_json_file,
     season_for_competition,
@@ -84,6 +88,9 @@ def _log_missing_channels(missing: "list[dict]") -> None:
                  "broadcaster tier (none actionable).")
 
 
+QUOTA_JOB = "discover-season-playlists"
+
+
 def main() -> None:
     api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
     if not api_key:
@@ -100,7 +107,10 @@ def main() -> None:
              sorted(set(raw.get("competitions", {})) - avail))
 
     session = requests.Session()
+    quota = QuotaTracker(job=QUOTA_JOB)
+    log.info(quota.summary())
     counter = [0]
+    quota_stop: list = []      # [reason] once the shared tracker refuses a call
     owner_cache: dict = {}     # playlist_id -> owner dict | None
     channel_cache: dict = {}   # channel_id  -> [playlists]
 
@@ -112,14 +122,16 @@ def main() -> None:
     flags: list = []
 
     def over_budget() -> bool:
-        return counter[0] >= _UNIT_CEILING
+        return counter[0] >= _UNIT_CEILING or bool(quota_stop)
 
     def resolve_owner(pid):
         if pid in owner_cache:
             return owner_cache[pid]
         try:
-            owner = fetch_playlist_owner(pid, api_key, session=session, quota=None)
+            owner = fetch_playlist_owner(pid, api_key, session=session, quota=quota)
             counter[0] += 1
+        except QuotaCapReached:
+            raise          # a budget stop, not a dead playlist: never flag it
         except Exception as exc:
             log.warning("owner resolve failed for %s: %s", pid, exc)
             owner = None
@@ -129,7 +141,7 @@ def main() -> None:
     def channel_playlists(channel_id):
         if channel_id not in channel_cache:
             channel_cache[channel_id] = list_channel_playlists(
-                channel_id, api_key, session=session, counter=counter)
+                channel_id, api_key, session=session, counter=counter, quota=quota)
         return channel_cache[channel_id]
 
     def resolve_one(comp, source_label, pid, *, require_gate, team_mode=False):
@@ -161,34 +173,40 @@ def main() -> None:
                     comp, source_label, owner.get("channel_title", ""), pid)
         return None
 
-    # ── Tier 4 broadcaster playlists ──
-    for comp, bmap in playlists_cfg.items():
-        if comp not in avail or not isinstance(bmap, dict):
-            continue
-        for broadcaster, ids in bmap.items():
-            for pid in (ids if isinstance(ids, list) else [ids]):
+    try:
+        # ── Tier 4 broadcaster playlists ──
+        for comp, bmap in playlists_cfg.items():
+            if comp not in avail or not isinstance(bmap, dict):
+                continue
+            for broadcaster, ids in bmap.items():
+                for pid in (ids if isinstance(ids, list) else [ids]):
+                    if not pid or over_budget():
+                        continue
+                    new_id = resolve_one(comp, broadcaster, pid, require_gate=True)
+                    if new_id:
+                        s = str(season_for_competition(comp))
+                        # Single season playlist today; format reserved 'undetermined'
+                        # (season-vs-gameweek detection is a separate concern).
+                        run_resolved.setdefault(s, {}).setdefault(comp, {})[broadcaster] = \
+                            season_leaf(new_id)
+
+        # ── Tier 1c/1d team playlists (single-team channels → no competition-gate) ──
+        for comp, tmap in team_pls.items():
+            if comp not in avail or not isinstance(tmap, dict):
+                continue
+            for team, pid in tmap.items():
                 if not pid or over_budget():
                     continue
-                new_id = resolve_one(comp, broadcaster, pid, require_gate=True)
+                new_id = resolve_one(comp, f"team:{team}", pid, require_gate=False,
+                                     team_mode=True)
                 if new_id:
                     s = str(season_for_competition(comp))
-                    # Single season playlist today; format reserved 'undetermined'
-                    # (season-vs-gameweek detection is a separate concern).
-                    run_resolved.setdefault(s, {}).setdefault(comp, {})[broadcaster] = \
-                        season_leaf(new_id)
-
-    # ── Tier 1c/1d team playlists (single-team channels → no competition-gate) ──
-    for comp, tmap in team_pls.items():
-        if comp not in avail or not isinstance(tmap, dict):
-            continue
-        for team, pid in tmap.items():
-            if not pid or over_budget():
-                continue
-            new_id = resolve_one(comp, f"team:{team}", pid, require_gate=False,
-                                 team_mode=True)
-            if new_id:
-                s = str(season_for_competition(comp))
-                run_team.setdefault(s, {}).setdefault(comp, {})[team] = season_leaf(new_id)
+                    run_team.setdefault(s, {}).setdefault(comp, {})[team] = season_leaf(new_id)
+    except QuotaCapReached as exc:
+        # Budget stop: keep what this run resolved (written below as usual).
+        quota_stop.append(str(exc))
+        log.warning("YouTube quota budget reached: %s — stopping discovery; "
+                    "sources not reached keep their mapped IDs", exc)
 
     # Standing "missing channel" detector — pure config, no API. Runs every run
     # (even a no-op) so newly-promoted/added clubs surface automatically. It only
@@ -223,7 +241,8 @@ def main() -> None:
     if flags:
         log.warning("FLAGS for human review (%d): %s", len(flags),
                     json.dumps(flags, ensure_ascii=False))
-    if over_budget():
+    log.info(quota.summary())
+    if counter[0] >= _UNIT_CEILING:
         log.warning("Unit ceiling %d reached — some sources may be unresolved this run",
                     _UNIT_CEILING)
 

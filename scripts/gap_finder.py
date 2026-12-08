@@ -39,9 +39,9 @@ highlights cache.
    opens a prefilled Channels edit). A club is probed again after PROBE_RECHECK_DAYS.
 
 Never search.list. Budget: --budget units per run (default BUDGET_UNITS), and
-never past the shared day's INCREMENTAL_CAP (QuotaTracker is read with its
-_save shimmed, so this job never writes highlights/quota-tracker.json). When
-either runs out it stops and marks the report ``partial``. Near-misses found by
+within the shared tracker's limits for job "gap-finder" (its quota-config.json
+budget, the daily limit, never the fetch reserve; units committed by the
+workflow's quota_sync step). When either runs out it stops and marks the report ``partial``. Near-misses found by
 earlier runs whose sources weren't scanned this run are carried forward (and
 re-classified under today's rules) for up to CARRY_DAYS, so proposals don't
 flicker while the budget rotates through sources.
@@ -143,21 +143,13 @@ _ARTICLES = frozenset({"au", "aux", "du", "le", "la", "les", "de", "del", "della
 _WORD_RE = re.compile(r"[^\W_]+")
 
 
-# ── Quota (read-only toward the shared tracker) ───────────────────────────────
-
-
-class ReadOnlyTracker(QuotaTracker):
-    """The shared day's count, read once; QuotaTracker persists on init and on
-    every increment, so _save is a no-op here (this job never writes
-    highlights/quota-tracker.json - the fetch commits own it)."""
-
-    def _save(self) -> None:  # noqa: D401 - shim
-        pass
-
-    def increment(self, cap: int) -> None:
-        self.units_used += 1
-        if self.units_used >= cap:
-            raise QuotaCapReached(f"{self.units_used}/{cap} units - daily cap reached")
+# ── Quota ──────────────────────────────────────────────────────────────────────
+#
+# Units go to the shared tracker under this job (budget in quota-config.json;
+# never the fetch reserve - scripts/youtube_quota.py). The script writes only
+# highlights/.quota-run.json; the workflow's last step commits the units
+# (scripts/quota_sync.py).
+QUOTA_JOB = "gap-finder"
 
 
 # ── YouTube client (playlistItems.list, videos.list, channels.list only) ─────
@@ -634,7 +626,7 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
             stop_reason = "youtube_403"
             raise _Stop()
         if page.get("http") is not None:
-            quota.increment(DAILY_CEILING)
+            quota.increment(DAILY_CEILING, method="playlistItems.list")
         page_cache[(pid, token)] = page
         return page
 
@@ -689,7 +681,7 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
                     except QuotaCapReached:
                         stop_reason = "youtube_403"
                         raise _Stop()
-                    quota.increment(DAILY_CEILING)
+                    quota.increment(DAILY_CEILING, method="channels.list")
                     if found and found.get("channel_id") and channel_names_team(found["title"], team):
                         hit = found
                         break
@@ -943,9 +935,8 @@ def main(argv: "list[str] | None" = None) -> int:
 
     key = os.environ.get("YOUTUBE_API_KEY")
     client = YouTubeClient(key) if key else None
-    tracker = ReadOnlyTracker()
-    log.info(f"Shared quota day {tracker.date}: {tracker.units_used} units used "
-             f"({QUOTA_TRACKER_PATH.name}, read-only)")
+    tracker = QuotaTracker(job=QUOTA_JOB)
+    log.info(tracker.summary())
     quota = ScanQuota(tracker, args.budget, DAILY_CEILING)
     report = run(client=client, quota=quota, previous=load_json_file(args.out) or {},
                  probe=not args.no_probe)
@@ -954,6 +945,7 @@ def main(argv: "list[str] | None" = None) -> int:
     log.info(f"Gap finder: {report['targets']} uncovered match(es), {len(report['proposals'])} "
              f"proposal(s), {report['units_used']}/{report['budget']} units"
              + (f", partial ({report['stop_reason']})" if report["partial"] else ""))
+    log.info(tracker.summary())
     for p in report["proposals"][:15]:
         log.info(f"  [{p['kind']}] {p['summary']} - recovers {p['recovers_total']} match(es) {p['recovers']}")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

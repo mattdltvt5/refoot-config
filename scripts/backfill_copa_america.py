@@ -34,6 +34,7 @@ from highlights_common import (
     FILE_STEM_LABEL,
     HIGHLIGHTS_DIR,
     QuotaCapReached,
+    QuotaTracker,
     apply_existing_record_guards,
     generate_summary,
     gw_path,
@@ -52,30 +53,13 @@ log = logging.getLogger(__name__)
 COMP_NAME = "Copa America"
 
 
-# ── In-memory YouTube quota ───────────────────────────────────────────────────
+# ── YouTube quota ─────────────────────────────────────────────────────────────
 #
-# Copa America backfill is a manual one-shot run against a completed tournament.
-# Its YouTube usage must NOT be added to highlights/quota-tracker.json to avoid
-# skewing the incremental job's budget check on the same day.
-
-
-class _InMemoryYtQuota:
-    """YouTube quota stub that never reads or writes quota-tracker.json."""
-
-    def __init__(self) -> None:
-        self.units_used = 0
-
-    def increment(self, cap: int) -> None:
-        self.units_used += 1
-        if self.units_used >= cap:
-            raise QuotaCapReached(
-                f"YouTube cap reached during Copa America backfill: "
-                f"{self.units_used}/{cap}"
-            )
-
-    @property
-    def over_incremental_cap(self) -> bool:
-        return False
+# Its YouTube units go into the shared tracker (highlights/quota-tracker.json)
+# under its own job, with its own budget from quota-config.json, and can never
+# eat into the incremental fetch's reserve (scripts/youtube_quota.py). The
+# workflow's final step commits them (scripts/quota_sync.py).
+QUOTA_JOB = "backfill-copa-america"
 
 
 # ── Git helper ────────────────────────────────────────────────────────────────
@@ -140,7 +124,7 @@ def main() -> None:
 
     # ── YouTube resolution ────────────────────────────────────────────────────
     config          = load_sources()
-    yt_quota        = _InMemoryYtQuota()
+    yt_quota        = QuotaTracker(job=QUOTA_JOB)
     all_stems       = COMPETITION_FILE_STEMS.get(COMP_NAME, [])
     written_files   = []
     gw_playlist_cache = {}
@@ -187,6 +171,7 @@ def main() -> None:
                 )
             except QuotaCapReached as exc:
                 log.info(f"YouTube cap reached: {exc}")
+                log.info(yt_quota.summary())
                 if enriched or removed:
                     gw_data, changed = merge_into_gw(existing, COMP_NAME, stem, enriched)
                     if changed or removed:
@@ -218,6 +203,7 @@ def main() -> None:
                 written_files.append(path)
                 log.info(f"    -> Wrote {path.name}")
 
+    log.info(yt_quota.summary())
     _finish(fetched_total, matched_total, no_video_total, written_files, as_quota)
 
 
@@ -234,7 +220,8 @@ def _finish(
     log.info(f"  YouTube highlight found          : {matched}")
     log.info(f"  Fixture OK, no video found       : {no_video}")
     log.info(f"  API-Sports calls used today      : {as_quota.calls_used}")
-    log.info(f"  YouTube units used               : (isolated -- not tracked in quota-tracker.json)")
+    log.info("  YouTube units                    : see the quota summary above "
+             "(shared tracker, job backfill-copa-america)")
     log.info("=" * 60)
 
     if not written_files:

@@ -7,9 +7,11 @@ auto-discovery matching rule can be designed from actual playlist names rather
 than inference. Everything is printed to stdout (the GitHub Actions log).
 
 Guarantees:
-  • WRITES NOTHING — no repo files, no playlist-owners.json, no quota-tracker.json.
-    (fetch_playlist_owner is called with quota=None so it never touches the tracker;
-    unit usage is counted in a local integer and only PRINTED.)
+  • WRITES NOTHING to the repo's config or cache — no playlist-owners.json.
+    Units go to the shared YouTube tracker under job "discover-playlists-readonly"
+    (budget in quota-config.json; scripts/youtube_quota.py): the script writes
+    only highlights/.quota-run.json, and the workflow's quota_sync step commits
+    the units. A budget stop ends the listing early with a summary.
   • playlists.list ONLY. NEVER search.list, never any mutating call.
   • Small quota: resolves each mapped playlist's owner once (cached), lists each
     unique channel once (cached, ≤5 pages). A few dozen units total; printed at end.
@@ -29,6 +31,9 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from highlights_common import YT_PLAYLISTS, SOURCES_JSON, fetch_playlist_owner
+from youtube_quota import QuotaCapReached, QuotaTracker, quota_check, quota_record
+
+QUOTA_JOB = "discover-playlists-readonly"
 
 # Broadcaster labels flagged in the audit as hosting MULTIPLE competitions —
 # their channels must distinguish competitions in the real playlist titles.
@@ -43,7 +48,8 @@ def _units():
     return [0]
 
 
-def list_channel_playlists(session, channel_id, api_key, counter, max_pages=_MAX_PAGES):
+def list_channel_playlists(session, channel_id, api_key, counter, max_pages=_MAX_PAGES,
+                           quota=None):
     """Read-only: list a channel's playlists via playlists.list?part=snippet,contentDetails.
 
     Returns (channel_title, [ {title, id, itemCount, publishedAt}, ... ]).
@@ -61,8 +67,12 @@ def list_channel_playlists(session, channel_id, api_key, counter, max_pages=_MAX
         }
         if token:
             params["pageToken"] = token
+        if quota is not None:
+            quota_check(quota, "playlists.list")
         resp = session.get(YT_PLAYLISTS, params=params, timeout=30)
         counter[0] += 1
+        if quota is not None:
+            quota_record(quota, None, "playlists.list")
         if resp.status_code != 200:
             print(f"   [!] playlists.list HTTP {resp.status_code} for channel {channel_id}")
             break
@@ -105,6 +115,15 @@ def main():
     if not api_key:
         print("YOUTUBE_API_KEY is not set — cannot run read-only discovery.")
         sys.exit(1)
+    quota = QuotaTracker(job=QUOTA_JOB)
+    try:
+        _run(api_key, quota)
+    except QuotaCapReached as exc:
+        print(f"\nYouTube quota budget reached ({exc}) — listing stopped early.")
+    print(quota.summary())
+
+
+def _run(api_key, quota):
 
     raw = json.load(open(SOURCES_JSON, encoding="utf-8"))
     competitions  = raw.get("competitions", {})     # name -> channelId (Tier 2)
@@ -121,9 +140,10 @@ def main():
         if pid in owner_cache:
             return owner_cache[pid]
         try:
-            # quota=None → does NOT write quota-tracker.json; count locally instead.
-            owner = fetch_playlist_owner(pid, api_key, session=session, quota=None)
+            owner = fetch_playlist_owner(pid, api_key, session=session, quota=quota)
             counter[0] += 1
+        except QuotaCapReached:
+            raise
         except Exception as exc:  # HTTP 4xx/5xx, network, malformed
             print(f"   [!] could not resolve playlist {pid}: {type(exc).__name__}: {exc}")
             owner = None
@@ -133,7 +153,7 @@ def main():
     def channel_listing(channel_id):
         if channel_id in channel_cache:
             return channel_cache[channel_id]
-        result = list_channel_playlists(session, channel_id, api_key, counter)
+        result = list_channel_playlists(session, channel_id, api_key, counter, quota=quota)
         channel_cache[channel_id] = result
         return result
 
@@ -280,7 +300,7 @@ def main():
 
     print("\n" + "=" * 78)
     print(f"Estimated YouTube quota used: ~{counter[0]} units "
-          f"(playlists.list @ 1 unit/call). No writes performed.")
+          f"(playlists.list @ 1 unit/call). No config or cache writes.")
     print("=" * 78)
 
 

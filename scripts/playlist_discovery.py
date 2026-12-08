@@ -47,6 +47,7 @@ from highlights_common import (
     write_json_atomic,
 )
 from season_utils import current_season
+from youtube_quota import quota_check, quota_record
 
 log = logging.getLogger(__name__)
 
@@ -410,11 +411,15 @@ def list_channel_playlists(
     session: "requests.Session | None" = None,
     max_pages: int = 5,
     counter: "list[int] | None" = None,
+    quota=None,
 ) -> "list[dict]":
     """List a channel's playlists via playlists.list?part=snippet,contentDetails.
 
     Read-only, ≤max_pages (1 unit/page). Returns [{title, id, itemCount,
     publishedAt}]. [counter] (a 1-cell list) accumulates unit usage when given.
+    [quota] (a youtube_quota.QuotaTracker), when given, is checked before each
+    page and records it after; it raises QuotaCapReached when the job's budget
+    is spent.
     """
     http = session if session is not None else requests.Session()
     out: list[dict] = []
@@ -424,9 +429,13 @@ def list_channel_playlists(
                   "maxResults": 50, "key": api_key}
         if token:
             params["pageToken"] = token
+        if quota is not None:
+            quota_check(quota, "playlists.list")
         resp = http.get(YT_PLAYLISTS, params=params, timeout=30)
         if counter is not None:
             counter[0] += 1
+        if quota is not None:
+            quota_record(quota, None, "playlists.list")
         if resp.status_code != 200:
             break
         data = resp.json()

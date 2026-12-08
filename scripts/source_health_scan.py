@@ -69,6 +69,7 @@ from highlights_common import (  # noqa: E402
     YT_PLAYLIST,
     QuotaCapReached,
     QuotaTracker,
+    quota_record,
     _normalize,
     _within_highlight_grace,
     channel_to_uploads,
@@ -105,6 +106,8 @@ KEEP_DATED_REPORTS       = 8
 # Never push the shared day past the incremental fetch's cap: the scan stops
 # before tracker.units_used would reach it.
 DAILY_CEILING            = INCREMENTAL_CAP
+# Job key in quota-config.json / quota-tracker.json (the workflow file name).
+QUOTA_JOB                = "source-health-scan"
 REPORTS_DIR              = REPO_ROOT / "reports" / "source-health"
 
 FLAGS = (
@@ -123,30 +126,46 @@ _DATED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
 
 class ScanQuota:
-    """Wraps the shared QuotaTracker with this scan's own budget.
+    """Wraps the shared QuotaTracker with this scan's own per-run budget.
 
     ``can_spend`` is checked BEFORE every API call; ``increment`` (the interface
     fetch_video_details already uses) records a spent unit in both the scan
-    counter and the shared tracker (highlights/quota-tracker.json)."""
+    counter and the shared tracker. With the real tracker
+    (scripts/youtube_quota.py) the job's budget in quota-config.json, the daily
+    limit and the fetch reserve all apply; a test double with only
+    ``units_used`` / ``increment(cap)`` is held under ``daily_ceiling``."""
+
+    accepts_method = True  # youtube_quota.quota_record passes the API method
 
     def __init__(self, tracker, budget: int, daily_ceiling: int = DAILY_CEILING) -> None:
         self.tracker = tracker
         self.budget = budget
         self.daily_ceiling = daily_ceiling
         self.used = 0
+        self._refused = False
 
-    def can_spend(self, units: int = 1) -> bool:
-        return (self.used + units <= self.budget
-                and self.tracker.units_used + units < self.daily_ceiling)
+    def can_spend(self, units: int = 1, method: str = "playlistItems.list") -> bool:
+        if self.used + units > self.budget:
+            return False
+        if isinstance(self.tracker, QuotaTracker):
+            ok = self.tracker.can_spend(method=method, cost=units)
+            self._refused = not ok
+            return ok
+        return self.tracker.units_used + units < self.daily_ceiling
+
+    def check(self, method: str = "playlistItems.list") -> None:
+        """Before a call (youtube_quota.quota_check): raise when refused."""
+        if not self.can_spend(1, method):
+            raise QuotaCapReached(f"quota refused {method} ({self.why_not()})")
 
     def why_not(self) -> str:
         if self.used >= self.budget:
             return "scan_budget"
         return "daily_quota"
 
-    def increment(self, cap: int) -> None:
+    def increment(self, cap: int, method: str = "playlistItems.list") -> None:
         self.used += 1
-        self.tracker.increment(cap)
+        quota_record(self.tracker, cap, method)
 
 
 # ── YouTube client (playlistItems.list + videos.list only) ────────────────────
@@ -444,7 +463,7 @@ def run_scan(
                             "reason": stop_reason})
             return None
         if page["http"] is not None:  # the API answered (even 404) → 1 unit spent
-            quota.increment(quota.daily_ceiling)
+            quota.increment(quota.daily_ceiling, method="playlistItems.list")
         page_cache[pid] = page
         return page
 
@@ -653,7 +672,8 @@ def main(argv=None) -> int:
     client = YouTubeClient(key) if key else None
     if client is None:
         log.warning("YOUTUBE_API_KEY not set — source checks skipped; report will be partial")
-    quota = ScanQuota(QuotaTracker(), args.budget)
+    quota = ScanQuota(QuotaTracker(job=QUOTA_JOB), args.budget)
+    log.info(quota.tracker.summary())
     report = run_scan(client=client, quota=quota, stale_days=args.stale_days,
                       recent_days=args.recent_days, coverage_min_ratio=args.coverage_min_ratio)
     paths = write_report(report, args.out_dir)
@@ -661,6 +681,7 @@ def main(argv=None) -> int:
              f"/{report['quota_budget']} summary={report['summary']}")
     for p in paths:
         log.info(f"wrote {p}")
+    log.info(quota.tracker.summary())
     return 0
 
 

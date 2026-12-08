@@ -533,9 +533,13 @@ def find_alternatives(
     try:
         for item in recent:
             check(*item)
-        start = quota.units_used
+        # The fetch's own units (job_units): other jobs' spending is guarded by
+        # the shared tracker's reserve, so it must not change this pacing.
+        def used() -> int:
+            return getattr(quota, "job_units", quota.units_used)
+        start = used()
         for item in catchup:
-            if quota.units_used - start >= catchup_units or quota.units_used >= catchup_ceiling:
+            if used() - start >= catchup_units or used() >= catchup_ceiling:
                 break
             check(*item)
     finally:

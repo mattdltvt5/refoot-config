@@ -51,6 +51,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from highlights_common import (
     HIGHLIGHTS_DIR,
     SOURCES_JSON,
+    QuotaCapReached,
+    QuotaTracker,
     load_json_file,
     utc_now_iso,
     write_json_atomic,
@@ -66,6 +68,13 @@ logging.basicConfig(level=logging.INFO,
 log = logging.getLogger("find_channel_candidates")
 
 CANDIDATES_PATH = HIGHLIGHTS_DIR / "channel-candidates.json"
+
+# Job key in quota-config.json / quota-tracker.json (the workflow file name). Its
+# search.list (100 units) and channels.list (1 unit) calls are checked against
+# that budget, the daily limit and the fetch reserve BEFORE each call, and
+# recorded in the shared tracker (scripts/youtube_quota.py). MAX_SEARCHES below
+# stays the hard cap on search.list calls.
+QUOTA_JOB = "find-channel-candidates"
 
 # YouTube Data API v3 endpoints. YT_SEARCH is intentionally defined ONLY here —
 # it lives nowhere in the shared modules so no other script can accidentally reach
@@ -268,12 +277,26 @@ def find_candidates(sources_raw: dict, available: "set[str]", *, searcher, enric
                           "covered_via_other_tier": bool(m.get("covered_via_other_tier"))})
             continue
 
-        raw = searcher(team) or []
+        try:
+            raw = searcher(team) or []
+        except QuotaCapReached as exc:
+            # The shared tracker refused the call (this job's budget, the daily
+            # limit or the fetch reserve): stop searching, keep what we have.
+            log.warning("Quota stop before searching %s: %s", team, exc)
+            cap = searches_done  # every remaining team is flagged unsearched
+            flags.append({"competition": comp, "team": team,
+                          "reason": "search_cap_reached_not_searched",
+                          "covered_via_other_tier": bool(m.get("covered_via_other_tier"))})
+            continue
         searches_done += 1
 
         # Cheap enrichment of the returned channels (subs / verification / title).
         ids = [r.get("channelId") for r in raw if r.get("channelId")]
-        meta = enricher(ids) if ids else {}
+        try:
+            meta = enricher(ids) if ids else {}
+        except QuotaCapReached as exc:
+            log.warning("Quota stop before channels.list enrichment: %s", exc)
+            meta = {}
         for r in raw:
             info = meta.get(r.get("channelId")) or {}
             # Prefer enriched title/thumbnail; keep search snippet as fallback.
@@ -305,15 +328,20 @@ def find_candidates(sources_raw: dict, available: "set[str]", *, searcher, enric
 
 # ── Real network calls (the ONLY search.list in the codebase) ───────────────────
 
-def _make_searcher(api_key: str, session: requests.Session):
+def _make_searcher(api_key: str, session: requests.Session, quota: "QuotaTracker | None" = None):
     """Build a real search.list-backed searcher. THIS is the sanctioned exception:
-    ``type=channel`` search for the club's official channel. 100 units per call."""
+    ``type=channel`` search for the club's official channel. 100 units per call,
+    checked against and recorded in the shared tracker (``quota``)."""
     def searcher(team_name: str) -> "list[dict]":
         params = {
             "part": "snippet", "type": "channel", "maxResults": SEARCH_RESULTS,
             "q": f"{team_name} official", "key": api_key,
         }
+        if quota is not None:
+            quota.check("search.list")
         resp = session.get(YT_SEARCH, params=params, timeout=30)
+        if quota is not None:
+            quota.increment(method="search.list")
         resp.raise_for_status()
         out = []
         for it in resp.json().get("items", []):
@@ -331,7 +359,7 @@ def _make_searcher(api_key: str, session: requests.Session):
     return searcher
 
 
-def _make_enricher(api_key: str, session: requests.Session):
+def _make_enricher(api_key: str, session: requests.Session, quota: "QuotaTracker | None" = None):
     """channels.list enrichment (1 unit/call, batched ≤50 ids): subscriberCount,
     title, thumbnail. The Data API exposes no reliable verification badge, so
     ``verified`` is left None here (the schema permits null); ranking copes."""
@@ -340,10 +368,14 @@ def _make_enricher(api_key: str, session: requests.Session):
         ids = [c for c in channel_ids if c]
         for i in range(0, len(ids), 50):
             batch = ids[i:i + 50]
+            if quota is not None:
+                quota.check("channels.list")
             resp = session.get(YT_CHANNELS, params={
                 "part": "snippet,statistics", "id": ",".join(batch),
                 "maxResults": 50, "key": api_key,
             }, timeout=30)
+            if quota is not None:
+                quota.increment(method="channels.list")
             resp.raise_for_status()
             for it in resp.json().get("items", []):
                 sn = it.get("snippet") or {}
@@ -389,8 +421,10 @@ def main(argv=None) -> None:
              "off-season + manual, proposes-not-adopts.")
 
     session = requests.Session()
-    searcher = _make_searcher(api_key, session)
-    enricher = _make_enricher(api_key, session)
+    quota = QuotaTracker(job=QUOTA_JOB)
+    log.info(quota.summary())
+    searcher = _make_searcher(api_key, session, quota)
+    enricher = _make_enricher(api_key, session, quota)
 
     try:
         report = find_candidates(
@@ -408,6 +442,7 @@ def main(argv=None) -> None:
              CANDIDATES_PATH.name, n_teams, len(report["flags"]),
              report["estimated_search_units"])
     log.info("PROPOSALS ONLY — sources.json untouched. Approve in the admin to adopt.")
+    log.info(quota.summary())
 
 
 if __name__ == "__main__":

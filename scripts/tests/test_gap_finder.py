@@ -288,16 +288,20 @@ def test_channel_probe_proposes_a_club_channel(tmp_path):
     assert client2.handle_calls == []
 
 
-def test_read_only_tracker_never_writes(tmp_path, monkeypatch):
+def test_shared_tracker_records_gap_finder_units_without_writing_the_tracker(tmp_path, monkeypatch):
+    import youtube_quota as yq
     path = tmp_path / "quota-tracker.json"
     body = json.dumps({"date": hc.youtube_quota_day(), "day_basis": hc.QUOTA_DAY_BASIS,
                        "units_used": 42, "last_updated": "2026-06-30T08:00:00Z"})
     path.write_text(body, encoding="utf-8")
-    monkeypatch.setattr(hc, "QUOTA_TRACKER_PATH", path)
-    t = g.ReadOnlyTracker()
+    t = yq.QuotaTracker(job=g.QUOTA_JOB, tracker_path=path, run_path=tmp_path / "run.json")
     assert t.units_used == 42
-    t.increment(8000)
-    assert t.units_used == 43 and path.read_text(encoding="utf-8") == body
+    quota = ScanQuota(t, 150, g.DAILY_CEILING)
+    quota.increment(g.DAILY_CEILING, method="channels.list")
+    assert (t.units_used, t.job_units, quota.used) == (43, 1, 1)
+    assert path.read_text(encoding="utf-8") == body          # tracked file untouched
+    day = hc.youtube_quota_day()
+    assert yq.load_run_days(tmp_path / "run.json") == {day: {"gap-finder": {"channels.list": 1}}}
 
 
 def test_rejection_files_parse(tmp_path):

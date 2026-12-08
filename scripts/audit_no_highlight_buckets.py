@@ -3,8 +3,9 @@
 
 ONE-OFF diagnostic. Designed to run either locally or via the
 `audit-no-highlight-buckets.yml` workflow (which supplies YOUTUBE_API_KEY from
-the repo secret). WRITES NOTHING to the repo: no cache files, no
-quota-tracker.json, no commit, no workflow dispatch, no channel adoption. The
+the repo secret). WRITES NOTHING to the repo but its YouTube units (the
+workflow's quota_sync step adds them to quota-tracker.json): no cache files, no
+commit of its own, no workflow dispatch, no channel adoption. The
 only output is a markdown report printed to stdout and written to REPORT_OUT
 (a path OUTSIDE the cache tree; defaults to the repo root, which in CI is the
 ephemeral checkout and is never committed).
@@ -23,9 +24,10 @@ LaLiga-channel gameweek playlists) is faithful by construction -- we do NOT
 re-implement or loosen it.
 
 READ-ONLY enforcement:
-  * The real QuotaTracker persists highlights/quota-tracker.json on construction;
-    this script substitutes ReadOnlyQuota, which never touches disk and only
-    counts units in memory (printed, never saved).
+  * Units are counted by the shared QuotaTracker under its own budget
+    (job "audit-no-highlight-buckets", quota-config.json) and never touch the
+    fetch reserve. The script writes only highlights/.quota-run.json (git-
+    ignored); the workflow's last step commits the units (quota_sync.py).
   * playlistItems.list only (inherited from search_playlist); search.list is
     never called by the pipeline. Stops cleanly and reports partial results if
     the cap is reached. No account multiplication.
@@ -69,14 +71,8 @@ from highlights_common import (          # noqa: E402
 from playlist_discovery import apply_discovered_overrides  # noqa: E402
 
 
-class ReadOnlyQuota(QuotaTracker):
-    """QuotaTracker interface with ZERO disk I/O (no read of, no write to
-    highlights/quota-tracker.json). Counts units in memory only."""
-    def __init__(self) -> None:
-        self.date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        self.units_used = 0
-    def _save(self) -> None:            # belt-and-suspenders: never persist
-        pass
+# Job key in quota-config.json / quota-tracker.json (the workflow file name).
+QUOTA_JOB = "audit-no-highlight-buckets"
 
 
 def jload(p):
@@ -174,7 +170,7 @@ classified = []
 quota_used = 0
 quota_note = ""
 if yt_key and no_hl_fixtures:
-    quota = ReadOnlyQuota()
+    quota = QuotaTracker(job=QUOTA_JOB)
     gw_cache = {}
     config = apply_discovered_overrides(load_sources())
     try:
@@ -198,7 +194,8 @@ if yt_key and no_hl_fixtures:
     except QuotaCapReached as e:
         quota_note = f"\n\n> **Stopped early — YouTube quota cap reached: {e}.** " \
                      f"Fixtures below this point are unclassified."
-    quota_used = quota.units_used
+    quota_used = quota.run_units
+    print(quota.summary())
 
 # ---- report --------------------------------------------------------------
 out = []

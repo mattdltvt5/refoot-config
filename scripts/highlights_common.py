@@ -47,7 +47,6 @@ QUOTA_TRACKER_PATH     = HIGHLIGHTS_DIR / "quota-tracker.json"
 POLL_STATE_PATH        = HIGHLIGHTS_DIR / "poll-state.json"
 PLAYLIST_OWNERS_PATH   = HIGHLIGHTS_DIR / "playlist-owners.json"
 BACKFILL_PROGRESS_PATH = HIGHLIGHTS_DIR / "backfill-progress.json"
-BACKFILL_LOCK_PATH     = HIGHLIGHTS_DIR / "backfill.lock"
 
 # ── API endpoints ─────────────────────────────────────────────────────────────
 
@@ -1519,6 +1518,7 @@ def fetch_video_details(
     """
     if not video_ids:
         return {}
+    quota_check(quota, "videos.list")  # refuses before the call (shared budget)
     try:
         resp = requests.get(
             YT_VIDEOS,
@@ -1542,7 +1542,7 @@ def fetch_video_details(
         log.warning(f"YouTube videos.list HTTP {resp.status_code} — skipping quality filter")
         return {}
 
-    quota.increment(cap)
+    quota_record(quota, cap, "videos.list")
 
     out: dict[str, dict] = {}
     for item in resp.json().get("items", []):
@@ -1778,6 +1778,7 @@ def find_gameweek_playlist(
         if page_token:
             params["pageToken"] = page_token
 
+        quota_check(quota, "playlists.list")
         try:
             resp = requests.get(YT_PLAYLISTS, params=params, timeout=15)
         except requests.RequestException as exc:
@@ -1792,7 +1793,7 @@ def find_gameweek_playlist(
             )
             break
 
-        quota.increment(cap)
+        quota_record(quota, cap, "playlists.list")
         data = resp.json()
 
         for item in data.get("items", []):
@@ -1826,8 +1827,7 @@ def find_gameweek_playlist(
 # ── Exception ─────────────────────────────────────────────────────────────────
 
 
-class QuotaCapReached(Exception):
-    """Daily YouTube unit cap hit — save state and exit cleanly (exit 0)."""
+# QuotaCapReached is defined in youtube_quota.py (re-exported below).
 
 
 # ── Season / time helpers ─────────────────────────────────────────────────────
@@ -1923,102 +1923,21 @@ load_gw_file = load_json_file  # backward-compat alias
 
 
 # ── Quota tracker ─────────────────────────────────────────────────────────────
-
-
-# YouTube Data API quota resets at midnight US Pacific time, not UTC. Keying the
-# tracker by the UTC date reset it 7-8 hours early: from 00:00 UTC the fetch had
-# a fresh INCREMENTAL_CAP while YouTube was still counting the previous Pacific
-# day, so up to ~2x the cap could be spent in one YouTube day and every run
-# until the real reset failed with 403 (seen 2026-11-22: 403 at "1940 units").
-QUOTA_DAY_BASIS = "America/Los_Angeles"
-
-
-def _nth_sunday(year: int, month: int, n: int) -> int:
-    """Day of the month of the n-th Sunday (n >= 1)."""
-    first = datetime(year, month, 1).weekday()  # Monday = 0 ... Sunday = 6
-    return 1 + (6 - first) % 7 + 7 * (n - 1)
-
-
-def pacific_utc_offset(now: datetime) -> timedelta:
-    """UTC offset of US Pacific time at the aware instant `now`.
-
-    US rule (since 2007): PDT (-7h) from the second Sunday of March 02:00 PST
-    (10:00 UTC) until the first Sunday of November 02:00 PDT (09:00 UTC);
-    PST (-8h) otherwise. Computed directly so it needs no tz database (Windows
-    Python ships none without the tzdata package).
-    """
-    now = now.astimezone(timezone.utc)
-    y = now.year
-    dst_start = datetime(y, 3, _nth_sunday(y, 3, 2), 10, tzinfo=timezone.utc)
-    dst_end = datetime(y, 11, _nth_sunday(y, 11, 1), 9, tzinfo=timezone.utc)
-    return timedelta(hours=-7) if dst_start <= now < dst_end else timedelta(hours=-8)
-
-
-def youtube_quota_day(now: datetime | None = None) -> str:
-    """The YouTube quota day (US Pacific calendar date) at `now`, YYYY-MM-DD."""
-    now = now or datetime.now(timezone.utc)
-    return (now.astimezone(timezone.utc) + pacific_utc_offset(now)).strftime("%Y-%m-%d")
-
-
-class QuotaTracker:
-    """
-    Persists daily YouTube API unit consumption to highlights/quota-tracker.json.
-    Resets when the YouTube quota day changes: midnight US Pacific time
-    (07:00 UTC in summer, 08:00 UTC in winter), when YouTube's own quota resets.
-    Both scripts share the same file so the budget is enforced across both runs.
-    """
-
-    def __init__(self, now: datetime | None = None) -> None:
-        today = youtube_quota_day(now)
-        data  = load_json_file(QUOTA_TRACKER_PATH) or {}
-        if self._stored_day(data) != today:
-            self.date       = today
-            self.units_used = 0
-            log.info("Quota day reset — units_used = 0")
-        else:
-            self.date       = today
-            self.units_used = int(data.get("units_used", 0))
-        self._save()
-
-    @staticmethod
-    def _stored_day(data: dict) -> str | None:
-        """The Pacific quota day the stored count belongs to.
-
-        Files written before the switch hold a UTC date; for those, the Pacific
-        day of `last_updated` decides, so units spent since the last Pacific
-        midnight are kept (not lost to a spurious reset) and a count from the
-        previous Pacific day is not carried over.
-        """
-        if data.get("day_basis") == QUOTA_DAY_BASIS:
-            return data.get("date")
-        try:
-            last = datetime.fromisoformat(str(data["last_updated"]).replace("Z", "+00:00"))
-        except (KeyError, ValueError):
-            return None
-        if last.tzinfo is None:
-            last = last.replace(tzinfo=timezone.utc)
-        return youtube_quota_day(last)
-
-    def _save(self) -> None:
-        write_json_atomic(QUOTA_TRACKER_PATH, {
-            "date":         self.date,
-            "day_basis":    QUOTA_DAY_BASIS,
-            "units_used":   self.units_used,
-            "last_updated": utc_now_iso(),
-        })
-
-    def increment(self, cap: int) -> None:
-        """Increment units_used by 1, persist, and raise QuotaCapReached if cap hit."""
-        self.units_used += 1
-        self._save()
-        if self.units_used >= cap:
-            raise QuotaCapReached(
-                f"{self.units_used}/{cap} units — daily cap reached"
-            )
-
-    @property
-    def over_incremental_cap(self) -> bool:
-        return self.units_used >= INCREMENTAL_CAP
+#
+# One shared tracker for every YouTube-spending job lives in youtube_quota.py
+# (Pacific quota day, per-job budgets from quota-config.json, the fetch reserve,
+# per-method counts). Re-exported here so existing imports keep working.
+from youtube_quota import (  # noqa: E402
+    QUOTA_DAY_BASIS,
+    QUOTA_RUN_PATH,
+    QuotaCapReached,
+    QuotaTracker,
+    _nth_sunday,
+    pacific_utc_offset,
+    quota_check,
+    quota_record,
+    youtube_quota_day,
+)
 
 
 # ── football-data.org helper ──────────────────────────────────────────────────
@@ -2804,6 +2723,7 @@ def search_playlist(
             if page_token:
                 params["pageToken"] = page_token
 
+            quota_check(quota, "playlistItems.list")
             try:
                 resp = requests.get(YT_PLAYLIST, params=params, timeout=15)
             except requests.RequestException as exc:
@@ -2828,7 +2748,7 @@ def search_playlist(
                 return accepted
 
             data = resp.json()
-            quota.increment(cap)  # raises QuotaCapReached if cap hit
+            quota_record(quota, cap, "playlistItems.list")  # raises QuotaCapReached at the job's limit
             pages_fetched += 1
             if page_cache is not None:
                 page_cache[cache_key] = data
@@ -3503,6 +3423,8 @@ def fetch_playlist_owner(
     throws before the increment, consistent with the rest of the codebase.
     """
     http: requests.Session = session if session is not None else requests.Session()
+    if quota is not None:
+        quota_check(quota, "playlists.list")
     resp = http.get(
         YT_PLAYLISTS,
         params={"part": "snippet", "id": playlist_id, "key": api_key, "maxResults": 1},
@@ -3511,7 +3433,7 @@ def fetch_playlist_owner(
     resp.raise_for_status()
     # Count 1 unit against the shared daily budget (same cost as playlistItems.list).
     if quota is not None:
-        quota.increment(quota_cap)
+        quota_record(quota, quota_cap, "playlists.list")
     items = resp.json().get("items", [])
     if not items:
         return None  # private, deleted, or bad ID
@@ -3568,6 +3490,7 @@ def verify_playlist_owners(
     cache: dict = load_json_file(op) or {}
     errors: list[str] = []
     new_entries: dict = {}
+    budget_stop = False   # the job's quota budget ran out: leave the rest unverified
 
     for comp, broadcasters in raw.get("playlists", {}).items():
         if not isinstance(broadcasters, dict):
@@ -3612,6 +3535,8 @@ def verify_playlist_owners(
                     )
 
                 # New ID or seeded-but-unverified — must fetch.
+                if budget_stop:
+                    continue
                 if not api_key:
                     errors.append(
                         f"{comp}/{label}: {p!r} is not yet verified and "
@@ -3628,6 +3553,16 @@ def verify_playlist_owners(
                     info = fetch_playlist_owner(
                         p, api_key, session=session, quota=quota, quota_cap=quota_cap,
                     )
+                except QuotaCapReached as exc:
+                    # Not a playlist problem: record nothing, so the next run
+                    # fetches this ID (and any after it) again.
+                    log.warning(
+                        "verify_playlist_owners: quota budget reached (%s) — "
+                        "%s and any later new IDs left unverified for the next run",
+                        exc, p,
+                    )
+                    budget_stop = True
+                    continue
                 except Exception as exc:
                     errors.append(f"{comp}/{label}: {p!r} fetch failed — {exc}")
                     new_entries[p] = {

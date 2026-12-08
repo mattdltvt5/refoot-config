@@ -15,8 +15,10 @@ highlights/playlist-owners.json are not re-fetched (quota conserved).  The
 label-vs-owner comparison runs on every invocation for all IDs, cached or not,
 so a label rename in sources.json is caught without a re-fetch.
 
-Each new-ID fetch costs 1 quota unit (playlists.list?part=snippet) counted
-against highlights/quota-tracker.json alongside all other YouTube API calls.
+Each new-ID fetch costs 1 quota unit (playlists.list?part=snippet), recorded in
+the shared tracker under job "verify-playlist-owners" (budget in
+quota-config.json; scripts/youtube_quota.py). When the budget runs out the
+remaining new IDs are left unverified for the next run, not marked failed.
 """
 
 import os
@@ -34,11 +36,15 @@ from highlights_common import (
 )
 
 
+QUOTA_JOB = "verify-playlist-owners"
+
+
 def main() -> None:
     api_key = os.environ.get("YOUTUBE_API_KEY", "")
-    quota = QuotaTracker()
+    quota = QuotaTracker(job=QUOTA_JOB)
 
     errors = verify_playlist_owners(api_key, quota=quota, quota_cap=BACKFILL_CAP)
+    log.info(quota.summary())
 
     if errors:
         log.error("Playlist owner verification FAILED — %d issue(s):", len(errors))

@@ -26,8 +26,9 @@ matcher already resolves are skipped entirely (a stale cache, not a gap). Pure
 nicknames / alt-language forms are therefore out of scope for this detector by
 design — they need manual discovery.
 
-READ-ONLY: playlistItems.list only (via the pipeline matcher), ReadOnlyQuota
-(no quota-tracker.json write), no cache writes, no adoption. The only file it
+READ-ONLY: playlistItems.list only (via the pipeline matcher), with its units
+recorded in the shared tracker under its own budget (youtube_quota.QuotaTracker,
+job "detect-alias-gaps"), no cache writes, no adoption. The only file it
 writes is its own proposals file (+ an optional report via REPORT_OUT).
 """
 import json, glob, os, io, sys
@@ -88,13 +89,10 @@ def is_rejected(rejections: dict[str, set[str]], team: str, alias: str) -> bool:
     return str(alias).strip().lower() in rejections.get(team, set())
 
 
-class ReadOnlyQuota(QuotaTracker):
-    """QuotaTracker with zero disk I/O — counts units in memory only."""
-    def __init__(self) -> None:
-        self.date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-        self.units_used = 0
-    def _save(self) -> None:
-        pass
+# Job key in quota-config.json / quota-tracker.json (the workflow file name).
+# Units go to the shared tracker with this job's budget (scripts/youtube_quota.py);
+# the workflow's last step commits them (scripts/quota_sync.py).
+QUOTA_JOB = "detect-alias-gaps"
 
 
 def jload(p):
@@ -236,7 +234,7 @@ def main():
     quota_used = 0
     quota_note = ""
     if yt_key and no_hl:
-        quota = ReadOnlyQuota()
+        quota = QuotaTracker(job=QUOTA_JOB)
         gw_cache: dict = {}
         config = apply_discovered_overrides(load_sources())
         rejections = load_rejections()  # admin-rejected (team, alias) pairs: never re-proposed
@@ -294,7 +292,8 @@ def main():
                                                     "(collides with another team)"})
         except QuotaCapReached as e:
             quota_note = f"Stopped early — quota cap reached: {e}. Results are partial."
-        quota_used = quota.units_used
+        quota_used = quota.run_units
+        print(quota.summary(), file=sys.stderr)
         for comp, teams in agg.items():
             for team, aliases in teams.items():
                 rows = []
