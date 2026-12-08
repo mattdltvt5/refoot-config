@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:01:42Z",
+  "generated_at": "2026-12-08T20:06:21Z",
   "countries": [
     "US",
     "GB",
@@ -39,6 +39,25 @@
     "BR": 855,
     "AR": 855,
     "AU": 855
+  },
+  "finished_by_country": {
+    "US": 1025,
+    "GB": 993,
+    "IE": 993,
+    "CA": 1025,
+    "ES": 942,
+    "FR": 993,
+    "DE": 1025,
+    "IT": 1025,
+    "PT": 1025,
+    "NL": 1025,
+    "BE": 1025,
+    "CH": 1025,
+    "AT": 1025,
+    "MX": 1025,
+    "BR": 1025,
+    "AR": 1025,
+    "AU": 1025
   },
   "competitions": {
     "premier-league": {
@@ -239,7 +258,10 @@
         "AR": 0,
         "AU": 0
       },
-      "finished": 51
+      "finished": 51,
+      "excluded": [
+        "ES"
+      ]
     },
     "world-cup": {
       "competition": "World Cup",
@@ -289,7 +311,13 @@
         "AR": 0,
         "AU": 0
       },
-      "finished": 32
+      "finished": 32,
+      "excluded": [
+        "GB",
+        "IE",
+        "ES",
+        "FR"
+      ]
     }
   }
 }
