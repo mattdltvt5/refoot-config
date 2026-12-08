@@ -158,6 +158,19 @@ def test_allowlist_suggestion_spots_a_misspelt_highlight_word(monkeypatch):
 def test_handle_guesses_and_channel_name_check():
     assert g.handle_guesses("AC Sparta Praha") == ["@spartapraha", "@spartaprahafc", "@acspartapraha"]
     assert g.handle_guesses("Celtic FC")[:2] == ["@celtic", "@celticfc"]
+
+
+@pytest.mark.parametrize("team, first", [
+    ("Jagiellonia Białystok", "@jagielloniabialystok"),
+    ("Lillestrøm", "@lillestrom"),
+    ("Beşiktaş JK", "@besiktasjk"),
+    ("Ferencváros TC", "@ferencvarostc"),
+    ("FK Đorđe", "@dorde"),
+])
+def test_handle_guesses_are_ascii(team, first):
+    guesses = g.handle_guesses(team)
+    assert guesses[0] == first
+    assert all(h.isascii() for h in guesses)
     assert g.channel_names_team("AC Sparta Praha", "AC Sparta Praha")
     assert not g.channel_names_team("Sparkle TV", "AC Sparta Praha")
 
