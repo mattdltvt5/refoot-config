@@ -2,7 +2,7 @@
   "competition": "Champions League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-08T19:51:20Z",
+  "generated_at": "2026-12-08T20:01:31Z",
   "matches": [
     {
       "match_id": 575413,
@@ -16,7 +16,44 @@
       "home_team": "Viking FK",
       "away_team": "Feyenoord Rotterdam",
       "date": "2026-12-08",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "4BwN-TznOzA",
+          "title": "Last-Second VAR Drama 😳 | Viking 3-2 Feyenoord | UEFA Champions League Highlights",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-08T20:01:31Z",
+        "sources": "073bc1fffd",
+        "covered": [
+          "GB",
+          "IE"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCg_DGzRRIQlXpHxCrMMiAIQ"
+        ]
+      }
     }
   ]
 }
