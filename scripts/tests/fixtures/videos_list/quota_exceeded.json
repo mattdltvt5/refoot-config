@@ -1,0 +1,8 @@
+{
+  "_comment": "The API's HTTP 403 body when the project's daily quota is spent.",
+  "error": {
+    "code": 403,
+    "message": "The request cannot be completed because you have exceeded your <a href=\"/youtube/v3/getting-started#quota\">quota</a>.",
+    "errors": [{"message": "The request cannot be completed because you have exceeded your quota.", "domain": "youtube.quota", "reason": "quotaExceeded"}]
+  }
+}

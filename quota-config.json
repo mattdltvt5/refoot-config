@@ -14,7 +14,9 @@
     "verify-playlist-owners": 50,
     "find-channel-candidates": 5050,
     "audit-no-highlight-buckets": 2000,
-    "discover-playlists-readonly": 200
+    "discover-playlists-readonly": 200,
+    "strip-region-restricted": 100,
+    "prune-non-embeddable": 100
   },
   "unit_costs": {
     "playlistItems.list": 1,

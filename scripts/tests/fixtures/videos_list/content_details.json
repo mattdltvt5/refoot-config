@@ -1,0 +1,14 @@
+{
+  "_comment": "videos.list part=contentDetails fields=items(id,contentDetails/regionRestriction) response, in the API's documented shape. vidGone0001 was requested but is not returned (removed video).",
+  "kind": "youtube#videoListResponse",
+  "etag": "fixture-etag-content-details",
+  "items": [
+    {"kind": "youtube#video", "etag": "e1", "id": "vidGlobal01", "contentDetails": {}},
+    {"kind": "youtube#video", "etag": "e2", "id": "vidAllowUS1", "contentDetails": {"regionRestriction": {"allowed": ["US", "PR", "VI"]}}},
+    {"kind": "youtube#video", "etag": "e3", "id": "vidBlock002", "contentDetails": {"regionRestriction": {"blocked": ["GB", "IE"]}}},
+    {"kind": "youtube#video", "etag": "e4", "id": "vidNowhere1", "contentDetails": {"regionRestriction": {"allowed": []}}},
+    {"kind": "youtube#video", "etag": "e5", "id": "vidBlkEmpty", "contentDetails": {"regionRestriction": {"blocked": []}}},
+    {"kind": "youtube#video", "etag": "e6", "id": "vidGlobal02", "contentDetails": {}}
+  ],
+  "pageInfo": {"totalResults": 6, "resultsPerPage": 6}
+}
