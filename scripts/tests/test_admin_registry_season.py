@@ -79,3 +79,25 @@ console.log(JSON.stringify({
         "premier-league/GB/2026", "world-cup/GB/2026", "ligue-1/FR/2026",
     ])
     assert out["empty"] == []
+
+
+def test_countries_tab_shows_no_source_as_na():
+    body = _js_function("renderCountries")
+    assert "covExcluded(comps[s], c.code) ? naSpan()" in body
+    assert "covAllDenominator(countryReport, c.code)" in body
+    assert "num.na" in ADMIN and "na: covExcluded(r, cc)" in _js_function("covReportCell")
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_all_share_uses_finished_by_country():
+    script = _js_function("covExcluded") + chr(10) + _js_function("covAllDenominator") + """
+const rep = { finished: 1024, finished_by_country: { GB: 992, US: 1024 } };
+console.log(JSON.stringify({
+  gb: covAllDenominator(rep, 'GB'), it: covAllDenominator(rep, 'IT'),
+  old: covAllDenominator({ finished: 10 }, 'GB'), none: covAllDenominator(null, 'GB'),
+  ex: covExcluded({ excluded: ['GB'] }, 'GB'), notEx: covExcluded({}, 'GB'),
+}));
+"""
+    out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True,
+                                    check=True).stdout)
+    assert out == {"gb": 992, "it": 1024, "old": 10, "none": 0, "ex": True, "notEx": False}

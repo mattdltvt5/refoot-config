@@ -4,6 +4,29 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### No-source pairs: n/a in the Countries tab, out of All, skipped by the Gap finder (2026-12-08)
+
+Fix 4 of `COPA_COVERAGE_AUDIT.md`. Copa América 2024 at 0% in GB, IE, ES and FR pulled their All share down
+although the registry already records that no source exists there.
+
+- **`rights/{season}.json` gains an optional `no_source` list**, for pairs checked and found to have no
+  highlight source at all: `{competition, country, checked, notes}` (schema `noSource`). It sits beside
+  `entries`, so the health scan and the matcher are unchanged. Remove a pair when a source turns up.
+  - `rights/2024.json` marks Copa América GB/IE/ES/FR and Euro 2024 ES. Each has a rejected entry whose
+    notes say no source was found. Euro FR is not marked: its notes don't rule out every broadcaster.
+- **`country_coverage.py`:**
+  - Each competition lists such countries in `excluded`, read from the rights file of the competition's
+    own season.
+  - Top-level `playable` leaves those pairs out, and the new `finished_by_country` is each country's
+    denominator for All.
+  - Per-competition `playable` / `finished` are unchanged, so the app still hides Copa in those countries.
+- **Effect on All today:** GB 91% → 94% (933/992), IE 90% → 93%, ES 84% → 91% (858/941), FR 84% → 86%.
+  US and CA are unchanged.
+- **Web Admin:** excluded cells show **n/a**, in the Countries table and the Coverage grid. All, and the
+  total row, use `finished_by_country`, and older reports fall back to `finished`.
+- **Gap finder:** `collect_targets` skips a competition's excluded countries, so it stops spending
+  searches on them.
+
 ### Docs: per-season coverage copy naming; Gap finder time in the admin (2026-12-08)
 
 Fixes 1 and 13 of `COPA_COVERAGE_AUDIT.md`. No behaviour change.

@@ -346,14 +346,18 @@ def collect_targets(countries: list[str], coverage: dict, root: Path = HIGHLIGHT
                     fixtures_dir: Path = FIXTURES_DIR,
                     groups_dir: Path = TOURNAMENT_GROUPS_DIR) -> tuple[list[dict], set]:
     """(targets, cached video ids). A target: a finished match of a competition
-    below 100% for some country in [countries], with no clip playing there."""
+    below 100% for some country in [countries], with no clip playing there.
+    Countries the report marks ``excluded`` for a competition (rights registry
+    ``no_source``: no highlight source exists) are not searched."""
     targets: list[dict] = []
     cached_ids: set[str] = set()
     comps = (coverage or {}).get("competitions") or {}
     for slug, entry in sorted(comps.items()):
         season = int(entry.get("season") or 0)
         finished_n = entry.get("finished", entry.get("matches", 0))
-        below = [cc for cc in countries if (entry.get("playable") or {}).get(cc, 0) < finished_n]
+        excluded = set(entry.get("excluded") or [])
+        below = [cc for cc in countries if cc not in excluded
+                 and (entry.get("playable") or {}).get(cc, 0) < finished_n]
         if not below:
             continue
         comp = entry.get("competition") or next(

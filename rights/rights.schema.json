@@ -17,6 +17,11 @@
     "entries": {
       "type": "array",
       "items": { "$ref": "#/$defs/entry" }
+    },
+    "no_source": {
+      "description": "Competition/country pairs checked and found to have no highlight source at all. Coverage leaves them out of a country's All share (shown as n/a) and the Gap finder stops searching them. Remove a pair when a source turns up.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/noSource" }
     }
   },
   "$defs": {
@@ -39,6 +44,17 @@
           "items": { "type": "string", "pattern": "^(PL|UU)[A-Za-z0-9_-]{10,}$" }
         },
         "note": { "type": "string" }
+      }
+    },
+    "noSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["competition", "country", "checked", "notes"],
+      "properties": {
+        "competition": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$", "not": { "const": "UK" } },
+        "checked": { "$ref": "#/$defs/isoDate" },
+        "notes": { "type": "string", "minLength": 1 }
       }
     },
     "entry": {

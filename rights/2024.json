@@ -206,5 +206,37 @@
       "status": "approved",
       "notes": "Verified 2026-12-08 from cached regionRestriction: TUDN USA's 'Resúmenes Copa América 2024' (Spanish) supplies 1 cached US clip ('HIGHLIGHTS | A vs B | Copa América 2024 - J1 | TUDN'), allowed PR and US. Already configured as a sources.json playlist; registry entry added after COPA_COVERAGE_AUDIT.md (fix 3)."
     }
+  ],
+  "no_source": [
+    {
+      "competition": "copa-america",
+      "country": "GB",
+      "checked": "2026-12-04",
+      "notes": "Checked 2026-12-04: the official Copa América channel holds recaps and team reels, not per-match highlights (2 of 32 matches pair), and no GB broadcaster with Copa América 2024 highlights was found (Premier Sports' channel has no Copa playlist). See the rejected CONMEBOL entry and COPA_COVERAGE_AUDIT.md."
+    },
+    {
+      "competition": "copa-america",
+      "country": "IE",
+      "checked": "2026-12-04",
+      "notes": "Checked 2026-12-04: the official Copa América channel holds recaps and team reels, not per-match highlights (2 of 32 matches pair), and no IE broadcaster with Copa América 2024 highlights was found (Premier Sports' channel has no Copa playlist). See the rejected CONMEBOL entry and COPA_COVERAGE_AUDIT.md."
+    },
+    {
+      "competition": "copa-america",
+      "country": "ES",
+      "checked": "2026-12-04",
+      "notes": "Checked 2026-12-04: the official Copa América channel holds recaps and team reels, not per-match highlights (2 of 32 matches pair), and no ES broadcaster with Copa América 2024 highlights was found. See the rejected CONMEBOL entry and COPA_COVERAGE_AUDIT.md."
+    },
+    {
+      "competition": "copa-america",
+      "country": "FR",
+      "checked": "2026-12-04",
+      "notes": "Checked 2026-12-04: the official Copa América channel holds recaps and team reels, not per-match highlights (2 of 32 matches pair), and no FR broadcaster with Copa América 2024 highlights was found (beIN SPORTS France has only a 'Copa America 2019' playlist). See the rejected CONMEBOL entry and COPA_COVERAGE_AUDIT.md."
+    },
+    {
+      "competition": "euro-cup",
+      "country": "ES",
+      "checked": "2026-12-04",
+      "notes": "Checked 2026-12-04: RTVE (Teledeporte)'s per-match playlists are mostly private clips and non-embeddable interviews, with no per-match 'resumen', and no other ES source was found. See the rejected RTVE entry."
+    }
   ]
 }
