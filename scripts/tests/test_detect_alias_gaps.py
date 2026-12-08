@@ -14,6 +14,17 @@ def test_tournaments_include_ucl():
     assert TOURNAMENTS.get("ucl") == "Champions League"
 
 
+def test_tournaments_include_uel():
+    assert TOURNAMENTS.get("uel") == "Europa League"
+
+
+def test_tournament_names_match_competition_slug_map():
+    # Each slug must map to the competition name the matcher and sources.json use.
+    from highlights_common import COMPETITION_SLUG_MAP
+    for slug, comp in TOURNAMENTS.items():
+        assert COMPETITION_SLUG_MAP.get(comp) == slug
+
+
 def test_to_fix_tournament_shape():
     m = {
         "match_id": 575332, "utcDate": "2026-09-09T19:00:00Z", "matchday": 1,

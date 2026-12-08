@@ -49,12 +49,14 @@ DOMESTIC = {
     "premier-league": "Premier League", "laliga": "LaLiga", "serie-a": "Serie A",
     "bundesliga": "Bundesliga", "ligue-1": "Ligue 1",
 }
-# FD-sourced tournaments (tournament-groups/{slug}.json). Scanned in addition to
+# Tournaments (tournament-groups/{slug}.json). Scanned in addition to
 # the domestic leagues so tournament clubs (e.g. UCL small clubs like PAE AEK,
 # ŠK Slovan Bratislava) get the same alias-gap coverage. Undated matches are
-# skipped in the gather (the matcher needs a kickoff date).
+# skipped in the gather (the matcher needs a kickoff date). The Europa League
+# (TheSportsDB fixtures, same tournament-groups shape) was missing until
+# 2026-12-08, so its alias gaps were never looked for.
 TOURNAMENTS = {
-    "ucl": "Champions League", "euro-cup": "Euro Cup",
+    "ucl": "Champions League", "uel": "Europa League", "euro-cup": "Euro Cup",
     "world-cup": "World Cup", "copa-america": "Copa America",
 }
 sys.path.insert(0, str(REPO / "scripts"))
