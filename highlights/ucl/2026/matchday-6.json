@@ -2,7 +2,7 @@
   "competition": "Champions League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-08T20:11:19Z",
+  "generated_at": "2026-12-08T22:06:21Z",
   "matches": [
     {
       "match_id": 575413,
@@ -63,13 +63,25 @@
               "JE"
             ]
           }
+        },
+        {
+          "video_id": "XDgGv44Gas8",
+          "title": "Viking vs. Feyenoord: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-08T20:01:31Z",
+        "checks": 2,
+        "last": "2026-12-08T22:06:20Z",
         "sources": "073bc1fffd",
         "covered": [
+          "US",
           "GB",
           "IE"
         ],
@@ -85,6 +97,98 @@
           "UCg_DGzRRIQlXpHxCrMMiAIQ"
         ]
       }
+    },
+    {
+      "match_id": 575415,
+      "home_team": "FC Barcelona",
+      "away_team": "Manchester City FC",
+      "date": "2026-12-08",
+      "videos": [
+        {
+          "video_id": "twWZ1ed44TM",
+          "title": "Barcelona vs. Manchester City: Extended Highlights | UCL League Phase MD 6 | CBS Sports Golazo",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "kByPhIpJ7jA",
+          "title": "Barca Flex Their European Muscles 🔥 | Barcelona 2-1 Man City | UEFA Champions League Highlights",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-08T22:06:20Z",
+        "sources": "073bc1fffd",
+        "covered": [
+          "US",
+          "GB",
+          "IE"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC14UlmYlSNiQCBe9Eookf_A",
+          "UCkzCjdRMrW2vXLx8mvPVLdQ"
+        ]
+      }
+    },
+    {
+      "match_id": 575416,
+      "home_team": "Aston Villa FC",
+      "away_team": "Paris Saint-Germain FC",
+      "date": "2026-12-08",
+      "videos": []
+    },
+    {
+      "match_id": 575417,
+      "home_team": "FC Bayern München",
+      "away_team": "SK Slavia Praha",
+      "date": "2026-12-08",
+      "videos": []
+    },
+    {
+      "match_id": 575418,
+      "home_team": "SSC Napoli",
+      "away_team": "Club Brugge KV",
+      "date": "2026-12-08",
+      "videos": []
+    },
+    {
+      "match_id": 575419,
+      "home_team": "AS Roma",
+      "away_team": "Sporting Clube de Portugal",
+      "date": "2026-12-08",
+      "videos": []
+    },
+    {
+      "match_id": 575420,
+      "home_team": "Manchester United FC",
+      "away_team": "RB Leipzig",
+      "date": "2026-12-08",
+      "videos": []
     }
   ]
 }

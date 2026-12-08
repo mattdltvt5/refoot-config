@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:01:33Z",
+  "generated_at": "2026-12-08T22:06:26Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6957,8 +6957,8 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 2,
-          "covered": 2,
+          "total": 8,
+          "covered": 3,
           "matches": [
             {
               "match_id": 575413,
@@ -6992,7 +6992,6 @@
               "date": "2026-12-08",
               "covered": true,
               "not_in": [
-                "US",
                 "CA",
                 "ES",
                 "FR",
@@ -7008,6 +7007,69 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 575415,
+              "home": "FC Barcelona",
+              "away": "Manchester City FC",
+              "date": "2026-12-08",
+              "covered": true,
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
+            },
+            {
+              "match_id": 575416,
+              "home": "Aston Villa FC",
+              "away": "Paris Saint-Germain FC",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 575417,
+              "home": "FC Bayern München",
+              "away": "SK Slavia Praha",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 575418,
+              "home": "SSC Napoli",
+              "away": "Club Brugge KV",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 575419,
+              "home": "AS Roma",
+              "away": "Sporting Clube de Portugal",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
+            },
+            {
+              "match_id": 575420,
+              "home": "Manchester United FC",
+              "away": "RB Leipzig",
+              "date": "2026-12-08",
+              "covered": false,
+              "pending": true
             }
           ]
         }
