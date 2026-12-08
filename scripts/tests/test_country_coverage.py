@@ -96,7 +96,8 @@ def test_build_counts_finished_matches_without_a_clip(tmp_path):
 def test_admin_divides_by_finished():
     admin = (ROOT / "admin.html").read_text(encoding="utf-8")
     assert "comps[s].finished || comps[s].matches" in admin
-    assert "countryReport.finished || countryReport.matches" in admin
+    # All: finished_by_country (no_source pairs left out), older reports finished.
+    assert "rep.finished || rep.matches || 0" in admin and "finished_by_country" in admin
 
 
 def test_write_report_only_when_numbers_change(tmp_path):
@@ -153,3 +154,57 @@ def test_committed_copa_file_counts_all_32_matches():
     ids = cc.finished_ids("copa-america", 2024)
     assert ids is not None and len(ids) == 32
     assert "1146302" in ids                      # Ecuador-Venezuela: no clip anywhere
+
+
+# ── rights registry no_source: n/a, left out of All ───────────────────────────
+
+
+def _no_source(tmp_path, pairs, season=2026):
+    rights = tmp_path / "rights"
+    _write(rights / f"{season}.json", {"season": season, "entries": [], "no_source": [
+        {"competition": slug, "country": c, "checked": "2026-12-04", "notes": "none found"}
+        for slug, c in pairs]})
+    return rights
+
+
+def test_no_source_pairs_are_excluded_from_the_country_totals(tmp_path):
+    hl = _cache(tmp_path)
+    _write(hl / "laliga" / "2026" / "gameweek-1.json", {"matches": [
+        {"match_id": 21, "videos": [{"video_id": "x", "region": {"allowed": ["US", "GB"]}}]},
+        {"match_id": 22, "videos": [{"video_id": "y", "region": {"allowed": ["US"]}}]}]})
+    rights = _no_source(tmp_path, [("laliga", "GB")])
+    body = cc.build(["US", "GB", "IT"], hl, tmp_path / "none", tmp_path / "none", rights)
+    la, sa = body["competitions"]["laliga"], body["competitions"]["serie-a"]
+    assert la["excluded"] == ["GB"] and "excluded" not in sa
+    assert la["playable"] == {"US": 2, "GB": 1, "IT": 0}         # per competition: unchanged
+    assert body["finished"] == 5                                  # every competition
+    assert body["finished_by_country"] == {"US": 5, "GB": 3, "IT": 5}
+    assert body["playable"] == {"US": 5, "GB": 2, "IT": 1}        # GB's La Liga clip not counted
+
+
+def test_no_source_reads_the_competitions_own_season(tmp_path):
+    hl = _cache(tmp_path)
+    body = cc.build(["GB"], hl, tmp_path / "none", tmp_path / "none",
+                    _no_source(tmp_path, [("serie-a", "GB")], season=2025))
+    assert "excluded" not in body["competitions"]["serie-a"]     # Serie A shows 2026
+
+
+def test_no_source_loader_skips_malformed_items(tmp_path):
+    import rights_registry as rr
+    _write(tmp_path / "2024.json", {"season": 2024, "entries": [], "no_source": [
+        {"competition": "copa-america", "country": "gb", "checked": "2026-12-04", "notes": "n"},
+        {"competition": "copa-america", "country": "UK", "notes": "n"},
+        {"country": "FR"}, "junk"]})
+    assert rr.no_source_pairs(2024, tmp_path) == {("copa-america", "GB"): "n"}
+    assert rr.no_source_pairs(2030, tmp_path) == {}
+
+
+def test_repo_marks_copa_without_a_source_where_the_registry_found_none():
+    import rights_registry as rr
+    pairs = rr.no_source_pairs(2024)
+    assert {("copa-america", c) for c in ("GB", "IE", "ES", "FR")} <= set(pairs)
+    assert ("copa-america", "CA") not in pairs and ("copa-america", "US") not in pairs
+    # Every marked pair has a rejected registry entry for the same pair.
+    rejected = {(e["competition"], e["country"]) for e in rr.load_registry(2024)
+                if e["status"] == "rejected"}
+    assert set(pairs) <= rejected

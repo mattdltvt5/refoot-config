@@ -109,6 +109,25 @@ def load_registry(season: int, rights_dir: "Path | None" = None) -> list[dict]:
     return [e for e in entries if _entry_ok(e, path)]
 
 
+def no_source_pairs(season: int, rights_dir: "Path | None" = None) -> dict[tuple[str, str], str]:
+    """rights/{season}.json's ``no_source`` list: (competition slug, country) ->
+    notes, for pairs checked and found to have no highlight source at all.
+    Malformed items are skipped; a missing or unreadable file gives {}."""
+    path = Path(rights_dir or RIGHTS_DIR) / f"{season}.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out: dict[tuple[str, str], str] = {}
+    for item in (data.get("no_source") or []) if isinstance(data, dict) else []:
+        if not isinstance(item, dict):
+            continue
+        slug, cc = item.get("competition"), str(item.get("country") or "").upper()
+        if isinstance(slug, str) and len(cc) == 2 and cc != "UK":
+            out[(slug, cc)] = str(item.get("notes") or "")
+    return out
+
+
 def is_date_active(entry: dict, on_date) -> bool:
     """True when [on_date] is inside the entry's optional [valid_from, valid_until]
     range (inclusive). An entry without dates is active for its whole season."""

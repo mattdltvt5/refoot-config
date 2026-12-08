@@ -1058,6 +1058,7 @@
         .ctry-pct.good { color: var(--green); }
         .ctry-pct.mid  { color: var(--warning-strong); }
         .ctry-pct.bad  { color: var(--red); }
+        .ctry-pct.ctry-na { color: var(--muted); }
         /* Round country flag (flags/{code}.svg, the app's circle-flags art), sized and
            framed like the channel avatars; a missing file shows the code in a neutral circle. */
         .ctry-flag {
@@ -1995,6 +1996,9 @@
             Registry = entries in <code>rights/&lt;season&gt;.json</code> for the season each column shows
             (approved / total): a tournament's edition year (Copa América 2024 → <code>rights/2024.json</code>),
             the league season for the rest.
+            <strong>n/a</strong> = that registry file lists the competition under <code>no_source</code> for the
+            country: it was checked and has no highlight source there. It is left out of the country's
+            <strong>All</strong> share, and the Gap finder stops searching it.
             </div>
         </details>
         <div class="cand-body ctry-wrap" id="countries-body">
@@ -3852,6 +3856,17 @@ function rightsForReport(filesBySeason, report, leagueSeason) {
 }
 
 function pctClass(p) { return p >= 90 ? 'good' : p >= 60 ? 'mid' : 'bad'; }
+// Coverage report: a competition the rights registry marks `no_source` in a
+// country (no highlight source exists there) is listed in its `excluded`. It
+// shows as n/a and is left out of that country's All share, whose denominator
+// is `finished_by_country` (older reports: the overall `finished`).
+function covExcluded(comp, cc) { return !!comp && (comp.excluded || []).includes(cc); }
+function covAllDenominator(rep, cc) {
+    if (!rep) return 0;
+    const by = rep.finished_by_country;
+    return by && cc in by ? by[cc] : (rep.finished || rep.matches || 0);
+}
+function naSpan() { const s = document.createElement('span'); s.className = 'ctry-pct ctry-na'; s.textContent = 'n/a'; s.title = 'No highlight source in this country (rights registry no_source); left out of All'; return s; }
 
 async function loadCountries() {
     const body = document.getElementById('countries-body');
@@ -3922,8 +3937,13 @@ function renderCountries() {
         const sum = m => shownList.reduce((a, c) => a + ((m || {})[c.code] || 0), 0);
         cell(statusFilterLabel() + ' (' + k + ')', 'ctry-name');
         cell(document.createElement('span'), 'ctry-stat');
-        cell(pct(countryReport ? sum(countryReport.playable) : 0, countryReport ? k * (countryReport.finished || countryReport.matches || 0) : 0));
-        slugs.forEach(sl => cell(pct(sum(comps[sl].playable), k * (comps[sl].finished || comps[sl].matches || 0))));
+        cell(pct(countryReport ? sum(countryReport.playable) : 0, shownList.reduce((a, c) => a + covAllDenominator(countryReport, c.code), 0)));
+        slugs.forEach(sl => {
+            const counted = shownList.filter(c => !covExcluded(comps[sl], c.code));
+            if (!counted.length) { cell(naSpan()); return; }
+            const n = counted.reduce((a, c) => a + ((comps[sl].playable || {})[c.code] || 0), 0);
+            cell(pct(n, counted.length * (comps[sl].finished || comps[sl].matches || 0)));
+        });
         const regs = countryRights.filter(e => shownList.some(c => c.code === e.country));
         cell(regs.length ? regs.filter(e => e.status === 'approved').length + ' / ' + regs.length : 'none', 'ctry-reg');
         table.appendChild(tr);
@@ -3956,8 +3976,9 @@ function renderCountries() {
 
         // Out of the matches played (finished), so a match with no clip at all
         // counts as a gap; older reports only had matches with a clip.
-        td(pct(countryReport ? (countryReport.playable || {})[c.code] || 0 : 0, countryReport ? (countryReport.finished || countryReport.matches) : 0));
-        slugs.forEach(s => td(pct((comps[s].playable || {})[c.code] || 0, comps[s].finished || comps[s].matches)));
+        td(pct(countryReport ? (countryReport.playable || {})[c.code] || 0 : 0, covAllDenominator(countryReport, c.code)));
+        slugs.forEach(s => td(covExcluded(comps[s], c.code) ? naSpan()
+            : pct((comps[s].playable || {})[c.code] || 0, comps[s].finished || comps[s].matches)));
 
         const reg = countryRights.filter(e => e.country === c.code);
         const ok = reg.filter(e => e.status === 'approved').length;
@@ -4401,12 +4422,12 @@ function covReportCell(compName, cc) {
     const r = Object.values(rep.competitions).find(x => x.competition === compName);
     if (!r || !r.playable || !(cc in r.playable)) return null;
     const d = r.finished || r.matches;
-    return d ? { n: r.playable[cc], d } : null;
+    return d ? { n: r.playable[cc], d, na: covExcluded(r, cc) } : null;
 }
 function covReportTotal(cc) {
     const rep = countryReport;
     if (!rep || !rep.playable || !(cc in rep.playable)) return null;
-    const d = rep.finished || rep.matches;
+    const d = covAllDenominator(rep, cc);
     return d ? { n: rep.playable[cc], d } : null;
 }
 
@@ -4577,6 +4598,11 @@ function renderCoverageGrid(panel) {
             b.textContent = 'no data';
             b.disabled = !compName;
             b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no data');
+        } else if (num.na) {
+            b.className = 'cov-grid-cell none';
+            b.textContent = 'n/a';
+            b.title = 'No highlight source in this country (rights registry no_source): ' + num.n + ' / ' + num.d + ' matches, left out of All';
+            b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no highlight source, left out of All');
         } else {
             const p = Math.round(100 * num.n / num.d);
             b.className = 'cov-grid-cell ' + pctClass(p);

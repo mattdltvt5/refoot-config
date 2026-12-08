@@ -418,3 +418,12 @@ def test_alias_evidence_carries_the_dry_run(repo):
     # Only alias evidence carries it.
     window = next(p for p in r["proposals"] if p["kind"] == "date_window")
     assert all("verified" not in e for e in window["evidence"])
+
+
+def test_no_source_countries_are_not_searched(repo):
+    coverage = json.loads(json.dumps(repo["coverage"]))
+    coverage["competitions"]["world-cup"]["excluded"] = ["GB"]
+    targets, _ = g.collect_targets(["US", "GB", "FR"], coverage, repo["root"],
+                                   repo["fixtures"], repo["groups"])
+    assert all("GB" not in t["countries"] for t in targets)
+    assert {t["fixture"]["match_id"] for t in targets} == {1, 2, 4}   # FR still searched

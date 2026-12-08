@@ -6,7 +6,14 @@ Per competition: ``matches`` = matches with at least one clip, ``finished`` =
 matches played (from the fixture data, so matches with no clip at all count
 against every country; absent when no fixture data is found), ``playable`` =
 matches with a clip that plays in each country. The Web Admin divides
-``playable`` by ``finished`` when present.
+``playable`` by ``finished`` when present. ``excluded`` (only when non-empty)
+lists the countries rights/{season}.json marks ``no_source`` for that
+competition and season: no highlight source exists there at all.
+
+Totals: ``finished`` and ``matches`` count every competition; ``playable`` and
+``finished_by_country`` leave out each country's excluded competitions, so a
+country's All share is playable[cc] / finished_by_country[cc]. Per-competition
+numbers are unchanged by ``excluded`` (the app's hiding rule reads them).
 
 Read-only toward the cache; no API calls. Writes reports/country-coverage.json
 (DEPRECATED flat path, still written as is), but only when the numbers change
@@ -32,6 +39,7 @@ from highlights_common import (
     region_is_playable_in,
     write_json_atomic,
 )
+from rights_registry import RIGHTS_DIR, no_source_pairs
 from season_utils import current_season
 
 log = logging.getLogger(__name__)
@@ -73,9 +81,11 @@ def finished_ids(slug: str, season: int, fixtures_dir: Path = FIXTURES_DIR,
 
 
 def build(countries: list[str], root: Path = HIGHLIGHTS_DIR,
-          fixtures_dir: Path = FIXTURES_DIR, groups_dir: Path = TOURNAMENT_GROUPS_DIR) -> dict:
+          fixtures_dir: Path = FIXTURES_DIR, groups_dir: Path = TOURNAMENT_GROUPS_DIR,
+          rights_dir: Path = RIGHTS_DIR) -> dict:
     """The report body (without generated_at)."""
     comps: dict[str, dict] = {}
+    no_source: dict[int, dict] = {}
     for comp_name, slug in COMPETITION_SLUG_MAP.items():
         season_dir = _latest_season_dir(root / slug)
         if season_dir is None or slug in comps:
@@ -103,12 +113,22 @@ def build(countries: list[str], root: Path = HIGHLIGHTS_DIR,
             if done is not None:
                 # Clips of matches the fixture data doesn't list still count.
                 entry["finished"] = len(done | with_clip)
+            season = int(season_dir.name)
+            if season not in no_source:
+                no_source[season] = no_source_pairs(season, rights_dir)
+            excluded = [cc for cc in countries if (slug, cc) in no_source[season]]
+            if excluded:
+                entry["excluded"] = excluded
             comps[slug] = entry
     total = sum(c["matches"] for c in comps.values())
     finished = sum(c.get("finished", c["matches"]) for c in comps.values())
-    totals = {cc: sum(c["playable"][cc] for c in comps.values()) for cc in countries}
+
+    def counted(cc):
+        return [c for c in comps.values() if cc not in c.get("excluded", [])]
+    totals = {cc: sum(c["playable"][cc] for c in counted(cc)) for cc in countries}
+    by_country = {cc: sum(c.get("finished", c["matches"]) for c in counted(cc)) for cc in countries}
     return {"countries": countries, "matches": total, "finished": finished,
-            "playable": totals, "competitions": comps}
+            "playable": totals, "finished_by_country": by_country, "competitions": comps}
 
 
 def season_report_path(report_path: Path, season: int) -> Path:
@@ -124,7 +144,8 @@ def _mirror(payload: dict, path: Path) -> None:
 
 
 def write_report(countries_path: Path = COUNTRIES_JSON, root: Path = HIGHLIGHTS_DIR,
-                 report_path: Path = REPORT_PATH, now: "datetime | None" = None) -> bool:
+                 report_path: Path = REPORT_PATH, now: "datetime | None" = None,
+                 rights_dir: Path = RIGHTS_DIR) -> bool:
     """Rebuild the report; write it only when the numbers changed. True if written.
 
     Dual-write: the per-season copy (season_report_path) always ends up equal
@@ -136,7 +157,7 @@ def write_report(countries_path: Path = COUNTRIES_JSON, root: Path = HIGHLIGHTS_
         return False
     now = now or datetime.now(timezone.utc)
     season_path = season_report_path(report_path, current_season(now))
-    body = build(codes, root)
+    body = build(codes, root, rights_dir=rights_dir)
     old = load_json_file(report_path) or {}
     if {k: v for k, v in old.items() if k != "generated_at"} == body:
         _mirror(old, season_path)
