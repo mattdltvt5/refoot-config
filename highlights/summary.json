@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:16:45Z",
+  "generated_at": "2026-12-08T22:21:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6958,7 +6958,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 9,
-          "covered": 5,
+          "covered": 8,
           "matches": [
             {
               "match_id": 575413,
@@ -7034,16 +7034,50 @@
               "home": "Aston Villa FC",
               "away": "Paris Saint-Germain FC",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575417,
               "home": "FC Bayern München",
               "away": "SK Slavia Praha",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575418,
@@ -7074,8 +7108,23 @@
               "home": "AS Roma",
               "away": "Sporting Clube de Portugal",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575420,
