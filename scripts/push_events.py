@@ -23,6 +23,11 @@ are never emitted again (a failed push, a lagging artifact or a score flicker
 can't produce duplicates). Only recent matches are considered, so a backfill
 of old data can't flood users.
 
+Each team in an event also carries ``short_display`` (a short name for later
+notification copy), and goal / disallowed events carry ``home_before``,
+``home_after``, ``away_before``, ``away_after`` (ints). The Cloud Function
+doesn't read these yet; see README "Enriched notification events".
+
 Every detected event is appended to ``push-events/events-{YYYY-MM}.jsonl``
 with timing data.
 
@@ -170,6 +175,77 @@ def _team(t: dict | None) -> dict:
     return out
 
 
+TOURNAMENT_GROUPS_DIR = ROOT / "tournament-groups"
+_standings_short: dict[str, str] | None = None
+
+
+def standings_short_names() -> dict[str, str]:
+    """{team id: shortName} from the standings tables of the cached
+    tournament-groups/{slug}.json files (the current season of UCL / UEL /
+    World Cup / Euro / Copa), the same files build_home_index reads the
+    tournament matches from. Their match entries carry no shortName (so the
+    home index falls back to the full name), but the standings do ("Man City").
+    Local files only; a missing or malformed file adds nothing."""
+    global _standings_short
+    if _standings_short is None:
+        out: dict[str, str] = {}
+        for path in sorted(TOURNAMENT_GROUPS_DIR.glob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for group in (data.get("standings") or []) if isinstance(data, dict) else []:
+                for row in (group.get("table") or []) if isinstance(group, dict) else []:
+                    team = row.get("team") if isinstance(row, dict) else None
+                    if not isinstance(team, dict) or team.get("id") is None:
+                        continue
+                    short = team.get("shortName")
+                    if isinstance(short, str) and short.strip():
+                        out.setdefault(str(team["id"]), short.strip())
+        _standings_short = out
+    return _standings_short
+
+
+def _usable_short(short: object, official: object) -> str | None:
+    """A short name worth showing: non-empty, not just the official name again,
+    and without a number (e.g. "1. FC Köln" reads badly on a lock screen)."""
+    if not isinstance(short, str) or not short.strip():
+        return None
+    short = short.strip()
+    if short == official or any(ch.isdigit() for ch in short):
+        return None
+    return short
+
+
+def _short_display(t: dict | None) -> str | None:
+    """`short_display` for a team: the home index's shortName, else the
+    standings' shortName (UCL / UEL teams), else the curated display name, else
+    the official name. Always set when the team has a name. Not read by the
+    Cloud Function yet (it still shows `short` / `name`)."""
+    t = t or {}
+    official = t.get("name")
+    return (_usable_short(t.get("shortName"), official)
+            or _usable_short(standings_short_names().get(str(t.get("id"))), official)
+            or display_names().get(str(t.get("id")))
+            or official)
+
+
+def _int_score(v: object) -> int:
+    """A score as an int; a missing score (before kickoff, or no previous
+    state) is 0-0. 0 stays 0 - never treated as missing."""
+    return 0 if v is None else int(v)
+
+
+def _score_change(m: dict, p: dict | None) -> dict:
+    """Both teams' scores before (the previous run's committed state) and after
+    (this run). For a goal ruled out, `after` is below `before`: no clamping."""
+    p = p or {}
+    return {"home_before": _int_score(p.get("homeScore")),
+            "home_after": _int_score(m.get("homeScore")),
+            "away_before": _int_score(p.get("awayScore")),
+            "away_after": _int_score(m.get("awayScore"))}
+
+
 def _goals(m: dict, p: dict | None) -> dict:
     """Goals per side since the previous state (several can land between two
     5-minute checks): {'home': n, 'away': n}."""
@@ -200,8 +276,8 @@ def _event(kind: str, key: str, m: dict, now: datetime) -> dict:
         "type": kind,
         "match_id": m.get("match_id"),
         "competition": m.get("competition"),
-        "home": _team(m.get("homeTeam")),
-        "away": _team(m.get("awayTeam")),
+        "home": {**_team(m.get("homeTeam")), "short_display": _short_display(m.get("homeTeam"))},
+        "away": {**_team(m.get("awayTeam")), "short_display": _short_display(m.get("awayTeam"))},
         "score": [m.get("homeScore"), m.get("awayScore")],
         "status": m.get("status"),
         "kickoff": m.get("utcDate"),
@@ -237,9 +313,10 @@ def detect(prev: dict[int, dict], curr: dict[int, dict], now: datetime,
             t_now, t_prev = _total(m), _total(p)
             if t_now is not None and (status in LIVE or status == FINISHED):
                 if t_now > (t_prev or 0):
-                    emit("goal", f"{mid}:goal:{h}-{a}", scorer=_scorer(m, p), goals=_goals(m, p))
+                    emit("goal", f"{mid}:goal:{h}-{a}", scorer=_scorer(m, p), goals=_goals(m, p),
+                         **_score_change(m, p))
                 elif t_prev is not None and t_now < t_prev:
-                    emit("disallowed", f"{mid}:disallowed:{h}-{a}")
+                    emit("disallowed", f"{mid}:disallowed:{h}-{a}", **_score_change(m, p))
             # Final: once this final score has been seen unchanged for
             # FINAL_SETTLE (a correction gives a new mark and restarts the wait).
             if status == FINISHED and h is not None and a is not None:
