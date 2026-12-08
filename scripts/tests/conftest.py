@@ -13,6 +13,7 @@ import pytest
 
 import fixture_providers as fp
 import highlights_common as hc
+import youtube_quota as yq
 
 # LAUNCH_COUNTRIES follows countries.json, which the Web Admin edits: tests use a
 # fixed list so switching a country on or off never breaks them.
@@ -32,6 +33,17 @@ def _guarded_urlopen(req, *args, **kwargs):
 def _isolate_thesportsdb(tmp_path, monkeypatch):
     monkeypatch.setattr(fp, "TSDB_ROUNDS_CACHE", tmp_path / "thesportsdb-rounds.json")
     monkeypatch.setattr(urllib.request, "urlopen", _guarded_urlopen)
+
+
+@pytest.fixture(autouse=True)
+def _isolate_quota_files(tmp_path, monkeypatch):
+    """No test reads the repo's highlights/quota-tracker.json or writes the
+    runner's highlights/.quota-run.json: both point into tmp (empty tracker).
+    quota-config.json stays the real, read-only one."""
+    monkeypatch.setattr(yq, "QUOTA_TRACKER_PATH", tmp_path / "quota-tracker.json")
+    monkeypatch.setattr(yq, "QUOTA_RUN_PATH", tmp_path / ".quota-run.json")
+    monkeypatch.setattr(hc, "QUOTA_TRACKER_PATH", tmp_path / "quota-tracker.json")
+    monkeypatch.setattr(hc, "QUOTA_RUN_PATH", tmp_path / ".quota-run.json")
 
 
 @pytest.fixture(autouse=True)
