@@ -4,6 +4,12 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: no status-stripe sliver at the Add broadcaster corner (2026-12-07)
+
+- Channels: a competition block draws its status (green / yellow / red) as a 4px inset stripe down its left edge,
+  normally hidden behind its opaque rows. "Add broadcaster" (and "Add team") inherited the general 4px button radius,
+  so a sliver of the stripe showed at their top-left corner. Both full-width rows now have square corners.
+
 ### Web Admin: tab-bar fades, run links, Completed search, folded explainers, local times (2026-12-07)
 
 - **Phone tab bar:** a side with tabs off-screen gets a fade (sticky pseudo-elements in the bar's own white,

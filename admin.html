@@ -743,6 +743,10 @@
             width: 100%; text-align: left; font-family: inherit;
         }
         .add-bcast-btn:hover { background: var(--bg); color: var(--text); }
+        /* Full-width rows inside a competition block: square corners. A rounded corner
+           (the general button radius) let a sliver of the block's inset status stripe
+           (green / yellow / red, 4px down its left edge) show at the row's top-left. */
+        .add-bcast-btn, .add-team-btn { border-radius: 0; }
 
         /* Playlist ID input (PLxxxx / UUxxxx) */
         .pl-input { width: 256px; }
