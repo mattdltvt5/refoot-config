@@ -3446,7 +3446,7 @@ function renderGapFinder() {
     if (!body) return;
     body.textContent = '';
     const r = gapData;
-    if (!r) { if (meta) meta.textContent = ''; body.appendChild(candEmpty('No gap finder report yet (it runs daily at 08:20 UTC).')); return; }
+    if (!r) { if (meta) meta.textContent = ''; body.appendChild(candEmpty('No gap finder report yet (it runs daily at 09:00 UTC).')); return; }
     if (meta) meta.textContent = 'generated ' + fmtUtcLocal(r.generated_at, true) + ' · '
         + (r.units_used || 0) + '/' + (r.budget || 0) + ' units' + (r.partial ? ' · partial (' + (r.stop_reason || '?') + ')' : '');
 

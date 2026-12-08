@@ -4,6 +4,19 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Docs: per-season coverage copy naming; Gap finder time in the admin (2026-12-08)
+
+Fixes 1 and 13 of `COPA_COVERAGE_AUDIT.md`. No behaviour change.
+
+- **`reports/country-coverage/{season}.json` is named after the run's league season**, not after the
+  editions it counts. `country_coverage.py` saves it as `current_season(now)` (start year, rolls over on
+  1 August UTC), but each competition inside it is counted for its own latest season, the newest year folder under
+  `highlights/{slug}/` (its row's `season`). For the World Cup, Euro and Copa that is their latest edition (Copa América
+  2024 and Euro 2024 are inside `2026.json`). Read a competition's edition from its row, not the file name.
+- **The Gap finder's empty state in the Web Admin said "runs daily at 08:20 UTC".** The job moved to
+  09:00 UTC with the shared quota tracker (see the cron table below); the text now says 09:00 UTC. Older
+  entries below that say 08:20 describe the schedule at that time.
+
 ### Europa League in the alias-gap detector; ASCII channel-handle guesses (2026-12-08)
 
 README entries for #159 and #160, which were merged without one. Both came out of the Europa League US
