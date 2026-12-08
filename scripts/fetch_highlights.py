@@ -21,7 +21,8 @@ This means adding a new broadcaster to sources.json automatically fills in
 any historical gaps on the next scheduled run, with no manual backfill needed.
 
 Budget: exits cleanly at 8,000 YouTube units/day (INCREMENTAL_CAP).
-Yields to the backfill job when highlights/backfill.lock is present and recent.
+Never runs alongside the backfill (shared `youtube-quota` concurrency group).
+Units are recorded per job in highlights/quota-tracker.json (scripts/youtube_quota.py).
 
 Environment variables required:
     FOOTBALL_DATA_API_KEY   — football-data.org personal access token
@@ -36,7 +37,6 @@ import time
 from datetime import datetime, timezone
 
 from highlights_common import (
-    BACKFILL_LOCK_PATH,
     EXISTING_RECORD_GUARDS,
     GUARD_REJECTIONS,
     COMPETITION_SLUG_MAP,
@@ -90,6 +90,9 @@ from highlight_alternatives import find_alternatives
 from country_coverage import write_report as write_country_coverage
 import build_home_index
 
+
+# Job key in quota-config.json / quota-tracker.json (the workflow file name).
+QUOTA_JOB = "fetch-highlights"
 log = logging.getLogger(__name__)
 
 
@@ -367,29 +370,9 @@ def main() -> None:
             "summary.json will still be regenerated from existing highlight files."
         )
 
-    # ── Lockfile guard: yield to backfill if it's actively running ────────────
-    if BACKFILL_LOCK_PATH.exists():
-        try:
-            lock_age = (
-                datetime.now(timezone.utc)
-                - datetime.fromtimestamp(
-                    BACKFILL_LOCK_PATH.stat().st_mtime, tz=timezone.utc
-                )
-            ).total_seconds()
-        except OSError:
-            lock_age = 0
-
-        if lock_age < 3 * 3600:
-            log.info(
-                f"Backfill in progress (lock is {lock_age / 60:.0f} min old) "
-                "— skipping incremental run"
-            )
-            sys.exit(0)
-
-        log.warning(
-            f"Stale backfill lock ({lock_age / 3600:.1f}h old) — removing and continuing"
-        )
-        BACKFILL_LOCK_PATH.unlink(missing_ok=True)
+    # Never runs alongside the backfill: both workflows share the
+    # `youtube-quota` concurrency group (the old highlights/backfill.lock was
+    # never committed, so a fetch on another runner could not see it).
 
     # ── Fetch FD data: shared by fixtures artifacts + YouTube matching ─────────
     # Runs before quota/YT-key guards so fixtures/{slug}.json artifacts are always
@@ -410,10 +393,10 @@ def main() -> None:
         log.warning(f"home-index regeneration failed (non-fatal): {e}")
 
     # ── Quota guard: skip YouTube work if daily budget already spent ──────────
-    quota = QuotaTracker()
+    quota = QuotaTracker(job=QUOTA_JOB)
     if quota.over_incremental_cap:
         log.info(
-            f"Daily budget consumed ({quota.units_used}/{INCREMENTAL_CAP} units) "
+            f"Daily budget consumed ({quota.summary()}) "
             "— regenerating summary only"
         )
         generate_summary()
@@ -614,11 +597,11 @@ def main() -> None:
     log.info(summary_line(
         rounds_checked, round_plan,
         quota.units_used - units_at_start,
-        max(0, INCREMENTAL_CAP - quota.units_used),
+        quota.remaining(),
     ))
     log.info(
         f"Done. {total_written} file(s) updated. "
-        f"Quota: {quota.units_used} units used today."
+        f"{quota.summary()}."
     )
     write_json_atomic(
         HIGHLIGHTS_DIR / "fetch-log.json",

@@ -9,3 +9,5 @@
 debug_output.txt
 # This run's notifications between detect and deliver (never committed)
 push-events/.outbox-run.json
+# This runner's unsynced YouTube units (scripts/youtube_quota.py; committed by quota_sync.py)
+highlights/.quota-run.json

@@ -282,6 +282,12 @@ class _Quota:
     def over_incremental_cap(self):
         return self.units_used >= hc.INCREMENTAL_CAP
 
+    def remaining(self):
+        return max(0, hc.INCREMENTAL_CAP - self.units_used)
+
+    def summary(self):
+        return f"fake quota: {self.units_used} units"
+
 
 def _run_main(monkeypatch, tmp_path, all_highlights, state=None, found=None):
     import fetch_highlights as fh
@@ -301,11 +307,10 @@ def _run_main(monkeypatch, tmp_path, all_highlights, state=None, found=None):
     monkeypatch.setenv("FOOTBALL_DATA_API_KEY", "x")
     monkeypatch.setenv("YOUTUBE_API_KEY", "y")
     monkeypatch.setattr(fh, "_parse_args", lambda: type("A", (), {"debug_matching": False})())
-    monkeypatch.setattr(fh, "BACKFILL_LOCK_PATH", tmp_path / "no.lock")
     monkeypatch.setattr(fh, "fetch_all_fixtures", lambda key: (all_highlights, {}))
     monkeypatch.setattr(fh, "write_fixtures_artifacts", lambda a: None)
     monkeypatch.setattr(fh.build_home_index, "regenerate", lambda: None)
-    monkeypatch.setattr(fh, "QuotaTracker", lambda: quota)
+    monkeypatch.setattr(fh, "QuotaTracker", lambda *a, **k: quota)
     monkeypatch.setattr(fh, "load_sources", lambda: {})
     monkeypatch.setattr(fh, "apply_discovered_overrides", lambda c: c)
     monkeypatch.setattr(fh, "resolve_videos_for_fixture", fake_resolve)

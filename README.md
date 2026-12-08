@@ -4,6 +4,40 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### One shared YouTube quota tracker, per-job budgets, schedules clear of the reset (2026-12-08)
+
+- **Every YouTube-spending script records its units in `highlights/quota-tracker.json`**, by quota day, job
+  (the workflow) and method, through one module: `scripts/youtube_quota.py`. Before, only fetch and the
+  main backfill wrote it; the other nine jobs spent units nobody else could see.
+- **The quota day is YouTube's**: midnight `America/Los_Angeles`, so 08:00 UTC in winter (PST) and 07:00 UTC
+  in summer (PDT). It is never UTC midnight.
+- **Budgets are in `quota-config.json`**: the daily limit (10,000), a budget per job and a **fetch reserve**
+  (6,000). No job but fetch may spend into the part of the reserve fetch hasn't used yet. Each call is checked
+  **before** it is made. Over budget, the job saves its checkpoint, logs the units used and left, and exits
+  green.
+- **Tracker writes no longer race.** Scripts write only this runner's units, to `highlights/.quota-run.json`
+  (git-ignored). Each workflow's last step, `scripts/quota_sync.py`, re-reads the tracker on main, **adds** the
+  units and commits them `[skip ci]` as `github-actions[bot]`. It retries 5 times with backoff and fails
+  loudly if every attempt fails. The backfill also syncs after each competition.
+- **`highlights/backfill.lock` is gone** (it was never committed, so a fetch on another runner never saw it).
+  Fetch and backfill now share the `youtube-quota` concurrency group instead. While a backfill is queued or
+  running, fetch runs without YouTube outside the group: scores, standings and alerts carry on, and the 5-minute
+  dispatches can't replace the backfill's pending slot.
+- **Low-priority schedules moved off the reset** (see [Quota budget](#quota-budget)):
+
+  | Job | Old | New |
+  |---|---|---|
+  | `detect-alias-gaps` | 08:00 | 08:30 |
+  | `gap-finder` | 08:20 | 09:00 |
+  | `discover-season-playlists` (Mondays) | 06:00 | 09:30 |
+  | `source-health-scan` (Mondays) | 09:00 | 10:00 |
+
+  The 08:00 slot was right at the PST reset, and Monday 06:00 fell late in Sunday's quota day.
+- Unchanged: what is fetched, how titles match, and the cache output. API-Sports calls and their own tracker
+  are unchanged too.
+- **Files:** `scripts/youtube_quota.py`, `scripts/quota_sync.py`, `quota-config.json`, every YouTube script
+  and workflow, `scripts/tests/test_youtube_quota.py`.
+
 ### Web Admin: audit round 4 - Countries cards, touch reorder, Undo, shortcuts, full-width Countries (2026-12-08)
 
 - **Countries under 1024px is a card per country**: name + status pill on top, then every column as a labelled
@@ -1944,7 +1978,10 @@ Champions League (in that order, via `job_order`), then the Europa League.
 | `scripts/rights_registry.py` | `load_registry(season)`, `active_entries(competition, country, on_date)`, `resolve_season(competition, on_date)` |
 | `scripts/source_health_scan.py` | Weekly read-only source health scan → `reports/source-health/{season}/` |
 | `reports/source-health/{season}/` | Scan output: `latest.json` + dated copies (last 8), committed by `source-health-scan.yml` |
-| `.github/workflows/source-health-scan.yml` | Weekly scan (Mondays 09:00 UTC) + `workflow_dispatch`; commits only the report files |
+| `.github/workflows/source-health-scan.yml` | Weekly scan (Mondays 10:00 UTC) + `workflow_dispatch`; commits only the report files and its quota units |
+| `scripts/youtube_quota.py` | The shared YouTube quota tracker: Pacific quota day, units per job and method, check-before-call (job budget, daily limit, fetch reserve) |
+| `scripts/quota_sync.py` | Last step of every YouTube workflow: adds this run's units to `highlights/quota-tracker.json` on main (`[skip ci]`, 5 retries) |
+| `quota-config.json` | YouTube daily limit, fetch reserve, per-job budgets and unit costs |
 
 ## Admin Panel
 
@@ -2128,8 +2165,8 @@ config (`sources.json`, `team-aliases.json`). Splitting by season mirrors `fixtu
 
 ## Gap finder
 
-`scripts/gap_finder.py` runs from `.github/workflows/gap-finder.yml` daily at 08:20 UTC (after the quota
-reset and `detect-alias-gaps`) and on `workflow_dispatch` (optional `budget` input). It **proposes only**: it
+`scripts/gap_finder.py` runs from `.github/workflows/gap-finder.yml` daily at 09:00 UTC (1 h after the PST
+quota reset, 30 min after `detect-alias-gaps`) and on `workflow_dispatch` (optional `budget` input). It **proposes only**: it
 never edits `sources.json`, `team-aliases.json`, the rights registry or the highlights cache, and commits only
 `reports/gap-finder/latest.json` (`[skip ci]`).
 
@@ -2150,8 +2187,9 @@ never edits `sources.json`, `team-aliases.json`, the rights registry or the high
 - **Probes:** up to 6 clubs without a channel per run, 3 `@handle` guesses each (`channels.list`, 1 unit), at
   most 24 units; a channel whose title names the club gets its first 2 uploads pages scanned. A club is
   probed again after 30 days (`probes` in the report).
-- **Budget:** `--budget` (default 150 units, `GAP_BUDGET` env), never past the shared day's `INCREMENTAL_CAP`.
-  `highlights/quota-tracker.json` is read with `_save` shimmed (never written). Out of budget = `partial: true`
+- **Budget:** `--budget` (default 150 units, `GAP_BUDGET` env), and the shared tracker's limits for job
+  `gap-finder` (`quota-config.json`; never the fetch reserve). Its units are committed by the workflow's
+  Record YouTube quota step. Out of budget = `partial: true`
   + `stop_reason` (`scan_budget`, `daily_quota`, `youtube_403`, `no_api_key`).
 - **Carry-forward:** near-misses from earlier runs whose source wasn't scanned this run are re-classified under
   today's rules for 21 days, so proposals stay put while the budget rotates through sources (and vanish
@@ -2208,19 +2246,16 @@ and how many exceed `max_video_duration(comp)`. The results reflect the uploader
 read them with `generated_at`.
 
 **Quota.**
-- The scan has its own budget (`SCAN_BUDGET_UNITS = 500`, `--budget`). It also stops before the shared daily
-  tracker (`highlights/quota-tracker.json`) would reach `INCREMENTAL_CAP`.
+- The scan has its own budget (`SCAN_BUDGET_UNITS = 500`, `--budget`). It also stops before the shared
+  tracker refuses a call (job `source-health-scan` in `quota-config.json`, the daily limit, the fetch reserve).
 - Both limits are checked **before** every call. When either is too low, the scan stops, sets `partial: true`
   and lists everything not checked in `skipped[]`.
 - A full worst-case pass (every configured source returns a full first page, plus all the `videos.list`
   region batches) measured **283 units** with the current config: 232 first pages and 51 batches. The 500
   default leaves room for new sources and proposal fetches. `test_full_pass_with_full_pages_completes_under_default_budget`
   checks the pass finishes with `partial: false` and at least 100 units to spare.
-- Units are recorded in `quota_used` and, during the run, in the shared tracker
-  (`highlights/quota-tracker.json`). The workflow does **not** commit that file, because the fetch commits own
-  it. This is safe: the fetch caps itself at 8,000 units a day (`INCREMENTAL_CAP`) against YouTube's
-  10,000 daily limit, so a once-a-week scan of at most 500 units fits in the 2,000-unit margin even though
-  the fetch never sees it.
+- Units are recorded in `quota_used` and in the shared tracker under job `source-health-scan`; the
+  workflow's Record YouTube quota step commits them to `highlights/quota-tracker.json`.
 - Without `YOUTUBE_API_KEY`, every source is skipped (`partial: true`). Coverage and registry findings are
   still written.
 
@@ -2273,8 +2308,8 @@ The highlights pipeline has **two operating modes** for football-data.org compet
 | Mode | Script | Trigger | Fixture source | Budget |
 |---|---|---|---|---|
 | **Incremental** | `fetch_highlights.py` | Every 5 min via external scheduler (cron-job.org → `workflow_dispatch`; GitHub's own `schedule:` cron was removed as unreliable) | football-data.org | 8,000 YouTube units/day |
-| **Backfill** | `backfill_highlights.py` | Manual only (`workflow_dispatch`) | football-data.org | 9,500 YouTube units/day |
-| **Copa America backfill** | `backfill_copa_america.py` | Manual only (`workflow_dispatch`) | API-Sports free tier | 9,500 YouTube units/day (isolated) |
+| **Backfill** | `backfill_highlights.py` | Manual only (`workflow_dispatch`) | football-data.org | 4,000 YouTube units/day (`quota-config.json`) |
+| **Copa America backfill** | `backfill_copa_america.py` | Manual only (`workflow_dispatch`) | API-Sports free tier | 4,000 YouTube units/day (`quota-config.json`) |
 
 ### Round backoff (incremental run)
 
@@ -2307,7 +2342,9 @@ time), never from a season date window:
 - Each run logs one line: `Round backoff: N round(s) checked, M skipped by tier (1h: a, 6h: b, 24h: c), K left to
   backfill; X unit(s) spent this run, Y left today`.
 
-The incremental and main-backfill scripts track YouTube consumption in `highlights/quota-tracker.json`.  The Copa America backfill uses a **separate** in-memory YouTube quota tracker (never writes `quota-tracker.json`) and tracks API-Sports calls in `highlights/apisports-quota-tracker.json`.
+Every YouTube script, the Copa America backfill included, records its units in the shared tracker
+`highlights/quota-tracker.json` (see [Quota budget](#quota-budget)). API-Sports calls are tracked separately
+in `highlights/apisports-quota-tracker.json`, unchanged.
 
 #### Fixture provider architecture
 
@@ -2680,7 +2717,7 @@ instead retries pull-rebase-push up to 5 times, re-pulling fresh each attempt an
 conflict, preferring this run's freshly generated data (`-X theirs`) — regenerated
 files are deterministic outputs, so last-write-wins is acceptable. It never
 force-pushes and keeps `[skip ci]` on the commit. Together with the `concurrency:`
-guard, overlapping runs serialize and recover instead of going red.
+guard (`youtube-quota`, shared with the backfill), overlapping runs serialize and recover instead of going red.
 
 ### Quota budget
 
@@ -2708,24 +2745,116 @@ time** (07:00 UTC in summer, 08:00 UTC in winter), and `QuotaTracker` uses the s
 reset at UTC midnight, 7-8 hours early, so the fetch could spend up to twice its cap in one YouTube day and
 then hit 403 on every run until the real reset.
 
-#### Budget split
+#### One shared tracker (`scripts/youtube_quota.py`)
 
-| Mode | Hard cap | Headroom |
+Every YouTube-spending script imports `youtube_quota.QuotaTracker(job=QUOTA_JOB)`. The job key is the
+workflow name. Every request is checked first and recorded after it:
+
+- `check(method)`, **before** the call, raises `QuotaCapReached` if the call would break any of these:
+  - the job's budget;
+  - the daily limit;
+  - for any job but fetch, the **fetch reserve**: the part of `fetch_reserve` fetch hasn't spent today
+    stays free, so others may take the day to at most `daily_limit - (fetch_reserve - fetch's units)`.
+- `increment(method=...)`, **after** the call, records the units under the Pacific day, job and method. It
+  raises `QuotaCapReached` when the job has nothing left, so the caller stops as it always has.
+- Costs per call: `playlistItems.list`, `videos.list`, `channels.list` and `playlists.list` cost 1 unit;
+  `search.list` costs 100 (`find_channel_candidates.py` only, with its cap unchanged).
+- A job missing from `quota-config.json` is refused, and so is every job when the file is missing.
+
+On a budget stop every job writes its checkpoint or partial report, logs `quota.summary()` (job units /
+budget, all jobs / daily limit, this run, left) and exits 0.
+
+#### Budgets (`quota-config.json`)
+
+| Key | Value | Why |
 |---|---|---|
-| Incremental | 8,000 units | Leaves 2,000 units for a same-day backfill run |
-| Backfill | 9,500 units | 500-unit emergency buffer |
+| `daily_limit` | 10,000 | YouTube's default project quota |
+| `fetch_reserve` | 6,000 | Fetch's own peak days hit 8,000 (2026-11-29, 12-04 to 12-06); on most days it uses 150 to 6,800 |
+| `fetch-highlights` | 8,000 | The old `INCREMENTAL_CAP`; unchanged |
+| `backfill-highlights` / `backfill-copa-america` | 4,000 each | `10,000 - reserve`: a backfill resumes from its checkpoint the next day instead of starving the live fetch (was 9,500) |
+| `find-channel-candidates` | 5,050 | 50 searches x 100 + enrichment; the reserve stops it sooner in season, so run it off-season as before |
+| `audit-no-highlight-buckets` | 2,000 | Manual diagnostic |
+| `discover-season-playlists` | 600 | Its own `_UNIT_CEILING` |
+| `detect-alias-gaps` / `source-health-scan` | 500 each | Their measured passes (source health worst case 283) |
+| `discover-playlists-readonly` | 200 | One-off diagnostic (a few dozen units) |
+| `gap-finder` | 150 | Its `--budget` default |
+| `verify-playlist-owners` | 50 | 1 unit per new playlist ID (typically 1 to 3) |
 
-When either cap is hit the script saves state, writes any in-progress files, and exits 0. No data is lost.
+Fetch's units are its own: other jobs spending doesn't lower its 8,000, only the daily limit does. A pre-v2
+tracker's units (no per-job breakdown) are kept as job `unattributed`, method `unknown`, and count toward fetch
+(nearly all of them were fetch's). So on the switch-over day fetch stops where it always did.
+
+#### The tracker file and how it is updated
+
+`highlights/quota-tracker.json` (schema 2):
+- `date`, `day_basis`, `units_used` and `last_updated` keep their meaning: the latest quota day's total;
+- `jobs`: `{job: {units, methods: {method: units}}}` for that day;
+- `history`: the same for the previous 14 days.
+
+No script writes this file. Instead:
+1. A script records its units in `highlights/.quota-run.json`, git-ignored. A second script in the same job
+   (for example a later step) reads it and counts those units too.
+2. The workflow's last step, **Record YouTube quota** (`python scripts/quota_sync.py`), runs with
+   `if: always()` whenever that file exists. It:
+   - fetches main;
+   - reads the tracker there;
+   - **adds** this runner's units (per day, job and method; never overwrites);
+   - commits only that file on top of main (plumbing on a private index, so the job's working tree is
+     untouched), with `[skip ci]`, as `github-actions[bot]`;
+   - pushes.
+3. If main moved, the push is rejected and it starts again from the fetch: 5 attempts, backoff 2, 4, 8, 16 s
+   plus jitter. If every attempt fails, the step fails (red) and the units stay on the runner.
+
+The backfill also calls `quota_sync.sync()` after each competition, so a long run shows its units as it goes.
+`python scripts/quota_sync.py --dry-run` prints the merged tracker without committing.
+
+#### Schedules and the quota day
+
+YouTube's day starts at midnight Pacific: **08:00 UTC (PST) / 07:00 UTC (PDT)**. A scheduled low-priority job
+starts at least 30 minutes into the new day in both (a cron can't follow DST), and not in the last hours of
+the previous day. Starts are 30 or more minutes apart:
+
+| Workflow | Cron (UTC) | Into the quota day (PST / PDT) |
+|---|---|---|
+| `detect-alias-gaps.yml` | `30 8 * * *` (was `0 8 * * *`) | 0:30 / 1:30 |
+| `gap-finder.yml` | `0 9 * * *` (was `20 8 * * *`) | 1:00 / 2:00 |
+| `discover-season-playlists.yml` | `30 9 * * 1` (was `0 6 * * 1`, late on Sunday's day) | 1:30 / 2:30 |
+| `source-health-scan.yml` | `0 10 * * 1` (was `0 9 * * 1`) | 2:00 / 3:00 |
+
+Fetch runs every 5 minutes and is the job the reserve protects. The other YouTube workflows are manual or
+push-triggered. `sync-standings` (07:00) and `sync-teams` (Mondays 04:00) make no YouTube calls.
+`test_youtube_quota.py` checks every live YouTube cron against both resets.
+
+#### Fetch and backfill never overlap (`youtube-quota` group)
+
+`backfill-highlights.yml` and `fetch-highlights.yml` (its `fetch` job) share
+`concurrency: group: youtube-quota, cancel-in-progress: false`. This replaces `highlights/backfill.lock`, which
+was never committed, so a fetch on another runner never saw it.
+
+A group holds one running and **one pending** run, and a newer arrival replaces (cancels) the pending one.
+Fetch is dispatched every 5 minutes, so a backfill waiting behind a fetch would be replaced by the next fetch
+and dropped. To prevent that, fetch starts with a **gate** job outside any group:
+- it lists `backfill-highlights` runs (`gh run list`, `actions: read`);
+- if one is queued or in progress, the fetch job runs in `fetch-highlights-no-youtube` instead, with an empty
+  `YOUTUBE_API_KEY`. Scores, standings, the Home index and alerts carry on, and no unit is spent;
+- if the API call fails, it fails open (a normal fetch).
+
+**Residual race:** a fetch whose gate ran in the few seconds before a backfill was dispatched can still join
+the group after it and replace it. The backfill run then shows as cancelled before it started. If a manual
+backfill shows **cancelled** without having run, dispatch it again.
+
+The other YouTube workflows don't join the group:
+- they would sit pending behind the near-constant fetch, and the next fetch would cancel them;
+- the tracker's per-job budgets and the fetch reserve already keep their spending from starving fetch.
 
 #### Runtime state files
 
 | File | Purpose |
 |---|---|
-| `highlights/quota-tracker.json` | Tracks units consumed in the current YouTube quota day; resets at midnight US Pacific (07:00/08:00 UTC) |
+| `highlights/quota-tracker.json` | Shared YouTube units per Pacific quota day, job and method (14 days of history); committed only by `quota_sync.py` |
+| `highlights/.quota-run.json` | This runner's not-yet-committed units (git-ignored; cleared by `quota_sync.py`) |
+| `quota-config.json` | Daily limit, fetch reserve, per-job budgets, unit costs |
 | `highlights/backfill-progress.json` | Checkpoints backfill position (competition + gameweek); resets when the season changes |
-| `highlights/backfill.lock` | Created by backfill at startup, deleted in its `finally` block; signals incremental to defer |
-
-If the backfill Action is cancelled mid-run the lock file may be left on disk. The incremental script treats any lock older than 3 hours as stale, removes it, and proceeds normally.
 
 The backfill workflow checkout step uses `persist-credentials: true` so the Python script can push commits. Git identity (`github-actions[bot]`) is configured by the script itself at startup — GitHub Actions runners have no default identity and any commit attempted without it would fail with `fatal: empty ident name`.
 
@@ -2837,7 +2966,7 @@ different broadcaster is caught at this layer.
 | Core logic | `verify_playlist_owners()` in `highlights_common.py` |
 | Cache | `highlights/playlist-owners.json` — one entry per playlist ID |
 | API call | `playlists.list?part=snippet` (1 quota unit per new ID) |
-| Quota | Counted against `highlights/quota-tracker.json` |
+| Quota | Shared tracker, job `verify-playlist-owners` (budget 50); over budget, the remaining new IDs stay unverified for the next run |
 
 **On-change gating** (with seeded-entry exception):
 - IDs with a resolved `channel_id` in `playlist-owners.json` are not re-fetched.
@@ -2858,9 +2987,9 @@ different broadcaster is caught at this layer.
 **Quota**: `playlists.list?part=snippet` costs 1 unit — identical to
 `playlistItems.list`.  `playlistItems.list` cannot return the playlist owner
 (only the item uploader); `playlists.list` is therefore both the correct and the
-most efficient endpoint for owner verification.  All calls are counted in
-`highlights/quota-tracker.json` using the same `quota.increment()` mechanism as
-every other YouTube API call.
+most efficient endpoint for owner verification.  Each call is checked and
+recorded through the shared tracker (`scripts/youtube_quota.py`) like every
+other YouTube API call.
 
 ### Owner-matching tolerance
 

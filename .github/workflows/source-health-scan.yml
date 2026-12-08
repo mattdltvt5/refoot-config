@@ -7,13 +7,15 @@ name: Source health scan (weekly, read-only)
 # only, inside the scan's own budget (default 500 units).
 #
 # Commits ONLY reports/source-health/ (latest.json + dated copies, last 8 kept)
-# with [skip ci], as github-actions[bot]. The QuotaTracker rewrite of
-# highlights/quota-tracker.json stays uncommitted (owned by the fetch commits),
-# hence --autostash on the pull.
+# with [skip ci], as github-actions[bot]; its YouTube units go to the shared
+# tracker as job "source-health-scan" (the last step, scripts/quota_sync.py).
 
 on:
   schedule:
-    - cron: '0 9 * * 1'   # Mondays 09:00 UTC — after YouTube's quota reset (midnight Pacific = 07:00/08:00 UTC)
+    # Mondays 10:00 UTC (was 09:00 - moved to keep 1 h clear of gap-finder at
+    # 09:00 and discover-season-playlists at 09:30). Quota day starts at midnight
+    # Pacific = 08:00 UTC (PST) / 07:00 UTC (PDT): 2 h / 3 h in.
+    - cron: '0 10 * * 1'
   workflow_dispatch:
     inputs:
       budget:
@@ -72,3 +74,11 @@ jobs:
                  && git pull --rebase --autostash origin "$GITHUB_REF_NAME" \
                  && git push;
                }
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

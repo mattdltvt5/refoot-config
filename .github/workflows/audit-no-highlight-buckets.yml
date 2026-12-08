@@ -6,16 +6,16 @@ name: Audit no-highlight fixtures (read-only diagnostic)
 # joined highlight and classifies each into exactly one of three buckets:
 # no-title-match / matched-but-filtered / truly-absent. It reuses the pipeline's
 # real matcher (resolve_videos_for_fixture) so the per-source title scoping is
-# faithful, runs playlistItems.list only (never search.list), and WRITES NOTHING
-# to the repo -- no cache files, no quota-tracker.json, no commit, no adoption.
-# The report is printed to the log, added to the run summary, and uploaded as an
-# artifact. Quota consumed is printed at the end.
+# faithful, runs playlistItems.list only (never search.list), and writes no
+# cache or config files and adopts nothing. Its YouTube units are recorded in
+# the shared tracker as job "audit-no-highlight-buckets"; the last step commits
+# ONLY highlights/quota-tracker.json. The report is printed to the log, added to
+# the run summary, and uploaded as an artifact. Quota consumed is printed too.
 #
 # To run: Actions tab -> "Audit no-highlight fixtures (read-only diagnostic)" ->
-# Run workflow -> pick a season. Nothing is committed or deployed.
+# Run workflow -> pick a season. Only the quota units are committed.
 #
-# Deliberately mirrors discover-playlists-readonly.yml: no `permissions:` block
-# (default read-only token; this job never writes to the repo).
+# `contents: write` exists only for that quota commit (scripts/quota_sync.py).
 
 on:
   workflow_dispatch:
@@ -30,6 +30,9 @@ jobs:
     name: Classify no-highlight fixtures (read-only)
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write   # only for the quota commit (Record YouTube quota)
+
     env:
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       SEASON_OVERRIDE: ${{ inputs.season }}
@@ -40,7 +43,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true   # the quota commit pushes
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -60,3 +63,11 @@ jobs:
           name: no-highlight-audit-season-${{ inputs.season }}
           path: ${{ github.workspace }}/audit_no_highlight_buckets.md
           if-no-files-found: warn
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

@@ -10,7 +10,8 @@ Progress is checkpointed after every gameweek and committed to git after
 every competition, so re-triggering always resumes from the correct position.
 
 Exits cleanly (exit 0) when:
-  - The 9,500-unit daily YouTube cap is reached (BACKFILL_CAP)
+  - Its YouTube budget is spent (quota-config.json "backfill-highlights",
+    never the fetch reserve; scripts/youtube_quota.py)
   - YouTube returns HTTP 403 (its own quota exhaustion)
   - The entire season is already complete
 
@@ -30,7 +31,6 @@ from pathlib import Path
 from highlights_common import (
     JOB_HIGHLIGHTS,
     BACKFILL_CAP,
-    BACKFILL_LOCK_PATH,
     BACKFILL_PROGRESS_PATH,
     COMPETITION_FILE_STEMS,
     COMPETITION_SLUG_MAP,
@@ -57,6 +57,11 @@ from highlights_common import (
 )
 from fixture_providers import CAP_FIXTURES, iter_job_providers
 
+
+import quota_sync  # noqa: E402
+
+# Job key in quota-config.json / quota-tracker.json (the workflow file name).
+QUOTA_JOB = "backfill-highlights"
 log = logging.getLogger(__name__)
 
 
@@ -67,12 +72,15 @@ def run_git_commit(files: list[Path], message: str) -> None:
     """
     Stage the given files, commit, and push.
 
-    - backfill.lock is silently excluded (must never be committed)
+    - highlights/quota-tracker.json is never staged here: units are committed
+      additively by quota_sync (record_quota below), so a concurrent runner's
+      units are never overwritten
     - If nothing is staged after git add, the commit is skipped silently
-    - If git push fails (e.g. remote conflict), the error is logged but the
+    - The push re-pulls (rebase, preferring this run's regenerated files) and
+      retries up to 5 times; if it still fails the error is logged and the
       script continues — data is safe on disk and the next commit will include it
     """
-    to_stage = [str(f) for f in files if f != BACKFILL_LOCK_PATH]
+    to_stage = [str(f) for f in files if f != QUOTA_TRACKER_PATH]
     if not to_stage:
         return
     try:
@@ -82,14 +90,36 @@ def run_git_commit(files: list[Path], message: str) -> None:
             log.info("Git: nothing new to commit — skipping")
             return
         subprocess.run(["git", "commit", "-m", message], check=True)
-        subprocess.run(["git", "push"], check=True)
-        log.info(f"Git: committed and pushed — {message!r}")
     except subprocess.CalledProcessError as exc:
         log.error(
             f"Git operation failed ({exc.cmd}): {exc} — "
             "data is written locally; next commit will include it"
         )
+        return
+    for attempt in range(1, 6):
+        pulled = subprocess.run(
+            ["git", "pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main"])
+        if pulled.returncode == 0 and subprocess.run(["git", "push"]).returncode == 0:
+            log.info(f"Git: committed and pushed on attempt {attempt} — {message!r}")
+            return
+        subprocess.run(["git", "rebase", "--abort"], capture_output=True)
+        time.sleep(2 ** attempt)
+    log.error("Git push failed after 5 attempts — data is written locally; "
+              "next commit will include it")
 
+
+def record_quota(quota: QuotaTracker) -> None:
+    """Commit this run's YouTube units into quota-tracker.json on main now
+    (additive, race-safe), so a long backfill never sits on unrecorded units.
+    A failure is logged; the workflow's final quota_sync step retries (the units
+    stay in highlights/.quota-run.json) and fails the run loudly if it can't."""
+    try:
+        merged = quota_sync.sync()
+    except quota_sync.SyncFailed as exc:
+        log.error(f"Quota not recorded yet: {exc}")
+        return
+    if merged:
+        quota.rebase(merged)
 
 
 # ── Progress tracker ──────────────────────────────────────────────────────────
@@ -216,7 +246,7 @@ def tier4_recheck_mode(comp_name: str, yt_key: str, config: dict) -> None:
         log.info(f"No highlights directory for {comp_name} — nothing to re-check")
         return
 
-    quota            = QuotaTracker()
+    quota            = QuotaTracker(job=QUOTA_JOB)
     gw_playlist_cache: dict = {}
     page_cache: dict = {}  # playlist pages fetched this run (search_playlist)
     changed_files: list[Path] = []
@@ -301,12 +331,14 @@ def tier4_recheck_mode(comp_name: str, yt_key: str, config: dict) -> None:
 
     if changed_files:
         run_git_commit(
-            changed_files + [QUOTA_TRACKER_PATH],
+            changed_files,
             f"chore: tier-4 recheck {slug} [skip ci]",
         )
         log.info(f"Tier-4 re-check complete. {len(changed_files)} file(s) updated.")
     else:
         log.info(f"Tier-4 re-check complete. No changes needed for {comp_name}.")
+    record_quota(quota)
+    log.info(quota.summary())
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -361,7 +393,7 @@ def main() -> None:
         generate_summary()
         return
 
-    quota  = QuotaTracker()
+    quota  = QuotaTracker(job=QUOTA_JOB)
     config = load_sources()
 
     # ── Tier-4 broadcaster re-check mode (triggered by admin tool after reorder) ──
@@ -379,7 +411,8 @@ def main() -> None:
         generate_summary()
         return
 
-    BACKFILL_LOCK_PATH.write_text(utc_now_iso(), encoding="utf-8")
+    # No lock file: fetch and backfill share the `youtube-quota` concurrency
+    # group, so GitHub never runs them at the same time.
 
     # GitHub Actions runners have no default git identity — configure it now,
     # before run_git_commit() is called for the first time.
@@ -432,7 +465,7 @@ def main() -> None:
             if not by_stem:
                 progress.mark_competition_done(comp_name)
                 run_git_commit(
-                    [BACKFILL_PROGRESS_PATH, QUOTA_TRACKER_PATH],
+                    [BACKFILL_PROGRESS_PATH],
                     f"chore: backfill {slug} complete [skip ci]",
                 )
                 continue
@@ -544,18 +577,20 @@ def main() -> None:
                 # Step 2: commit after every competition so the checkpoint is
                 # persisted in git before the next competition starts
                 run_git_commit(
-                    written_this_comp + [BACKFILL_PROGRESS_PATH, QUOTA_TRACKER_PATH],
+                    written_this_comp + [BACKFILL_PROGRESS_PATH],
                     f"chore: backfill {slug} complete [skip ci]",
                 )
+                record_quota(quota)
 
         # ── Post-loop: handle quota cap / 403 exit ────────────────────────────
         if quota_cap_hit:
             # Commit whatever the cap-hit competition managed to write,
             # plus the checkpoint so the next run resumes correctly
             run_git_commit(
-                written_this_comp + [BACKFILL_PROGRESS_PATH, QUOTA_TRACKER_PATH],
+                written_this_comp + [BACKFILL_PROGRESS_PATH],
                 f"chore: backfill checkpoint — quota cap reached [skip ci]",
             )
+            record_quota(quota)
             log.info(
                 f"Backfill paused at daily cap. {total_written} file(s) written. "
                 f"Checkpoint: {progress.last_completed_competition} "
@@ -567,10 +602,9 @@ def main() -> None:
             log.info(f"Backfill complete. {total_written} file(s) written.")
 
     finally:
-        BACKFILL_LOCK_PATH.unlink(missing_ok=True)
         generate_summary()
 
-    log.info(f"Quota: {quota.units_used} units used today.")
+    log.info(quota.summary())
 
 
 if __name__ == "__main__":

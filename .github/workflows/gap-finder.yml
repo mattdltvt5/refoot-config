@@ -8,14 +8,18 @@ name: Gap finder (daily, read-only proposals)
 # sources.json, team-aliases.json, the rights registry or the highlights cache.
 #
 # YouTube: playlistItems.list + videos.list + channels.list only (never
-# search.list), inside its own budget (default 150 units) and never past the
-# shared day's cap; the quota tracker is read, never written.
+# search.list), inside its own budget (default 150 units) and the shared
+# tracker's limits for job "gap-finder" (quota-config.json; never the fetch
+# reserve). The last step commits its units to highlights/quota-tracker.json.
 #
-# Commits ONLY reports/gap-finder/latest.json, with [skip ci].
+# Commits ONLY reports/gap-finder/latest.json (and its quota units), with [skip ci].
 
 on:
   schedule:
-    - cron: '20 8 * * *'   # daily 08:20 UTC: after the quota reset and detect-alias-gaps (08:00)
+    # Daily 09:00 UTC (was 08:20 - 20 min after the PST reset, crowding
+    # detect-alias-gaps). Quota day starts 08:00 UTC (PST) / 07:00 UTC (PDT):
+    # 1 h / 2 h in, 30 min after detect-alias-gaps (08:30).
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
       budget:
@@ -67,3 +71,11 @@ jobs:
                  && git pull --rebase --autostash origin "$GITHUB_REF_NAME" \
                  && git push;
                }
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

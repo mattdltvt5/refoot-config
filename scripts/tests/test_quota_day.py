@@ -1,7 +1,9 @@
 """QuotaTracker resets on YouTube's quota day (midnight US Pacific), not UTC.
 
 Pins the 07:00/08:00 UTC boundary, both DST switches, and the migration from
-tracker files written with a UTC date.
+tracker files written with a UTC date. The tracker is the fetch job's here
+(its budget and stop point are the old single-job ones); per-job budgets, the
+fetch reserve and the additive merge are pinned in test_youtube_quota.py.
 """
 import json
 import sys
@@ -12,10 +14,14 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import highlights_common as hc  # noqa: E402
+import youtube_quota as yq  # noqa: E402
 from highlights_common import (  # noqa: E402
-    QUOTA_DAY_BASIS, QuotaTracker, pacific_utc_offset, youtube_quota_day,
+    QUOTA_DAY_BASIS, pacific_utc_offset, youtube_quota_day,
 )
+
+
+def QuotaTracker(now=None):  # noqa: N802 - the fetch job's tracker
+    return yq.QuotaTracker(now, job="fetch-highlights")
 
 
 def utc(*args) -> datetime:
@@ -86,8 +92,13 @@ def test_matches_tz_database_when_available():
 @pytest.fixture
 def tracker_file(tmp_path, monkeypatch):
     path = tmp_path / "quota-tracker.json"
-    monkeypatch.setattr(hc, "QUOTA_TRACKER_PATH", path)
+    monkeypatch.setattr(yq, "QUOTA_TRACKER_PATH", path)
+    monkeypatch.setattr(yq, "QUOTA_RUN_PATH", tmp_path / ".quota-run.json")
     return path
+
+
+def run_file(tracker_file):
+    return json.loads((tracker_file.parent / ".quota-run.json").read_text(encoding="utf-8"))
 
 
 def write(path, **data):
@@ -101,7 +112,11 @@ def read(path):
 def test_new_file_records_pacific_day_and_basis(tracker_file):
     q = QuotaTracker(now=utc(2026, 11, 22, 3, 56))
     assert (q.date, q.units_used) == ("2026-11-21", 0)
-    saved = read(tracker_file)
+    assert not tracker_file.exists()   # scripts never write the tracked file
+    q.increment()
+    assert run_file(tracker_file)["days"] == {
+        "2026-11-21": {"fetch-highlights": {"playlistItems.list": 1}}}
+    saved = yq.merge_tracker(None, yq.load_run_days(), now=utc(2026, 11, 22, 3, 56))
     assert saved["date"] == "2026-11-21"
     assert saved["day_basis"] == QUOTA_DAY_BASIS == "America/Los_Angeles"
 
@@ -133,8 +148,11 @@ def test_legacy_utc_file_written_this_pacific_day_keeps_units(tracker_file):
     write(tracker_file, date="2026-11-22", units_used=1940,
           last_updated="2026-11-22T03:56:07Z")
     q = QuotaTracker(now=utc(2026, 11, 22, 4, 0))
-    assert (q.date, q.units_used) == ("2026-11-21", 1940)
-    assert read(tracker_file)["day_basis"] == QUOTA_DAY_BASIS
+    assert (q.date, q.units_used, q.job_units) == ("2026-11-21", 1940, 1940)
+    merged = yq.merge_tracker(read(tracker_file), {}, now=utc(2026, 11, 22, 4, 0))
+    assert merged["day_basis"] == QUOTA_DAY_BASIS
+    assert (merged["date"], merged["units_used"]) == ("2026-11-21", 1940)
+    assert merged["jobs"] == {"unattributed": {"units": 1940, "methods": {"unknown": 1940}}}
 
 
 def test_legacy_utc_file_from_previous_pacific_day_resets(tracker_file):
@@ -164,6 +182,6 @@ def test_naive_last_updated_is_read_as_utc(tracker_file):
 def test_increment_persists_with_basis(tracker_file):
     q = QuotaTracker(now=utc(2026, 11, 22, 12, 0))
     q.increment(cap=10)
-    saved = read(tracker_file)
+    saved = yq.merge_tracker(None, yq.load_run_days(), now=utc(2026, 11, 22, 12, 0))
     assert (saved["units_used"], saved["date"], saved["day_basis"]) == (
         1, "2026-11-22", QUOTA_DAY_BASIS)

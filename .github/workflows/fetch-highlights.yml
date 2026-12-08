@@ -8,25 +8,69 @@ on:
   # conflicts. One scheduler = no dual-scheduler races.
   workflow_dispatch:   # external cron-job.org every 5 min (and manual from the Actions tab)
 
-# Prevent overlapping runs by construction.  cancel-in-progress: false means a
-# new run queues behind the in-progress one rather than killing it mid-commit.
-# At most one queued run exists at a time (later triggers replace the queued slot,
-# not the active one), so the FD 10-req/min guarantee is never broken by two
-# concurrent runs, and no commit is interrupted.
-concurrency:
-  group: fetch-highlights
-  cancel-in-progress: false
-
 jobs:
+  # Fetch and the highlights backfill never run at the same time: both sit in
+  # the `youtube-quota` concurrency group (it replaces the old
+  # highlights/backfill.lock, which was never committed, so a fetch on another
+  # runner could not see it).
+  #
+  # A group holds one running and ONE pending run; a newer arrival replaces the
+  # pending one. Fetch is dispatched every 5 min, so a backfill waiting behind a
+  # fetch would be replaced (cancelled) by the next fetch. This gate prevents
+  # that: when a backfill run is queued or running, this fetch run does NOT
+  # join `youtube-quota` - it runs in its own group with no YouTube key, so
+  # scores, standings and goal alerts carry on and no YouTube unit is spent.
+  # (Residual race: a fetch whose gate ran in the seconds before a backfill
+  # was dispatched can still replace it - see README "Quota budget".)
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read     # list backfill-highlights runs
+    outputs:
+      youtube: ${{ steps.check.outputs.youtube }}
+    steps:
+      - name: Check for a waiting or running backfill
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Fail open: if the API call fails, fetch runs normally.
+          if n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backfill-highlights.yml \
+                   --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length'); then
+            :
+          else
+            echo "::warning::could not list backfill runs - fetching normally"
+            n=0
+          fi
+          if [ "${n:-0}" -gt 0 ]; then
+            echo "::notice::backfill-highlights run queued or in progress - this fetch skips YouTube and stays out of the youtube-quota group"
+            echo "youtube=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "youtube=true" >> "$GITHUB_OUTPUT"
+          fi
+
   fetch:
+    needs: gate
     runs-on: ubuntu-latest
 
+    # Prevent overlapping runs by construction.  cancel-in-progress: false means a
+    # new run queues behind the in-progress one rather than killing it mid-commit.
+    # At most one queued run exists at a time (later triggers replace the queued slot,
+    # not the active one), so the FD 10-req/min guarantee is never broken by two
+    # concurrent fetch runs, and no commit is interrupted. While a backfill holds
+    # `youtube-quota`, fetch runs queue in `fetch-highlights-no-youtube` instead.
+    concurrency:
+      group: ${{ needs.gate.outputs.youtube == 'false' && 'fetch-highlights-no-youtube' || 'youtube-quota' }}
+      cancel-in-progress: false
+
     permissions:
-      contents: write   # allow the bot to commit and push highlights/
+      contents: write   # allow the bot to commit and push highlights/ and the quota tracker
 
     env:
       FOOTBALL_DATA_API_KEY:   ${{ secrets.FOOTBALL_DATA_API_KEY }}
-      YOUTUBE_API_KEY:         ${{ secrets.YOUTUBE_API_KEY }}
+      # Empty while a backfill is queued/running (gate above): fetch_highlights.py
+      # then skips every YouTube call and only refreshes the data files.
+      YOUTUBE_API_KEY:         ${{ needs.gate.outputs.youtube != 'false' && secrets.YOUTUBE_API_KEY || '' }}
       # Optional premium key; unset = TheSportsDB's free key "123".
       THESPORTSDB_API_KEY:     ${{ secrets.THESPORTSDB_API_KEY }}
       # Opt in to Node 24 for any JS-based actions in this workflow
@@ -156,3 +200,11 @@ jobs:
               sleep 3
             done
           fi
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py
