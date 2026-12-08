@@ -60,3 +60,9 @@ def test_times_show_local_beside_utc():
     assert "'updated ' + fmtUtcLocal(countryReport.generated_at, true)" in ADMIN
     # No hand-built "HH:MM UTC" strings left.
     assert "minute: '2-digit', timeZone: 'UTC' }) + ' UTC'" not in ADMIN
+
+
+# Full-width rows in a competition block stay square: a rounded corner let a
+# sliver of the block's inset status stripe show at the row's top-left.
+def test_block_row_buttons_have_square_corners():
+    assert ".add-bcast-btn, .add-team-btn { border-radius: 0; }" in ADMIN
