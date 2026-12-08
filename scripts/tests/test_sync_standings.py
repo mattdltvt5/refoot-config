@@ -251,8 +251,8 @@ class TestSmartSkip(unittest.TestCase):
             main_recent('fake-key', out_dir=d, now=self._now)
             mock_fetch.assert_not_called()
     def _write_tournament(self, d, slug, season, group_matches, matches=()):
-        os.makedirs(os.path.join(d, 'tournament-groups'), exist_ok=True)
-        with open(os.path.join(d, 'tournament-groups', f'{slug}.json'), 'w', encoding='utf-8') as f:
+        os.makedirs(os.path.join(d, 'tournament-groups', slug), exist_ok=True)
+        with open(os.path.join(d, 'tournament-groups', slug, f'{season}.json'), 'w', encoding='utf-8') as f:
             json.dump({'season': season, 'groupMatches': group_matches,
                        'matches': list(matches)}, f)
 

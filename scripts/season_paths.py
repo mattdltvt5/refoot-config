@@ -1,9 +1,12 @@
 """Per-season file paths: the {type}/{slug}/{season}.json layout (stdlib only).
 
-Every derived cache moves to a per-season path, next to the flat path the
-Flutter app and the Web Admin read today. The writers DUAL-WRITE: the flat
-(deprecated) path keeps exactly the content it always had, and the per-season
-path gets a copy, so nothing the app reads changes until the app switches over.
+Every derived cache lives at a per-season path. The flat paths that came
+before (tournament-groups/{slug}.json, home-index/{YYYY-MM}.json,
+home-index/index.json, reports/country-coverage.json) are RETIRED: nothing
+writes or reads them any more, and the writers delete any left over
+(flat_files, remove_retired_flat_files). The app switched to these paths in
+refoot_flutter #300; the dual-write that bridged the switch was refoot-config
+#153.
 
 Season keys (one rule each, so every file agrees with rights/{season}.json and
 the app's SeasonDateCalculator.currentSeasonYear()):
@@ -51,7 +54,7 @@ def _kickoff_months(data: dict) -> list[str]:
 
 
 def tournament_season(slug: str, data: dict) -> int | None:
-    """Season key of a tournament-groups/{slug}.json payload, or None if unknown.
+    """Season key of a tournament-groups payload, or None if unknown.
 
     The payload's own ``season`` field wins (UCL/UEL: the FD league season;
     Copa: the tournament year). Without one (World Cup, Euro), a summer
@@ -73,6 +76,26 @@ def tournament_groups_path(root: Path, slug: str, season: int) -> Path:
     return Path(root) / "tournament-groups" / slug / f"{season}.json"
 
 
+def current_tournament_file(groups_dir: Path, slug: str) -> "Path | None":
+    """The newest tournament-groups/{slug}/{season}.json in [groups_dir], or None.
+
+    The current season / edition: what the flat {slug}.json always held, as
+    the pipeline only ever moves a tournament forward (UCL 2026 -> 2027, World
+    Cup 2026 -> 2030). [groups_dir] is the tournament-groups folder itself.
+    """
+    years = [p for p in (Path(groups_dir) / slug).glob("*.json") if p.stem.isdigit()]
+    return max(years, key=lambda p: int(p.stem)) if years else None
+
+
+def tournament_slugs(groups_dir: Path) -> list:
+    """Slugs with at least one per-season file in [groups_dir], sorted."""
+    root = Path(groups_dir)
+    if not root.is_dir():
+        return []
+    return sorted(d.name for d in root.iterdir()
+                  if d.is_dir() and any(p.stem.isdigit() for p in d.glob("*.json")))
+
+
 def home_index_season_dir(root: Path, season: int) -> Path:
     return Path(root) / "home-index" / str(season)
 
@@ -87,3 +110,27 @@ def home_index_manifest_path(root: Path, season: int) -> Path:
 
 def country_coverage_path(root: Path, season: int) -> Path:
     return Path(root) / "reports" / "country-coverage" / f"{season}.json"
+
+
+def flat_files(root: Path) -> list:
+    """Retired flat files still present under [root] (a repo checkout)."""
+    root = Path(root)
+    found = list((root / "tournament-groups").glob("*.json"))
+    found += list((root / "home-index").glob("*.json"))
+    report = root / "reports" / "country-coverage.json"
+    if report.exists():
+        found.append(report)
+    return sorted(found)
+
+
+def remove_retired_flat_files(root: Path) -> list:
+    """Delete the retired flat files under [root]; returns what was removed.
+
+    The writers call this so the first run after the switch removes them (the
+    fetch workflow's `git add` then commits the deletions); afterwards it finds
+    nothing. Only ever touches the four flat layouts, never a season folder.
+    """
+    removed = flat_files(root)
+    for p in removed:
+        p.unlink()
+    return removed

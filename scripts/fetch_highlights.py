@@ -618,7 +618,7 @@ def main() -> None:
         },
     )
     generate_summary()
-    # Per-country playable share (reports/country-coverage.json) for the admin's
+    # Per-country playable share (reports/country-coverage/{season}.json) for the admin's
     # Countries tab. Local files only; written only when the numbers change.
     try:
         write_country_coverage()

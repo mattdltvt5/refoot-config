@@ -1332,8 +1332,8 @@ def load_known_fd_teams(repo_root=None) -> list[dict]:
         if (cfg.get("provider") == PROVIDER_FOOTBALLDATA
                 and JOB_TOURNAMENT_GROUPS in cfg.get("jobs", ())
                 and name not in SUMMER_TOURNAMENT_COMPS):
+            # Per-season files, oldest first: the current season reads last.
             files += sorted((root / "tournament-groups" / cfg["slug"]).glob("*.json"))
-            files.append(root / "tournament-groups" / f"{cfg['slug']}.json")
     teams: dict = {}
     for path in files:
         data = load_json_file(path)

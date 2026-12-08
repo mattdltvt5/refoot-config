@@ -11,6 +11,12 @@ import highlights_common as hc
 import rights_registry as rr
 import source_health_scan as scan
 
+
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 TUDN = "UCSo19KhHogXxu3sFsOpqrcQ"
 TNT = "UC4i_9WvfPRTuRWEaWyfKuFw"
 TUDN_PLAYLISTS = ["PLbjpW6CPW-cY", "PLcE9NeEBOTA8"]
@@ -189,7 +195,7 @@ def test_alternatives_cover_the_europa_league_current_season_only():
 def test_fixture_index_reads_uel_from_tournament_groups(tmp_path):
     groups = tmp_path / "tournament-groups"
     groups.mkdir()
-    (groups / "uel.json").write_text(json.dumps({"season": 2026, "groupMatches": [{
+    _mkparent(groups / "uel" / "2026.json").write_text(json.dumps({"season": 2026, "groupMatches": [{
         "id": 1002594881, "utcDate": "2026-11-26T17:45:00Z", "group": None,
         "matchday": 5, "status": "FINISHED",
         "homeTeam": {"name": "PAE Olympiakos SFP", "tla": ""},

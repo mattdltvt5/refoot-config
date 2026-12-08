@@ -109,7 +109,7 @@ jobs:
 
       # Refresh standings only for competitions with a match finished in the last
       # few hours (smart-skip) - reads the fixtures artifacts (leagues) and
-      # tournament-groups/ucl.json (UCL) written just above, so 0 extra
+      # tournament-groups/ucl/{season}.json (UCL) written just above, so 0 extra
       # football-data calls on quiet cycles. football-data only (no API-Sports).
       # sync-standings.yml still runs daily as a full backstop.
       - name: Refresh standings (recent-finish only)
@@ -148,9 +148,13 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add highlights/ tournament-groups/ fixtures/ standings/ home-index/ results/ push-events/ reports/country-coverage.json
-          # Per-season copy (country_coverage.py); absent until its first write.
+          # tournament-groups/ and home-index/ are added whole, so the per-season
+          # files and the deletion of any retired flat file left over (see
+          # season_paths.remove_retired_flat_files) are both staged.
+          git add highlights/ tournament-groups/ fixtures/ standings/ home-index/ results/ push-events/
           if [ -d reports/country-coverage ]; then git add reports/country-coverage/; fi
+          # The retired flat report: stage its deletion while it's still tracked.
+          git rm -q --cached --ignore-unmatch reports/country-coverage.json
           if git diff --cached --quiet; then
             echo "No changes — skipping commit"
             exit 0

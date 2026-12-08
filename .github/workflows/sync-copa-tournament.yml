@@ -3,7 +3,7 @@ name: Sync Copa América tournament data from API-Sports
 on:
   # The weekly schedule is OFF: the API-Sports account was suspended (every run
   # since 2026-07-02 failed with "Your account is suspended"), and Copa 2024 is
-  # finished. tournament-groups/copa-america.json was rebuilt offline by
+  # finished. tournament-groups/copa-america/2024.json was rebuilt offline by
   # scripts/repair_copa_tournament.py. Re-enable this once a working API-Sports
   # key is back. When re-enabling this schedule, set state to active in pipeline-jobs.json.
   # schedule:

@@ -413,26 +413,18 @@ def make_accept(videos: list[dict]):
 
 
 def _raw_fixtures(slug: str, season: int, fixtures_dir: Path, groups_dir: Path) -> list[dict]:
-    """Domestic: fixtures/{slug}/{season}.json. UCL: tournament-groups/{slug}.json
-    (league phase groupMatches + knockout matches), when it is that season's.
-    Summer tournaments: tournament-groups/{slug}.json has no ``season``; its
-    matches dated in [season] (the edition year) are that edition's."""
+    """Domestic: fixtures/{slug}/{season}.json. UCL/UEL and the summer
+    tournaments: tournament-groups/{slug}/{season}.json (league phase /
+    group matches + knockout matches). The file name is the season, so every
+    row counts, dated or not (Copa America's rebuilt rows carry no utcDate)."""
     data = load_json_file(fixtures_dir / slug / f"{season}.json")
     if isinstance(data, dict) and data.get("fixtures"):
         return data["fixtures"]
-    for tg in (load_json_file(groups_dir / f"{slug}.json"),
-               load_json_file(groups_dir / slug / f"{season}.json")):   # season archive
-        if not isinstance(tg, dict):
-            continue
-        rows = list(tg.get("groupMatches") or []) + list(tg.get("matches") or [])
-        if tg.get("season") is None and "season" not in tg:
-            rows = [f for f in rows if str(f.get("utcDate") or "")[:4] == str(season)]
-            if not rows:
-                continue
-        elif tg.get("season") != season:
-            continue
-        return [{**f, "match_id": f.get("match_id", f.get("id"))} for f in rows]
-    return []
+    tg = load_json_file(groups_dir / slug / f"{season}.json")
+    if not isinstance(tg, dict):
+        return []
+    rows = list(tg.get("groupMatches") or []) + list(tg.get("matches") or [])
+    return [{**f, "match_id": f.get("match_id", f.get("id"))} for f in rows]
 
 
 def fixture_from_record(match: dict, path: Path) -> "dict | None":

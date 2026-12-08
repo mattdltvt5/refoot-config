@@ -16,6 +16,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import build_home_index as bhi
 
 
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+
 # ── Pure helpers ────────────────────────────────────────────────────────────────
 
 class TestBucketDate:
@@ -162,7 +168,7 @@ def _setup_repo(tmp_path, monkeypatch):
     # Tournament: one dated knockout match (same date as PL match 1) + one undated
     # group match (must be skipped).
     tgroups.mkdir(parents=True)
-    (tgroups / "ucl.json").write_text(json.dumps({
+    _mkparent(tgroups / "ucl" / "2026.json").write_text(json.dumps({
         "matches": [
             {"id": 900, "homeTeam": {"name": "E", "shortName": "E", "tla": "E", "crest": "e"},
              "awayTeam": {"name": "F", "shortName": "F", "tla": "F", "crest": "f"},
@@ -234,28 +240,30 @@ class TestWriteHomeIndex:
     def test_writes_month_files_and_manifest(self, tmp_path, monkeypatch):
         home_index = _setup_repo(tmp_path, monkeypatch)
         bhi.regenerate()
-        assert (home_index / "2026-03.json").exists()
-        assert (home_index / "2026-04.json").exists()
-        assert (home_index / "index.json").exists()
-        # No monolithic all-dates file.
-        assert not (home_index / "all.json").exists()
+        # Months live under their league season (Aug rollover): 2026-03 -> 2025.
+        assert (home_index / "2025" / "2026-03.json").exists()
+        assert (home_index / "2025" / "2026-04.json").exists()
+        assert (home_index / "2025" / "index.json").exists()
+        # Per-season only: no flat month files, manifest or all-dates file.
+        assert not list(home_index.glob("*.json"))
 
     def test_idempotent_rerun_no_rewrite(self, tmp_path, monkeypatch):
         home_index = _setup_repo(tmp_path, monkeypatch)
         bhi.regenerate()
-        before = {p.name: p.read_bytes() for p in home_index.glob("*.json")}
+        before = {str(p): p.read_bytes() for p in home_index.rglob("*.json")}
         bhi.regenerate()
-        after = {p.name: p.read_bytes() for p in home_index.glob("*.json")}
+        after = {str(p): p.read_bytes() for p in home_index.rglob("*.json")}
+        assert before
         assert before == after  # byte-identical: content-driven writes, no churn
 
     def test_stale_month_removed(self, tmp_path, monkeypatch):
         home_index = _setup_repo(tmp_path, monkeypatch)
         bhi.regenerate()
-        stale = home_index / "1999-01.json"
+        stale = home_index / "2025" / "2025-09.json"
         stale.write_text("{}", encoding="utf-8")
         bhi.regenerate()
         assert not stale.exists()  # removed (no longer backed by data)
-        assert (home_index / "index.json").exists()  # manifest preserved
+        assert (home_index / "2025" / "index.json").exists()  # manifest preserved
 
 
 # ── Season manifest (fixtures/seasons.json) ─────────────────────────────────────
@@ -285,7 +293,7 @@ class TestSeasonManifest:
         (tg / "ucl").mkdir(parents=True)
         for y in (2025, 2026):
             (tg / "ucl" / f"{y}.json").write_text("{}", encoding="utf-8")
-        (tg / "ucl.json").write_text("{}", encoding="utf-8")  # current cache, not an archive
+        _mkparent(tg / "ucl" / "2026.json").write_text("{}", encoding="utf-8")  # current cache, not an archive
         m = bhi.build_season_manifest()
         assert m["tournament_archives"] == {"ucl": [2026, 2025]}
         assert m["seasons"] == {"premier-league": [2026]}

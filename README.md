@@ -4,6 +4,49 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Flat cache paths retired: per-season files only (2026-12-08)
+
+- **The pipeline no longer writes or reads the four flat caches.** Only the per-season files remain:
+
+  | Retired flat path | Per-season path (now the only one) |
+  |---|---|
+  | `tournament-groups/{slug}.json` | `tournament-groups/{slug}/{season}.json` |
+  | `home-index/{YYYY-MM}.json` | `home-index/{season}/{YYYY-MM}.json` |
+  | `home-index/index.json` | `home-index/{season}/index.json` |
+  | `reports/country-coverage.json` | `reports/country-coverage/{season}.json` |
+
+- **Season keys are unchanged** (`scripts/season_paths.py`): league season with the 1 August UTC rollover;
+  tournament year for the World Cup, Euro and Copa. The "current" tournament file is the newest
+  `tournament-groups/{slug}/{season}.json`.
+- **Writers.**
+  - `sync_tournaments.py` writes the fetched payload straight to its season file. A payload with no season
+    and no kickoff yet goes under the edition being fetched.
+  - `sync_copa_tournament.py` and `repair_copa_tournament.py` write `copa-america/2024.json`.
+  - `build_home_index.py` writes only the season folders.
+  - `country_coverage.py` writes only `reports/country-coverage/{season}.json`.
+- **Readers moved to the current per-season file:**
+  - the video-id graft, the Home index and `detect_alias_gaps`;
+  - playlist discovery, the fixture providers' known teams and the alternatives pass;
+  - `highlights_common`, `sync_standings`, the source health scan and `push_events`;
+  - `gap_finder`, which reads the newest coverage report.
+  - `highlight_alternatives` now counts every row of a tournament's season file, dated or not.
+- **Old files are removed by the pipeline.** `sync_tournaments.py` deletes any flat file left in the tree
+  on its next run (`season_paths.remove_retired_flat_files`). `fetch-highlights.yml` stages the deletions:
+  `tournament-groups/` and `home-index/` are added whole, and `git rm --cached` drops
+  `reports/country-coverage.json`. Nothing is deleted by hand, so there are no conflicts with the 5-minute
+  data commits.
+- **Web Admin:** the Countries tab reads this season's report, then last season's (the 1 August window
+  before the first run of a new season). The flat fallback is gone.
+- **Removed:** `scripts/migrate_per_season_files.py`, the one-off seeding script.
+- **Merge order:** merge this only once installed apps run the per-season build (refoot_flutter #300,
+  deployed 2026-12-08). Older builds read the flat paths and would lose Home months and the tournament cache.
+- **Files:** `scripts/season_paths.py`, `scripts/sync_tournaments.py`, `scripts/sync_copa_tournament.py`,
+  `scripts/repair_copa_tournament.py`, `scripts/build_home_index.py`, `scripts/country_coverage.py`,
+  `scripts/gap_finder.py`, `scripts/detect_alias_gaps.py`, `scripts/fixture_providers.py`,
+  `scripts/highlight_alternatives.py`, `scripts/highlights_common.py`, `scripts/playlist_discovery.py`,
+  `scripts/source_health_scan.py`, `scripts/sync_standings.py`, `scripts/push_events.py`, `admin.html`,
+  `.github/workflows/fetch-highlights.yml`, `.github/workflows/sync-copa-tournament.yml`, and tests.
+
 ### Weekly retry of last season's gaps (2026-12-09)
 
 - **`archive-gaps.yml`** (new, Tuesday 10:30 UTC; `scripts/archive_gaps.py`) runs the alternatives pass in archive
@@ -2279,12 +2322,12 @@ fetching per match.
 pipeline has *already* cached and writes a new derived artifact. It reads
 `fixtures/{slug}/{season}.json` (5 domestic leagues), `highlights/{slug}/{season}/*.json`
 (to join `match_id → video_id`, since domestic fixtures carry no `video_id`), and
-`tournament-groups/{slug}.json` (UCL/UEL/Euro/WC/Copa, `video_id` embedded). No
+`tournament-groups/{slug}/{season}.json` (UCL/UEL/Euro/WC/Copa, the current edition, `video_id` embedded). No
 football-data, API-Sports, or YouTube calls.
 
 **File layout — scalable, per-month (no monolithic file):**
-- `home-index/{YYYY-MM}.json` → `{ generated_at, month, dates: { "YYYY-MM-DD": [ { competition: slug, name, matches: [ … ] } ] } }`
-- `home-index/index.json` → manifest `{ generated_at, current_season, months: […], competitions: [{slug,name}] }`
+- `home-index/{season}/{YYYY-MM}.json` (league season of the month) → `{ generated_at, month, dates: { "YYYY-MM-DD": [ { competition: slug, name, matches: [ … ] } ] } }`
+- `home-index/{season}/index.json` → manifest `{ generated_at, current_season, months: […], competitions: [{slug,name}] }` (that season's `months` only)
 
 A client loads only the month(s) it needs; a `404` on a month or the absence of a date
 means "no games" (empty day). Competitions with no games on a date are omitted.
@@ -2565,13 +2608,12 @@ suspended or interrupted match that later finishes, or is postponed, awarded or 
 | `uicons/` | Flaticon UIcons Bold Rounded webfont (used by the admin panel) |
 | `highlights/` | Pre-built video metadata written by the fetch-highlights Action (`{slug}/{season}/{stem}.json`) |
 | `fixtures/` | Per-league fixture artifacts (`{slug}/{season}.json`) — all match statuses, GroupMatch shape, written by the incremental run (every 5 minutes via cron-job.org `workflow_dispatch`) |
-| `home-index/` | Cross-competition, date-indexed Home artifact — per-month files (`{YYYY-MM}.json`) + `index.json` manifest; derived from `fixtures/`, `highlights/`, `tournament-groups/` (no new API calls); regenerated with the fixtures write. **The flat files are deprecated**; the same files are also written to `home-index/{season}/` (league season of the month) |
-| `tournament-groups/` | Tournament caches: `{slug}.json` (**deprecated** flat path, the current edition, still read by the app) + `{slug}/{season}.json` (league season for UCL/UEL, tournament year for World Cup / Euro / Copa) |
-| `reports/country-coverage.json` | Per-country playable share (Web Admin Countries tab). **Deprecated** flat path; the same report is in `reports/country-coverage/{season}.json` |
+| `home-index/` | Cross-competition, date-indexed Home artifact — per-month files `{season}/{YYYY-MM}.json` (league season of the month) + a `{season}/index.json` manifest per season; derived from `fixtures/`, `highlights/`, `tournament-groups/` (no new API calls); regenerated with the fixtures write |
+| `tournament-groups/` | Tournament caches: `{slug}/{season}.json` (league season for UCL/UEL, tournament year for World Cup / Euro / Copa); the newest season is the current edition |
+| `reports/country-coverage/` | Per-country playable share (Web Admin Countries tab), one `{season}.json` per league season |
 | `standings/` | Pre-built standings cache (`{slug}/{season}.json`) — written daily by sync-standings |
 | `scripts/season_utils.py` | Canonical `current_season(now=None)` — the shared August-boundary rule used by both the standings and fixtures pipelines |
-| `scripts/season_paths.py` | Per-season paths and season keys (league season, tournament year) for the dual-written caches |
-| `scripts/migrate_per_season_files.py` | One-off: copies the flat caches into their per-season paths (dry run unless `--apply`; never on main) |
+| `scripts/season_paths.py` | Per-season paths and season keys (league season, tournament year), the current tournament file, and the clean-up of the retired flat paths |
 | `scripts/highlights_common.py` | Shared utilities, title filter constants, `is_highlight_title()`, `_normalize()`, `team_tokens()`, `DOMESTIC_LEAGUE_COMPS`, `TEAM_TITLE_ALIASES`, and `season_for_competition()` |
 | `scripts/fixture_providers.py` | Pluggable fixture provider layer — `FixtureProvider` capability model, `PROVIDERS` registry + `get_provider()` / `iter_job_providers()`, `FootballDataProvider` (all-status fetch with `_raw_cache`, `get_fixtures()`, `get_full_season()`, `get_standings()`, `get_tournament_groups()`), `ApiSportsProvider`, `TheSportsDBProvider` (round cache `highlights/thesportsdb-rounds.json`, `TsdbTeamIndex` football-data team matching, `compute_league_table()`), and `APISPORTS_COMPETITIONS` config registry |
 | `scripts/fetch_highlights.py` | Incremental update script (every 5 minutes via cron-job.org `workflow_dispatch`; rounds back off by age, see [Round backoff](#round-backoff-incremental-run)) |
@@ -3055,7 +3097,7 @@ pass) but not offered yet; **hidden** = measured only. Live + testing must equal
 (`test_country_coverage.py`). Initially live: US, GB, IE; testing: CA, ES; hidden: the rest.
 
 `scripts/country_coverage.py` runs at the end of every fetch run (local files only, no API calls) and writes
-`reports/country-coverage.json`: for each competition's latest season, how many matches with highlights have
+`reports/country-coverage/{season}.json`: for each competition's latest season, how many matches with highlights have
 at least one clip playable in each listed country (from the per-video `region`). It writes only when the
 numbers change. The admin's **Countries** tab shows that table next to each country's status and its
 rights-registry entries (approved / total), and saves status changes to `countries.json`.

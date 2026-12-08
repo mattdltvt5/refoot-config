@@ -7,6 +7,12 @@ import highlights_common as hc
 import highlight_alternatives as ha
 import source_health_scan as scan
 
+
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 TNT = "UC4i_9WvfPRTuRWEaWyfKuFw"
 
 
@@ -91,7 +97,7 @@ def test_ucl_and_tournaments_are_in_scope_current_edition_only():
 def test_fixture_index_reads_ucl_from_tournament_groups(tmp_path):
     groups = tmp_path / "tournament-groups"
     groups.mkdir()
-    (groups / "ucl.json").write_text(json.dumps({"season": 2026, "groupMatches": [{
+    _mkparent(groups / "ucl" / "2026.json").write_text(json.dumps({"season": 2026, "groupMatches": [{
         "match_id": 575323, "utcDate": "2026-09-08T16:45:00Z", "group": "LEAGUE_PHASE",
         "matchday": 1, "status": "FINISHED",
         "homeTeam": {"name": "Club Brugge KV", "tla": "BRU"},

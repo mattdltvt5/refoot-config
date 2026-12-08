@@ -2034,7 +2034,7 @@
             <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
             <div class="explain-body">
             Share of each competition's latest-season matches with at least one highlight that plays in
-            that country (from <code>reports/country-coverage.json</code>, rebuilt by every fetch run).
+            that country (from <code>reports/country-coverage/&lt;season&gt;.json</code>, rebuilt by every fetch run).
             <strong>Live</strong> countries are offered in the app's Highlights country list;
             <strong>Testing</strong> ones are worked on but not offered; <strong>Hidden</strong> are measured only.
             Registry = entries in <code>rights/&lt;season&gt;.json</code> for the season each column shows
@@ -3757,17 +3757,17 @@ async function rejectGapProposal(p, card, btn) {
 
 // ── Countries tab ─────────────────────────────────────────
 const COUNTRIES_FILE        = 'countries.json';
-// Flat report path: DEPRECATED, still written by the pipeline as is. The
-// per-season copy (reports/country-coverage/<season>.json) is read first.
-const COUNTRY_REPORT_FILE   = 'reports/country-coverage.json';
+// reports/country-coverage/<season>.json (the flat reports/country-coverage.json
+// is retired). The season is the league season the pipeline run fell in.
 function countryReportSeasonFile(season) { return 'reports/country-coverage/' + season + '.json'; }
 
 // League season of a date: the August rollover (UTC) shared with rights/<season>.json
 // and the pipeline's season_utils.current_season.
 function leagueSeasonOf(d) { return d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; }
 
-// Fetch the first URL that answers OK, in order (a per-season path, then its
-// deprecated flat fallback). Resolves to the last response when none is OK.
+// Fetch the first URL that answers OK, in order (this season's report, then
+// last season's: on 1 August the new season's file waits for the first fetch).
+// Resolves to the last response when none is OK.
 async function fetchFirstOk(urls, fetchFn) {
     const f = fetchFn || fetch;
     let res = null;
@@ -3875,7 +3875,7 @@ function filterNote(n, what) {
     note.appendChild(b);
     return note;
 }
-let countryReport = null;       // reports/country-coverage.json
+let countryReport = null;       // reports/country-coverage/<season>.json
 let countryRights = [];         // rights/<season>.json entries matching the report (+ season)
 
 // The rights/<season>.json files the Registry column needs: each competition's own
@@ -3929,7 +3929,7 @@ async function loadCountries() {
         const [cJson, rRes] = await Promise.all([
             readConfigJson(COUNTRIES_FILE),
             fetchFirstOk([base + countryReportSeasonFile(season) + bust,
-                          base + COUNTRY_REPORT_FILE + bust]),
+                          base + countryReportSeasonFile(season - 1) + bust]),
         ]);
         countriesDoc  = cJson;
         countryReport = rRes.ok ? await rRes.json() : null;
@@ -4445,7 +4445,7 @@ function renderWorkflowStatus() {
 }
 
 // ── Coverage country: one country's numbers, or All countries (the grid) ──
-// Per-country numbers come from reports/country-coverage.json (the Countries
+// Per-country numbers come from reports/country-coverage/<season>.json (the Countries
 // tab's report, the same formula for every country: matches with a clip whose
 // cached `region` plays there / finished matches). The match rows use
 // summary.json's per-match `not_in` (countries none of its clips plays in).

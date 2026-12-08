@@ -5,7 +5,7 @@ Runs at the end of every ~5-minute fetch-highlights run, after all artifacts
 have been rewritten and before the commit. It compares the match state the
 pipeline just built (``build_home_index.build_index()`` in memory - leagues
 plus UCL / World Cup / Euro) with the state committed at ``HEAD``
-(``home-index/{YYYY-MM}.json``) and turns the differences into events:
+(``home-index/{season}/{YYYY-MM}.json``) and turns the differences into events:
 
   * ``kickoff``    - a match is live (IN_PLAY / PAUSED) within KICKOFF_WINDOW
                      of its scheduled kickoff and still goalless. Needs a live
@@ -58,6 +58,9 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from season_paths import league_season_of_month  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS_DIR = ROOT / "push-events"
@@ -381,12 +384,13 @@ def months_around(now: datetime) -> list[str]:
 def load_head_state(months: list[str]) -> dict[int, dict]:
     out: dict[str, dict] = {}
     for ym in months:
-        text = _git_show(f"home-index/{ym}.json")
+        text = _git_show(f"home-index/{league_season_of_month(ym)}/{ym}.json")
         if text:
             try:
                 out[ym] = json.loads(text)
             except ValueError:
-                log.warning("HEAD home-index/%s.json unreadable", ym)
+                log.warning("HEAD home-index/%s/%s.json unreadable",
+                            league_season_of_month(ym), ym)
     return flatten(out)
 
 

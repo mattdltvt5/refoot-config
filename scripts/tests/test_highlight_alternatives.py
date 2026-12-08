@@ -7,6 +7,12 @@ from datetime import datetime, timedelta, timezone
 import highlights_common as hc
 import highlight_alternatives as ha
 
+
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 NOW = datetime(2026, 11, 22, 12, tzinfo=timezone.utc)
 US_ONLY = {"allowed": ["PR", "US"]}
 GLOBAL = {}
@@ -494,7 +500,7 @@ def test_deleted_clip_title_does_not_block_its_reupload():
 def test_tournament_fixtures_read_from_groups_file_without_season(tmp_path):
     groups = tmp_path / "tournament-groups"
     groups.mkdir()
-    (groups / "world-cup.json").write_text(json.dumps({"slug": "world-cup", "groupMatches": [
+    _mkparent(groups / "world-cup" / "2026.json").write_text(json.dumps({"slug": "world-cup", "groupMatches": [
         {"match_id": 5, "utcDate": "2026-06-11T19:00:00Z", "group": "GROUP_A", "matchday": 1,
          "homeTeam": {"name": "Mexico", "tla": "MEX"}, "awayTeam": {"name": "South Africa", "tla": "RSA"},
          "score": {"fullTime": {"home": 2, "away": 0}}}], "matches": []}), encoding="utf-8")
@@ -625,7 +631,7 @@ def test_undated_fixture_rows_take_the_records_date(tmp_path, monkeypatch):
     monkeypatch.setattr(ha, "season_for_competition", lambda comp, now=None: 2024)
     tg = tmp_path / "tournament-groups"
     tg.mkdir()
-    (tg / "copa-america.json").write_text(json.dumps({"season": 2024, "matches": [], "groupMatches": [
+    _mkparent(tg / "copa-america" / "2024.json").write_text(json.dumps({"season": 2024, "matches": [], "groupMatches": [
         {"match_id": 9, "group": "GROUP_A", "matchday": 1, "status": "FINISHED",
          "homeTeam": {"name": "Argentina"}, "awayTeam": {"name": "Canada"},
          "score": {"fullTime": {"home": 2, "away": 0}}}]}), encoding="utf-8")
@@ -675,7 +681,7 @@ def test_finished_match_without_any_clip_gets_one_catch_up_search(tmp_path, monk
              "homeTeam": {"name": "NEC Nijmegen"}, "awayTeam": {"name": "Levski Sofia"}},
             {"match_id": 2, "status": "POSTPONED", "utcDate": "2026-10-15T16:45:00Z",
              "homeTeam": {"name": "A"}, "awayTeam": {"name": "B"}}]
-    (tg / "uel.json").write_text(json.dumps({"season": 2026, "groupMatches": rows, "matches": []}), encoding="utf-8")
+    _mkparent(tg / "uel" / "2026.json").write_text(json.dumps({"season": 2026, "groupMatches": rows, "matches": []}), encoding="utf-8")
     d = tmp_path / "highlights" / "uel" / "2026"
     d.mkdir(parents=True)
     (d / "matchday-2.json").write_text(json.dumps({"matches": [

@@ -6,7 +6,7 @@ Fetches Copa América 2024 (API-Sports league=9, season=2024):
   /standings?league=9&season=2024  → group standings (W/D/L/GD/pts/form)
   /fixtures?league=9&season=2024   → knockout matches + group-stage fixtures
 
-Normalises both responses to tournament-groups/{slug}.json — the same shape that
+Normalises both responses to tournament-groups/{slug}/{season}.json — the same shape that
 TeamCacheService.fetchTournamentData() already reads for WC and Euro Cup.
 No Copa-specific branch is needed in the app.
 
@@ -34,6 +34,7 @@ from fixture_providers import (
     preserve_finished,
     stamp_all,
 )
+from season_paths import tournament_groups_path
 from highlights_common import (
     PROVIDER_APISPORTS,
     REPO_ROOT,
@@ -46,7 +47,17 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 log = logging.getLogger(__name__)
 
 SLUG     = "copa-america"
-OUT_PATH = REPO_ROOT / "tournament-groups" / f"{SLUG}.json"
+# tournament-groups/copa-america/{edition}.json (season_paths); tests patch it.
+OUT_PATH = None
+
+
+def _out_path(season):
+    """Where this edition's file goes: OUT_PATH when set, else its per-season path."""
+    if OUT_PATH is not None:
+        return OUT_PATH
+    if season is None:
+        raise ValueError("Copa America needs its edition year to pick its file")
+    return tournament_groups_path(REPO_ROOT, SLUG, season)
 
 # Highlight file stems for Copa knockout stages (single-leg only).
 _COPA_STAGE_STEMS: dict = {
@@ -365,9 +376,10 @@ def write_tournament(
     out_path=None,
     season: "int | None" = None,
 ) -> None:
-    """Write tournament-groups/copa-america.json atomically. [season]: the
-    edition, recorded so readers can tell which edition the rows belong to."""
-    path = out_path or OUT_PATH
+    """Write tournament-groups/copa-america/{season}.json atomically. [season]:
+    the edition, recorded so readers can tell which edition the rows belong to
+    (and the file's per-season key)."""
+    path = out_path or _out_path(season)
     path.parent.mkdir(parents=True, exist_ok=True)
     # Copa rows use API-Sports short codes (FINISHED for a played match); keep
     # status_normalized in step with a status preserve_finished re-asserted.
@@ -438,7 +450,8 @@ def main() -> None:
     # as the FD tournaments and leagues).
     data = {"matches": matches, "groupMatches": group_matches}
     try:
-        prev = json.loads(OUT_PATH.read_text(encoding="utf-8")) if OUT_PATH.exists() else {}
+        out = _out_path(season)
+        prev = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
     except Exception:
         prev = {}
     kept = preserve_finished(data, prev)

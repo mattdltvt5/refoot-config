@@ -125,8 +125,8 @@ def main(api_key, out_dir="."):
 def _finished_kickoffs(slug, season, out_dir="."):
     """Kickoff strings of the FINISHED matches this run's artifacts hold for one
     competition: fixtures/{slug}/{season}.json for the leagues, else
-    tournament-groups/{slug}.json (league phase + knockouts) for UCL, which has no
-    fixtures artifact. The tournament file is only used for the same season."""
+    tournament-groups/{slug}/{season}.json (league phase + knockouts) for UCL,
+    which has no fixtures artifact."""
     def load(path):
         try:
             with open(path, encoding="utf-8") as f:
@@ -138,7 +138,7 @@ def _finished_kickoffs(slug, season, out_dir="."):
     if data is not None:
         return [fx.get("utcDate") for fx in data.get("fixtures", [])
                 if fx.get("status") == "FINISHED"]
-    data = load(os.path.join(out_dir, "tournament-groups", f"{slug}.json"))
+    data = load(os.path.join(out_dir, "tournament-groups", slug, f"{season}.json"))
     if data is None or data.get("season") not in (None, season):
         return []
     return [m.get("utcDate")

@@ -105,22 +105,27 @@ def test_write_report_only_when_numbers_change(tmp_path):
     countries = tmp_path / "countries.json"
     _write(countries, {"countries": [{"code": "US", "name": "US", "status": "live"},
                                      {"code": "GB", "name": "GB", "status": "live"}]})
-    report = tmp_path / "reports" / "country-coverage.json"
+    report_dir = tmp_path / "reports" / "country-coverage"
+    report = report_dir / "2026.json"   # November 2026 -> the 2026 season
     t1 = datetime(2026, 11, 23, 12, tzinfo=timezone.utc)
-    assert cc.write_report(countries, hl, report, t1) is True
+    assert cc.write_report(countries, hl, report_dir, t1) is True
     first = json.loads(report.read_text(encoding="utf-8"))
     assert first["generated_at"] == "2026-11-23T12:00:00Z"
-    assert cc.write_report(countries, hl, report, datetime(2026, 11, 23, 13, tzinfo=timezone.utc)) is False
+    assert cc.write_report(countries, hl, report_dir, datetime(2026, 11, 23, 13, tzinfo=timezone.utc)) is False
     assert json.loads(report.read_text(encoding="utf-8"))["generated_at"] == "2026-11-23T12:00:00Z"
     _write(hl / "serie-a" / "2026" / "gameweek-2.json", {"matches": [{"match_id": 5, "videos": [{"video_id": "e"}]}]})
-    assert cc.write_report(countries, hl, report, t1) is True
+    assert cc.write_report(countries, hl, report_dir, t1) is True
+    # Per-season only: the retired flat report is never written.
+    assert not (tmp_path / "reports" / "country-coverage.json").exists()
 
 
 def test_fetch_run_writes_the_report_and_workflow_commits_it():
     src = (ROOT / "scripts" / "fetch_highlights.py").read_text(encoding="utf-8")
     assert "write_country_coverage()" in src
     wf = (ROOT / ".github" / "workflows" / "fetch-highlights.yml").read_text(encoding="utf-8")
-    assert "reports/country-coverage.json" in wf
+    assert "git add reports/country-coverage/" in wf
+    # The retired flat report is unstaged once the pipeline deletes it.
+    assert "git rm -q --cached --ignore-unmatch reports/country-coverage.json" in wf
 
 
 def test_admin_countries_tab_wired():
@@ -139,13 +144,11 @@ def _copa_rows(n):
 
 
 def test_undated_tournament_rows_count_when_the_file_names_its_season(tmp_path):
-    """Copa America's rebuilt rows carry no utcDate: without a season the
-    edition-year filter dropped all of them, so a match with no clip at all
-    (Ecuador-Venezuela) fell out of every country's denominator."""
+    """Copa America's rebuilt rows carry no utcDate: the per-season file name
+    is the edition, so they all count and a match with no clip at all
+    (Ecuador-Venezuela) stays in every country's denominator."""
     tg = tmp_path / "tournament-groups"
-    _write(tg / "copa-america.json", {"slug": "copa-america", "groupMatches": _copa_rows(3)})
-    assert cc.finished_ids("copa-america", 2024, tmp_path / "fixtures", tg) is None
-    _write(tg / "copa-america.json", {"slug": "copa-america", "season": 2024, "groupMatches": _copa_rows(3)})
+    _write(tg / "copa-america" / "2024.json", {"slug": "copa-america", "groupMatches": _copa_rows(3)})
     assert cc.finished_ids("copa-america", 2024, tmp_path / "fixtures", tg) == {"1", "2", "3"}
     assert cc.finished_ids("copa-america", 2028, tmp_path / "fixtures", tg) is None
 

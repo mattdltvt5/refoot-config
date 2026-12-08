@@ -14,6 +14,7 @@ Covers:
 
 import json
 import os
+import pathlib
 import sys
 import tempfile
 import unittest
@@ -26,7 +27,8 @@ from fixture_providers import (  # noqa: E402
     fd_fetch_standings as fetch_standings,
 )
 from sync_tournaments import (  # noqa: E402
-    archive_season,
+    current_path,
+    main,
     build_group_matches,
     build_tournament_data,
     graft_video_ids,
@@ -557,7 +559,7 @@ class TestWriteReadGraft(unittest.TestCase):
             )
             graft_video_ids(out_dir=tmp)
             with open(
-                os.path.join(tmp, "tournament-groups", "world-cup.json"),
+                os.path.join(tmp, "tournament-groups", "world-cup", "2026.json"),
                 encoding="utf-8",
             ) as f:
                 reloaded = json.load(f)
@@ -581,9 +583,9 @@ class TestWriteReadGraft(unittest.TestCase):
             "matches": [copa_match],
         }
         with tempfile.TemporaryDirectory() as tmp:
-            os.makedirs(os.path.join(tmp, "tournament-groups"), exist_ok=True)
+            os.makedirs(os.path.join(tmp, "tournament-groups", "copa-america"), exist_ok=True)
             with open(
-                os.path.join(tmp, "tournament-groups", "copa-america.json"),
+                os.path.join(tmp, "tournament-groups", "copa-america", "2024.json"),
                 "w", encoding="utf-8",
             ) as f:
                 json.dump(copa_cache, f)
@@ -594,7 +596,7 @@ class TestWriteReadGraft(unittest.TestCase):
             )
             graft_video_ids(out_dir=tmp)
             with open(
-                os.path.join(tmp, "tournament-groups", "copa-america.json"),
+                os.path.join(tmp, "tournament-groups", "copa-america", "2024.json"),
                 encoding="utf-8",
             ) as f:
                 reloaded = json.load(f)
@@ -617,7 +619,7 @@ class TestWriteReadGraft(unittest.TestCase):
             )
             graft_video_ids(out_dir=tmp)
             with open(
-                os.path.join(tmp, "tournament-groups", "world-cup.json"),
+                os.path.join(tmp, "tournament-groups", "world-cup", "2026.json"),
                 encoding="utf-8",
             ) as f:
                 reloaded = json.load(f)
@@ -633,7 +635,7 @@ class TestWriteReadGraft(unittest.TestCase):
             # No highlights file written → video_id stays null.
             graft_video_ids(out_dir=tmp)
             with open(
-                os.path.join(tmp, "tournament-groups", "world-cup.json"),
+                os.path.join(tmp, "tournament-groups", "world-cup", "2026.json"),
                 encoding="utf-8",
             ) as f:
                 reloaded = json.load(f)
@@ -657,7 +659,7 @@ class TestWriteReadGraft(unittest.TestCase):
             )
             graft_video_ids(out_dir=tmp)
             with open(
-                os.path.join(tmp, "tournament-groups", "world-cup.json"),
+                os.path.join(tmp, "tournament-groups", "world-cup", "2026.json"),
                 encoding="utf-8",
             ) as f:
                 reloaded = json.load(f)
@@ -724,68 +726,75 @@ class TestSeasonArchive(unittest.TestCase):
         data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
         self.assertEqual(data["season"], 2026)
 
-    def _write(self, tmp, slug, data):
-        write_tournament(slug, data, out_dir=tmp)
-
-    def _archive(self, tmp, slug, season):
+    def _file(self, tmp, slug, season):
         return os.path.join(tmp, "tournament-groups", slug, f"{season}.json")
 
-    def test_archive_written_for_current_season(self):
+    def test_written_to_its_season_file_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             data = build_tournament_data(
                 "ucl", {}, {"filters": {"season": "2026"}, "matches": [_MATCH_REGULAR]})
-            self._write(tmp, "ucl", data)
-            path = archive_season("ucl", out_dir=tmp)
-            self.assertEqual(path, self._archive(tmp, "ucl", 2026))
+            path = write_tournament("ucl", data, out_dir=tmp)
+            self.assertEqual(path, self._file(tmp, "ucl", 2026))
+            self.assertFalse(os.path.exists(os.path.join(tmp, "tournament-groups", "ucl.json")))
             with open(path, encoding="utf-8") as f:
                 self.assertEqual(json.load(f)["matches"], data["matches"])
 
-    def test_rollover_keeps_previous_season_archive(self):
+    def test_world_cup_keyed_by_tournament_year(self):
+        # No "season" in the payload: the first kickoff's year (June 2026 is
+        # league season 2025, but the World Cup is 2026).
+        with tempfile.TemporaryDirectory() as tmp:
+            data = build_tournament_data("world-cup", {}, _matches_payload(_MATCH_GROUP))
+            data.pop("season", None)
+            self.assertEqual(write_tournament("world-cup", data, out_dir=tmp),
+                             self._file(tmp, "world-cup", 2026))
+
+    def test_rollover_keeps_previous_season_and_moves_current(self):
         with tempfile.TemporaryDirectory() as tmp:
             old = build_tournament_data(
                 "ucl", {}, {"filters": {"season": "2025"}, "matches": [_MATCH_REGULAR]})
-            self._write(tmp, "ucl", old)
-            archive_season("ucl", out_dir=tmp)
-            # FD rolls over: the live file becomes the new, empty season.
+            write_tournament("ucl", old, out_dir=tmp)
+            self.assertEqual(current_path("ucl", tmp), pathlib.Path(self._file(tmp, "ucl", 2025)))
             new = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
-            self._write(tmp, "ucl", new)
-            archive_season("ucl", out_dir=tmp)
-            with open(self._archive(tmp, "ucl", 2025), encoding="utf-8") as f:
+            write_tournament("ucl", new, out_dir=tmp)
+            with open(self._file(tmp, "ucl", 2025), encoding="utf-8") as f:
                 self.assertEqual(len(json.load(f)["matches"]), 1,
-                                 "the 2025 archive must survive the rollover")
-            self.assertTrue(os.path.exists(self._archive(tmp, "ucl", 2026)))
+                                 "the 2025 season must survive the rollover")
+            self.assertEqual(current_path("ucl", tmp), pathlib.Path(self._file(tmp, "ucl", 2026)))
 
-    def test_unchanged_file_not_rewritten(self):
+    def test_no_season_uses_the_current_files_or_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
-            data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
-            self._write(tmp, "ucl", data)
-            self.assertIsNotNone(archive_season("ucl", out_dir=tmp))
-            self.assertIsNone(archive_season("ucl", out_dir=tmp))
+            empty = build_tournament_data("world-cup", {}, {})
+            self.assertIsNone(write_tournament("world-cup", empty, out_dir=tmp))
+            self.assertEqual(write_tournament("world-cup", empty, out_dir=tmp, fallback_season=2026),
+                             self._file(tmp, "world-cup", 2026))
+            self.assertIsNone(current_path("missing", tmp))
 
-    def test_new_generated_at_is_copied(self):
-        # The app's freshness gate reads generated_at on the current season's
-        # file: the copy must never lag the flat file's stamp.
+    def test_main_reads_current_file_and_removes_retired_flat_files(self):
         with tempfile.TemporaryDirectory() as tmp:
-            data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
-            self._write(tmp, "ucl", data)
-            archive_season("ucl", out_dir=tmp)
-            data["generated_at"] = "2099-01-01T00:00:00Z"
-            self._write(tmp, "ucl", data)
-            self.assertIsNotNone(archive_season("ucl", out_dir=tmp))
-            with open(self._archive(tmp, "ucl", 2026), encoding="utf-8") as f:
-                self.assertEqual(json.load(f)["generated_at"], "2099-01-01T00:00:00Z")
+            tg = os.path.join(tmp, "tournament-groups")
+            write_tournament("ucl", build_tournament_data(
+                "ucl", {}, {"filters": {"season": "2026"}, "matches": [_MATCH_REGULAR]}), out_dir=tmp)
+            flats = [os.path.join(tg, "ucl.json"), os.path.join(tmp, "home-index", "2026-12.json"),
+                     os.path.join(tmp, "home-index", "index.json"),
+                     os.path.join(tmp, "reports", "country-coverage.json")]
+            for p in flats:
+                os.makedirs(os.path.dirname(p), exist_ok=True)
+                with open(p, "w", encoding="utf-8") as f:
+                    f.write("{}")
+            kept = os.path.join(tmp, "home-index", "2026", "2026-12.json")
+            os.makedirs(os.path.dirname(kept), exist_ok=True)
+            with open(kept, "w", encoding="utf-8") as f:
+                f.write("{}")
+            with patch("sync_tournaments.tournament_providers", return_value=[]):
+                main("unused", out_dir=tmp)
+            for p in flats:
+                self.assertFalse(os.path.exists(p), p)
+            self.assertTrue(os.path.exists(kept))
+            self.assertTrue(os.path.exists(self._file(tmp, "ucl", 2026)))
 
-    def test_no_season_no_archive(self):
+    def test_graft_reads_the_current_per_season_file(self):
         with tempfile.TemporaryDirectory() as tmp:
-            self._write(tmp, "world-cup", build_tournament_data("world-cup", {}, {}))
-            self.assertIsNone(archive_season("world-cup", out_dir=tmp))
-            self.assertIsNone(archive_season("missing", out_dir=tmp))
-
-    def test_graft_ignores_archive_subfolders(self):
-        # graft_video_ids globs tournament-groups/*.json - archives live one
-        # level down and must not be treated as slugs.
-        with tempfile.TemporaryDirectory() as tmp:
-            data = build_tournament_data("ucl", {}, {"filters": {"season": "2026"}})
-            self._write(tmp, "ucl", data)
-            archive_season("ucl", out_dir=tmp)
+            data = build_tournament_data(
+                "ucl", {}, {"filters": {"season": "2026"}, "matches": [_MATCH_REGULAR]})
+            write_tournament("ucl", data, out_dir=tmp)
             graft_video_ids(out_dir=tmp)  # must not raise

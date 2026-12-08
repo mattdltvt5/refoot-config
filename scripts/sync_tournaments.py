@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Rebuild tournament-groups/{slug}.json for football-data.org tournaments.
+"""Rebuild tournament-groups/{slug}/{season}.json for football-data.org tournaments.
+
+Each tournament's file lives at its per-season path only (season_paths): the
+league season for UCL/UEL, the tournament year for the World Cup / Euro. The
+newest per-season file is the current one; a rollover simply starts the next
+season's file and leaves the previous one as it was. The flat
+tournament-groups/{slug}.json is retired: this script deletes any left over.
 
 Owns the FULL tournament cache for the FD-sourced tournaments (Euro Cup, World
 Cup, Champions League): standings, knockout `matches`, and group-stage /
@@ -42,7 +48,13 @@ from highlights_common import (
     FD_SLEEP_SECONDS, JOB_TOURNAMENT_GROUPS, SUMMER_TOURNAMENT_COMPS,
     season_for_competition, video_options, COMPETITION_SLUG_MAP,
 )
-from season_paths import tournament_groups_path, tournament_season
+from season_paths import (
+    current_tournament_file,
+    tournament_slugs,
+    remove_retired_flat_files,
+    tournament_groups_path,
+    tournament_season,
+)
 from fixture_providers import (
     CAP_TOURNAMENT_GROUPS, coerce_stale_live_to_finished, iter_job_providers,
     preserve_finished, sanitize_status, normalize_status, stamp_all,
@@ -297,7 +309,7 @@ def build_tournament_data(slug, standings_payload, matches_payload,
     }
     season = season_of(matches_payload)
     if season is not None:
-        data["season"] = season  # drives the per-season archive (archive_season)
+        data["season"] = season  # the per-season file's key (write_tournament)
     return data
 
 
@@ -308,6 +320,8 @@ def read_existing_video_ids(path):
     never wipes a matched highlight link even before the graft step re-runs.
     """
     result = {}
+    if path is None:
+        return result
     p = pathlib.Path(path)
     if not p.exists():
         return result
@@ -326,6 +340,8 @@ def read_existing_video_ids(path):
 
 def read_existing(path):
     """The tournament file already on disk, or {} when missing/unreadable."""
+    if path is None:
+        return {}
     p = pathlib.Path(path)
     if not p.exists():
         return {}
@@ -391,10 +407,22 @@ def finalize_stale_live(data, now=None):
     return n
 
 
-def write_tournament(slug, data, out_dir="."):
-    """Write tournament-groups/{slug}.json atomically and return the path."""
-    os.makedirs(os.path.join(out_dir, "tournament-groups"), exist_ok=True)
-    path = os.path.join(out_dir, "tournament-groups", f"{slug}.json")
+def write_tournament(slug, data, out_dir=".", fallback_season=None):
+    """Write tournament-groups/{slug}/{season}.json atomically; return the path.
+
+    The season is the payload's (season_paths.tournament_season: its "season",
+    else its first kickoff's tournament year), else [fallback_season] - the
+    edition being fetched - for a payload with neither. None (nothing written) when
+    no season can be told at all.
+    """
+    season = tournament_season(slug, data)
+    if season is None:
+        season = fallback_season
+    if season is None:
+        print(f"✗ {slug}: no season and no dated match - not written", file=sys.stderr)
+        return None
+    path = str(tournament_groups_path(out_dir, slug, season))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp  = path + ".tmp"
     # The merge / stale-live finalizer may have changed a status since the
     # build: keep status_normalized in step with it.
@@ -487,7 +515,7 @@ def _lookup_group_video_ids(slug, matchday, match_id, season, out_dir="."):
 
 
 def graft_video_ids(out_dir="."):
-    """Graft matched video_ids into EVERY tournament-groups/*.json.
+    """Graft matched video_ids into every tournament's CURRENT per-season file.
 
     Generic across all slugs — including copa-america, whose scores come from
     its own scheduled API-Sports job but whose video_ids are refreshed here.
@@ -498,8 +526,8 @@ def graft_video_ids(out_dir="."):
     if not tg_dir.exists():
         print("No tournament-groups/ directory — nothing to graft.")
         return
-    for tg_path in sorted(tg_dir.glob("*.json")):
-        slug = tg_path.stem
+    for slug in tournament_slugs(tg_dir):
+        tg_path = current_tournament_file(tg_dir, slug)
         comp_name = _SLUG_TO_COMP_NAME.get(slug)
         if comp_name is None:
             print(f"  {slug}: unknown slug — skipping video_id graft", file=sys.stderr)
@@ -536,58 +564,16 @@ def graft_video_ids(out_dir="."):
             print(f"  {slug}: no new video IDs")
 
 
-# ── Per-season archive ─────────────────────────────────────────────────────────
+# ── Per-season files ───────────────────────────────────────────────────────────
 
 
-def archive_season(slug, out_dir="."):
-    """Copy tournament-groups/{slug}.json to tournament-groups/{slug}/{season}.json.
+def current_path(slug, out_dir="."):
+    """The current season's tournament-groups/{slug}/{season}.json, or None.
 
-    The per-season path is the file's new home (season_paths); {slug}.json stays
-    written with exactly the content it always had (DEPRECATED - the app still
-    reads it for the current season). The season key is the payload's own
-    ``season`` (UCL/UEL: league season), else the tournament year read off its
-    kickoffs (World Cup/Euro: season_paths.tournament_season).
-
-    {slug}.json always holds the CURRENT season, so a season rollover used to
-    overwrite the previous one (UCL 2025/26 knockouts were lost that way on
-    2026-08-29). Archiving every run keeps each season's last state; once FD
-    moves on, that season's archive simply stops changing and the app reads it
-    for past seasons. Returns the archive path, or None when nothing changed.
-
-    The copy is EXACT, generated_at included: the app's 7-day freshness gate
-    reads generated_at on the current season's file, so a copy that kept an
-    older stamp (skipping timestamp-only rewrites, as this did at first) would
-    read as stale during a quiet stretch (the UCL/UEL winter break) while
-    {slug}.json reads as fresh. It adds no commits of its own: commit_gate
-    skips a run whose only changes are timestamps, and {slug}.json changes in
-    the same runs anyway.
+    The newest per-season file (season_paths.current_tournament_file): what the
+    retired flat {slug}.json always held.
     """
-    src = pathlib.Path(out_dir) / "tournament-groups" / f"{slug}.json"
-    try:
-        data = json.loads(src.read_text(encoding="utf-8"))
-    except Exception:
-        return None
-    season = tournament_season(slug, data)
-    if season is None:
-        return None
-    dst = tournament_groups_path(out_dir, slug, season)
-    if dst.exists():
-        try:
-            prev = json.loads(dst.read_text(encoding="utf-8"))
-            if prev == data:
-                return None
-        except Exception:
-            pass
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    return str(dst)
-
-
-def archive_slugs(out_dir="."):
-    """Slugs of every flat tournament-groups/{slug}.json, sorted."""
-    tg_dir = pathlib.Path(out_dir) / "tournament-groups"
-    return sorted(p.stem for p in tg_dir.glob("*.json")) if tg_dir.is_dir() else []
+    return current_tournament_file(pathlib.Path(out_dir) / "tournament-groups", slug)
 
 
 # ── Orchestration ──────────────────────────────────────────────────────────────
@@ -599,7 +585,7 @@ def main(api_key, out_dir="."):
     fetched = 0
     for comp_name, comp_cfg, provider in tournaments:
         slug = comp_cfg["slug"]
-        existing_path = os.path.join(out_dir, "tournament-groups", f"{slug}.json")
+        existing_path = current_path(slug, out_dir)
         done = edition_complete(comp_name, read_existing(existing_path))
         if done:
             print(f"· {comp_name}: {done} edition complete - kept as is, no request "
@@ -634,21 +620,22 @@ def main(api_key, out_dir="."):
         if kept:
             print(f"⚠ {comp_name}: kept {kept} result(s) / live record(s) the API "
                   f"re-served older or as unplayed", file=sys.stderr)
-        path = write_tournament(slug, data, out_dir)
-        print(f"✓ {comp_name}: {path} written ({len(data['matches'])} knockout matches)")
+        # A payload with no season and no kickoff (nothing scheduled yet) is
+        # keyed by the edition the pipeline is fetching.
+        path = write_tournament(slug, data, out_dir,
+                                fallback_season=season_for_competition(comp_name))
+        if path:
+            print(f"✓ {comp_name}: {path} written ({len(data['matches'])} knockout matches)")
 
     # 2) Graft matched video_ids into every tournament cache (incl. Copa) from
     #    the freshly-written local highlights.  No API calls.
     graft_video_ids(out_dir)
 
-    # 3) Write each tournament's per-season file (after the graft, so it carries
-    #    the latest video_ids). EVERY tournament-groups/{slug}.json, not only the
-    #    ones fetched this run: Copa (own job, paused) and a finished edition
-    #    kept as is still get their tournament-groups/{slug}/{season}.json.
-    for slug in archive_slugs(out_dir):
-        archived = archive_season(slug, out_dir)
-        if archived:
-            print(f"✓ {slug}: wrote {archived}")
+    # 3) Delete any retired flat file left over (tournament-groups/{slug}.json,
+    #    home-index/*.json, reports/country-coverage.json): only the first run
+    #    after the switch finds any; the workflow commits the deletions.
+    for p in remove_retired_flat_files(out_dir):
+        print(f"✓ removed retired {pathlib.Path(os.path.relpath(p, out_dir)).as_posix()}")
 
     # 4) Report national teams with padded-PNG crests we couldn't map to a country
     #    code (their crest was left unchanged) so _COUNTRY_ISO2 can be extended.

@@ -46,6 +46,7 @@ from highlights_common import (
     season_for_competition,
     write_json_atomic,
 )
+from season_paths import current_tournament_file
 from season_utils import current_season
 from youtube_quota import quota_check, quota_record
 
@@ -299,7 +300,7 @@ def is_competition_available(comp_name: str, *, repo_root: Path = REPO_ROOT) -> 
 
     Self-updating signal (no FD call, no hardcoded skip list):
       • domestic leagues → a fixtures/{slug}/{season}.json with ≥1 fixture
-      • tournaments      → tournament-groups/{slug}.json with ≥1 DATED match
+      • tournaments      → the current tournament-groups/{slug}/{season}.json with ≥1 DATED match
                            (utcDate + id) — the same "dated" notion the home-index
                            uses.
     Yields available = {PL, LaLiga, Serie A, Bundesliga, Ligue 1, UCL, Euro, WC};
@@ -318,7 +319,8 @@ def is_competition_available(comp_name: str, *, repo_root: Path = REPO_ROOT) -> 
             if isinstance(data, dict) and data.get("fixtures"):
                 return True
         return False
-    tg = load_json_file(repo_root / "tournament-groups" / f"{slug}.json")
+    current = current_tournament_file(repo_root / "tournament-groups", slug)
+    tg = load_json_file(current) if current else None
     if not isinstance(tg, dict):
         return False
     for m in list(tg.get("matches", [])) + list(tg.get("groupMatches", [])):
