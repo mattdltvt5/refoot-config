@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:51:28.470607Z",
+  "generated_at": "2026-12-08T17:56:29.253289Z",
   "slug": "ucl",
   "standings": [
     {
@@ -390,6 +390,25 @@
         {
           "position": 21,
           "team": {
+            "id": 94,
+            "name": "Villarreal CF",
+            "shortName": "Villarreal",
+            "tla": "VIL",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 9,
+          "goalsAgainst": 14,
+          "goalDifference": -5
+        },
+        {
+          "position": 22,
+          "team": {
             "id": 2016,
             "name": "LASK Linz",
             "shortName": "LASK",
@@ -407,7 +426,7 @@
           "goalDifference": 0
         },
         {
-          "position": 22,
+          "position": 23,
           "team": {
             "id": 503,
             "name": "FC Porto",
@@ -426,7 +445,7 @@
           "goalDifference": 0
         },
         {
-          "position": 23,
+          "position": 24,
           "team": {
             "id": 721,
             "name": "RB Leipzig",
@@ -443,25 +462,6 @@
           "goalsFor": 8,
           "goalsAgainst": 12,
           "goalDifference": -4
-        },
-        {
-          "position": 24,
-          "team": {
-            "id": 94,
-            "name": "Villarreal CF",
-            "shortName": "Villarreal",
-            "tla": "VIL",
-            "crest": "https://crests.football-data.org/94.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 0,
-          "lost": 3,
-          "points": 6,
-          "goalsFor": 9,
-          "goalsAgainst": 14,
-          "goalDifference": -5
         },
         {
           "position": 25,
@@ -485,6 +485,25 @@
         {
           "position": 26,
           "team": {
+            "id": 5720,
+            "name": "Viking FK",
+            "shortName": "Viking",
+            "tla": "VIK",
+            "crest": "https://crests.football-data.org/5720.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 1,
+          "draw": 2,
+          "lost": 3,
+          "points": 5,
+          "goalsFor": 9,
+          "goalsAgainst": 12,
+          "goalDifference": -3
+        },
+        {
+          "position": 27,
+          "team": {
             "id": 1887,
             "name": "FK Shakhtar Donetsk",
             "shortName": "Shaktar",
@@ -500,25 +519,6 @@
           "goalsFor": 4,
           "goalsAgainst": 5,
           "goalDifference": -1
-        },
-        {
-          "position": 27,
-          "team": {
-            "id": 5720,
-            "name": "Viking FK",
-            "shortName": "Viking",
-            "tla": "VIK",
-            "crest": "https://crests.football-data.org/5720.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 1,
-          "draw": 1,
-          "lost": 3,
-          "points": 4,
-          "goalsFor": 9,
-          "goalsAgainst": 12,
-          "goalDifference": -3
         },
         {
           "position": 28,
@@ -580,6 +580,44 @@
         {
           "position": 31,
           "team": {
+            "id": 675,
+            "name": "Feyenoord Rotterdam",
+            "shortName": "Feyenoord",
+            "tla": "FEY",
+            "crest": "https://crests.football-data.org/675.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 1,
+          "draw": 1,
+          "lost": 4,
+          "points": 4,
+          "goalsFor": 4,
+          "goalsAgainst": 12,
+          "goalDifference": -8
+        },
+        {
+          "position": 32,
+          "team": {
+            "id": 10233,
+            "name": "Sabah FK",
+            "shortName": "Sabah FK",
+            "tla": "SAB",
+            "crest": "https://crests.football-data.org/10233.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 1,
+          "draw": 1,
+          "lost": 4,
+          "points": 4,
+          "goalsFor": 5,
+          "goalsAgainst": 14,
+          "goalDifference": -9
+        },
+        {
+          "position": 33,
+          "team": {
             "id": 1899,
             "name": "PAE AEK",
             "shortName": "PAE AEK",
@@ -595,44 +633,6 @@
           "goalsFor": 5,
           "goalsAgainst": 12,
           "goalDifference": -7
-        },
-        {
-          "position": 32,
-          "team": {
-            "id": 675,
-            "name": "Feyenoord Rotterdam",
-            "shortName": "Feyenoord",
-            "tla": "FEY",
-            "crest": "https://crests.football-data.org/675.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 1,
-          "draw": 0,
-          "lost": 4,
-          "points": 3,
-          "goalsFor": 4,
-          "goalsAgainst": 12,
-          "goalDifference": -8
-        },
-        {
-          "position": 33,
-          "team": {
-            "id": 10233,
-            "name": "Sabah FK",
-            "shortName": "Sabah FK",
-            "tla": null,
-            "crest": "https://crests.football-data.org/10233.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 1,
-          "draw": 0,
-          "lost": 4,
-          "points": 3,
-          "goalsFor": 5,
-          "goalsAgainst": 14,
-          "goalDifference": -9
         },
         {
           "position": 34,
@@ -6264,7 +6264,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T17:50:35Z",
+      "lastUpdated": "2026-12-08T17:55:54Z",
       "video_id": null
     },
     {
@@ -6292,7 +6292,7 @@
         }
       },
       "status": "IN_PLAY",
-      "lastUpdated": "2026-12-08T17:50:35Z",
+      "lastUpdated": "2026-12-08T17:55:54Z",
       "video_id": null
     },
     {
