@@ -9,7 +9,12 @@ API-Sports, no YouTube). It only READS:
 
 and WRITES per-month index files:
   - home-index/{YYYY-MM}.json          (that month's dates -> competitions -> matches)
+                                       DEPRECATED flat path, still written as is
   - home-index/index.json              (manifest: available months + canonical comps)
+                                       DEPRECATED flat path, still written as is
+  - home-index/{season}/{YYYY-MM}.json the same month file, under its league season
+                                       (August rollover: 2026-07 -> 2025, 2026-08 -> 2026)
+  - home-index/{season}/index.json     the manifest with only that season's months
   - fixtures/seasons.json              (season years, newest first: "seasons" for every
                                         league's fixtures/{slug}/{year}.json files and
                                         "tournament_archives" for tournament-groups/
@@ -63,6 +68,7 @@ from highlights_common import (
     video_options,
     write_json_atomic,
 )
+from season_paths import league_season_of_month
 from season_utils import current_season
 
 log = logging.getLogger("build_home_index")
@@ -324,6 +330,53 @@ def write_home_index(months: dict[str, dict], manifest: dict) -> None:
             removed += 1
             log.info("Removed stale home-index file: home-index/%s", existing.name)
     log.info("home-index write: %d month file(s) changed, %d removed", written, removed)
+    write_home_index_per_season(months, manifest)
+
+
+def write_home_index_per_season(months: dict[str, dict], manifest: dict,
+                                home: Path | None = None) -> None:
+    """Dual-write: home-index/{season}/{YYYY-MM}.json + home-index/{season}/index.json.
+
+    Each month file is the flat one's exact payload, filed under the league season
+    its month belongs to (season_paths: August rollover). Each season's index.json
+    is the flat manifest with "months" cut to that season's. Both carry the flat
+    file's generated_at (an unchanged flat file keeps its old stamp), so a copy
+    equals its flat file exactly. Stale month files in a season folder are
+    removed, and a season left with no months loses its index.json, the same way
+    the flat writer prunes.
+    """
+    home = HOME_INDEX_DIR if home is None else home
+
+    def stamp_of(flat: Path) -> str:
+        on_disk = load_json_file(flat)
+        return (on_disk.get("generated_at") if isinstance(on_disk, dict) else None) \
+            or manifest["generated_at"]
+
+    by_season: dict[int, list[str]] = defaultdict(list)
+    for month in months:
+        by_season[league_season_of_month(month)].append(month)
+    wanted: set[Path] = set()
+    for month, dates in months.items():
+        path = home / str(league_season_of_month(month)) / f"{month}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _write_if_changed(path, {
+            "generated_at": stamp_of(home / f"{month}.json"),
+            "month": month,
+            "dates": dates,
+        })
+        wanted.add(path)
+    manifest_stamp = stamp_of(home / "index.json")
+    for season, season_months in by_season.items():
+        path = home / str(season) / "index.json"
+        _write_if_changed(path, {**manifest, "generated_at": manifest_stamp,
+                                 "months": sorted(season_months)})
+        wanted.add(path)
+    for season_dir in (p for p in home.iterdir() if p.is_dir() and p.name.isdigit()):
+        for existing in season_dir.glob("*.json"):
+            if existing not in wanted:
+                existing.unlink()
+                log.info("Removed stale home-index file: home-index/%s/%s",
+                         season_dir.name, existing.name)
 
 
 SEASONS_MANIFEST_NAME = "seasons.json"

@@ -42,6 +42,7 @@ from highlights_common import (
     FD_SLEEP_SECONDS, JOB_TOURNAMENT_GROUPS, SUMMER_TOURNAMENT_COMPS,
     season_for_competition, video_options, COMPETITION_SLUG_MAP,
 )
+from season_paths import tournament_groups_path, tournament_season
 from fixture_providers import (
     CAP_TOURNAMENT_GROUPS, coerce_stale_live_to_finished, iter_job_providers,
     preserve_finished, sanitize_status,
@@ -528,6 +529,12 @@ def _without_timestamp(d):
 def archive_season(slug, out_dir="."):
     """Copy tournament-groups/{slug}.json to tournament-groups/{slug}/{season}.json.
 
+    The per-season path is the file's new home (season_paths); {slug}.json stays
+    written with exactly the content it always had (DEPRECATED - the app still
+    reads it for the current season). The season key is the payload's own
+    ``season`` (UCL/UEL: league season), else the tournament year read off its
+    kickoffs (World Cup/Euro: season_paths.tournament_season).
+
     {slug}.json always holds the CURRENT season, so a season rollover used to
     overwrite the previous one (UCL 2025/26 knockouts were lost that way on
     2026-08-29). Archiving every run keeps each season's last state; once FD
@@ -540,10 +547,10 @@ def archive_season(slug, out_dir="."):
         data = json.loads(src.read_text(encoding="utf-8"))
     except Exception:
         return None
-    season = data.get("season")
-    if not isinstance(season, int):
+    season = tournament_season(slug, data)
+    if season is None:
         return None
-    dst = src.parent / slug / f"{season}.json"
+    dst = tournament_groups_path(out_dir, slug, season)
     if dst.exists():
         try:
             prev = json.loads(dst.read_text(encoding="utf-8"))
@@ -555,6 +562,12 @@ def archive_season(slug, out_dir="."):
     dst.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n",
                    encoding="utf-8")
     return str(dst)
+
+
+def archive_slugs(out_dir="."):
+    """Slugs of every flat tournament-groups/{slug}.json, sorted."""
+    tg_dir = pathlib.Path(out_dir) / "tournament-groups"
+    return sorted(p.stem for p in tg_dir.glob("*.json")) if tg_dir.is_dir() else []
 
 
 # ── Orchestration ──────────────────────────────────────────────────────────────
@@ -608,12 +621,14 @@ def main(api_key, out_dir="."):
     #    the freshly-written local highlights.  No API calls.
     graft_video_ids(out_dir)
 
-    # 3) Archive each tournament's current season (after the graft, so the
-    #    archive carries the latest video_ids).
-    for comp_name, comp_cfg, _ in tournaments:
-        archived = archive_season(comp_cfg["slug"], out_dir)
+    # 3) Write each tournament's per-season file (after the graft, so it carries
+    #    the latest video_ids). EVERY tournament-groups/{slug}.json, not only the
+    #    ones fetched this run: Copa (own job, paused) and a finished edition
+    #    kept as is still get their tournament-groups/{slug}/{season}.json.
+    for slug in archive_slugs(out_dir):
+        archived = archive_season(slug, out_dir)
         if archived:
-            print(f"✓ {comp_name}: archived {archived}")
+            print(f"✓ {slug}: wrote {archived}")
 
     # 4) Report national teams with padded-PNG crests we couldn't map to a country
     #    code (their crest was left unchanged) so _COUNTRY_ISO2 can be extended.

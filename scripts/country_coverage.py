@@ -8,8 +8,11 @@ against every country; absent when no fixture data is found), ``playable`` =
 matches with a clip that plays in each country. The Web Admin divides
 ``playable`` by ``finished`` when present.
 
-Read-only toward the cache; no API calls. Writes reports/country-coverage.json,
-but only when the numbers change (generated_at alone never triggers a write).
+Read-only toward the cache; no API calls. Writes reports/country-coverage.json
+(DEPRECATED flat path, still written as is), but only when the numbers change
+(generated_at alone never triggers a write), and an identical copy at
+reports/country-coverage/{season}.json, keyed by the league season the run falls
+in (August rollover, the same key as rights/{season}.json).
 The Web Admin's Countries tab shows it next to each country's status and its
 rights-registry entries; countries.json's statuses decide which countries the
 app offers (status "live").
@@ -29,6 +32,7 @@ from highlights_common import (
     region_is_playable_in,
     write_json_atomic,
 )
+from season_utils import current_season
 
 log = logging.getLogger(__name__)
 
@@ -107,19 +111,41 @@ def build(countries: list[str], root: Path = HIGHLIGHTS_DIR,
             "playable": totals, "competitions": comps}
 
 
+def season_report_path(report_path: Path, season: int) -> Path:
+    """reports/country-coverage.json -> reports/country-coverage/{season}.json."""
+    return report_path.parent / report_path.stem / f"{season}.json"
+
+
+def _mirror(payload: dict, path: Path) -> None:
+    """Write payload to path unless the file already holds exactly it."""
+    if load_json_file(path) != payload:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        write_json_atomic(path, payload)
+
+
 def write_report(countries_path: Path = COUNTRIES_JSON, root: Path = HIGHLIGHTS_DIR,
                  report_path: Path = REPORT_PATH, now: "datetime | None" = None) -> bool:
-    """Rebuild the report; write it only when the numbers changed. True if written."""
+    """Rebuild the report; write it only when the numbers changed. True if written.
+
+    Dual-write: the per-season copy (season_report_path) always ends up equal
+    to the flat report, byte for byte in content; a run whose numbers did not
+    change still creates it once (first run, or the first run of a new season).
+    """
     codes = [c["code"] for c in load_countries(countries_path)]
     if not codes:
         return False
+    now = now or datetime.now(timezone.utc)
+    season_path = season_report_path(report_path, current_season(now))
     body = build(codes, root)
     old = load_json_file(report_path) or {}
     if {k: v for k, v in old.items() if k != "generated_at"} == body:
+        _mirror(old, season_path)
         return False
-    stamp = (now or datetime.now(timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    write_json_atomic(report_path, {"generated_at": stamp, **body})
+    payload = {"generated_at": stamp, **body}
+    write_json_atomic(report_path, payload)
+    _mirror(payload, season_path)
     log.info(f"Country coverage: wrote {report_path.name} ({body['matches']} matches, {len(codes)} countries)")
     return True
 
