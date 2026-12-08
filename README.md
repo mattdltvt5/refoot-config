@@ -4,6 +4,21 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Audit reports moved to `docs/` (2026-12-08)
+
+- **The four audit reports from 2026-12-08 are now committed under `docs/`.** Before, they sat uncommitted
+  at the repo root. The text is unchanged except for one cross-reference.
+  - `docs/CHANNELS_ALIASES_AUDIT.md`: how channels, playlists, aliases and team names are configured and matched.
+  - `docs/CONFIG_ARCHITECTURE_PROPOSAL.md`: the proposed country-first config and Web Admin. It's a design
+    still awaiting decisions, not a plan of record.
+  - `docs/COPA_COVERAGE_AUDIT.md`: Copa América coverage per country, the coverage formula and what the Gap
+    finder's Dismiss does.
+  - `docs/UEL_US_COVERAGE_AUDIT.md`: the Europa League's US gaps and a semi-automatic gap-finding process.
+- They describe the data as of 2026-12-08. Several of their fixes have shipped since (#159-#171); the PRs
+  and the entries below record what changed.
+- README mentions now point at `docs/`. Older notes in `rights/2024.json` and one code comment still name
+  the files without a path.
+
 ### Coverage tab: no-source pairs are n/a for a single country too (2026-12-08)
 
 - **Before:** #170 made the Countries tab and the All countries grid show **n/a** for a competition the
@@ -17,7 +32,7 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ### No-source pairs: n/a in the Countries tab, out of All, skipped by the Gap finder (2026-12-08)
 
-Fix 4 of `COPA_COVERAGE_AUDIT.md`. Copa América 2024 at 0% in GB, IE, ES and FR pulled their All share down
+Fix 4 of `docs/COPA_COVERAGE_AUDIT.md`. Copa América 2024 at 0% in GB, IE, ES and FR pulled their All share down
 although the registry already records that no source exists there.
 
 - **`rights/{season}.json` gains an optional `no_source` list**, for pairs checked and found to have no
@@ -40,7 +55,7 @@ although the registry already records that no source exists there.
 
 ### Docs: per-season coverage copy naming; Gap finder time in the admin (2026-12-08)
 
-Fixes 1 and 13 of `COPA_COVERAGE_AUDIT.md`. No behaviour change.
+Fixes 1 and 13 of `docs/COPA_COVERAGE_AUDIT.md`. No behaviour change.
 
 - **`reports/country-coverage/{season}.json` is named after the run's league season**, not after the
   editions it counts. `country_coverage.py` saves it as `current_season(now)` (start year, rolls over on
@@ -54,7 +69,7 @@ Fixes 1 and 13 of `COPA_COVERAGE_AUDIT.md`. No behaviour change.
 ### Europa League in the alias-gap detector; ASCII channel-handle guesses (2026-12-08)
 
 README entries for #159 and #160, which were merged without one. Both came out of the Europa League US
-audit (`UEL_US_COVERAGE_AUDIT.md`).
+audit (`docs/UEL_US_COVERAGE_AUDIT.md`).
 
 - **`detect_alias_gaps.py` now scans the Europa League** (#159). `TOURNAMENTS` lacked `uel`, so a UEL match
   with no clip was never checked for a team-name alias gap. A test now checks that every tournament slug
@@ -73,7 +88,7 @@ audit (`UEL_US_COVERAGE_AUDIT.md`).
 
 ### Alternatives pass: accept before the region preference, page past refused clips (2026-12-08)
 
-- **What was lost:** 4 Copa América matches had no clip in Canada (found by `COPA_COVERAGE_AUDIT.md`),
+- **What was lost:** 4 Copa América matches had no clip in Canada (found by `docs/COPA_COVERAGE_AUDIT.md`),
   and Euro 2024 shows the same pattern. TSN's Canada-only highlights existed and passed the title check,
   but the filters threw them away:
   - **Filter order** (1189120 Argentina v Canada, 1189122 Peru v Canada, 1189124 Canada v Chile): in
@@ -106,7 +121,7 @@ audit (`UEL_US_COVERAGE_AUDIT.md`).
   The choice is saved in `localStorage` (`refootAdmin.coverageCountry`), so it holds across tabs and
   reloads. A stored country that leaves `countries.json` falls back to the US.
   - **Competition rows** show that country's numbers from `reports/country-coverage.json`, with the
-    same formula as the Countries tab (and `COPA_COVERAGE_AUDIT.md` section 1): matches with at least one
+    same formula as the Countries tab (and `docs/COPA_COVERAGE_AUDIT.md` section 1): matches with at least one
     clip whose cached `region` plays there ÷ finished matches. A country the report doesn't have yet
     shows **no data**, never 0%. Bar colours use the Countries tab's bands: green 90%+, orange 60-89%,
     red under 60%.
@@ -129,7 +144,7 @@ audit (`UEL_US_COVERAGE_AUDIT.md`).
 - **New countries appear on their own:** add the country to `countries.json` (and its `flags/{code}.svg`).
   The next fetch run measures it in both files, and the picker and grid list it with no code change.
 - **Not shown separately:** a competition with no rights holder in a country. Nothing in the config
-  records that yet (see `COPA_COVERAGE_AUDIT.md`), so it shows as a normal low percentage.
+  records that yet (see `docs/COPA_COVERAGE_AUDIT.md`), so it shows as a normal low percentage.
 
 ### Web Admin: country flags, status filter, Channels in the Coverage style (2026-12-08)
 
