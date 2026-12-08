@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:06:26Z",
+  "generated_at": "2026-12-08T22:11:37Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6957,8 +6957,8 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 8,
-          "covered": 3,
+          "total": 9,
+          "covered": 4,
           "matches": [
             {
               "match_id": 575413,
@@ -6967,8 +6967,6 @@
               "date": "2026-12-08",
               "covered": true,
               "not_in": [
-                "GB",
-                "IE",
                 "CA",
                 "ES",
                 "FR",
@@ -7067,6 +7065,30 @@
               "match_id": 575420,
               "home": "Manchester United FC",
               "away": "RB Leipzig",
+              "date": "2026-12-08",
+              "covered": true,
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
+            },
+            {
+              "match_id": 575421,
+              "home": "PAE AEK",
+              "away": "Galatasaray SK",
               "date": "2026-12-08",
               "covered": false,
               "pending": true

@@ -2,7 +2,7 @@
   "competition": "Champions League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-08T22:06:21Z",
+  "generated_at": "2026-12-08T22:11:29Z",
   "matches": [
     {
       "match_id": 575413,
@@ -20,14 +20,32 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "7yLpSD8DBpk",
+          "title": "Perez Brace Seals Victory! 🔥 | Villarreal 4-2 Sabah | UEFA Champions League Highlights",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-08T20:11:19Z",
+        "checks": 2,
+        "last": "2026-12-08T22:11:27Z",
         "sources": "073bc1fffd",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE"
         ],
         "countries": [
           "US",
@@ -187,6 +205,51 @@
       "match_id": 575420,
       "home_team": "Manchester United FC",
       "away_team": "RB Leipzig",
+      "date": "2026-12-08",
+      "videos": [
+        {
+          "video_id": "n-NTrN7hK6c",
+          "title": "United Earn Tough Draw At Home! 💪 | Man United 1-1 RB Leipzig | UEFA Champions League Highlights",
+          "published_at": "2026-12-08",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-08T22:11:27Z",
+        "sources": "073bc1fffd",
+        "covered": [
+          "GB",
+          "IE"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC6yW44UGJJBvYTlfC7CRg2Q",
+          "UCkZwB4IGoNBvRmVT2gaO4XA"
+        ]
+      }
+    },
+    {
+      "match_id": 575421,
+      "home_team": "PAE AEK",
+      "away_team": "Galatasaray SK",
       "date": "2026-12-08",
       "videos": []
     }
