@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:26:35Z",
+  "generated_at": "2026-12-08T22:31:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6958,7 +6958,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 9,
-          "covered": 8,
+          "covered": 9,
           "matches": [
             {
               "match_id": 575413,
@@ -7155,8 +7155,24 @@
               "home": "PAE AEK",
               "away": "Galatasaray SK",
               "date": "2026-12-08",
-              "covered": false,
-              "pending": true
+              "covered": true,
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
