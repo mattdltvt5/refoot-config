@@ -173,6 +173,38 @@
       ],
       "status": "rejected",
       "notes": "Checked 2026-12-04 (playlists.list, playlistItems.list, videos.list): the official Copa América channel's 'CONMEBOL Copa América USA 2024' (59) and 'GOLES' (17) playlists play almost everywhere but hold the film, recaps, team goal reels and votes, not per-match highlights (2 of 32 matches pair). No FR broadcaster with Copa América 2024 highlights found (beIN SPORTS France has only a 'Copa America 2019' playlist)."
+    },
+    {
+      "competition": "copa-america",
+      "country": "US",
+      "holder": "FOX Sports",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCooTLkxcpnTNx6vfOovfBFA",
+          "playlist_ids": [
+            "PLKHdj0BT9oN6AiWrcZt7t61-_3vs5Ud-n"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-12-08 from cached regionRestriction: FOX Soccer's '2024 Copa América Highlights' supplies 31 of the 32 cached US clips ('A vs. B Highlights | 2024 Copa América | Round'), allowed US and its territories (AS, FM, GU, MH, MP, PR, PW, UM, VI). Already configured as a sources.json playlist; registry entry added after COPA_COVERAGE_AUDIT.md (fix 3)."
+    },
+    {
+      "competition": "copa-america",
+      "country": "US",
+      "holder": "TUDN USA",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCSo19KhHogXxu3sFsOpqrcQ",
+          "playlist_ids": [
+            "PLKl0099ohpvGzB04i1_uSJdvLc1G4z4o4"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-12-08 from cached regionRestriction: TUDN USA's 'Resúmenes Copa América 2024' (Spanish) supplies 1 cached US clip ('HIGHLIGHTS | A vs B | Copa América 2024 - J1 | TUDN'), allowed PR and US. Already configured as a sources.json playlist; registry entry added after COPA_COVERAGE_AUDIT.md (fix 3)."
     }
   ]
 }
