@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: audit round 3 - unique team rows, readable phone headers, AA contrast, labels (2026-12-07)
+
+- **Team rows** had per-team ids (`dot-<team>`, `inp-<team>`), duplicated for every team in two competitions (88
+  clashes), so approving a channel candidate updated only the first copy. Rows are matched by `data-team` now: every
+  copy updates (green dot when that row has a playlist, else yellow).
+- **Contrast (WCAG AA):** palette tokens one shade darker - `--blue` #1976D2, `--blue-dark` #1565C0, `--green`
+  #2E7D32, `--red` #D32F2F, `--muted` #666666, `--warning-strong` #B45309 (orange text; `--yellow` stays for dots and
+  fills). Fixes white-on-blue tabs / pills / badges, green / orange / red counts and percentages, grey notes on the page
+  background. `theme-color` and `site.webmanifest` follow the blue.
+- **Phone (<= 600px) competition headers** keep the name: two rows (chevron, flag, name, team count; then the official
+  channel and Open) instead of a bare flag. Team lists start with a key (Channel / Playlist / Open on YouTube); the
+  chip words stay for screen readers.
+- **Tap targets / text:** Add broadcaster / Add team rows and Pipeline runs log links are 44px on phones; Coverage
+  section and gameweek headers 10px -> 11px.
+- **Labels:** the header "GitHub" button is now **Save** (aria-label "Save to GitHub"); Reload and every YouTube play
+  button have labels.
+- **Countries table:** the country column stays pinned while scrolling sideways; a soft shadow marks more columns.
+
 ### Web Admin: no status-stripe sliver at the Add broadcaster corner (2026-12-07)
 
 - Channels: a competition block draws its status (green / yellow / red) as a 4px inset stripe down its left edge,

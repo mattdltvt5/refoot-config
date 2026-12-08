@@ -15,23 +15,27 @@
     <link rel="icon" type="image/png" sizes="192x192" href="refoot-admin-icon-192.png?v=4">
     <link rel="apple-touch-icon" href="refoot-admin-icon-180.png?v=4">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#2196F3">
+    <meta name="theme-color" content="#1976D2">
     <meta name="apple-mobile-web-app-title" content="ReFoot Admin">
     <style>
         :root {
-            /* ── Light surface - brand & greys (existing 12 tokens; names unchanged) ── */
-            --blue:      #2196F3;
-            --blue-dark: #1976D2;
+            /* ── Light surface - brand & greys (existing 12 tokens; names unchanged) ──
+               One shade darker than the app's Material 500s so text meets WCAG AA
+               (4.5:1): white on blue / green / red fills, and coloured or grey text
+               on white and on --bg. Measured: blue 4.6, green 5.1, red 5.0 with white;
+               muted 5.7 on white, 5.2 on --bg. */
+            --blue:      #1976D2;
+            --blue-dark: #1565C0;
             --blue-bg:   #E3F2FD;
             --black:     #000000;
             --white:     #FFFFFF;
             --bg:        #F5F5F5;
             --border:    #E0E0E0;
             --text:      #212121;
-            --muted:     #757575;
-            --green:     #4CAF50;
-            --yellow:    #FF9800;
-            --red:       #F44336;
+            --muted:     #666666;
+            --green:     #2E7D32;
+            --yellow:    #FF9800;   /* dots and fills only - never text (orange text: --warning-strong) */
+            --red:       #D32F2F;
 
             /* ── Semantic colours - canonical per audit cluster (highest usage wins) ── */
             --accent:    var(--blue);    /* also-ran folded in: #1565C0 (log-info) */
@@ -44,7 +48,7 @@
             --bg-subtle:      #FAFAFA;   /* subtle row/section bg; folds #F2F2F2, #FAFFFB */
             --danger-soft:    #FFF8F8;   /* error background; folds #FFEBEE */
             --warning-soft:   #FFF3E0;   /* warning background */
-            --warning-strong: #E65100;   /* warning text */
+            --warning-strong: #B45309;   /* warning / "mid" text (5.0:1 on white) */
             --toast-bg:       #323232;   /* toast neutral background */
 
             /* ── Radius scale (3 steps from the audit radius clusters) ── */
@@ -64,7 +68,7 @@
             --row-name-min: calc(var(--space-6) * 3);
 
             /* ── App alignment: values hand-ported from refoot_flutter's ThemeData
-               (lib/app.dart: kPrimary #2196F3 = --blue, Material 2, Roboto) and its
+               (lib/app.dart: kPrimary #2196F3, here one shade darker for contrast; Material 2, Roboto) and its
                KnockoutTabTheme, so the admin reads as the same product. ── */
             --radius-card: 10px;       /* matchCardRadius */
             --radius-chip: 18px;       /* filterPillRadius (SelectionChip) */
@@ -338,7 +342,7 @@
         .cov-awaiting-label { margin-left: auto; font-size: 11px; color: var(--muted); font-style: italic; flex-shrink: 0; }
         /* Group separator inside the coverage panel */
         .cov-section-hdr {
-            font-size: 10px; font-weight: 600; color: var(--muted);
+            font-size: 11px; font-weight: 600; color: var(--muted);
             text-transform: uppercase; letter-spacing: 0.8px;
             padding: var(--space-2) var(--space-4) var(--space-1); background: var(--bg);
             border-bottom: 1px solid var(--border);
@@ -350,7 +354,7 @@
         .cov-matches { background: var(--bg-subtle); }
         .cov-gw-hdr {
             padding: var(--space-1) var(--space-4) 3px 36px;
-            font-size: 10px; font-weight: 600; color: var(--muted);
+            font-size: 11px; font-weight: 600; color: var(--muted);
             text-transform: uppercase; letter-spacing: 0.4px;
             background: var(--bg-subtle); border-bottom: 1px solid var(--border);
         }
@@ -817,24 +821,29 @@
         .add-team-msg:empty { display: none; }
 
         /* ── Mobile - defaults (hidden on desktop) ──────── */
-        .team-count-mobile { display: none; }
         .label-icon        { display: none; }
+        .team-legend       { display: none; }
 
         @media (max-width: 600px) {
-            /* Competition header: drop name + pill, show plain count */
-            .comp-name  { display: none; }
-            .comp-badge { display: none; }
-            .team-count-mobile {
-                display: inline;
-                font-size: 12px;
-                color: var(--on-dark-75);
-                padding: 0 var(--space-1);
-                flex-shrink: 0;
-                white-space: nowrap;
-            }
+            /* Competition header: two rows - chevron, flag, name and team count on
+               top (the tap row), the official channel chip and Open under it - so
+               the name stays (a flag alone can't tell the internationals apart). */
+            .comp-header { height: auto; flex-wrap: wrap; padding-bottom: var(--space-2); }
+            .comp-header-top { flex: 1 1 100%; min-height: var(--tap-min); }
+            .comp-ch-inline { margin-left: 0; }
 
-            /* Team chips: swap text label for icon */
-            .label-text { display: none; }
+            /* Team chips: swap text label for icon; the word stays for screen readers,
+               and a key above each team list says what the icons are. */
+            .label-text {
+                position: absolute; width: 1px; height: 1px; overflow: hidden;
+                clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+            }
+            .team-legend {
+                display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4);
+                padding: var(--space-2) var(--space-4); font-size: var(--font-small); color: var(--muted);
+                border-bottom: 1px solid var(--border); background: var(--bg-subtle);
+            }
+            .team-legend span { display: inline-flex; align-items: center; gap: var(--space-1); }
             .label-icon {
                 display: inline-flex;
                 align-items: center;
@@ -1042,10 +1051,17 @@
         .ctry-table tr > :last-child { padding-right: var(--space-3); }
         .ctry-table th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; }
         .ctry-table td.ctry-name, .ctry-table th.ctry-name { text-align: left; }
+        /* Sideways scroll: the country column stays put, and a soft inset shadow
+           marks a side with more columns (on the scroll box itself, so it doesn't
+           scroll; toggled by updateCountryFades). */
+        .ctry-table td.ctry-name { position: sticky; left: 0; z-index: 1; background: var(--white); }
+        .ctry-table th.ctry-name { left: 0; z-index: 3; }
+        .ctry-wrap.more-start .ctry-name { box-shadow: 1px 0 0 var(--border); }
+        .ctry-wrap.more-end { box-shadow: inset calc(-1 * var(--space-4)) 0 var(--space-3) calc(-1 * var(--space-3)) var(--shadow-12); }
         .ctry-table tr.ctry-live td.ctry-name { font-weight: 700; }
         .ctry-pct { font-variant-numeric: tabular-nums; border-radius: var(--radius-sm); padding: 2px 6px; }
         .ctry-pct.good { color: var(--green); }
-        .ctry-pct.mid  { color: #E65100; }
+        .ctry-pct.mid  { color: var(--warning-strong); }
         .ctry-pct.bad  { color: var(--red); }
         .ctry-status { font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--white); }
         .ctry-status.changed { border-color: var(--blue); }
@@ -1056,8 +1072,8 @@
         .cand-flag-note { color: var(--muted); font-size: 12px; padding: var(--space-1) var(--space-1) 10px; line-height: 1.5; }
         /* A panel's explainer, folded under "How this works" (open state remembered per panel). */
         .explain > summary { display: inline-flex; align-items: center; gap: var(--space-1); cursor: pointer;
-            color: var(--blue); font-weight: 600; padding: var(--space-1) 0; }
-        .explain > summary .chev { --chev-color: var(--blue); }
+            color: var(--blue-dark); font-weight: 600; padding: var(--space-1) 0; }
+        .explain > summary .chev { --chev-color: var(--blue-dark); }
         .explain-body { padding-top: var(--space-1); }
         @media (max-width: 1023px) { .explain > summary { min-height: var(--tap-min); font-size: var(--font-small); padding: 0; } }
 
@@ -1428,6 +1444,9 @@
             .ctry-status { min-height: var(--tap-min); }
             /* Room between neighbours so a thumb doesn't hit the next one. */
             .team-indicators, .cand-team-actions, .cand-tabs, .bcast-pl-entry { gap: var(--touch-gap); }
+            /* Full-width "Add" rows and the Pipeline runs log links. */
+            .add-bcast-btn, .add-team-btn { min-height: var(--tap-min); font-size: var(--font-small); }
+            .wf-run-link { min-height: var(--tap-min); }
         }
     </style>
 </head>
@@ -1587,8 +1606,8 @@
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
     <div class="header-right">
-        <button class="btn-ghost" id="save-btn" disabled><i class="fi-br-disk"></i> <span class="btn-txt">GitHub</span></button>
-        <button class="btn-ghost" id="reload-btn"><i class="fi-br-refresh"></i> <span class="btn-txt">Reload</span></button>
+        <button class="btn-ghost" id="save-btn" disabled aria-label="Save to GitHub" title="Save changes to GitHub (sources.json)"><i class="fi-br-disk"></i> <span class="btn-txt">Save</span></button>
+        <button class="btn-ghost" id="reload-btn" aria-label="Reload data" title="Reload data from GitHub"><i class="fi-br-refresh"></i> <span class="btn-txt">Reload</span></button>
         <button class="btn-icon" id="lock-btn" title="Lock (sign out)" style="display:none"><i class="fi-br-lock"></i></button>
         <div class="settings-btn-wrap">
             <button class="btn-icon" id="settings-btn" title="Settings"><i class="fi-br-home-settings"></i><span class="side-label">Settings</span></button>
@@ -2030,7 +2049,6 @@ function toPlArray(v) {
     if (Array.isArray(v)) return v.map(s => String(s)).filter(s => s.length > 0);
     return (typeof v === 'string' && v.length > 0) ? [v] : [];
 }
-function sid(name) { return String(name ?? '').replace(/[^a-zA-Z0-9]/g,'_'); }
 function validCh(v) { return v.length===0 || (v.startsWith('UC') && v.length===24); }
 function validPl(v) { return v.length===0 || (v.length>=10 && (v.startsWith('PL') || v.startsWith('UU'))); }
 function parseChannelId(v) {
@@ -2486,8 +2504,14 @@ async function approveCandidate(comp, team, cand, card, btn) {
         document.querySelectorAll('.ch-input[data-team]').forEach(inp => {
             if (inp.dataset.team === team) { inp.value = channelId; styleInp(inp); }
         });
-        const dot = document.getElementById('dot-' + sid(team));
-        if (dot) { dot.classList.remove('dot-red'); dot.classList.add('dot-yellow'); }
+        // Every copy of the team's row (a team can be listed under several
+        // competitions): green when that row has a playlist too, else yellow.
+        document.querySelectorAll('.dot[data-team]').forEach(dot => {
+            if (dot.dataset.team !== team) return;
+            const pl = dot.closest('.team-row')?.querySelector('.pl-input');
+            dot.classList.remove('dot-red', 'dot-yellow', 'dot-green');
+            dot.classList.add(pl && pl.value.trim() ? 'dot-green' : 'dot-yellow');
+        });
 
         candApproved.add(comp + '::' + team);
         card.classList.add('approved');
@@ -3930,7 +3954,9 @@ function renderCoverage(data) {
             const ratio = document.createElement('span');
             ratio.className   = 'cov-ratio';
             ratio.textContent = covered + '/' + total;
-            ratio.style.color = total === 0 ? 'var(--muted)' : barColor;
+            // Text, not a fill: the bar's orange (--yellow) is too light to read, so a
+            // partial count uses the orange text shade.
+            ratio.style.color = total === 0 ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
 
             let filterBtn = null;
             if (missingCount > 0 && total > 0) {
@@ -4153,7 +4179,7 @@ function makeTeamRow(teamName, ch, pl, hasComp, compName) {
 
     const statusDot = document.createElement('div');
     statusDot.className = 'dot ' + dotC;
-    statusDot.id = 'dot-' + sid(teamName);
+    statusDot.dataset.team = teamName;   // not an id: a team can appear under several competitions
     statusDot.title = (hasCh0 && hasPl0) ? 'Channel and playlist set'
                     : (hasCh0 || hasPl0) ? 'Partial - channel or playlist missing'
                     : 'No channel or playlist';
@@ -4170,7 +4196,6 @@ function makeTeamRow(teamName, ch, pl, hasComp, compName) {
     const chChip = makeChip('Channel', hasCh0, false, 'fi-br-home');
     const chInp = document.createElement('input');
     chInp.className = 'ch-input sm' + (ch&&validCh(ch)?' valid':ch?' bad':'');
-    chInp.id = 'inp-' + sid(teamName);
     chInp.dataset.team = teamName;
     chInp.value = ch;
     chInp.placeholder = "Team's channel (UCxxxx)";
@@ -4208,12 +4233,16 @@ function makeTeamRow(teamName, ch, pl, hasComp, compName) {
     const chPlayA = document.createElement('a');
     chPlayA.className = 'yt-btn';
     chPlayA.target = '_blank';
-    chPlayA.innerHTML = '<i class="fi-br-play"></i>';
+    chPlayA.setAttribute('aria-label', 'Open ' + teamName + '’s channel on YouTube');
+    chPlayA.title = 'Open the channel on YouTube';
+    chPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
 
     const plPlayA = document.createElement('a');
     plPlayA.className = 'yt-btn';
     plPlayA.target = '_blank';
-    plPlayA.innerHTML = '<i class="fi-br-play"></i>';
+    plPlayA.setAttribute('aria-label', 'Open ' + teamName + '’s playlist on YouTube');
+    plPlayA.title = 'Open the playlist on YouTube';
+    plPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
 
     function updateTeamYtBtns() {
         const cv = chInp.value.trim(), pv = plInp.value.trim();
@@ -4294,8 +4323,7 @@ function buildUI() {
             hdrTop.innerHTML = '<span class="chev" id="chev-' + comp.slug + '"><i class="fi-br-angle-right"></i></span>'
                 + '<img class="comp-flag" src="' + FLAGS[comp.name] + '" alt="">'
                 + '<span class="comp-name" title="' + comp.name.toUpperCase() + '">' + comp.name.toUpperCase() + '</span>'
-                + '<span class="comp-badge">' + allTeams.length + ' teams</span>'
-                + '<span class="team-count-mobile">' + allTeams.length + '</span>';
+                + '<span class="comp-badge">' + allTeams.length + ' teams</span>';
 
             // ── Official channel chip - inline on the right ──
             const chipWrap = document.createElement('div');
@@ -4408,6 +4436,15 @@ function buildUI() {
             // ── Team list ─────────────────────────────────────
             const list = document.createElement('div');
             list.className = 'team-list'; list.id = 'list-'+comp.slug;
+            if (allTeams.length) {
+                // Phones only (CSS): what the chip icons mean.
+                const legend = document.createElement('div');
+                legend.className = 'team-legend';
+                legend.innerHTML = '<span><i class="fi-br-home" aria-hidden="true"></i> Channel</span>'
+                    + '<span><i class="fi-br-list" aria-hidden="true"></i> Playlist</span>'
+                    + '<span><i class="fi-br-play" aria-hidden="true"></i> Open on YouTube</span>';
+                list.appendChild(legend);
+            }
 
             if (allTeams.length === 0) {
                 const note = document.createElement('div');
@@ -4484,7 +4521,9 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     bPlayA.className = 'yt-btn' + (lastValid ? '' : ' disabled');
     bPlayA.href = lastValid ? 'https://www.youtube.com/playlist?list=' + lastValid : '#';
     bPlayA.target = '_blank';
-    bPlayA.innerHTML = '<i class="fi-br-play"></i>';
+    bPlayA.setAttribute('aria-label', 'Open this broadcaster’s playlist on YouTube');
+    bPlayA.title = 'Open the playlist on YouTube';
+    bPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
     viewEl.appendChild(bPlayA);
 
     // ── Edit mode ──────────────────────────────────────────
@@ -5044,6 +5083,22 @@ function activateTab(name) {
 
 // Phone / tablet: the tab row scrolls sideways when the pills don't fit. Keep
 // the selected pill fully in view.
+// Countries table: which sides have columns off-screen.
+function updateCountryFades() {
+    const w = document.getElementById('countries-body');
+    if (!w) return;
+    const max = w.scrollWidth - w.clientWidth;
+    w.classList.toggle('more-start', max > 1 && w.scrollLeft > 1);
+    w.classList.toggle('more-end', max > 1 && w.scrollLeft < max - 1);
+}
+(() => {
+    const w = document.getElementById('countries-body');
+    if (!w) return;
+    w.addEventListener('scroll', updateCountryFades, { passive: true });
+    window.addEventListener('resize', updateCountryFades);
+    new MutationObserver(updateCountryFades).observe(w, { childList: true });
+})();
+
 // Which sides of the phone tab bar have tabs off-screen (their fade shows).
 // "How this works" explainers: closed by default, each remembers being opened.
 document.querySelectorAll('details.explain[data-explain]').forEach(d => {
