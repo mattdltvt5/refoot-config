@@ -55,6 +55,57 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   key you enter at sign-in. It is an interactive lookup, so the options for moving it are in the PR, not
   built here. No YouTube key is in `admin.html` or was ever committed.
 
+### Per-season files for tournament groups, the Home index and country coverage (2026-12-08)
+
+- **Three more caches follow the `{type}/{slug}/{season}.json` layout**, next to their flat files:
+
+  | Flat path (**deprecated**, still written as is) | Per-season path (new) | Season key |
+  |---|---|---|
+  | `tournament-groups/{slug}.json` | `tournament-groups/{slug}/{season}.json` | UCL/UEL: league season. World Cup / Euro / Copa: tournament year |
+  | `home-index/{YYYY-MM}.json` | `home-index/{season}/{YYYY-MM}.json` | league season of the month |
+  | `home-index/index.json` | `home-index/{season}/index.json` (only that season's `months`) | league season |
+  | `reports/country-coverage.json` | `reports/country-coverage/{season}.json` | league season of the run |
+
+- **Season keys.** The league season is its start year and rolls over on 1 August UTC, the same rule as
+  `season_utils.current_season`, `rights/{season}.json` and the app's `SeasonDateCalculator`: July 2026 is
+  2025, August 2026 is 2026. The World Cup, Euro and Copa are keyed by tournament year (World Cup 2026 is
+  `2026`, though it is played in league season 2025). The rules live in one place, `scripts/season_paths.py`.
+- **Dual-write.** Each writer keeps writing the flat path with exactly the content it always had, and writes
+  the per-season copy next to it. The app and the Web Admin read the flat paths until they switch. **Don't
+  remove the flat paths** until the app has moved (see the follow-up list in the PR).
+  - `sync_tournaments.py` writes the per-season file for **every** `tournament-groups/*.json`, not only the
+    tournaments fetched this run, so Copa (its own job, paused) and the World Cup / Euro get one too. A file
+    without a `season` field is keyed by its first kickoff's year.
+  - `build_home_index.py` files each month under its league season and prunes stale per-season files the
+    way it prunes the flat ones.
+  - `country_coverage.py` keeps the per-season copy equal to the flat report, and creates it once even when
+    the numbers did not change (the first run, or the first run of a new season).
+  - All three skip writes when only `generated_at` would change, so there's no extra commit churn.
+- **Web Admin:** the Countries tab reads `reports/country-coverage/{season}.json` first and falls back to
+  the flat report.
+- **`fetch-highlights.yml`** also commits `reports/country-coverage/`. `tournament-groups/` and `home-index/`
+  were already added whole.
+- **Seeding the copies (one-off, optional):** `scripts/migrate_per_season_files.py` copies today's flat files
+  into their per-season paths, with no API calls. The writers create the same files on their next run anyway.
+  Run it on a branch, never on main:
+
+  ```
+  python scripts/migrate_per_season_files.py           # dry run: prints the plan, writes nothing
+  python scripts/migrate_per_season_files.py --apply   # writes the copies (flat files untouched)
+  git add tournament-groups/ home-index/ reports/country-coverage/
+  git commit -m "chore: seed per-season files [skip ci]"   # then open a PR
+  ```
+
+  On today's data, it writes 31 files: `world-cup/2026`, `euro-cup/2024` and `copa-america/2024`; 24 month
+  files under `home-index/2023|2025|2026/` plus three season manifests; and `reports/country-coverage/2026.json`.
+  `ucl/2026` and `uel/2026` are already up to date.
+- **`fixtures/seasons.json` `tournament_archives`** now also lists `world-cup`, `euro-cup` and
+  `copa-america`. The shape is unchanged. The app lists only years before its current one, and each of these
+  is the current edition, so no season selector changes today.
+- **Files:** `scripts/season_paths.py` (new), `scripts/migrate_per_season_files.py` (new),
+  `scripts/sync_tournaments.py`, `scripts/build_home_index.py`, `scripts/country_coverage.py`, `admin.html`,
+  `.github/workflows/fetch-highlights.yml`, `scripts/tests/test_per_season_files.py` (new).
+
 ### One shared YouTube quota tracker, per-job budgets, schedules clear of the reset (2026-12-08)
 
 - **Every YouTube-spending script records its units in `highlights/quota-tracker.json`**, by quota day, job
@@ -2007,9 +2058,13 @@ Champions League (in that order, via `job_order`), then the Europa League.
 | `uicons/` | Flaticon UIcons Bold Rounded webfont (used by the admin panel) |
 | `highlights/` | Pre-built video metadata written by the fetch-highlights Action (`{slug}/{season}/{stem}.json`) |
 | `fixtures/` | Per-league fixture artifacts (`{slug}/{season}.json`) — all match statuses, GroupMatch shape, written by the incremental run (every 5 minutes via cron-job.org `workflow_dispatch`) |
-| `home-index/` | Cross-competition, date-indexed Home artifact — per-month files (`{YYYY-MM}.json`) + `index.json` manifest; derived from `fixtures/`, `highlights/`, `tournament-groups/` (no new API calls); regenerated with the fixtures write |
+| `home-index/` | Cross-competition, date-indexed Home artifact — per-month files (`{YYYY-MM}.json`) + `index.json` manifest; derived from `fixtures/`, `highlights/`, `tournament-groups/` (no new API calls); regenerated with the fixtures write. **The flat files are deprecated**; the same files are also written to `home-index/{season}/` (league season of the month) |
+| `tournament-groups/` | Tournament caches: `{slug}.json` (**deprecated** flat path, the current edition, still read by the app) + `{slug}/{season}.json` (league season for UCL/UEL, tournament year for World Cup / Euro / Copa) |
+| `reports/country-coverage.json` | Per-country playable share (Web Admin Countries tab). **Deprecated** flat path; the same report is in `reports/country-coverage/{season}.json` |
 | `standings/` | Pre-built standings cache (`{slug}/{season}.json`) — written daily by sync-standings |
 | `scripts/season_utils.py` | Canonical `current_season(now=None)` — the shared August-boundary rule used by both the standings and fixtures pipelines |
+| `scripts/season_paths.py` | Per-season paths and season keys (league season, tournament year) for the dual-written caches |
+| `scripts/migrate_per_season_files.py` | One-off: copies the flat caches into their per-season paths (dry run unless `--apply`; never on main) |
 | `scripts/highlights_common.py` | Shared utilities, title filter constants, `is_highlight_title()`, `_normalize()`, `team_tokens()`, `DOMESTIC_LEAGUE_COMPS`, `TEAM_TITLE_ALIASES`, and `season_for_competition()` |
 | `scripts/fixture_providers.py` | Pluggable fixture provider layer — `FixtureProvider` capability model, `PROVIDERS` registry + `get_provider()` / `iter_job_providers()`, `FootballDataProvider` (all-status fetch with `_raw_cache`, `get_fixtures()`, `get_full_season()`, `get_standings()`, `get_tournament_groups()`), `ApiSportsProvider`, `TheSportsDBProvider` (round cache `highlights/thesportsdb-rounds.json`, `TsdbTeamIndex` football-data team matching, `compute_league_table()`), and `APISPORTS_COMPETITIONS` config registry |
 | `scripts/fetch_highlights.py` | Incremental update script (every 5 minutes via cron-job.org `workflow_dispatch`; rounds back off by age, see [Round backoff](#round-backoff-incremental-run)) |
@@ -3077,6 +3132,11 @@ highlights in the meantime.
 Euro Cup, World Cup, Champions League, and Copa América each write a JSON file to
 `tournament-groups/{slug}.json`.  The Flutter app reads these files via
 `TeamCacheService.fetchTournamentData()` to populate the Groups and Knockout tabs.
+
+> **Deprecated flat path.** `tournament-groups/{slug}.json` is still written exactly as before, and every
+> run also writes `tournament-groups/{slug}/{season}.json` for each slug (league season for UCL/UEL,
+> tournament year for World Cup / Euro / Copa; see `scripts/season_paths.py`). The app reads the flat file
+> for the current season and the per-season file for past ones; new readers should use the per-season path.
 
 ### Writers
 

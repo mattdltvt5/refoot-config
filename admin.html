@@ -3573,7 +3573,26 @@ async function rejectGapProposal(p, card, btn) {
 
 // ── Countries tab ─────────────────────────────────────────
 const COUNTRIES_FILE        = 'countries.json';
+// Flat report path: DEPRECATED, still written by the pipeline as is. The
+// per-season copy (reports/country-coverage/<season>.json) is read first.
 const COUNTRY_REPORT_FILE   = 'reports/country-coverage.json';
+function countryReportSeasonFile(season) { return 'reports/country-coverage/' + season + '.json'; }
+
+// League season of a date: the August rollover (UTC) shared with rights/<season>.json
+// and the pipeline's season_utils.current_season.
+function leagueSeasonOf(d) { return d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1; }
+
+// Fetch the first URL that answers OK, in order (a per-season path, then its
+// deprecated flat fallback). Resolves to the last response when none is OK.
+async function fetchFirstOk(urls, fetchFn) {
+    const f = fetchFn || fetch;
+    let res = null;
+    for (const url of urls) {
+        try { res = await f(url); } catch (e) { res = null; continue; }
+        if (res && res.ok) return res;
+    }
+    return res || { ok: false };
+}
 const COUNTRY_STATUSES      = ['live', 'testing', 'hidden'];
 let countriesDoc = null;        // countries.json as loaded
 let countryEdits = {};          // code -> new status (unsaved)
@@ -3588,12 +3607,13 @@ async function loadCountries() {
     try {
         const bust = '?_=' + Date.now();
         const base = 'https://raw.githubusercontent.com/' + GH_OWNER + '/' + GH_REPO + '/main/';
-        const season = new Date().getUTCMonth() >= 7 ? new Date().getUTCFullYear() : new Date().getUTCFullYear() - 1;
+        const season = leagueSeasonOf(new Date());
         // countries.json is edited here: read it fresh. The report and the
         // registry are pipeline output / hand-edited elsewhere: CDN is fine.
         const [cJson, rRes, gRes] = await Promise.all([
             readConfigJson(COUNTRIES_FILE),
-            fetch(base + COUNTRY_REPORT_FILE + bust),
+            fetchFirstOk([base + countryReportSeasonFile(season) + bust,
+                          base + COUNTRY_REPORT_FILE + bust]),
             fetch(base + 'rights/' + season + '.json' + bust),
         ]);
         countriesDoc  = cJson;
