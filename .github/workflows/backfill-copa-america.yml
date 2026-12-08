@@ -54,3 +54,11 @@ jobs:
                 && git pull --rebase \
                 && git push
                )
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

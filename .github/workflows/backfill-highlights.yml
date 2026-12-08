@@ -31,6 +31,16 @@ jobs:
   backfill:
     runs-on: ubuntu-latest
 
+    # Never alongside fetch-highlights: both use the `youtube-quota` group
+    # (replaces the old highlights/backfill.lock). cancel-in-progress: false, so
+    # neither is killed mid-commit. While this run is queued or running,
+    # fetch-highlights' gate job keeps fetch OUT of the group (it runs with no
+    # YouTube key instead), so the 5-minute fetch dispatches can't replace this
+    # run's pending slot. See README "Quota budget" for the residual race.
+    concurrency:
+      group: youtube-quota
+      cancel-in-progress: false
+
     permissions:
       contents: write   # allow the bot to commit and push highlights/
 
@@ -61,7 +71,8 @@ jobs:
       - name: Run backfill
         run: python scripts/backfill_highlights.py
 
-      # Commit updated highlights/ and runtime state files.
+      # Commit updated highlights/ (the script also commits per competition and
+      # records its quota units as it goes; this is the backstop).
       # [skip ci] prevents this commit from re-triggering any workflow.
       - name: Commit and push if changed
         run: |
@@ -75,3 +86,11 @@ jobs:
                 && git pull --rebase \
                 && git push
                )
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

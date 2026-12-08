@@ -11,7 +11,10 @@ name: Find channel candidates (off-season, manual — sanctioned search.list)
 # wired into fetch-highlights (4-hour incremental) or discover-season-playlists.
 # It searches ONLY teams the missing-channel detector flagged for AVAILABLE
 # competitions, under a hard search cap (default 50, clamped to a safe quota
-# fraction). Writes highlights/channel-candidates.json only.
+# fraction). Writes highlights/channel-candidates.json only. Every search.list
+# (100 units) and channels.list (1 unit) is checked against the shared tracker
+# first (job "find-channel-candidates", quota-config.json; never the fetch
+# reserve) and recorded; the last step commits the units.
 
 on:
   workflow_dispatch:
@@ -65,3 +68,11 @@ jobs:
                 && git pull --rebase -X ours origin main \
                 && git push
                )
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py
