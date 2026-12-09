@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:16:26Z",
+  "generated_at": "2026-12-09T22:21:28Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -7712,7 +7712,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 18,
-          "covered": 16,
+          "covered": 18,
           "matches": [
             {
               "match_id": 575413,
@@ -8004,9 +8004,24 @@
               "home": "Liverpool FC",
               "away": "FC Porto",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575315,
@@ -8062,9 +8077,24 @@
               "home": "VfB Stuttgart",
               "away": "Lille OSC",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575286,
