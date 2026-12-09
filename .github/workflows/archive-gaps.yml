@@ -1,0 +1,86 @@
+name: Archive gaps (weekly retry of past seasons' matches with no clip)
+
+# Runs scripts/archive_gaps.py: the alternatives pass in archive mode. Every
+# competition's last season, only FINISHED matches with no clip at all, and only
+# when due() says so (once, then once more after a source / club channel / title
+# alias / title rule change), searched BACKFILL_MAX_YT_PAGES deep. So a fix made
+# for this season also reaches last season's gaps without a manual backfill.
+#
+# YouTube: playlistItems.list + videos.list only (never search.list), inside
+# ARCHIVE_BUDGET (default 1,000 units) and job "archive-gaps" in
+# quota-config.json (never the fetch reserve). The last step commits its units to
+# highlights/quota-tracker.json.
+#
+# Commits ONLY highlights/ (with [skip ci]).
+
+on:
+  schedule:
+    # Tuesday 10:30 UTC: 2 h 30 / 3 h 30 into the quota day (PST / PDT), 30 min
+    # after the Monday-only jobs' slot and on its own day.
+    - cron: '30 10 * * 2'
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "YouTube unit budget for this run (blank = 1000)"
+        required: false
+        default: ""
+
+jobs:
+  archive:
+    name: Retry past seasons' matches with no clip
+    runs-on: ubuntu-latest
+
+    # Writes highlights/ like fetch and backfill: same `youtube-quota` group, never
+    # alongside them. fetch-highlights' gate keeps fetch out of the group while
+    # this run is queued or running (see that workflow's gate job).
+    concurrency:
+      group: youtube-quota
+      cancel-in-progress: false
+
+    permissions:
+      contents: write   # commit highlights/
+
+    env:
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      ARCHIVE_BUDGET:  ${{ inputs.budget }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run archive pass
+        run: python scripts/archive_gaps.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add highlights/
+          git reset -q -- highlights/quota-tracker.json highlights/.quota-run.json 2>/dev/null || true
+          git diff --cached --quiet \
+            && echo "No changes - skipping commit" \
+            || {
+                 git commit -m "chore: archive gaps retry [skip ci]" \
+                 && for i in 1 2 3 4 5; do
+                      git pull --rebase --autostash -X theirs origin main && git push && break
+                      git rebase --abort 2>/dev/null || true
+                      sleep $((2 ** i))
+                    done
+               }
+
+      # Commit this run's YouTube units into highlights/quota-tracker.json (the
+      # shared tracker): re-reads main, ADDS the units per day/job/method,
+      # commits [skip ci] as github-actions[bot], retries 5x; fails loudly.
+      # Skipped when the run spent no units (no highlights/.quota-run.json).
+      - name: Record YouTube quota
+        if: always() && hashFiles('highlights/.quota-run.json') != ''
+        run: python scripts/quota_sync.py

@@ -32,6 +32,13 @@
       "nextExpected": "Copa América 2028 (9 Jun to 9 Jul 2028)"
     },
     {
+      "file": "archive-gaps.yml",
+      "label": "Archive gaps retry",
+      "cadenceMin": 10080,
+      "graceMin": 1440,
+      "state": "active"
+    },
+    {
       "file": "detect-alias-gaps.yml",
       "label": "Alias gap detector",
       "cadenceMin": 1440,

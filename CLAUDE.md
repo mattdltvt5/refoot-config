@@ -60,9 +60,12 @@ Common icons already in use in this project:
 - `scripts/fetch_highlights.py` — incremental update (every ~5 minutes: cron-job.org dispatches `fetch-highlights.yml`; no GitHub `schedule:`)
 - `scripts/backfill_highlights.py` — full-season backfill (manual `workflow_dispatch` only)
 - `rights/{season}.json` — rights registry (config, hand-edited; schema `rights/rights.schema.json`); read by `scripts/rights_registry.py` and the weekly `scripts/source_health_scan.py`, which writes `reports/source-health/{season}/` and never edits config or cache
-- `.github/workflows/` — 16 workflows; check each file's `on:` for its trigger. Main ones:
+- `.github/workflows/` — 17 workflows; check each file's `on:` for its trigger. Main ones:
   - `fetch-highlights.yml` (scheduled main run: highlights, `sync_tournaments`, `sync_standings`, `build_home_index`, `push_events` goal/result alerts, `commit_gate`)
   - `backfill-highlights.yml` / `backfill-copa-america.yml` (manual backfills)
+  - `archive-gaps.yml` (weekly, `scripts/archive_gaps.py`): retries last season's matches with no clip, at backfill
+    depth, once and again after a source / alias / title-rule change (the fetch's catch-up leaves them out). Shares
+    the `youtube-quota` group; fetch's gate waits for it like for a backfill
   - `sync-standings.yml` (league tables), `sync-teams.yml` (team lists), `sync-copa-tournament.yml` (Copa América)
   - `run-tests.yml` (pytest, `scripts/tests`), `pages.yml` (admin + legal pages on GitHub Pages)
   - diagnostics / discovery: `audit-no-highlight-buckets.yml`, `detect-alias-gaps.yml`, `discover-playlists-readonly.yml`, `discover-season-playlists.yml`, `find-channel-candidates.yml`, `verify-playlist-owners.yml`, `source-health-scan.yml` (weekly, read-only; commits only `reports/source-health/`), `gap-finder.yml` (daily, read-only proposals for country-coverage gaps; commits only `reports/gap-finder/latest.json`; approved in the admin's Countries tab)
@@ -82,7 +85,8 @@ safe, so every team, channel, league and country with the same cause is fixed to
 3. **Prefer a rule over a list.** A per-channel / per-team / per-country constant (like `CLUB_SCORE_RECAP_CHANNELS`)
    is allowed only when the measurement shows the general rule is unsafe. Its comment must say so, with the evidence.
    Title vocabulary (allowlist / blocklist / youth markers / Unicode folding) applies to every source.
-4. **Fix the cache with the same rule.** A guard in `EXISTING_RECORD_GUARDS` or a rule-driven pass
+4. **Fix the cache with the same rule.** Last season's gaps are retried by the weekly `archive-gaps.yml`, so a rule
+   fix reaches them without a manual backfill. A guard in `EXISTING_RECORD_GUARDS` or a rule-driven pass
    (`strip_youth_reserve.py`, `--dry-run` first) cleans existing records; re-opening goes through a version
    (`TITLE_RULES_VERSION` per competition, `CLUB_TITLE_RULES_VERSION` for club channels), not per-team timestamps.
 5. **Teach the detectors.** `gap_finder.py` must classify what the matcher now takes the same way (reuse the matcher's

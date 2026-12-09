@@ -379,6 +379,7 @@ SCRIPT_JOBS = {
     "discover_playlists_readonly.py": "discover-playlists-readonly",
     "strip_region_restricted.py": "strip-region-restricted",
     "prune_non_embeddable.py": "prune-non-embeddable",
+    "archive_gaps.py": "archive-gaps",
 }
 
 
@@ -417,7 +418,7 @@ YOUTUBE_WORKFLOWS = [
     "detect-alias-gaps.yml", "gap-finder.yml", "source-health-scan.yml",
     "verify-playlist-owners.yml", "discover-season-playlists.yml",
     "find-channel-candidates.yml", "audit-no-highlight-buckets.yml",
-    "discover-playlists-readonly.yml",
+    "discover-playlists-readonly.yml", "archive-gaps.yml",
 ]
 
 
@@ -449,12 +450,16 @@ def test_fetch_and_backfill_share_the_youtube_quota_group():
     assert re.search(r"concurrency:\s*\n\s*group: youtube-quota\s*\n\s*cancel-in-progress: false", backfill)
     fetch = wf("fetch-highlights.yml")
     assert "'youtube-quota'" in fetch and "cancel-in-progress: false" in fetch
-    # The gate keeps fetch out of the group (and off YouTube) while a backfill waits.
-    assert "--workflow backfill-highlights.yml" in fetch
+    archive = wf("archive-gaps.yml")
+    assert re.search(r"concurrency:\s*\n\s*group: youtube-quota\s*\n\s*cancel-in-progress: false", archive)
+    # The gate keeps fetch out of the group (and off YouTube) while a backfill or
+    # an archive-gaps run waits.
+    assert "for workflow in backfill-highlights.yml archive-gaps.yml; do" in fetch
+    assert '--workflow "$workflow"' in fetch
     assert "fetch-highlights-no-youtube" in fetch
     assert "needs.gate.outputs.youtube != 'false' && secrets.YOUTUBE_API_KEY || ''" in fetch
     for path in WORKFLOWS.glob("*.yml"):
-        if path.name not in ("fetch-highlights.yml", "backfill-highlights.yml"):
+        if path.name not in ("fetch-highlights.yml", "backfill-highlights.yml", "archive-gaps.yml"):
             assert "youtube-quota" not in path.read_text(encoding="utf-8"), path.name
 
 
@@ -498,6 +503,7 @@ def test_low_priority_schedules_are_spaced_out():
         "gap-finder.yml": (9 * 60, "*"),
         "discover-season-playlists.yml": (9 * 60 + 30, "1"),
         "source-health-scan.yml": (10 * 60, "1"),
+        "archive-gaps.yml": (10 * 60 + 30, "2"),
     }
     times = sorted(t for t, _ in starts.values())
     assert all(b - a >= 30 for a, b in zip(times, times[1:]))
