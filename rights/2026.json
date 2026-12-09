@@ -706,6 +706,23 @@
       "channels": [],
       "status": "unverified",
       "notes": "Holder to confirm (France, 2026/27)."
+    },
+    {
+      "competition": "uel",
+      "country": "US",
+      "holder": "CBS / Paramount+",
+      "role": "highlights",
+      "channels": [
+        {
+          "channel_id": "UCf8YPuOWXlpTS7RibaJlP4g",
+          "playlist_ids": [
+            "PLJrSgXxwLS0s",
+            "PLF1A3xcj_XjauRnOMIAX0CQbMhJbbcDvN"
+          ]
+        }
+      ],
+      "status": "approved",
+      "notes": "Verified 2026-12-09 on the public playlist pages (no API call): CBS Sports Golazo - Europe (@CBSSportsGolazoEurope) '2026/27 UEFA Europa League Highlights' holds extended highlights of every played league-phase match ('A vs. B: Extended Highlights | UEL League Phase MDn | CBS Sports Golazo'; all 89 titles replayed offline pass the matcher), plus a few ALL GOALS round-ups the both-teams rule skips. 'UEL 2025-26: Extended Highlights' covers last season. Region availability not yet known (probably US, Paramount+); the pipeline reads it from videos.list. The channel's uploads also carry EFL, SPFL and UECL, so only the playlists are configured (sources.json playlists, label 'CBS Sports Golazo Europe')."
     }
   ]
 }

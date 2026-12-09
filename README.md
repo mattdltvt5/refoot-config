@@ -4,6 +4,22 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League: CBS Sports Golazo - Europe playlists (2026-12-09)
+
+- **`sources.json`**: two new Europa League broadcaster playlists under a new label, `CBS Sports Golazo Europe`.
+  - `PLJrSgXxwLS0s` (2026/27) and `PLF1A3xcj_XjauRnOMIAX0CQbMhJbbcDvN` (2025/26), on `@CBSSportsGolazoEurope`.
+  - They hold "A vs. B: Extended Highlights | UEL League Phase MDn" for every played match. Offline, all 89
+    titles on the page pass the tier-4 rules against the 2026 fixtures (including "Beer-Sheva", "RB Salzburg",
+    "Lech Poznan").
+  - It has its own label because discovery replaces a label's list with one playlist.
+  - Only the playlists are configured: the channel's uploads also carry EFL, SPFL and UECL.
+- **`rights/2026.json`**: a US · CBS / Paramount+ · highlights entry, approved. Region availability isn't known
+  yet (probably US only); the pipeline reads it from `videos.list`.
+- The Europa League sources fingerprint changes, so the alternatives pass re-opens every UEL match once. The
+  audit's 8 no-clip matches are all in the playlist.
+- `discover_playlists_readonly.py`: the label is in `_MULTI_COMP_LABELS`.
+- Tests: `scripts/tests/test_uel_cbs_europe.py`.
+
 ### Coverage-gaps audit report (2026-12-09)
 
 - **`docs/coverage_gaps_2026-12-09.md`**: a read-only audit of why Copa América 2024, Euro 2024 and Europa

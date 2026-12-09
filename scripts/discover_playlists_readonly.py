@@ -37,7 +37,7 @@ QUOTA_JOB = "discover-playlists-readonly"
 
 # Broadcaster labels flagged in the audit as hosting MULTIPLE competitions —
 # their channels must distinguish competitions in the real playlist titles.
-_MULTI_COMP_LABELS = {"CBS Sport Golazo", "TUDN USA", "Fox Soccer", "FOX sports"}
+_MULTI_COMP_LABELS = {"CBS Sport Golazo", "CBS Sports Golazo Europe", "TUDN USA", "Fox Soccer", "FOX sports"}
 
 _MAX_PAGES = 5              # per-channel pagination cap (keeps quota bounded)
 _TEAM_SAMPLE = 4           # sample only a few Tier-1c/1d team playlists
