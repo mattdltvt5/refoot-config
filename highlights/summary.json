@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:21:28Z",
+  "generated_at": "2026-12-09T16:26:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -8132,7 +8132,7 @@
           "gameweek": "MD4",
           "stem": "matchday-4",
           "total": 18,
-          "covered": 16,
+          "covered": 17,
           "matches": [
             {
               "match_id": 1002594828,
@@ -8281,7 +8281,25 @@
               "home": "Levski Sofia",
               "away": "Jagiellonia Białystok",
               "date": "2026-11-05",
-              "covered": false
+              "covered": true,
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594836,

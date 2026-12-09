@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD4",
   "stem": "matchday-4",
-  "generated_at": "2026-12-09T13:26:25Z",
+  "generated_at": "2026-12-09T16:26:36Z",
   "matches": [
     {
       "match_id": 1002594828,
@@ -453,12 +453,26 @@
       "home_team": "Levski Sofia",
       "away_team": "Jagiellonia Białystok",
       "date": "2026-11-05",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "6ZBb2p307T0",
+          "title": "Levski Sofia vs. Jagiellonia Białystok: Extended Highlights | UEL League Phase MD 4 | CBS Sports",
+          "published_at": "2026-11-05",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-09T13:36:15Z",
-        "sources": "bcaa8bf1d1",
-        "covered": [],
+        "checks": 4,
+        "last": "2026-12-09T16:26:30Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
