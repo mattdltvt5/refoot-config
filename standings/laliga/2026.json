@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:23:23.596279Z",
+  "generated_at": "2026-12-09T20:46:38.700899Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -102,6 +102,25 @@
     {
       "position": 6,
       "team": {
+        "id": 77,
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
+      },
+      "playedGames": 15,
+      "form": "W,D,W,L,D",
+      "won": 6,
+      "draw": 5,
+      "lost": 4,
+      "points": 23,
+      "goalsFor": 25,
+      "goalsAgainst": 16,
+      "goalDifference": 9
+    },
+    {
+      "position": 7,
+      "team": {
         "id": 92,
         "name": "Real Sociedad de Fútbol",
         "shortName": "Real Sociedad",
@@ -119,7 +138,7 @@
       "goalDifference": -8
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 94,
         "name": "Villarreal CF",
@@ -135,25 +154,6 @@
       "points": 21,
       "goalsFor": 24,
       "goalsAgainst": 20,
-      "goalDifference": 4
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 77,
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "tla": "ATH",
-        "crest": "https://crests.football-data.org/77.png"
-      },
-      "playedGames": 14,
-      "form": "D,W,L,D,W",
-      "won": 5,
-      "draw": 5,
-      "lost": 4,
-      "points": 20,
-      "goalsFor": 20,
-      "goalsAgainst": 16,
       "goalDifference": 4
     },
     {
@@ -241,15 +241,15 @@
         "tla": "RAY",
         "crest": "https://crests.football-data.org/87.png"
       },
-      "playedGames": 14,
-      "form": "W,W,L,L,W",
+      "playedGames": 15,
+      "form": "L,W,W,L,L",
       "won": 5,
       "draw": 3,
-      "lost": 6,
+      "lost": 7,
       "points": 18,
       "goalsFor": 18,
-      "goalsAgainst": 23,
-      "goalDifference": -5
+      "goalsAgainst": 28,
+      "goalDifference": -10
     },
     {
       "position": 14,

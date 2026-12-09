@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:41:21Z",
+  "generated_at": "2026-12-09T20:46:24Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1862,7 +1862,7 @@
         {
           "gameweek": "GW8",
           "stem": "gameweek-8",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -1936,6 +1936,15 @@
               "date": "2026-10-12",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 564698,
+              "home": "Rayo Vallecano de Madrid",
+              "away": "Athletic Club",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
