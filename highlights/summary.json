@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:12:17Z",
+  "generated_at": "2026-12-09T22:16:26Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -7712,7 +7712,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 18,
-          "covered": 12,
+          "covered": 16,
           "matches": [
             {
               "match_id": 575413,
@@ -7955,18 +7955,49 @@
               "home": "Arsenal FC",
               "away": "Real Madrid CF",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575290,
               "home": "PSV",
               "away": "Club Atlético de Madrid",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575295,
@@ -7982,9 +8013,24 @@
               "home": "Racing Club de Lens",
               "away": "FK Bodø/Glimt",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575317,
@@ -8025,9 +8071,26 @@
               "home": "Borussia Dortmund",
               "away": "FC Internazionale Milano",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
