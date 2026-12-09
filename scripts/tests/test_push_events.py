@@ -89,7 +89,9 @@ class TestDetect(unittest.TestCase):
         self.assertEqual(_types(evs), [("goal", (2, 0))])
 
     def test_no_goal_for_0_0_kickoff(self):
-        self.assertEqual(detect({1: _m("TIMED")}, {1: _m("IN_PLAY", 0, 0)}, _at(5), {}), [])
+        # 0-0 at kickoff is a kickoff, not a goal.
+        evs = detect({1: _m("TIMED")}, {1: _m("IN_PLAY", 0, 0)}, _at(5), {})
+        self.assertEqual(_types(evs), [("kickoff", (0, 0))])
 
     def test_ledger_prevents_duplicates(self):
         ledger = {"1:goal:1-0": "2026-09-19T14:21:00Z"}
@@ -511,3 +513,38 @@ class StandingsShortNamesTests(unittest.TestCase):
                 {"team": {"id": 65, "shortName": "Man City"}}]}]}), encoding="utf-8")
             with mock.patch.object(push_events, "TOURNAMENT_GROUPS_DIR", Path(d)),                     mock.patch.object(push_events, "_standings_short", None):
                 self.assertEqual(push_events.standings_short_names(), {"65": "Man City", "5": "Bayern"})
+
+
+class KickoffTests(unittest.TestCase):
+    """A kickoff alert when a match first shows live, goalless, near its start."""
+
+    def test_kickoff_once_when_live(self):
+        evs = detect({1: _m("TIMED")}, {1: _m("IN_PLAY", 0, 0)}, _at(3), {})
+        self.assertEqual([e["key"] for e in evs], ["1:kickoff"])
+        self.assertEqual(evs[0]["home"]["short_display"], "Everton FC")
+        self.assertEqual(evs[0]["competition"], "premier-league")
+        # Already announced: nothing on the next run.
+        self.assertEqual(detect({1: _m("IN_PLAY", 0, 0)}, {1: _m("IN_PLAY", 0, 0)}, _at(8),
+                                {"1:kickoff": "x"}), [])
+
+    def test_kickoff_with_scores_not_published_yet(self):
+        evs = detect({1: _m("TIMED")}, {1: _m("IN_PLAY")}, _at(2), {})
+        self.assertEqual([e["type"] for e in evs], ["kickoff"])
+
+    def test_no_kickoff_once_a_goal_is_in(self):
+        # First live sighting already 1-0: the goal alert only.
+        evs = detect({1: _m("TIMED")}, {1: _m("IN_PLAY", 1, 0)}, _at(12), {})
+        self.assertEqual([e["type"] for e in evs], ["goal"])
+
+    def test_no_kickoff_when_late_or_not_live(self):
+        self.assertEqual(detect({1: _m("TIMED")}, {1: _m("IN_PLAY", 0, 0)}, _at(31), {}), [])
+        self.assertEqual(detect({}, {1: _m("TIMED")}, _at(5), {}), [])
+        # A source without live statuses (TheSportsDB) jumps straight to FINISHED.
+        self.assertEqual([e["type"] for e in detect({1: _m("TIMED")}, {1: _m("FINISHED", 0, 0)},
+                                                    _at(20), {})], [])
+        # Half-time counts as live.
+        self.assertEqual([e["type"] for e in detect({}, {1: _m("PAUSED", 0, 0)}, _at(29), {})],
+                         ["kickoff"])
+
+    def test_kickoff_pending_expires_after_15_minutes(self):
+        self.assertEqual(push_events.PENDING_MAX_AGE["kickoff"], timedelta(minutes=15))
