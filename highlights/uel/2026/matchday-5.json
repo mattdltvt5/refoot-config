@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD5",
   "stem": "matchday-5",
-  "generated_at": "2026-12-09T15:46:32Z",
+  "generated_at": "2026-12-09T16:01:37Z",
   "matches": [
     {
       "match_id": 1002594827,
@@ -828,12 +828,26 @@
       "home_team": "OFI",
       "away_team": "Anderlecht",
       "date": "2026-11-26",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "zM9ZAFUFLH4",
+          "title": "OFI Crete vs. Anderlecht: Extended Highlights | UEL League Phase MD 5 | CBS Sports Golazo",
+          "published_at": "2026-11-26",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-09T13:11:28Z",
-        "sources": "bcaa8bf1d1",
-        "covered": [],
+        "checks": 4,
+        "last": "2026-12-09T16:01:30Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
