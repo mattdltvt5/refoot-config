@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League: Leverkusen's own highlights (2026-12-09)
+
+- **`scripts/highlights_common.py`**: `CLUB_OPPONENT_ONLY_CHANNELS` lists club channels whose titles name only the
+  opponent ("4–0 at Lech Poznan | Highlights ..."). From such a channel, on its own side (tier 1a home / 1b away), a
+  title naming just the opponent is taken when it also states the match's real final score; press conferences,
+  interviews and wrong scores stay out. First entry: Bayer 04 Leverkusen, whose UEL clips play in GB/IE/ES/FR where
+  no other cached clip does.
+- **`scripts/highlight_alternatives.py`**: `CLUB_RULES_CHANGED` (team → when its channel's rule changed) re-opens
+  that team's matches once, like `ALIASES_CHANGED`.
+- Tests: `scripts/tests/test_club_opponent_only.py`.
+
 ### Europa League: official channels for ten more clubs (2026-12-09)
 
 - **`sources.json` `teams`**: club channels for Anderlecht, Omonia Nicosia, SK Sturm Graz, Viktoria Plzeň,

@@ -60,6 +60,9 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     match whose last check is older is due again (the re-check moves ``last``
     past it, so once). Aliases approved in the Web Admin (team-aliases.json)
     record their time under its ``_changed`` key and count the same way.
+    A club channel's title rule changing (CLUB_RULES_CHANGED, e.g. a channel
+    joining CLUB_OPPONENT_ONLY_CHANNELS) re-opens that team's matches the same
+    way, once.
   * A competition's title rules changing (TITLE_RULES_VERSION, in its
     fingerprint) re-opens its matches once, the same way.
   * A FINISHED match with no clip at all (the fetch found none) gets one
@@ -166,6 +169,13 @@ CLUBS_CHANGED_UNSTAMPED = frozenset({
 # that plays in GB/IE/CA/ES/FR.
 ALIASES_CHANGED: dict[str, str] = {
     "Cape Verde Islands": "2026-12-04T14:00:00Z",
+}
+# Teams whose club channel's title rule changed, with when (checked like
+# ALIASES_CHANGED). Bayer 04 Leverkusen: its channel names only the opponent, now
+# accepted with the final score (CLUB_OPPONENT_ONLY_CHANNELS, 2026-12-09); its
+# Europa League clips play in GB/IE/ES/FR, where no other clip does.
+CLUB_RULES_CHANGED: dict[str, str] = {
+    "Bayer 04 Leverkusen": "2026-12-09T18:00:00Z",
 }
 ALT_RECENT_DAYS = 7
 ALT_MAX_RECENT_CHECKS = 6            # 2+4+8+16+32+64 h ~= 5 days of re-checks
@@ -287,12 +297,14 @@ def _admin_alias_changes(path: str) -> dict[str, str]:
 
 
 def aliases_changed(match: dict) -> bool:
-    """Whether a team's title alias changed after this match's last check
-    (ALIASES_CHANGED, or an alias approved in the Web Admin)."""
+    """Whether a team's title alias or club title rule changed after this
+    match's last check (ALIASES_CHANGED, an alias approved in the Web Admin, or
+    CLUB_RULES_CHANGED)."""
     last = _parse((match.get("alternatives") or {}).get("last"))
     admin = _admin_alias_changes(str(TEAM_ALIASES_JSON))
     for team in (match.get("home_team"), match.get("away_team")):
-        for when in (ALIASES_CHANGED.get(team or ""), admin.get(team or "")):
+        for when in (ALIASES_CHANGED.get(team or ""), admin.get(team or ""),
+                     CLUB_RULES_CHANGED.get(team or "")):
             changed = _parse(when)
             if changed and (last is None or last < changed):
                 return True

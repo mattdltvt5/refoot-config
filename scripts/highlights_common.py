@@ -1399,6 +1399,19 @@ CLUB_SCORE_RECAP_CHANNELS: frozenset[str] = frozenset({
     "UC96bdUrtQVEqx_OmKwFAgXg",   # Stade Rennais F.C.
     "UCFzwA2WTexgusRXuBLTGPgw",   # FC Ararat-Armenia
 })
+# Club channels (sources.json ``teams`` channel IDs) whose match titles name only
+# the opponent, never the club itself. Bayer 04 Leverkusen (2026-12-09): "4–0 at
+# Lech Poznan | Highlights: Schick brace, ...", "2–0 win at OFI Crete |
+# Highlights | ...", "Tillman & Quansah secure the 2-0 win vs. Dinamo Zagreb |
+# Highlights", "Bayer 04 kick off Europa League campaign with 2-0 win against
+# Celje". Those clips play in 249 countries, where no broadcaster clip reaches
+# GB/IE/ES/FR. From these channels only (tier 1a/1b, the club's own side), a
+# title naming just the opponent counts when it also states the match's real
+# final score (is_score_recap_title): press conferences, interviews and other
+# club videos stay out.
+CLUB_OPPONENT_ONLY_CHANNELS: frozenset[str] = frozenset({
+    "UCSMZmPVql528Cph9WPvt0GA",   # Bayer 04 Leverkusen
+})
 # Recap-shaped titles that aren't the match package (only checked by the recap
 # rule; the main blocklist still applies first).
 SCORE_RECAP_NOT_TERMS: tuple[str, ...] = (
@@ -2571,6 +2584,7 @@ def search_playlist(
     page_cache: "dict | None" = None,
     exclude_ids: "frozenset[str] | set[str]" = frozenset(),
     score_recap: bool = False,
+    own_side: "str | None" = None,
 ) -> list[dict]:
     """
     Search a playlist for videos matching the given fixture.
@@ -2597,6 +2611,10 @@ def search_playlist(
     ``page_cache`` (one dict per run, shared across fixtures) memoises fetched pages
     by (playlist_id, page_token): a page another fixture already fetched this run
     costs no quota and no request.
+    ``own_side`` ("home" / "away", CLUB_OPPONENT_ONLY_CHANNELS): the playlist is
+    that team's own club channel, whose titles may name only the opponent. With
+    requires_both_teams, a title missing that side's name but naming the
+    opponent is kept only if it states the final score (is_score_recap_title).
     ``exclude_ids``: videos to skip as if absent (alternatives mode: candidates
     an earlier round refused), so the search pages on past them.
     Calls quota.increment(cap) per page fetched — raises QuotaCapReached if cap hit.
@@ -2693,7 +2711,18 @@ def search_playlist(
             home_hit = any(title_has_token(norm_title, tok) for tok in home_tokens)
             away_hit = any(title_has_token(norm_title, tok) for tok in away_tokens)
 
-            if requires_both_teams:
+            # A club channel that names only the opponent (own_side): the
+            # club's own name may be missing if the opponent's is there and the
+            # title states the final score (checked at the title filter below).
+            opponent_only = bool(requires_both_teams and (
+                (own_side == "home" and not home_hit and away_hit)
+                or (own_side == "away" and not away_hit and home_hit)
+            ))
+            if opponent_only:
+                if not is_score_recap_title(title, fixture):
+                    _rec(video_id, title, norm_title, "opponent-only:no-final-score")
+                    continue
+            elif requires_both_teams:
                 # Report which team is missing to distinguish cross-match-guard
                 # failures from genuine token mismatches (diacritics, aliases).
                 if not home_hit:
@@ -2718,7 +2747,7 @@ def search_playlist(
             if bypass_highlight_allowlist and looks_like_social_post(title):
                 _rec(video_id, title, norm_title, "title-filter:social-post")
                 continue
-            if not is_highlight_title(
+            if not opponent_only and not is_highlight_title(
                 title, extra_allowlist,
                 require_allowlist=not bypass_highlight_allowlist,
                 required_terms=required_terms,
@@ -2867,6 +2896,7 @@ def resolve_videos_for_fixture(
         required_terms: "list[str] | tuple[str, ...]" = (),
         exclude_ids: "frozenset[str]" = frozenset(),
         score_recap: bool = False,
+        own_side: "str | None" = None,
     ) -> list[dict] | None:
         last_candidates.clear()
         if not playlist_id:
@@ -2877,6 +2907,8 @@ def resolve_videos_for_fixture(
         search_kw = {"exclude_ids": exclude_ids} if exclude_ids else {}
         if score_recap:
             search_kw["score_recap"] = True
+        if own_side:
+            search_kw["own_side"] = own_side
         vids = search_playlist(
             playlist_id, yt_key, fixture, comp_name, quota, cap,
             requires_competition_filter=comp_filter,
@@ -3213,7 +3245,8 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
-                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
+                      own_side="home" if ch in CLUB_OPPONENT_ONLY_CHANNELS else None)
         if result:
             return result
 
@@ -3222,7 +3255,8 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
-                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
+                      own_side="away" if ch in CLUB_OPPONENT_ONLY_CHANNELS else None)
         if result:
             return result
 
