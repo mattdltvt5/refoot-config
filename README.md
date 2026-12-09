@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Euro 2024 France marked no-source (2026-12-09)
+
+- **`rights/2024.json` gains a `no_source` row for euro-cup / FR.** France's two Euro 2024 candidates had already
+  been checked and `rejected` on 2026-12-04, but no matching `no_source` row was ever added.
+  - beIN SPORTS France has only half-time summaries and daily round-ups; TF1 has no Euro playlists.
+  - Without the row, France was the one checked country still counting against the Euro total (ES already
+    had its row).
+- **Effect on the Countries tab:** Euro 2024 France shows n/a instead of 0% and is left out of France's All share.
+  - Euro total: 23% → 25% (All), 75% → 94% (Live + Testing).
+  - France's All share: 860/1000 → 860/949.
+  - The Gap finder stops searching Euro France.
+- **The app is unaffected:** it hides finished tournaments per country from the per-competition numbers, which
+  ignore `excluded`.
+
 ### Web Admin launch screen (2026-12-09)
 
 - **On load or refresh, the Web Admin now shows a full-screen launch screen**, the same as the ReFoot app's
