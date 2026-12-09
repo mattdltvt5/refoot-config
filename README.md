@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Coverage-gaps audit report (2026-12-09)
+
+- **`docs/coverage_gaps_2026-12-09.md`**: a read-only audit of why Copa América 2024, Euro 2024 and Europa
+  League 2026 have the lowest Countries-tab coverage.
+  - It documents the coverage formula.
+  - Every uncovered match is bucketed: no clip anywhere, or region-only.
+  - It also checks season windows and UEL fixture counts.
+- **Main finding:** the "All" filter averages 11 hidden countries that were never researched.
+  - Copa: 15% under All, 100% under Live + Testing.
+  - Euro: 23% → 75%. Europa League: 40% → 50%.
+  - Copa and Euro have clips for every match, all locked to single markets.
+  - The UEL has 8 matches with no clip, between small clubs without channels.
+- Its Euro France finding was fixed by #179.
+
 ### Euro 2024 France marked no-source (2026-12-09)
 
 - **`rights/2024.json` gains a `no_source` row for euro-cup / FR.** France's two Euro 2024 candidates had already
