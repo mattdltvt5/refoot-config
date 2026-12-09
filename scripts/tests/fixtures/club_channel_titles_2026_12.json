@@ -1,0 +1,4785 @@
+{
+ "_about": "Real club-channel uploads (public RSS feeds of 116 sources.json club channels, read 2026-12-09) paired with that club's FINISHED fixtures published 0-3 days before. expect = whether the tier 1 club-channel gate (search_playlist own_side + youth filter + competition exclusions) takes the clip, reviewed by hand. Any rule change that flips a case must be a deliberate, reviewed relabel.",
+ "fixtures": {
+  "558516": {
+   "match_id": 558516,
+   "home_team": "US Lecce",
+   "home_short": "Lecce",
+   "home_tla": "USL",
+   "away_team": "Atalanta BC",
+   "away_short": "Atalanta",
+   "away_tla": "ATA",
+   "date": "2026-11-30",
+   "kickoff": "2026-11-30T17:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "564774": {
+   "match_id": 564774,
+   "home_team": "Getafe CF",
+   "home_short": "Getafe",
+   "home_tla": "GET",
+   "away_team": "Valencia CF",
+   "away_short": "Valencia",
+   "away_tla": "VAL",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T17:30:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "558504": {
+   "match_id": 558504,
+   "home_team": "SS Lazio",
+   "home_short": "Lazio",
+   "home_tla": "LAZ",
+   "away_team": "Atalanta BC",
+   "away_short": "Atalanta",
+   "away_tla": "ATA",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T14:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Serie A"
+  },
+  "559611": {
+   "match_id": 559611,
+   "home_team": "Paris FC",
+   "home_short": "Paris FC",
+   "home_tla": "PFC",
+   "away_team": "Le Mans FC",
+   "away_short": "Le Mans",
+   "away_tla": "LMF",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Ligue 1"
+  },
+  "560664": {
+   "match_id": 560664,
+   "home_team": "Hull City AFC",
+   "home_short": "Hull City",
+   "home_tla": "HUL",
+   "away_team": "Nottingham Forest FC",
+   "away_short": "Nottingham",
+   "away_tla": "NOT",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "560680": {
+   "match_id": 560680,
+   "home_team": "Nottingham Forest FC",
+   "home_short": "Nottingham",
+   "home_tla": "NOT",
+   "away_team": "Brighton & Hove Albion FC",
+   "away_short": "Brighton Hove",
+   "away_tla": "BHA",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T17:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "564768": {
+   "match_id": 564768,
+   "home_team": "CA Osasuna",
+   "home_short": "Osasuna",
+   "home_tla": "OSA",
+   "away_team": "Elche CF",
+   "away_short": "Elche",
+   "away_tla": "ELC",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T13:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "559623": {
+   "match_id": 559623,
+   "home_team": "Racing Club de Lens",
+   "home_short": "RC Lens",
+   "home_tla": "RCL",
+   "away_team": "Toulouse FC",
+   "away_short": "Toulouse",
+   "away_tla": "TOU",
+   "date": "2026-11-21",
+   "kickoff": "2026-11-21T19:45:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Ligue 1"
+  },
+  "565876": {
+   "match_id": 565876,
+   "home_team": "FC Schalke 04",
+   "home_short": "Schalke",
+   "home_tla": "S04",
+   "away_team": "Borussia Dortmund",
+   "away_short": "Dortmund",
+   "away_tla": "BVB",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T14:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "560656": {
+   "match_id": 560656,
+   "home_team": "Everton FC",
+   "home_short": "Everton",
+   "home_tla": "EVE",
+   "away_team": "Liverpool FC",
+   "away_short": "Liverpool",
+   "away_tla": "LIV",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T12:00:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "575409": {
+   "match_id": 575409,
+   "home_team": "Club Brugge KV",
+   "home_short": "Club Brugge KV",
+   "home_tla": "BRU",
+   "away_team": "Liverpool FC",
+   "away_short": "Liverpool FC",
+   "away_tla": "LIV",
+   "date": "2026-11-25",
+   "kickoff": "2026-11-25T20:00:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 3
+    }
+   },
+   "comp": "Champions League"
+  },
+  "560672": {
+   "match_id": 560672,
+   "home_team": "Tottenham Hotspur FC",
+   "home_short": "Tottenham",
+   "home_tla": "TOT",
+   "away_team": "Arsenal FC",
+   "away_short": "Arsenal",
+   "away_tla": "ARS",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T16:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "558512": {
+   "match_id": 558512,
+   "home_team": "AS Roma",
+   "home_short": "Roma",
+   "home_tla": "ROM",
+   "away_team": "AC Monza",
+   "away_short": "Monza",
+   "away_tla": "MON",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T17:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "559622": {
+   "match_id": 559622,
+   "home_team": "ES Troyes AC",
+   "home_short": "Troyes",
+   "home_tla": "ETR",
+   "away_team": "Le Havre AC",
+   "away_short": "Le Havre",
+   "away_tla": "HAC",
+   "date": "2026-11-20",
+   "kickoff": "2026-11-20T19:45:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "558515": {
+   "match_id": 558515,
+   "home_team": "Venezia FC",
+   "home_short": "Venezia FC",
+   "home_tla": "VEN",
+   "away_team": "Bologna FC 1909",
+   "away_short": "Bologna",
+   "away_tla": "BOL",
+   "date": "2026-11-27",
+   "kickoff": "2026-11-27T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Serie A"
+  },
+  "560675": {
+   "match_id": 560675,
+   "home_team": "Newcastle United FC",
+   "home_short": "Newcastle",
+   "home_tla": "NEW",
+   "away_team": "Sunderland AFC",
+   "away_short": "Sunderland",
+   "away_tla": "SUN",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T14:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "564769": {
+   "match_id": 564769,
+   "home_team": "Sevilla FC",
+   "home_short": "Sevilla FC",
+   "home_tla": "SEV",
+   "away_team": "Málaga CF",
+   "away_short": "Málaga",
+   "away_tla": "MAL",
+   "date": "2026-12-07",
+   "kickoff": "2026-12-07T20:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 6,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "558518": {
+   "match_id": 558518,
+   "home_team": "FC Internazionale Milano",
+   "home_short": "Inter",
+   "home_tla": "INT",
+   "away_team": "Genoa CFC",
+   "away_short": "Genoa",
+   "away_tla": "GEN",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "1002594900": {
+   "match_id": 1002594900,
+   "home_team": "Viktoria Plzeň",
+   "home_short": "Viktoria Plzeň",
+   "home_tla": "",
+   "away_team": "Sport Lisboa e Benfica",
+   "away_short": "Sport Lisboa e Benfica",
+   "away_tla": "",
+   "date": "2026-11-26",
+   "kickoff": "2026-11-26T17:45:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    }
+   },
+   "comp": "Europa League"
+  },
+  "558502": {
+   "match_id": 558502,
+   "home_team": "Bologna FC 1909",
+   "home_short": "Bologna",
+   "home_tla": "BOL",
+   "away_team": "AS Roma",
+   "away_short": "Roma",
+   "away_tla": "ROM",
+   "date": "2026-12-04",
+   "kickoff": "2026-12-04T19:45:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "559613": {
+   "match_id": 559613,
+   "home_team": "Le Havre AC",
+   "home_short": "Le Havre",
+   "home_tla": "HAC",
+   "away_team": "RC Strasbourg Alsace",
+   "away_short": "Strasbourg",
+   "away_tla": "RC ",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "558499": {
+   "match_id": 558499,
+   "home_team": "Genoa CFC",
+   "home_short": "Genoa",
+   "home_tla": "GEN",
+   "away_team": "Torino FC",
+   "away_short": "Torino",
+   "away_tla": "TOR",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T11:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Serie A"
+  },
+  "559610": {
+   "match_id": 559610,
+   "home_team": "RC Strasbourg Alsace",
+   "home_short": "Strasbourg",
+   "home_tla": "RC ",
+   "away_team": "FC Lorient",
+   "away_short": "Lorient",
+   "away_tla": "FCL",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "560674": {
+   "match_id": 560674,
+   "home_team": "Leeds United FC",
+   "home_short": "Leeds United",
+   "home_tla": "LEE",
+   "away_team": "Ipswich Town FC",
+   "away_short": "Ipswich Town",
+   "away_tla": "IPS",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T15:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "560666": {
+   "match_id": 560666,
+   "home_team": "Aston Villa FC",
+   "home_short": "Aston Villa",
+   "home_tla": "AVL",
+   "away_team": "Everton FC",
+   "away_short": "Everton",
+   "away_tla": "EVE",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T20:15:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "560679": {
+   "match_id": 560679,
+   "home_team": "Aston Villa FC",
+   "home_short": "Aston Villa",
+   "home_tla": "AVL",
+   "away_team": "Crystal Palace FC",
+   "away_short": "Crystal Palace",
+   "away_tla": "CRY",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T15:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 3
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "565863": {
+   "match_id": 565863,
+   "home_team": "SV Werder Bremen",
+   "home_short": "Bremen",
+   "home_tla": "SVW",
+   "away_team": "Hamburger SV",
+   "away_short": "HSV",
+   "away_tla": "HSV",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T16:30:00Z",
+   "matchday": 10,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "565882": {
+   "match_id": 565882,
+   "home_team": "FC Bayern München",
+   "home_short": "Bayern",
+   "home_tla": "FCB",
+   "away_team": "SC Paderborn 07",
+   "away_short": "SC Paderborn",
+   "away_tla": "SCP",
+   "date": "2026-12-04",
+   "kickoff": "2026-12-04T19:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "564776": {
+   "match_id": 564776,
+   "home_team": "Villarreal CF",
+   "home_short": "Villarreal",
+   "home_tla": "VIL",
+   "away_team": "Real Sociedad de Fútbol",
+   "away_short": "Real Sociedad",
+   "away_tla": "RSO",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T17:30:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "564855": {
+   "match_id": 564855,
+   "home_team": "Real Sociedad de Fútbol",
+   "home_short": "Real Sociedad",
+   "home_tla": "RSO",
+   "away_team": "Real Madrid CF",
+   "away_short": "Real Madrid",
+   "away_tla": "RMA",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T18:00:00Z",
+   "matchday": 23,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 4
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "559617": {
+   "match_id": 559617,
+   "home_team": "Le Mans FC",
+   "home_short": "Le Mans",
+   "home_tla": "LMF",
+   "away_team": "Lille OSC",
+   "away_short": "Lille",
+   "away_tla": "LIL",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "558517": {
+   "match_id": 558517,
+   "home_team": "Udinese Calcio",
+   "home_short": "Udinese",
+   "home_tla": "UDI",
+   "away_team": "ACF Fiorentina",
+   "away_short": "Fiorentina",
+   "away_tla": "FIO",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T11:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "558503": {
+   "match_id": 558503,
+   "home_team": "ACF Fiorentina",
+   "home_short": "Fiorentina",
+   "home_tla": "FIO",
+   "away_team": "Cagliari Calcio",
+   "away_short": "Cagliari",
+   "away_tla": "CAG",
+   "date": "2026-12-07",
+   "kickoff": "2026-12-07T19:45:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "559625": {
+   "match_id": 559625,
+   "home_team": "Paris FC",
+   "home_short": "Paris FC",
+   "home_tla": "PFC",
+   "away_team": "Angers SCO",
+   "away_short": "Angers SCO",
+   "away_tla": "ANG",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T14:00:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "560662": {
+   "match_id": 560662,
+   "home_team": "Tottenham Hotspur FC",
+   "home_short": "Tottenham",
+   "home_tla": "TOT",
+   "away_team": "Fulham FC",
+   "away_short": "Fulham",
+   "away_tla": "FUL",
+   "date": "2026-12-03",
+   "kickoff": "2026-12-03T20:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "560681": {
+   "match_id": 560681,
+   "home_team": "Everton FC",
+   "home_short": "Everton",
+   "home_tla": "EVE",
+   "away_team": "Fulham FC",
+   "away_short": "Fulham",
+   "away_tla": "FUL",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T14:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "565880": {
+   "match_id": 565880,
+   "home_team": "SV 07 Elversberg",
+   "home_short": "Elversberg",
+   "home_tla": "ELV",
+   "away_team": "VfB Stuttgart",
+   "away_short": "Stuttgart",
+   "away_tla": "VFB",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T16:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 5,
+     "away": 2
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "558500": {
+   "match_id": 558500,
+   "home_team": "Juventus FC",
+   "home_short": "Juventus",
+   "home_tla": "JUV",
+   "away_team": "Udinese Calcio",
+   "away_short": "Udinese",
+   "away_tla": "UDI",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T17:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "560661": {
+   "match_id": 560661,
+   "home_team": "Crystal Palace FC",
+   "home_short": "Crystal Palace",
+   "home_tla": "CRY",
+   "away_team": "Hull City AFC",
+   "away_short": "Hull City",
+   "away_tla": "HUL",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T14:05:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "565866": {
+   "match_id": 565866,
+   "home_team": "1. FC Köln",
+   "home_short": "1. FC Köln",
+   "home_tla": "KOE",
+   "away_team": "SV 07 Elversberg",
+   "away_short": "Elversberg",
+   "away_tla": "ELV",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T14:30:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 5,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "560677": {
+   "match_id": 560677,
+   "home_team": "Brentford FC",
+   "home_short": "Brentford",
+   "home_tla": "BRE",
+   "away_team": "Manchester City FC",
+   "away_short": "Man City",
+   "away_tla": "MCI",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T20:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "564773": {
+   "match_id": 564773,
+   "home_team": "FC Barcelona",
+   "home_short": "Barça",
+   "home_tla": "FCB",
+   "away_team": "RC Celta de Vigo",
+   "away_short": "Celta",
+   "away_tla": "CEL",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T20:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "575419": {
+   "match_id": 575419,
+   "home_team": "AS Roma",
+   "home_short": "AS Roma",
+   "home_tla": "ROM",
+   "away_team": "Sporting Clube de Portugal",
+   "away_short": "Sporting Clube de Portugal",
+   "away_tla": "SPO",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    }
+   },
+   "comp": "Champions League"
+  },
+  "560671": {
+   "match_id": 560671,
+   "home_team": "AFC Bournemouth",
+   "home_short": "Bournemouth",
+   "home_tla": "BOU",
+   "away_team": "Brighton & Hove Albion FC",
+   "away_short": "Brighton Hove",
+   "away_tla": "BHA",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T20:15:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Premier League"
+  },
+  "560678": {
+   "match_id": 560678,
+   "home_team": "AFC Bournemouth",
+   "home_short": "Bournemouth",
+   "home_tla": "BOU",
+   "away_team": "Hull City AFC",
+   "away_short": "Hull City",
+   "away_tla": "HUL",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T15:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "558514": {
+   "match_id": 558514,
+   "home_team": "Torino FC",
+   "home_short": "Torino",
+   "home_tla": "TOR",
+   "away_team": "SS Lazio",
+   "away_short": "Lazio",
+   "away_tla": "LAZ",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T17:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "564767": {
+   "match_id": 564767,
+   "home_team": "Málaga CF",
+   "home_short": "Málaga",
+   "home_tla": "MAL",
+   "away_team": "Athletic Club",
+   "away_short": "Athletic",
+   "away_tla": "ATH",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T15:15:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 4
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "560669": {
+   "match_id": 560669,
+   "home_team": "Manchester City FC",
+   "home_short": "Man City",
+   "home_tla": "MCI",
+   "away_team": "Leeds United FC",
+   "away_short": "Leeds United",
+   "away_tla": "LEE",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "558506": {
+   "match_id": 558506,
+   "home_team": "Venezia FC",
+   "home_short": "Venezia FC",
+   "home_tla": "VEN",
+   "away_team": "US Sassuolo Calcio",
+   "away_short": "Sassuolo",
+   "away_tla": "SAS",
+   "date": "2026-12-07",
+   "kickoff": "2026-12-07T17:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "559626": {
+   "match_id": 559626,
+   "home_team": "FC Lorient",
+   "home_short": "Lorient",
+   "home_tla": "FCL",
+   "away_team": "Stade Rennais FC 1901",
+   "away_short": "Stade Rennais",
+   "away_tla": "REN",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T16:15:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Ligue 1"
+  },
+  "560673": {
+   "match_id": 560673,
+   "home_team": "Manchester United FC",
+   "home_short": "Man United",
+   "home_tla": "MUN",
+   "away_team": "Coventry City FC",
+   "away_short": "Coventry City",
+   "away_tla": "COV",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T16:35:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "559629": {
+   "match_id": 559629,
+   "home_team": "Olympique de Marseille",
+   "home_short": "Marseille",
+   "home_tla": "MAR",
+   "away_team": "Le Mans FC",
+   "away_short": "Le Mans",
+   "away_tla": "LMF",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T19:45:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "564759": {
+   "match_id": 564759,
+   "home_team": "Elche CF",
+   "home_short": "Elche",
+   "home_tla": "ELC",
+   "away_team": "Club Atlético de Madrid",
+   "away_short": "Atleti",
+   "away_tla": "ATL",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T17:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "558505": {
+   "match_id": 558505,
+   "home_team": "AC Milan",
+   "home_short": "Milan",
+   "home_tla": "MIL",
+   "away_team": "Parma Calcio 1913",
+   "away_short": "Parma",
+   "away_tla": "PAR",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T19:45:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "558508": {
+   "match_id": 558508,
+   "home_team": "SSC Napoli",
+   "home_short": "Napoli",
+   "home_tla": "NAP",
+   "away_team": "US Lecce",
+   "away_short": "Lecce",
+   "away_tla": "USL",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "564771": {
+   "match_id": 564771,
+   "home_team": "Club Atlético de Madrid",
+   "home_short": "Atleti",
+   "home_tla": "ATL",
+   "away_team": "Real Betis Balompié",
+   "away_short": "Real Betis",
+   "away_tla": "BET",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T20:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 5,
+     "away": 6
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "558511": {
+   "match_id": 558511,
+   "home_team": "Como 1907",
+   "home_short": "Como 1907",
+   "home_tla": "COM",
+   "away_team": "Juventus FC",
+   "away_short": "Juventus",
+   "away_tla": "JUV",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "564765": {
+   "match_id": 564765,
+   "home_team": "Levante UD",
+   "home_short": "Levante",
+   "home_tla": "LEV",
+   "away_team": "Real Racing Club de Santander",
+   "away_short": "Santander",
+   "away_tla": "SAN",
+   "date": "2026-11-27",
+   "kickoff": "2026-11-27T20:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "559620": {
+   "match_id": 559620,
+   "home_team": "OGC Nice",
+   "home_short": "Nice",
+   "home_tla": "NIC",
+   "away_team": "ES Troyes AC",
+   "away_short": "Troyes",
+   "away_tla": "ETR",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "564775": {
+   "match_id": 564775,
+   "home_team": "Athletic Club",
+   "home_short": "Athletic",
+   "home_tla": "ATH",
+   "away_team": "Real Madrid CF",
+   "away_short": "Real Madrid",
+   "away_tla": "RMA",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T15:15:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "winner": "DRAW"
+   },
+   "comp": "La Liga"
+  },
+  "560665": {
+   "match_id": 560665,
+   "home_team": "Chelsea FC",
+   "home_short": "Chelsea",
+   "home_tla": "CHE",
+   "away_team": "Crystal Palace FC",
+   "away_short": "Crystal Palace",
+   "away_tla": "CRY",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "560676": {
+   "match_id": 560676,
+   "home_team": "Chelsea FC",
+   "home_short": "Chelsea",
+   "home_tla": "CHE",
+   "away_team": "Liverpool FC",
+   "away_short": "Liverpool",
+   "away_tla": "LIV",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T12:30:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "558507": {
+   "match_id": 558507,
+   "home_team": "AC Monza",
+   "home_short": "Monza",
+   "home_tla": "MON",
+   "away_team": "Como 1907",
+   "away_short": "Como 1907",
+   "away_tla": "COM",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T14:00:00Z",
+   "matchday": 14,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "559628": {
+   "match_id": 559628,
+   "home_team": "OGC Nice",
+   "home_short": "Nice",
+   "home_tla": "NIC",
+   "away_team": "Paris Saint-Germain FC",
+   "away_short": "PSG",
+   "away_tla": "PSG",
+   "date": "2026-11-21",
+   "kickoff": "2026-11-21T16:15:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "559603": {
+   "match_id": 559603,
+   "home_team": "ES Troyes AC",
+   "home_short": "Troyes",
+   "home_tla": "ETR",
+   "away_team": "Olympique Lyonnais",
+   "away_short": "Olympique Lyon",
+   "away_tla": "LYO",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T14:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "559608": {
+   "match_id": 559608,
+   "home_team": "Stade Rennais FC 1901",
+   "home_short": "Stade Rennais",
+   "home_tla": "REN",
+   "away_team": "Stade Brestois 29",
+   "away_short": "Brest",
+   "away_tla": "BRE",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T16:15:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 3
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "565872": {
+   "match_id": 565872,
+   "home_team": "Borussia Dortmund",
+   "home_short": "Dortmund",
+   "home_tla": "BVB",
+   "away_team": "Bayer 04 Leverkusen",
+   "away_short": "Leverkusen",
+   "away_tla": "B04",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:30:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "575417": {
+   "match_id": 575417,
+   "home_team": "FC Bayern München",
+   "home_short": "FC Bayern München",
+   "home_tla": "FCB",
+   "away_team": "SK Slavia Praha",
+   "away_short": "SK Slavia Praha",
+   "away_tla": "SLP",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 5
+    }
+   },
+   "comp": "Champions League"
+  },
+  "559614": {
+   "match_id": 559614,
+   "home_team": "Paris Saint-Germain FC",
+   "home_short": "PSG",
+   "home_tla": "PSG",
+   "away_team": "FC Lorient",
+   "away_short": "Lorient",
+   "away_tla": "FCL",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "565860": {
+   "match_id": 565860,
+   "home_team": "SV 07 Elversberg",
+   "home_short": "Elversberg",
+   "home_tla": "ELV",
+   "away_team": "SC Freiburg",
+   "away_short": "Freiburg",
+   "away_tla": "SCF",
+   "date": "2026-11-21",
+   "kickoff": "2026-11-21T14:30:00Z",
+   "matchday": 10,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "564777": {
+   "match_id": 564777,
+   "home_team": "Rayo Vallecano de Madrid",
+   "home_short": "Rayo Vallecano",
+   "home_tla": "RAY",
+   "away_team": "Levante UD",
+   "away_short": "Levante",
+   "away_tla": "LEV",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T15:15:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "559618": {
+   "match_id": 559618,
+   "home_team": "Toulouse FC",
+   "home_short": "Toulouse",
+   "home_tla": "TOU",
+   "away_team": "Stade Rennais FC 1901",
+   "away_short": "Stade Rennais",
+   "away_tla": "REN",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T16:15:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 2
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "558528": {
+   "match_id": 558528,
+   "home_team": "SS Lazio",
+   "home_short": "Lazio",
+   "home_tla": "LAZ",
+   "away_team": "US Lecce",
+   "away_short": "Lecce",
+   "away_tla": "USL",
+   "date": "2026-11-21",
+   "kickoff": "2026-11-21T14:00:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "565877": {
+   "match_id": 565877,
+   "home_team": "Bayer 04 Leverkusen",
+   "home_short": "Leverkusen",
+   "home_tla": "B04",
+   "away_team": "Borussia Mönchengladbach",
+   "away_short": "M'gladbach",
+   "away_tla": "BMG",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T14:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "558509": {
+   "match_id": 558509,
+   "home_team": "US Sassuolo Calcio",
+   "home_short": "Sassuolo",
+   "home_tla": "SAS",
+   "away_team": "SSC Napoli",
+   "away_short": "Napoli",
+   "away_tla": "NAP",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T14:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 0
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Serie A"
+  },
+  "1002594876": {
+   "match_id": 1002594876,
+   "home_team": "RC Celta de Vigo",
+   "home_short": "RC Celta de Vigo",
+   "home_tla": "CEL",
+   "away_team": "AFC Bournemouth",
+   "away_short": "AFC Bournemouth",
+   "away_tla": "BOU",
+   "date": "2026-11-26",
+   "kickoff": "2026-11-26T17:45:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    }
+   },
+   "comp": "Europa League"
+  },
+  "560657": {
+   "match_id": 560657,
+   "home_team": "Fulham FC",
+   "home_short": "Fulham",
+   "home_tla": "FUL",
+   "away_team": "AFC Bournemouth",
+   "away_short": "Bournemouth",
+   "away_tla": "BOU",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T14:05:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "559615": {
+   "match_id": 559615,
+   "home_team": "Olympique Lyonnais",
+   "home_short": "Olympique Lyon",
+   "home_tla": "LYO",
+   "away_team": "AS Monaco FC",
+   "away_short": "Monaco",
+   "away_tla": "ASM",
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 3
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "565878": {
+   "match_id": 565878,
+   "home_team": "Eintracht Frankfurt",
+   "home_short": "Frankfurt",
+   "home_tla": "SGE",
+   "away_team": "SV Werder Bremen",
+   "away_short": "Bremen",
+   "away_tla": "SVW",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T17:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "565883": {
+   "match_id": 565883,
+   "home_team": "FC Augsburg",
+   "home_short": "Augsburg",
+   "home_tla": "FCA",
+   "away_team": "1. FC Köln",
+   "away_short": "1. FC Köln",
+   "away_tla": "KOE",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T14:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Bundesliga"
+  },
+  "558524": {
+   "match_id": 558524,
+   "home_team": "US Sassuolo Calcio",
+   "home_short": "Sassuolo",
+   "home_tla": "SAS",
+   "away_team": "Genoa CFC",
+   "away_short": "Genoa",
+   "away_tla": "GEN",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T14:00:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "560663": {
+   "match_id": 560663,
+   "home_team": "Liverpool FC",
+   "home_short": "Liverpool",
+   "home_tla": "LIV",
+   "away_team": "Sunderland AFC",
+   "away_short": "Sunderland",
+   "away_tla": "SUN",
+   "date": "2026-12-02",
+   "kickoff": "2026-12-02T19:30:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "565869": {
+   "match_id": 565869,
+   "home_team": "SV Werder Bremen",
+   "home_short": "Bremen",
+   "home_tla": "SVW",
+   "away_team": "Borussia Mönchengladbach",
+   "away_short": "M'gladbach",
+   "away_tla": "BMG",
+   "date": "2026-11-27",
+   "kickoff": "2026-11-27T19:30:00Z",
+   "matchday": 11,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 3,
+     "away": 3
+    },
+    "winner": "DRAW"
+   },
+   "comp": "Bundesliga"
+  },
+  "558525": {
+   "match_id": 558525,
+   "home_team": "Como 1907",
+   "home_short": "Como 1907",
+   "home_tla": "COM",
+   "away_team": "Cagliari Calcio",
+   "away_short": "Cagliari",
+   "away_tla": "CAG",
+   "date": "2026-11-21",
+   "kickoff": "2026-11-21T14:00:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "575413": {
+   "match_id": 575413,
+   "home_team": "Villarreal CF",
+   "home_short": "Villarreal CF",
+   "home_tla": "VIL",
+   "away_team": "Sabah FK",
+   "away_short": "Sabah FK",
+   "away_tla": "SAB",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T17:45:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 2
+    }
+   },
+   "comp": "Champions League"
+  },
+  "560668": {
+   "match_id": 560668,
+   "home_team": "Coventry City FC",
+   "home_short": "Coventry City",
+   "home_tla": "COV",
+   "away_team": "Ipswich Town FC",
+   "away_short": "Ipswich Town",
+   "away_tla": "IPS",
+   "date": "2026-12-01",
+   "kickoff": "2026-12-01T20:00:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Premier League"
+  },
+  "558510": {
+   "match_id": 558510,
+   "home_team": "Cagliari Calcio",
+   "home_short": "Cagliari",
+   "home_tla": "CAG",
+   "away_team": "AC Milan",
+   "away_short": "Milan",
+   "away_tla": "MIL",
+   "date": "2026-11-30",
+   "kickoff": "2026-11-30T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 1
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Serie A"
+  },
+  "1002594935": {
+   "match_id": 1002594935,
+   "home_team": "OFI",
+   "home_short": "OFI",
+   "home_tla": "",
+   "away_team": "Anderlecht",
+   "away_short": "Anderlecht",
+   "away_tla": "",
+   "date": "2026-11-26",
+   "kickoff": "2026-11-26T20:00:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 3
+    }
+   },
+   "comp": "Europa League"
+  },
+  "559607": {
+   "match_id": 559607,
+   "home_team": "Olympique de Marseille",
+   "home_short": "Marseille",
+   "home_tla": "MAR",
+   "away_team": "OGC Nice",
+   "away_short": "Nice",
+   "away_tla": "NIC",
+   "date": "2026-12-06",
+   "kickoff": "2026-12-06T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "564770": {
+   "match_id": 564770,
+   "home_team": "Deportivo Alavés",
+   "home_short": "Alavés",
+   "home_tla": "ALA",
+   "away_team": "RCD Espanyol de Barcelona",
+   "away_short": "Espanyol",
+   "away_tla": "ESP",
+   "date": "2026-12-04",
+   "kickoff": "2026-12-04T20:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    },
+    "winner": "DRAW"
+   },
+   "comp": "La Liga"
+  },
+  "575420": {
+   "match_id": 575420,
+   "home_team": "Manchester United FC",
+   "home_short": "Manchester United FC",
+   "home_tla": "MUN",
+   "away_team": "RB Leipzig",
+   "away_short": "RB Leipzig",
+   "away_tla": "RBL",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    }
+   },
+   "comp": "Champions League"
+  },
+  "559612": {
+   "match_id": 559612,
+   "home_team": "Angers SCO",
+   "home_short": "Angers SCO",
+   "home_tla": "ANG",
+   "away_team": "Racing Club de Lens",
+   "away_short": "RC Lens",
+   "away_tla": "RCL",
+   "date": "2026-11-28",
+   "kickoff": "2026-11-28T16:15:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 5
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "575408": {
+   "match_id": 575408,
+   "home_team": "Paris Saint-Germain FC",
+   "home_short": "Paris Saint-Germain FC",
+   "home_tla": "PSG",
+   "away_team": "AS Roma",
+   "away_short": "AS Roma",
+   "away_tla": "ROM",
+   "date": "2026-11-25",
+   "kickoff": "2026-11-25T20:00:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 2
+    }
+   },
+   "comp": "Champions League"
+  },
+  "564772": {
+   "match_id": 564772,
+   "home_team": "Real Racing Club de Santander",
+   "home_short": "Santander",
+   "home_tla": "SAN",
+   "away_team": "RC Deportivo La Coruña",
+   "away_short": "Deportivo",
+   "away_tla": "DEP",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T13:00:00Z",
+   "matchday": 15,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "La Liga"
+  },
+  "559604": {
+   "match_id": 559604,
+   "home_team": "AS Monaco FC",
+   "home_short": "Monaco",
+   "home_tla": "ASM",
+   "away_team": "Angers SCO",
+   "away_short": "Angers SCO",
+   "away_tla": "ANG",
+   "date": "2026-12-05",
+   "kickoff": "2026-12-05T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "575415": {
+   "match_id": 575415,
+   "home_team": "FC Barcelona",
+   "home_short": "FC Barcelona",
+   "home_tla": "FCB",
+   "away_team": "Manchester City FC",
+   "away_short": "Manchester City FC",
+   "away_tla": "MCI",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    }
+   },
+   "comp": "Champions League"
+  },
+  "575418": {
+   "match_id": 575418,
+   "home_team": "SSC Napoli",
+   "home_short": "SSC Napoli",
+   "home_tla": "NAP",
+   "away_team": "Club Brugge KV",
+   "away_short": "Club Brugge KV",
+   "away_tla": "BRU",
+   "date": "2026-12-08",
+   "kickoff": "2026-12-08T20:00:00Z",
+   "matchday": 6,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    }
+   },
+   "comp": "Champions League"
+  },
+  "559609": {
+   "match_id": 559609,
+   "home_team": "Toulouse FC",
+   "home_short": "Toulouse",
+   "home_tla": "TOU",
+   "away_team": "Paris Saint-Germain FC",
+   "away_short": "PSG",
+   "away_tla": "PSG",
+   "date": "2026-12-04",
+   "kickoff": "2026-12-04T19:45:00Z",
+   "matchday": 13,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 0,
+     "away": 2
+    },
+    "winner": "AWAY_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "575406": {
+   "match_id": 575406,
+   "home_team": "FC Internazionale Milano",
+   "home_short": "FC Internazionale Milano",
+   "home_tla": "INT",
+   "away_team": "VfB Stuttgart",
+   "away_short": "VfB Stuttgart",
+   "away_tla": "VFB",
+   "date": "2026-11-25",
+   "kickoff": "2026-11-25T20:00:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    }
+   },
+   "comp": "Champions League"
+  },
+  "559616": {
+   "match_id": 559616,
+   "home_team": "Stade Brestois 29",
+   "home_short": "Brest",
+   "home_tla": "BRE",
+   "away_team": "Paris FC",
+   "away_short": "Paris FC",
+   "away_tla": "PFC",
+   "date": "2026-11-27",
+   "kickoff": "2026-11-27T19:45:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Ligue 1"
+  },
+  "1002594907": {
+   "match_id": 1002594907,
+   "home_team": "FC Red Bull Salzburg",
+   "home_short": "FC Red Bull Salzburg",
+   "home_tla": "",
+   "away_team": "Ararat-Armenia",
+   "away_short": "Ararat-Armenia",
+   "away_tla": "",
+   "date": "2026-11-26",
+   "kickoff": "2026-11-26T17:45:00Z",
+   "matchday": 5,
+   "stage": "LEAGUE_STAGE",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 2,
+     "away": 0
+    }
+   },
+   "comp": "Europa League"
+  },
+  "558521": {
+   "match_id": 558521,
+   "home_team": "Juventus FC",
+   "home_short": "Juventus",
+   "home_tla": "JUV",
+   "away_team": "Venezia FC",
+   "away_short": "Venezia FC",
+   "away_tla": "VEN",
+   "date": "2026-11-22",
+   "kickoff": "2026-11-22T11:30:00Z",
+   "matchday": 12,
+   "stage": "REGULAR_SEASON",
+   "status": "FINISHED",
+   "score": {
+    "fullTime": {
+     "home": 4,
+     "away": 0
+    },
+    "winner": "HOME_TEAM"
+   },
+   "comp": "Serie A"
+  }
+ },
+ "cases": [
+  {
+   "video_id": "-Eqt-rLr2qk",
+   "match_id": 558516,
+   "channel": "UCzc84VvVxLbeCQ2wYXV0VOg",
+   "side": "home",
+   "published": "2026-12-01T11:00:00Z",
+   "title": "Lecce-Atalanta 1-2 | HL Serie A Enilive 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "-IsNct831Yg",
+   "match_id": 564774,
+   "channel": "UC34fUqq4rxJc0cj5Hart0zQ",
+   "side": "home",
+   "published": "2026-12-06T20:05:00Z",
+   "title": "⚽ GETAFE CF 0-3 VALENCIA CF | RESUMEN JORNADA 15 | LALIGA EA SPORTS",
+   "expect": true
+  },
+  {
+   "video_id": "-Six3uecAzs",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-06T18:05:00Z",
+   "title": "Maurizio Sarri: \"Partita di grande ritmo e intensità\" | Lazio-Atalanta 2-2 |14ª Serie A 26/27-EN SUB",
+   "expect": false
+  },
+  {
+   "video_id": "-eZFnTWrKVc",
+   "match_id": 559611,
+   "channel": "UCYh5fX_dsAbmpoh5Ihee45A",
+   "side": "home",
+   "published": "2026-12-07T11:25:00Z",
+   "title": "PARIS FC 0-0 LE MANS  | RÉSUMÉ J13 LIGUE 1 MCDONALDS",
+   "expect": true
+  },
+  {
+   "video_id": "-fgymc3Egkw",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Nottingham Forest 0-0 Brighton & Hove Albion | Premier League | Highlights 📺",
+   "expect": false
+  },
+  {
+   "video_id": "-fgymc3Egkw",
+   "match_id": 560680,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Nottingham Forest 0-0 Brighton & Hove Albion | Premier League | Highlights 📺",
+   "expect": true
+  },
+  {
+   "video_id": "02euUhWX3kI",
+   "match_id": 564768,
+   "channel": "UC2JTagDPIChbcEeiLjypuYA",
+   "side": "home",
+   "published": "2026-12-06T22:09:00Z",
+   "title": "Osasuna 2-0 Elche | Resumen | Club Atlético Osasuna",
+   "expect": true
+  },
+  {
+   "video_id": "09QsXwxa9Vk",
+   "match_id": 559623,
+   "channel": "UCYXs6c0q6Fdlltd5SyrQnjw",
+   "side": "away",
+   "published": "2026-11-23T11:17:00Z",
+   "title": "Le résumé vidéo de RC Lens - TéFéCé (1-1), 11ème journée de Ligue 1 McDonald's",
+   "expect": true
+  },
+  {
+   "video_id": "0L7_hloW9mY",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-04T12:23:00Z",
+   "title": "BRADSHAW BRACE SECURES WIN! ✌️ | Everton U18s 0-2 Nottingham Forest U18s | FA Youth Cup Highlights 🎬",
+   "expect": false
+  },
+  {
+   "video_id": "0Mry8jltb8E",
+   "match_id": 565876,
+   "channel": "UCK8rTVgp3-MebXkmeJcQb1Q",
+   "side": "away",
+   "published": "2026-12-06T19:30:00Z",
+   "title": "„Glücklich über Derbysieg & Tabellenführung!“ | PK mit Kovac & Muslic | Schalke 04 0:1 Derbysieger",
+   "expect": false
+  },
+  {
+   "video_id": "0TFqSMix2bY",
+   "match_id": 560656,
+   "channel": "UCtK4QAczAN2mt2ow_jlGinQ",
+   "side": "home",
+   "published": "2026-12-01T08:36:00Z",
+   "title": "Everton 1-1 Liverpool | EXTENDED Premier League highlights",
+   "expect": true
+  },
+  {
+   "video_id": "0r4rxSe5DMg",
+   "match_id": 575409,
+   "channel": "UCr4sbmZGQY9T4p4KcknxSNw",
+   "side": "home",
+   "published": "2026-11-26T13:55:00Z",
+   "title": "CLUB BRUGGE - LIVERPOOL | HIGHLIGHTS | CHAMPIONS LEAGUE 2026-2027",
+   "expect": true
+  },
+  {
+   "video_id": "15EVGqfmdN0",
+   "match_id": 560672,
+   "channel": "UCEg25rdRZXg32iwai6N6l0w",
+   "side": "home",
+   "published": "2026-12-07T10:20:00Z",
+   "title": "Tottenham Hotspur 1-1 Arsenal | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "1HNKMPn5_lY",
+   "match_id": 558512,
+   "channel": "UCLttSYJ6kPtlcurY96kXkQw",
+   "side": "home",
+   "published": "2026-11-29T23:15:00Z",
+   "title": "ROMA 4-0 MONZA | SERIE A HIGHLIGHTS 2026-27",
+   "expect": true
+  },
+  {
+   "video_id": "1cGY-2ULytI",
+   "match_id": 559622,
+   "channel": "UCAJoyOQBOoLikYtP75cwzqQ",
+   "side": "home",
+   "published": "2026-11-20T22:48:00Z",
+   "title": "ESTAC 3-1 Le Havre : Réaction du coach troyen Stéphane Dumont",
+   "expect": false
+  },
+  {
+   "video_id": "2CWQYPVF_6E",
+   "match_id": 558515,
+   "channel": "UCnEHLZTZugy5GHk8yhTH1JA",
+   "side": "home",
+   "published": "2026-11-28T12:07:00Z",
+   "title": "Serie A Enilive | Giornata 13 | Venezia FC - Bologna | 0-0",
+   "expect": false
+  },
+  {
+   "video_id": "2GB_zbDeDew",
+   "match_id": 560675,
+   "channel": "UCrw-7k6yJc0EMJdf-0BAkoQ",
+   "side": "away",
+   "published": "2026-12-06T22:00:00Z",
+   "title": "DERBY DAY DELIGHT! 🔥 | Newcastle United 0-1 Sunderland AFC | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "2LVDaLwAgeA",
+   "match_id": 564769,
+   "channel": "UCo_PhWZulZooYfQRo00vU-Q",
+   "side": "away",
+   "published": "2026-12-07T22:04:00Z",
+   "title": "RESUMEN J15 | Sevilla FC 6-1 Málaga CF | Highlights LaLiga EA Sports",
+   "expect": true
+  },
+  {
+   "video_id": "2lCROjIquwQ",
+   "match_id": 558518,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "away",
+   "published": "2026-11-29T15:35:00Z",
+   "title": "HL | INTER 4-0 GENOA | SERIE A ENILIVE 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "3-MlelguWJw",
+   "match_id": 1002594900,
+   "channel": "UC8zrah5cNf2c3jKKeD_Z3fw",
+   "side": "away",
+   "published": "2026-11-29T11:30:00Z",
+   "title": "Highlights | #HóqueiBenficaFem 5-1 Telecable HC | WSE Champions League Women",
+   "expect": false
+  },
+  {
+   "video_id": "3c2A4sBVQTY",
+   "match_id": 558502,
+   "channel": "UCLttSYJ6kPtlcurY96kXkQw",
+   "side": "away",
+   "published": "2026-12-06T09:00:00Z",
+   "title": "BEHIND THE SCENES | ROMA 6-5 PARMA | AS Roma Women Tunnel Cam 2026-27",
+   "expect": false
+  },
+  {
+   "video_id": "3i03zrSph3Y",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-30T12:11:00Z",
+   "title": "Havre AC-Racing (1-3) : Samir El Mourabet pour le break 😌🎯",
+   "expect": false
+  },
+  {
+   "video_id": "3kyn9hlwKqM",
+   "match_id": 564774,
+   "channel": "UCgvyo5x49J8ht5H9imKfxMQ",
+   "side": "away",
+   "published": "2026-12-06T20:06:00Z",
+   "title": "GETAFE CF - VALENCIA CF | JORNADA 15 DE LALIGA EA SPORTS 2026 - 2027",
+   "expect": false
+  },
+  {
+   "video_id": "43Oj1bpOdqk",
+   "match_id": 558499,
+   "channel": "UCD-Q9QNPEmhrxyZb2yn3juA",
+   "side": "away",
+   "published": "2026-12-06T17:30:00Z",
+   "title": "GENOA-TORINO 2-2 | HIGHLIGHTS SERIE A ENILIVE 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "4Vid6zEvruA",
+   "match_id": 559610,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "away",
+   "published": "2026-12-07T08:37:00Z",
+   "title": "Le résumé de la rencontre RC Strasbourg - FC Lorient (0-2) 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "4clYH3FQFlA",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-07T10:44:00Z",
+   "title": "FA Youth Cup progress! | Uncut exclusive footage | Lincoln City U18 1-2 Leeds United U18",
+   "expect": false
+  },
+  {
+   "video_id": "5KTumfDWlp8",
+   "match_id": 560666,
+   "channel": "UCICNP0mvtr0prFwGUQIABfQ",
+   "side": "home",
+   "published": "2026-12-05T17:45:00Z",
+   "title": "\"We played a fantastic second half\" | Unai Emery on 3-3 draw with Palace",
+   "expect": false
+  },
+  {
+   "video_id": "5KTumfDWlp8",
+   "match_id": 560679,
+   "channel": "UCICNP0mvtr0prFwGUQIABfQ",
+   "side": "home",
+   "published": "2026-12-05T17:45:00Z",
+   "title": "\"We played a fantastic second half\" | Unai Emery on 3-3 draw with Palace",
+   "expect": false
+  },
+  {
+   "video_id": "5lvivzz7aGU",
+   "match_id": 565863,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "home",
+   "published": "2026-11-22T20:42:00Z",
+   "title": "Werder Bremen 4:0 Hamburger SV I Pressekonferenz I SV Werder Bremen",
+   "expect": false
+  },
+  {
+   "video_id": "6DOXbSU9q2g",
+   "match_id": 565882,
+   "channel": "UCZkcxFIsqW5htimoUQKA0iA",
+   "side": "home",
+   "published": "2026-12-04T22:19:00Z",
+   "title": "Pressekonferenz nach dem 1:0-Sieg vs. SC Paderborn | 12. Spieltag Bundesliga",
+   "expect": false
+  },
+  {
+   "video_id": "6FawATWhvCA",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-05T20:06:00Z",
+   "title": "POSPARTIDO | Zubeldia - Sučić: \"Mal momento\" | Villarreal CF 3-1 Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "6FawATWhvCA",
+   "match_id": 564855,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "home",
+   "published": "2026-12-05T20:06:00Z",
+   "title": "POSPARTIDO | Zubeldia - Sučić: \"Mal momento\" | Villarreal CF 3-1 Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "6YyCV8V_OFg",
+   "match_id": 559617,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "home",
+   "published": "2026-11-28T23:23:00Z",
+   "title": "🗣️ 𝐏𝐚𝐭𝐫𝐢𝐜𝐤 𝐕𝐢𝐝𝐞𝐢𝐫𝐚 après Le Mans FC-Losc (2-1)",
+   "expect": false
+  },
+  {
+   "video_id": "6acG4XllRl8",
+   "match_id": 558517,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "home",
+   "published": "2026-11-29T14:47:00Z",
+   "title": "Le parole di Abankwah nel post-partita | Udinese 1-0 Fiorentina",
+   "expect": false
+  },
+  {
+   "video_id": "6de5f66Y_DE",
+   "match_id": 560675,
+   "channel": "UCrw-7k6yJc0EMJdf-0BAkoQ",
+   "side": "away",
+   "published": "2026-12-08T10:00:00Z",
+   "title": "Behind The Scenes Of The Wear-Tyne Derby, Newcastle United 0-1 Sunderland AFC | On The Road",
+   "expect": false
+  },
+  {
+   "video_id": "6nPBNRl814c",
+   "match_id": 558503,
+   "channel": "UC9nwpWq73kl4e2a51d1aCog",
+   "side": "home",
+   "published": "2026-12-09T16:16:00Z",
+   "title": "Highlights UEFA Youth League: Fiorentina - Dinamo Tbilisi   1 - 0",
+   "expect": false
+  },
+  {
+   "video_id": "7C8kQ30qEB0",
+   "match_id": 575409,
+   "channel": "UCr4sbmZGQY9T4p4KcknxSNw",
+   "side": "home",
+   "published": "2026-11-25T22:56:00Z",
+   "title": "LIVE | PERSCONFERENTIE NA CLUB BRUGGE - LIVERPOOL | 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "7Mx7Y1n2KyM",
+   "match_id": 559625,
+   "channel": "UCYh5fX_dsAbmpoh5Ihee45A",
+   "side": "home",
+   "published": "2026-11-22T18:13:00Z",
+   "title": "Le vestiaire du Paris FC en feu après la victoire face à Angers (4-0)",
+   "expect": false
+  },
+  {
+   "video_id": "7YsiJuINmYc",
+   "match_id": 560662,
+   "channel": "UC2VLfz92cTT8jHIFOecC-LA",
+   "side": "away",
+   "published": "2026-12-06T22:00:00Z",
+   "title": "King Kenny Levels Late 👑 | Everton 2-2 Fulham | Premier League Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "7YsiJuINmYc",
+   "match_id": 560681,
+   "channel": "UC2VLfz92cTT8jHIFOecC-LA",
+   "side": "away",
+   "published": "2026-12-06T22:00:00Z",
+   "title": "King Kenny Levels Late 👑 | Everton 2-2 Fulham | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "7cXzKrtnVKE",
+   "match_id": 565880,
+   "channel": "UCCKh_CjS8h8LoisKS-AIehQ",
+   "side": "home",
+   "published": "2026-12-06T20:03:00Z",
+   "title": "\"Waren in den richtigen Momenten effizient\" | PK nach SV Elversberg vs. VfB Stuttgart | 5:2",
+   "expect": false
+  },
+  {
+   "video_id": "7qk4ydBQURs",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-04T00:00:00Z",
+   "title": "Hull City 1-1 Nottingham Forest | Premier League | Extended Highlights 📺",
+   "expect": true
+  },
+  {
+   "video_id": "7swPU35yDqw",
+   "match_id": 558500,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "away",
+   "published": "2026-12-06T20:02:00Z",
+   "title": "Kamara e Zanetti in conferenza stampa | Juventus 4-0 Udinese",
+   "expect": false
+  },
+  {
+   "video_id": "7tr3sgwLggI",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-07T19:03:00Z",
+   "title": "RUEDA DE PRENSA 16:00 | Pellegrino Matarazzo - Jon Gorrotxategi  |  Real Sociedad - SCU Torreense",
+   "expect": false
+  },
+  {
+   "video_id": "8B_ivV8GEVU",
+   "match_id": 560672,
+   "channel": "UCpryVRk_VDudG8SHXgWcG0w",
+   "side": "away",
+   "published": "2026-12-08T00:01:00Z",
+   "title": "EXTENDED HIGHLIGHTS | Unbeaten at Spurs in five seasons | Tottenham Hotspur vs Arsenal (1-1) | PL",
+   "expect": true
+  },
+  {
+   "video_id": "8_146MR_CCA",
+   "match_id": 560661,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "away",
+   "published": "2026-12-02T23:45:00Z",
+   "title": "Hull City 1-1 Nottingham Forest | Sergej Jakirović's Post-Match Reaction",
+   "expect": false
+  },
+  {
+   "video_id": "8_146MR_CCA",
+   "match_id": 560664,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "home",
+   "published": "2026-12-02T23:45:00Z",
+   "title": "Hull City 1-1 Nottingham Forest | Sergej Jakirović's Post-Match Reaction",
+   "expect": false
+  },
+  {
+   "video_id": "8iIB_ULtq8g",
+   "match_id": 565866,
+   "channel": "UCQZhvmm636X6I5rrnLFBp1w",
+   "side": "home",
+   "published": "2026-11-28T21:03:00Z",
+   "title": "„Im richtigen Moment Tore geschossen“ - Pressekonferenz nach Elversberg | Köln - SV Elversberg 5:0",
+   "expect": false
+  },
+  {
+   "video_id": "94TqYRh3eEU",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-06T00:00:00Z",
+   "title": "HIGHLIGHTS | Brentford 1-1 Man City | City held by a late equaliser at Brentford",
+   "expect": true
+  },
+  {
+   "video_id": "9o4KpMscd6w",
+   "match_id": 564773,
+   "channel": "UCCJLVZYqRb_85b2Flpg04cg",
+   "side": "away",
+   "published": "2026-12-05T22:12:00Z",
+   "title": "FC Barcelona vs Celta (4-1) | Resumen y goles | LALIGA EA SPORTS",
+   "expect": true
+  },
+  {
+   "video_id": "AL6G8lIRVqU",
+   "match_id": 575419,
+   "channel": "UCnJj6L93JX3Jrhzv81ayywA",
+   "side": "away",
+   "published": "2026-12-08T23:45:00Z",
+   "title": "Pós-jogo | UEFA Champions League: AS Roma 0-0 Sporting CP",
+   "expect": false
+  },
+  {
+   "video_id": "AxuvzuP3k_E",
+   "match_id": 560671,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Cherries beaten for the first time since October in Tigers defeat  | AFC Bournemouth 0-2 Hull City",
+   "expect": false
+  },
+  {
+   "video_id": "AxuvzuP3k_E",
+   "match_id": 560678,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Cherries beaten for the first time since October in Tigers defeat  | AFC Bournemouth 0-2 Hull City",
+   "expect": false
+  },
+  {
+   "video_id": "B-lIrTtEqvQ",
+   "match_id": 558514,
+   "channel": "UCVtDCsB0UlIkDn2kjsva3WA",
+   "side": "away",
+   "published": "2026-12-01T12:16:00Z",
+   "title": "📽️ HIGHLIGHTS | COPPA ITALIA PRIMAVERA, LAZIO-CREMONESE 3-0",
+   "expect": false
+  },
+  {
+   "video_id": "B6CJMO47QzU",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-06T18:00:00Z",
+   "title": "Raoul Bellanova: \"Contento quando aiuto la squadra\" | Lazio-Atalanta 2-2 | 14ª Serie A 26/27-EN SUB",
+   "expect": false
+  },
+  {
+   "video_id": "BHZKRgMbKsM",
+   "match_id": 564773,
+   "channel": "UCCJLVZYqRb_85b2Flpg04cg",
+   "side": "away",
+   "published": "2026-12-06T22:00:00Z",
+   "title": "Celta Fortuna vs RCD Mallorca (0-1) | Resumen y goles | LALIGA Hypermotion",
+   "expect": false
+  },
+  {
+   "video_id": "BIJumy0Sy_8",
+   "match_id": 564767,
+   "channel": "UCo_PhWZulZooYfQRo00vU-Q",
+   "side": "home",
+   "published": "2026-11-28T18:34:00Z",
+   "title": "RESUMEN J14 | Málaga CF 3-4 Athletic Club | Highlights LaLiga EA Sports",
+   "expect": true
+  },
+  {
+   "video_id": "BmqQmd7lgBY",
+   "match_id": 560669,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "home",
+   "published": "2026-12-05T21:04:00Z",
+   "title": "MATCHDAY LIVE! HAALAND FIRES CITY AHEAD | Brentford 0-1 Man City | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "BmqQmd7lgBY",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-05T21:04:00Z",
+   "title": "MATCHDAY LIVE! HAALAND FIRES CITY AHEAD | Brentford 0-1 Man City | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "CCpprfACbhA",
+   "match_id": 558506,
+   "channel": "UCok6j2Pw2VsM-QYP_bmwU6g",
+   "side": "away",
+   "published": "2026-12-07T22:30:00Z",
+   "title": "Serie A Enilive | Gli highlights di Venezia-Sassuolo 2-1",
+   "expect": true
+  },
+  {
+   "video_id": "Cf2zWK2FwR8",
+   "match_id": 559626,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "home",
+   "published": "2026-11-23T08:56:00Z",
+   "title": "Le résumé de la rencontre FC Lorient - Stade Rennais FC (1-1) 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "Cvhijwj0B_k",
+   "match_id": 558503,
+   "channel": "UC9nwpWq73kl4e2a51d1aCog",
+   "side": "home",
+   "published": "2026-12-08T16:10:00Z",
+   "title": "Film of The Match - Fiorentina vs Cagliari 3-1",
+   "expect": false
+  },
+  {
+   "video_id": "D3E2sTAO2pM",
+   "match_id": 559625,
+   "channel": "UCYh5fX_dsAbmpoh5Ihee45A",
+   "side": "home",
+   "published": "2026-11-23T13:44:00Z",
+   "title": "LE DERBY EST PARISIEN ! | Résumé Paris FC - FC Fleury 91 (2-1) | J10 Arkema Première Ligue",
+   "expect": false
+  },
+  {
+   "video_id": "DtyXcRp19Y8",
+   "match_id": 560673,
+   "channel": "UCch_NWdo3JWKngAyO9XlycA",
+   "side": "away",
+   "published": "2026-12-07T00:01:00Z",
+   "title": "Manchester United 3-1 Coventry City | Extended Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "Dv06iw6kwj0",
+   "match_id": 559629,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "away",
+   "published": "2026-11-23T09:43:00Z",
+   "title": "OM-Le Mans FC (2-3) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪",
+   "expect": true
+  },
+  {
+   "video_id": "Dwc2wDRV8DA",
+   "match_id": 564769,
+   "channel": "UCLy9lmj_0cqffXUzbGHNmYA",
+   "side": "home",
+   "published": "2026-12-08T14:32:00Z",
+   "title": "🔴DIRECTO| La resaca del 6-1 del Sevilla FC-Málaga CF en Nervión |Sólo el Sevilla | Martes 08-12-26|",
+   "expect": false
+  },
+  {
+   "video_id": "E-GwWDW5wmw",
+   "match_id": 564759,
+   "channel": "UCeY_BssoWHlT-juP90UcZZg",
+   "side": "home",
+   "published": "2026-11-30T18:50:00Z",
+   "title": "💚🎥 Elche CF 2-3 Atlético de Madrid | Orgullo franjiverde y rozando la épica en el Martínez Valero",
+   "expect": false
+  },
+  {
+   "video_id": "E60r9YfZRus",
+   "match_id": 558505,
+   "channel": "UCKcx1uK38H4AOkmfv4ywlrg",
+   "side": "home",
+   "published": "2026-12-07T15:00:00Z",
+   "title": "Milan-Genoa 2-1 | Geroli e il colpo di testa di Samb | Highlights Primavera",
+   "expect": false
+  },
+  {
+   "video_id": "E9FVER8slgk",
+   "match_id": 558517,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "home",
+   "published": "2026-11-29T14:28:00Z",
+   "title": "Zanoli e Zanetti in conferenza stampa | Udinese 1- 0 Fiorentina",
+   "expect": false
+  },
+  {
+   "video_id": "EO00US0p5GI",
+   "match_id": 558508,
+   "channel": "UCzc84VvVxLbeCQ2wYXV0VOg",
+   "side": "away",
+   "published": "2026-12-07T11:00:00Z",
+   "title": "Lecce-Albinoleffe 2-1 | HL Primavera 1 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "EdGQtvBqci8",
+   "match_id": 564759,
+   "channel": "UCeY_BssoWHlT-juP90UcZZg",
+   "side": "home",
+   "published": "2026-11-29T09:18:00Z",
+   "title": "Elche CF vs Atlético de Madrid (2-3) | RESUMEN | J14 | LA LIGA EASPORTS",
+   "expect": true
+  },
+  {
+   "video_id": "FCydWoQ5eVg",
+   "match_id": 564771,
+   "channel": "UCuzKFwdh7z2GHcIOX_tXgxA",
+   "side": "home",
+   "published": "2026-12-08T20:05:00Z",
+   "title": "Atlético de Madrid Femenino 1-0 Tenerife | ⚽ Kühl | HIGHLIGHTS -  26/27 Liga F, MD13",
+   "expect": false
+  },
+  {
+   "video_id": "FOTVl3vWEow",
+   "match_id": 575419,
+   "channel": "UCnJj6L93JX3Jrhzv81ayywA",
+   "side": "away",
+   "published": "2026-12-08T21:09:00Z",
+   "title": "Highlights | UEFA Youth League: AS Roma 2-0 Sporting CP",
+   "expect": false
+  },
+  {
+   "video_id": "FlxgehUMRzI",
+   "match_id": 558508,
+   "channel": "UCzc84VvVxLbeCQ2wYXV0VOg",
+   "side": "away",
+   "published": "2026-12-06T12:57:00Z",
+   "title": "Napoli-Lecce 0-1 | HL Serie A Enilive 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "Fq4-NgEzuHU",
+   "match_id": 560669,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "home",
+   "published": "2026-12-05T23:04:00Z",
+   "title": "MATCHDAY LIVE! ALL SQUARE AT FULL TIME | Brentford 1-1 Man City | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "Fq4-NgEzuHU",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-05T23:04:00Z",
+   "title": "MATCHDAY LIVE! ALL SQUARE AT FULL TIME | Brentford 1-1 Man City | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "FtdT6jatVy8",
+   "match_id": 564769,
+   "channel": "UCLy9lmj_0cqffXUzbGHNmYA",
+   "side": "home",
+   "published": "2026-12-09T14:04:00Z",
+   "title": "🔴DIRECTO| Charla con Antoñito: el gran momento del Sevilla FC |Sólo el Sevilla | Miércoles 09-12-26|",
+   "expect": false
+  },
+  {
+   "video_id": "G2ebo1QWZ-U",
+   "match_id": 558511,
+   "channel": "UCCSgBfz78cc9JmIN7a7MCSg",
+   "side": "home",
+   "published": "2026-11-29T11:22:00Z",
+   "title": "Juventus Are Coming to Lake Como | Como vs Juventus | Sunday at 20:45 Local Time #SerieA",
+   "expect": false
+  },
+  {
+   "video_id": "GE7gOJKHx6A",
+   "match_id": 564765,
+   "channel": "UCvOegN2N1FGPPv4xBNN2F9A",
+   "side": "home",
+   "published": "2026-11-27T22:44:00Z",
+   "title": "HIGHLIGHTS | LEVANTE UD 1-3 RACING DE SANTANDER",
+   "expect": false
+  },
+  {
+   "video_id": "GWcJLlpBHO0",
+   "match_id": 565876,
+   "channel": "UCK8rTVgp3-MebXkmeJcQb1Q",
+   "side": "away",
+   "published": "2026-12-06T23:00:00Z",
+   "title": "HIGHLIGHTS OF THE DERBY VICTORY! | Schalke 04 0-1 BVB",
+   "expect": true
+  },
+  {
+   "video_id": "Gk4bumI_m0c",
+   "match_id": 560661,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "away",
+   "published": "2026-11-29T22:39:00Z",
+   "title": "Back to Back Tigers! Crystal Palace 2-3 Hull City | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "H-AMXcoHxhQ",
+   "match_id": 559620,
+   "channel": "UCAJoyOQBOoLikYtP75cwzqQ",
+   "side": "away",
+   "published": "2026-11-30T08:33:00Z",
+   "title": "OGC Nice 4-1 ESTAC: Réaction du coach Stéphane Dumont",
+   "expect": false
+  },
+  {
+   "video_id": "H0NloIRXRjg",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-06T18:25:00Z",
+   "title": "Edin Terzić | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
+   "expect": false
+  },
+  {
+   "video_id": "HLtGK7QU3OY",
+   "match_id": 558504,
+   "channel": "UCVtDCsB0UlIkDn2kjsva3WA",
+   "side": "home",
+   "published": "2026-12-06T19:00:00Z",
+   "title": "📽️ HIGHLIGHTS | SERIE A ENILIVE, LAZIO-ATALANTA 2-2",
+   "expect": true
+  },
+  {
+   "video_id": "HXy0Af3nIxw",
+   "match_id": 560675,
+   "channel": "UCrw-7k6yJc0EMJdf-0BAkoQ",
+   "side": "away",
+   "published": "2026-12-08T10:08:00Z",
+   "title": "DERBY DAY | Newcastle 0-1 Sunderland | On The Road",
+   "expect": false
+  },
+  {
+   "video_id": "HloCmDcN4qk",
+   "match_id": 564774,
+   "channel": "UCgvyo5x49J8ht5H9imKfxMQ",
+   "side": "away",
+   "published": "2026-12-08T23:00:00Z",
+   "title": "RESUMEN| FC BADALONA WOMEN - VALENCIA CF FEMENINO (3-2)",
+   "expect": false
+  },
+  {
+   "video_id": "Ho4XnWkFjy0",
+   "match_id": 560665,
+   "channel": "UCU2PacFf99vhb3hNiYDmxww",
+   "side": "home",
+   "published": "2026-12-05T17:16:00Z",
+   "title": "EMEGHA & ALONSO react post-Liverpool | Chelsea 3-0 Liverpool | Premier League 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "Ho4XnWkFjy0",
+   "match_id": 560676,
+   "channel": "UCU2PacFf99vhb3hNiYDmxww",
+   "side": "home",
+   "published": "2026-12-05T17:16:00Z",
+   "title": "EMEGHA & ALONSO react post-Liverpool | Chelsea 3-0 Liverpool | Premier League 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "HtZ9tVoqL-8",
+   "match_id": 560674,
+   "channel": "UCjNwxJec96lMWgCXjEDhXgQ",
+   "side": "away",
+   "published": "2026-12-05T18:24:00Z",
+   "title": "O'NEIL ON 2-1 DEFEAT TO LEEDS",
+   "expect": false
+  },
+  {
+   "video_id": "HuwbVG0P0Gk",
+   "match_id": 558507,
+   "channel": "UCgFNZmFK4tLKPpXpvJGS9dQ",
+   "side": "home",
+   "published": "2026-12-05T19:00:00Z",
+   "title": "MONZA 0 - 1 PARMA I HIGHLIGHTS PRIMAVERA 1",
+   "expect": false
+  },
+  {
+   "video_id": "HxjJNqLPTM8",
+   "match_id": 559628,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "home",
+   "published": "2026-11-21T19:25:00Z",
+   "title": "Replay I Nice 2-3 PSG commenté",
+   "expect": false
+  },
+  {
+   "video_id": "IYbd5ZTrqxo",
+   "match_id": 560679,
+   "channel": "UCWB9N0012fG6bGyj486Qxmg",
+   "side": "away",
+   "published": "2026-12-06T07:00:00Z",
+   "title": "Aston Villa 3-3 Crystal Palace | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "Iaax__1JiLk",
+   "match_id": 559603,
+   "channel": "UCAJoyOQBOoLikYtP75cwzqQ",
+   "side": "home",
+   "published": "2026-12-06T17:12:00Z",
+   "title": "ESTAC 1-2 OL: Réaction du coach Stéphane Dumont",
+   "expect": false
+  },
+  {
+   "video_id": "IsD0m9jCN9Y",
+   "match_id": 559620,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "home",
+   "published": "2026-11-28T21:54:00Z",
+   "title": "Replay I Nice 4-1 Troyes commenté",
+   "expect": false
+  },
+  {
+   "video_id": "IvIevxZXlkI",
+   "match_id": 564769,
+   "channel": "UCLy9lmj_0cqffXUzbGHNmYA",
+   "side": "home",
+   "published": "2026-12-07T22:58:00Z",
+   "title": "Las reacciones de los protagonistas tras el #SevillaMálaga de LALIGA 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "JPyWIic2pVM",
+   "match_id": 565866,
+   "channel": "UCQZhvmm636X6I5rrnLFBp1w",
+   "side": "home",
+   "published": "2026-12-01T20:57:00Z",
+   "title": "„Uns hat die Griffigkeit gefehlt“ - Pressekonferenz nach Kiel | Holstein Kiel – 1. FC Köln | 5:2",
+   "expect": false
+  },
+  {
+   "video_id": "JRWV93rW8Ko",
+   "match_id": 559608,
+   "channel": "UC96bdUrtQVEqx_OmKwFAgXg",
+   "side": "home",
+   "published": "2026-12-07T09:29:00Z",
+   "title": "J13 | Un derby prolifique qui profite au SRFC (4-3)",
+   "expect": false
+  },
+  {
+   "video_id": "JT44ix_uqSI",
+   "match_id": 565872,
+   "channel": "UCK8rTVgp3-MebXkmeJcQb1Q",
+   "side": "home",
+   "published": "2026-12-02T23:00:00Z",
+   "title": "Eintracht Frankfurt 5-2 Borussia Dortmund | Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "KRUMjNUo3yw",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-05T20:58:00Z",
+   "title": "Oliver Glasner's Reaction 🗣️ | Nottingham Forest 0-0 Brighton & Hove Albion | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "KRUMjNUo3yw",
+   "match_id": 560680,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "home",
+   "published": "2026-12-05T20:58:00Z",
+   "title": "Oliver Glasner's Reaction 🗣️ | Nottingham Forest 0-0 Brighton & Hove Albion | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "KVFKkuiFewQ",
+   "match_id": 575417,
+   "channel": "UCZkcxFIsqW5htimoUQKA0iA",
+   "side": "home",
+   "published": "2026-12-08T23:00:00Z",
+   "title": "Defeat at the Allianz Arena | FC Bayern vs. Slavia Praha 3-5 | Champions League Match Recap",
+   "expect": true
+  },
+  {
+   "video_id": "LrONo6qe8FA",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-30T13:20:00Z",
+   "title": "Havre AC-Racing (1-3) : 3e but de la saison pour Conrad Harder ⚽️💪",
+   "expect": false
+  },
+  {
+   "video_id": "LsmUQMiFLlo",
+   "match_id": 559614,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "away",
+   "published": "2026-11-30T10:22:00Z",
+   "title": "La réaction d'Alexandre Dujeux après Paris SG - FC Lorient (2-0) 26-27",
+   "expect": false
+  },
+  {
+   "video_id": "Lsqi_3bCvM8",
+   "match_id": 560672,
+   "channel": "UCpryVRk_VDudG8SHXgWcG0w",
+   "side": "away",
+   "published": "2026-12-08T09:00:00Z",
+   "title": "Arteta reacts to Big Gabi header ✊ | BENCH CAM | Tottenham Hotspur 1-1 Arsenal | EPL",
+   "expect": false
+  },
+  {
+   "video_id": "LwXqdRQNngE",
+   "match_id": 575409,
+   "channel": "UCr4sbmZGQY9T4p4KcknxSNw",
+   "side": "home",
+   "published": "2026-11-26T14:59:00Z",
+   "title": "YOU’LL NEVER WALK ALONE | EUROPEAN TOUR | CHAMPIONS LEAGUE: CLUB BRUGGE - LIVERPOOL | 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "MNWTBMBX2_E",
+   "match_id": 564773,
+   "channel": "UCCJLVZYqRb_85b2Flpg04cg",
+   "side": "away",
+   "published": "2026-12-05T23:06:00Z",
+   "title": "Claudio Giráldez: \"El 1-0 nos hizo daño\" | Celta",
+   "expect": false
+  },
+  {
+   "video_id": "Mjlxp9w1Zkc",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-06T20:00:00Z",
+   "title": "Pareggio all'Olimpico | Lazio-Atalanta 2-2 | Highlights 14ª Serie A 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "MtY2Nsx2gJw",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-07T16:37:00Z",
+   "title": "INSIDE I Athletic Club 1-1 Real Madrid I LaLiga 2026/27 J15",
+   "expect": false
+  },
+  {
+   "video_id": "N2NNLywVJRM",
+   "match_id": 559611,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "away",
+   "published": "2026-12-07T10:23:00Z",
+   "title": "Paris FC-Le Mans FC (0-0) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪",
+   "expect": true
+  },
+  {
+   "video_id": "NFoRNbWlNyA",
+   "match_id": 565860,
+   "channel": "UCCKh_CjS8h8LoisKS-AIehQ",
+   "side": "home",
+   "published": "2026-11-21T18:15:00Z",
+   "title": "\"Bis zum 0:1 war es ein sehr gutes Spiel von uns\" | PK nach SV Elversberg vs. SC Freiburg | 0:1",
+   "expect": false
+  },
+  {
+   "video_id": "NPyZNotKGLM",
+   "match_id": 564774,
+   "channel": "UCgvyo5x49J8ht5H9imKfxMQ",
+   "side": "away",
+   "published": "2026-12-07T19:59:00Z",
+   "title": "VCF INSIDE | GETAFE CF 0 - 3 VALENCIA CF",
+   "expect": false
+  },
+  {
+   "video_id": "NVVDJa6a2y0",
+   "match_id": 575417,
+   "channel": "UCZkcxFIsqW5htimoUQKA0iA",
+   "side": "home",
+   "published": "2026-12-08T23:17:00Z",
+   "title": "Pressekonferenz nach FC Bayern 3-5 Slavia Praha | Champions League",
+   "expect": false
+  },
+  {
+   "video_id": "N_8PNZ8KK4c",
+   "match_id": 564777,
+   "channel": "UCvOegN2N1FGPPv4xBNN2F9A",
+   "side": "away",
+   "published": "2026-12-05T23:37:00Z",
+   "title": "HIGHLIGHTS | RAYO VALLECANO 2-1 LEVANTE UD",
+   "expect": true
+  },
+  {
+   "video_id": "N_Onc6by1KM",
+   "match_id": 559618,
+   "channel": "UCYXs6c0q6Fdlltd5SyrQnjw",
+   "side": "home",
+   "published": "2026-11-30T12:08:00Z",
+   "title": "Le résumé vidéo de TéFéCé - Stade Rennais (3-2), 12ème journée de Ligue 1 McDonald's",
+   "expect": true
+  },
+  {
+   "video_id": "Nv__N0ycAPA",
+   "match_id": 558528,
+   "channel": "UCzc84VvVxLbeCQ2wYXV0VOg",
+   "side": "away",
+   "published": "2026-11-22T11:00:00Z",
+   "title": "Lecce-Atalanta 1-2 | HL Primavera 1 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "O6iGQN78BR8",
+   "match_id": 565877,
+   "channel": "UCSMZmPVql528Cph9WPvt0GA",
+   "side": "home",
+   "published": "2026-12-06T05:35:00Z",
+   "title": "3-1 win against Gladbach | Press conference with Martínez & Blessin | Bundesliga, MD 12 (re-live)",
+   "expect": false
+  },
+  {
+   "video_id": "OSg-uGx2bpo",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-06T08:49:00Z",
+   "title": "HIGHLIGHTS | LaLiga 26-27 | J15 | Villarreal CF 3 - 1 Real Sociedad",
+   "expect": true
+  },
+  {
+   "video_id": "OVaYTv6QIKk",
+   "match_id": 558509,
+   "channel": "UCok6j2Pw2VsM-QYP_bmwU6g",
+   "side": "home",
+   "published": "2026-11-29T19:00:00Z",
+   "title": "Serie A Enilive | Gli highlights di Sassuolo-Napoli 0-0",
+   "expect": true
+  },
+  {
+   "video_id": "OXx5jldTZuM",
+   "match_id": 559629,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "away",
+   "published": "2026-11-23T00:33:00Z",
+   "title": "🗣️ 𝐏𝐚𝐭𝐫𝐢𝐜𝐤 𝐕𝐢𝐝𝐞𝐢𝐫𝐚 après OM-Le Mans FC (2-3)",
+   "expect": false
+  },
+  {
+   "video_id": "OdkDzBWOl8Y",
+   "match_id": 1002594876,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "away",
+   "published": "2026-11-29T17:01:00Z",
+   "title": "ELEVEN wins in a row for sensational Bournemouth | Fulham 1-2 AFC Bournemouth",
+   "expect": false
+  },
+  {
+   "video_id": "OdkDzBWOl8Y",
+   "match_id": 560657,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "away",
+   "published": "2026-11-29T17:01:00Z",
+   "title": "ELEVEN wins in a row for sensational Bournemouth | Fulham 1-2 AFC Bournemouth",
+   "expect": false
+  },
+  {
+   "video_id": "P-2jD1MjzYE",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-30T09:04:00Z",
+   "title": "Havre AC-Racing (1-3) : La joie du bord terrain 💙",
+   "expect": false
+  },
+  {
+   "video_id": "P1nxwhpKYfc",
+   "match_id": 560657,
+   "channel": "UC2VLfz92cTT8jHIFOecC-LA",
+   "side": "home",
+   "published": "2026-11-30T14:39:00Z",
+   "title": "Defeat at Craven Cottage | Fulham 1-2 Bournemouth | Extended Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "PMewFyZnxOo",
+   "match_id": 564771,
+   "channel": "UCuzKFwdh7z2GHcIOX_tXgxA",
+   "side": "home",
+   "published": "2026-12-07T14:19:00Z",
+   "title": "Atlético Madrileño 2-1 Rayo Majadahonda | ⚽ Domènech & Cubo | HIGHLIGHTS, 26/27 1ªRFEF - MD15",
+   "expect": false
+  },
+  {
+   "video_id": "PldoJDlblSk",
+   "match_id": 564769,
+   "channel": "UCLy9lmj_0cqffXUzbGHNmYA",
+   "side": "home",
+   "published": "2026-12-07T22:55:00Z",
+   "title": "Sevilla FC - Málaga CF (6-1) LALIGA | Resumen",
+   "expect": true
+  },
+  {
+   "video_id": "Q8R6Bhbw5u0",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-02T22:41:00Z",
+   "title": "Jair Cunha's reaction 🗣️ | Hull City 1-1 Nottingham Forest | Premier League",
+   "expect": false
+  },
+  {
+   "video_id": "QBNhKSQk_MQ",
+   "match_id": 559615,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "away",
+   "published": "2026-11-30T12:13:00Z",
+   "title": "La réac' de Lamine Camara après le succès à Lyon (1-3)",
+   "expect": false
+  },
+  {
+   "video_id": "QQ1ul43eCAs",
+   "match_id": 565878,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "away",
+   "published": "2026-12-05T22:01:00Z",
+   "title": "Eintracht Frankfurt - SV Werder Bremen 2:1 I Pressekonferenz I SV Werder Bremen",
+   "expect": false
+  },
+  {
+   "video_id": "QbNOeYxuPCo",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-30T11:17:00Z",
+   "title": "Havre AC-Racing (1-3) : le résumé du match 📺⚽️",
+   "expect": true
+  },
+  {
+   "video_id": "QmpnwaXovC4",
+   "match_id": 560680,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "home",
+   "published": "2026-12-07T00:00:00Z",
+   "title": "Nottingham Forest 0-0 Brighton & Hove Albion | Premier League | Extended Highlights 🎬",
+   "expect": true
+  },
+  {
+   "video_id": "QuFbzjts3X8",
+   "match_id": 565883,
+   "channel": "UCQZhvmm636X6I5rrnLFBp1w",
+   "side": "away",
+   "published": "2026-12-05T18:02:00Z",
+   "title": "„Wir belohnen uns nicht mit unseren Chancen“ - PK nach Augsburg | FC Augsburg – 1. FC Köln | 0:2",
+   "expect": false
+  },
+  {
+   "video_id": "QyZ5sPBAhow",
+   "match_id": 560680,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "home",
+   "published": "2026-12-07T15:05:00Z",
+   "title": "CAPTAIN MCCLURE WINS IT! ©️ | Nottingham Forest 1-0 Peterborough United | Premier League Cup 🎬",
+   "expect": false
+  },
+  {
+   "video_id": "R0p_V9oaUiw",
+   "match_id": 559617,
+   "channel": "UCae9u1pNGzaklyZC8OKkeCQ",
+   "side": "away",
+   "published": "2026-11-30T09:21:00Z",
+   "title": "HIGHLIGHTS I Le LOSC chute au Mans (1-2) ❌",
+   "expect": true
+  },
+  {
+   "video_id": "R1sHq9VfxHk",
+   "match_id": 564775,
+   "channel": "UCWV3obpZVGgJ3j9FVhEjF2Q",
+   "side": "away",
+   "published": "2026-12-06T22:17:00Z",
+   "title": "GOALS | Athletic Club 1-1 Real Madrid | LaLiga",
+   "expect": false
+  },
+  {
+   "video_id": "R23EokBMq88",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-29T13:11:00Z",
+   "title": "Havre AC-Racing (1-3) : La réaction du coach Vítor Matos 🎙️",
+   "expect": false
+  },
+  {
+   "video_id": "RIyHo7G5yfM",
+   "match_id": 558524,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "away",
+   "published": "2026-11-23T12:00:00Z",
+   "title": "HL | RES DONNA ROMA 0-0 GENOA | SERIE B FEMMINILE 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "Rn0ba9pIyl4",
+   "match_id": 558528,
+   "channel": "UCVtDCsB0UlIkDn2kjsva3WA",
+   "side": "home",
+   "published": "2026-11-21T19:00:00Z",
+   "title": "📽️ HIGHLIGHTS | SERIE A ENILIVE, LAZIO-LECCE 3-0",
+   "expect": true
+  },
+  {
+   "video_id": "S69BGpOPjXU",
+   "match_id": 560663,
+   "channel": "UC9LQwHZoucFT94I2h6JOcjw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Highlights: Chelsea 3-0 Liverpool | 10-Man Reds lose at Stamford Bridge",
+   "expect": false
+  },
+  {
+   "video_id": "S69BGpOPjXU",
+   "match_id": 560676,
+   "channel": "UC9LQwHZoucFT94I2h6JOcjw",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Highlights: Chelsea 3-0 Liverpool | 10-Man Reds lose at Stamford Bridge",
+   "expect": true
+  },
+  {
+   "video_id": "Sjb6quY_f5E",
+   "match_id": 559611,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "away",
+   "published": "2026-12-05T23:04:00Z",
+   "title": "🗣️ 𝐏𝐚𝐭𝐫𝐢𝐜𝐤 𝐕𝐢𝐝𝐞𝐢𝐫𝐚 après Paris FC-Le Mans FC (0-0)",
+   "expect": false
+  },
+  {
+   "video_id": "TEo9Wyoyisw",
+   "match_id": 565869,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "home",
+   "published": "2026-11-29T23:00:00Z",
+   "title": "DINKCI-DOPPELPACK leitet Aufholjagd ein I Werder Bremen 3:3 Mönchengladbach I Alle Tore & Stimmen",
+   "expect": true
+  },
+  {
+   "video_id": "TOHe1Ifsxw8",
+   "match_id": 558500,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "away",
+   "published": "2026-12-06T20:29:00Z",
+   "title": "Le parole di Alaba nel post-partita | Juventus 4-0 Udinese",
+   "expect": false
+  },
+  {
+   "video_id": "TQTrI6fXsjc",
+   "match_id": 558525,
+   "channel": "UCKPvGWyCL62gKy-i_Fz_CJA",
+   "side": "away",
+   "published": "2026-11-23T11:40:00Z",
+   "title": "UNDER 20 | Highlights | Hellas Verona-Cagliari 3-0 | PRIMAVERA 1",
+   "expect": false
+  },
+  {
+   "video_id": "TcUFYtRaqjU",
+   "match_id": 560666,
+   "channel": "UCICNP0mvtr0prFwGUQIABfQ",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "MBAYE COMPLETES THE COME BACK!! | Aston Villa 3-3 Crystal Palace | Premier League Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "TcUFYtRaqjU",
+   "match_id": 560679,
+   "channel": "UCICNP0mvtr0prFwGUQIABfQ",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "MBAYE COMPLETES THE COME BACK!! | Aston Villa 3-3 Crystal Palace | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "UA3rj-xqeVg",
+   "match_id": 560676,
+   "channel": "UCU2PacFf99vhb3hNiYDmxww",
+   "side": "home",
+   "published": "2026-12-07T00:01:00Z",
+   "title": "Chelsea 3-0 Liverpool | HIGHLIGHTS - Extended | Premier League 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "VJTzyuIxtTQ",
+   "match_id": 558524,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "away",
+   "published": "2026-11-23T09:42:00Z",
+   "title": "HL | SASSUOLO 0-2 GENOA | SERIE A ENILIVE 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "VMfLswBI7IQ",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-06T21:30:00Z",
+   "title": "Highlights Grosseto-Atalanta U23 0-0 | 17ª Serie C Sky Wifi 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "VZ8XfLmFrHU",
+   "match_id": 564767,
+   "channel": "UCo_PhWZulZooYfQRo00vU-Q",
+   "side": "home",
+   "published": "2026-11-29T08:24:00Z",
+   "title": "Atlético Malagueño 4 - 1 CD UD Ciudad de Torredonjimeno (Tercera Federación)",
+   "expect": false
+  },
+  {
+   "video_id": "VdxxY8MJjhw",
+   "match_id": 575413,
+   "channel": "UC0MLWyQ0L7uEZY8wbkDSTkw",
+   "side": "home",
+   "published": "2026-12-09T14:52:00Z",
+   "title": "HIGHLIGHTS | VILLARREAL 6-1 SABAH FK | UYL",
+   "expect": false
+  },
+  {
+   "video_id": "VwYJJtZ8RK0",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-08T11:30:00Z",
+   "title": "\"A really good collective performance\" | Sam Alker | Stockport County U21s 1-3 Leeds United U21s",
+   "expect": false
+  },
+  {
+   "video_id": "WEe9XfZLTps",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-08T20:00:00Z",
+   "title": "Highlights | Athletic Club 2-2 | Liga F 2026/27 J13",
+   "expect": false
+  },
+  {
+   "video_id": "WT4rt2sMvlI",
+   "match_id": 560668,
+   "channel": "UCch_NWdo3JWKngAyO9XlycA",
+   "side": "home",
+   "published": "2026-12-03T00:00:00Z",
+   "title": "Coventry City 2-0 Ipswich Town | Extended Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "WWiwP7Qudqw",
+   "match_id": 558517,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "home",
+   "published": "2026-12-02T16:17:00Z",
+   "title": "Lecco 1-3 Udinese | Highlights | Primavera 2 Girone A 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "Wd8xTNcO5x8",
+   "match_id": 559613,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "away",
+   "published": "2026-11-30T11:04:00Z",
+   "title": "Havre AC-Racing (1-3) : Sebastian Nanasi ouvre son compteur but 🙌💥",
+   "expect": false
+  },
+  {
+   "video_id": "WnVT3xrLx6U",
+   "match_id": 558510,
+   "channel": "UCKPvGWyCL62gKy-i_Fz_CJA",
+   "side": "home",
+   "published": "2026-12-01T09:38:00Z",
+   "title": "HIGHLIGHTS | Cagliari-Milan 0-1 | SERIE A ENILIVE",
+   "expect": true
+  },
+  {
+   "video_id": "WsU9HpFBWbE",
+   "match_id": 558525,
+   "channel": "UCKPvGWyCL62gKy-i_Fz_CJA",
+   "side": "away",
+   "published": "2026-11-22T09:24:00Z",
+   "title": "HIGHLIGHTS | Como-Cagliari 2-0 | SERIE A ENILIVE",
+   "expect": true
+  },
+  {
+   "video_id": "X7IufyTAVis",
+   "match_id": 1002594935,
+   "channel": "UCIr5bpTRrkwJprfaG1owIZw",
+   "side": "away",
+   "published": "2026-11-28T08:00:00Z",
+   "title": "HIGHLIGHTS U23: Jong Genk - RSCA Futures | 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "XCs4uKz6ZC4",
+   "match_id": 560664,
+   "channel": "UCyAxjuAr8f_BFDGCO3Htbxw",
+   "side": "away",
+   "published": "2026-12-03T08:57:00Z",
+   "title": "Hull City 1-1 Nottingham Forest | Premier League | Highlights 🎬",
+   "expect": true
+  },
+  {
+   "video_id": "XgdOmlozSgQ",
+   "match_id": 558500,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "away",
+   "published": "2026-12-06T22:15:00Z",
+   "title": "Juventus 4-0 Udinese | Highlights | Serie A 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "XsY0TeOvR-w",
+   "match_id": 559615,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "away",
+   "published": "2026-11-30T10:19:00Z",
+   "title": "HIGHLIGHTS, OL 1-3 AS Monaco (Abline, Vanderson, Balogun) | Ligue 1, J12",
+   "expect": true
+  },
+  {
+   "video_id": "YBEhyHq1yjI",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-06T18:25:00Z",
+   "title": "Peio Canales & Beñat Prados | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
+   "expect": false
+  },
+  {
+   "video_id": "YDQRNsmwqkc",
+   "match_id": 559614,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "away",
+   "published": "2026-11-30T10:18:00Z",
+   "title": "Le résumé de la rencontre Paris SG - FC Lorient (2-0) 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "YhN3GZYIdLA",
+   "match_id": 559607,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "away",
+   "published": "2026-12-06T21:54:00Z",
+   "title": "Replay I OM 1-0 Nice commenté",
+   "expect": false
+  },
+  {
+   "video_id": "ZlN4jOtF-hk",
+   "match_id": 558506,
+   "channel": "UCnEHLZTZugy5GHk8yhTH1JA",
+   "side": "home",
+   "published": "2026-12-08T10:42:00Z",
+   "title": "Serie A Enilive | Giornata 14 | Venezia FC - Sassuolo | 2-1",
+   "expect": false
+  },
+  {
+   "video_id": "ZqDYEfxcCOs",
+   "match_id": 565866,
+   "channel": "UCQZhvmm636X6I5rrnLFBp1w",
+   "side": "home",
+   "published": "2026-11-28T19:09:00Z",
+   "title": "Exklusiv: Stimmen nach dem Heimsieg I 1. FC Köln - SV Elversberg 5:0",
+   "expect": false
+  },
+  {
+   "video_id": "ZqGbQwtpbtk",
+   "match_id": 560675,
+   "channel": "UCrw-7k6yJc0EMJdf-0BAkoQ",
+   "side": "away",
+   "published": "2026-12-08T00:00:00Z",
+   "title": "Extended Premier League Highlights | Newcastle United 0-1 Sunderland AFC",
+   "expect": true
+  },
+  {
+   "video_id": "_1FvJGLkab4",
+   "match_id": 564770,
+   "channel": "UC5yHOZPDde9RWodH5bn4QgA",
+   "side": "home",
+   "published": "2026-12-05T08:47:00Z",
+   "title": "RESUMEN | Deportivo Alavés 2-2 RCD Espanyol",
+   "expect": true
+  },
+  {
+   "video_id": "_fs8XRwqOsc",
+   "match_id": 564770,
+   "channel": "UClywhnD01yUU5kO6OgAeHUQ",
+   "side": "away",
+   "published": "2026-12-06T10:40:00Z",
+   "title": "⚽ Espanyol B 1-1 Tudelano 1 RESUM J14 Segona RFEF",
+   "expect": false
+  },
+  {
+   "video_id": "aZ4OtrSH0Ns",
+   "match_id": 559610,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "away",
+   "published": "2026-12-07T09:10:00Z",
+   "title": "La réaction d'Alexandre Dujeux après RC Strasbourg - FC Lorient (0-2) 26-27",
+   "expect": false
+  },
+  {
+   "video_id": "akymsKaHspM",
+   "match_id": 575420,
+   "channel": "UC6yW44UGJJBvYTlfC7CRg2Q",
+   "side": "home",
+   "published": "2026-12-09T11:12:00Z",
+   "title": "Man Utd 3-1 RB Leipzig | U19s | Academy Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "b1nG-vL2Go0",
+   "match_id": 560669,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "“A top result\" | Dominic Calvert-Lewin reacts to goals | Leeds United 2-1 Ipswich Town",
+   "expect": false
+  },
+  {
+   "video_id": "b1nG-vL2Go0",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "“A top result\" | Dominic Calvert-Lewin reacts to goals | Leeds United 2-1 Ipswich Town",
+   "expect": false
+  },
+  {
+   "video_id": "bBhvOs2_tl4",
+   "match_id": 558503,
+   "channel": "UCKPvGWyCL62gKy-i_Fz_CJA",
+   "side": "away",
+   "published": "2026-12-08T10:33:00Z",
+   "title": "UNDER 20 | Highlights | Fiorentina-Cagliari 3-1 | PRIMAVERA 1",
+   "expect": false
+  },
+  {
+   "video_id": "bWDOWYJUMkw",
+   "match_id": 560676,
+   "channel": "UC9LQwHZoucFT94I2h6JOcjw",
+   "side": "away",
+   "published": "2026-12-07T00:00:00Z",
+   "title": "Extended Highlights: Chelsea 3-0 Liverpool | Reds beaten at Stamford Bridge",
+   "expect": true
+  },
+  {
+   "video_id": "baILuh9H2eU",
+   "match_id": 560671,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "home",
+   "published": "2026-12-03T00:00:00Z",
+   "title": "Winning streak ended but big chances and 12 unbeaten | AFC Bournemouth 0-0 Brighton",
+   "expect": false
+  },
+  {
+   "video_id": "cRzaE7R9aUI",
+   "match_id": 559628,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "home",
+   "published": "2026-11-22T23:01:00Z",
+   "title": "Résumé : OGC Nice 2-3 Paris Saint-Germain I Ligue 1 McDonald's 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "ccrjbFnqnzM",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-09T14:15:00Z",
+   "title": "INSIDE I Athletic Club 2-2 Deportivo Alavés I Liga F 2026/27 J13",
+   "expect": false
+  },
+  {
+   "video_id": "d6R2f9Qq8QM",
+   "match_id": 560657,
+   "channel": "UC2VLfz92cTT8jHIFOecC-LA",
+   "side": "home",
+   "published": "2026-11-29T22:00:00Z",
+   "title": "Muniz penalty, Kluivert winner | Fulham 1-2 Bournemouth | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "dEqN7pvalMo",
+   "match_id": 565883,
+   "channel": "UCQZhvmm636X6I5rrnLFBp1w",
+   "side": "away",
+   "published": "2026-12-05T19:15:00Z",
+   "title": "Exklusiv: Stimmen der Mannschaft nach der Niederlage in Augsburg | FC Augsburg - 1. FC Köln 2:0",
+   "expect": false
+  },
+  {
+   "video_id": "dFrpi7LhS3E",
+   "match_id": 559607,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "away",
+   "published": "2026-12-06T23:26:00Z",
+   "title": "Résumé : O.Marseille 1-0 OGC Nice I Ligue 1 McDonald's 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "dI5HLsTYtdc",
+   "match_id": 558503,
+   "channel": "UCKPvGWyCL62gKy-i_Fz_CJA",
+   "side": "away",
+   "published": "2026-12-08T10:33:00Z",
+   "title": "HIGHLIGHTS | Fiorentina-Cagliari 3-1 | SERIE A ENILIVE",
+   "expect": true
+  },
+  {
+   "video_id": "dIAO3w6SsrU",
+   "match_id": 560664,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "A BEAUTY From Lucas Gourna! 🤩 Bournemouth 0-2 Hull City",
+   "expect": false
+  },
+  {
+   "video_id": "dIAO3w6SsrU",
+   "match_id": 560678,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "A BEAUTY From Lucas Gourna! 🤩 Bournemouth 0-2 Hull City",
+   "expect": false
+  },
+  {
+   "video_id": "e-QNQPEPNiY",
+   "match_id": 559617,
+   "channel": "UC1UmC2TO8fLtvUOj1iAAOIw",
+   "side": "home",
+   "published": "2026-11-30T15:00:00Z",
+   "title": "Le Mans FC-Losc (2-1) : 𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́ ⏪",
+   "expect": true
+  },
+  {
+   "video_id": "eCrSdPbT2BY",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-05T20:55:00Z",
+   "title": "POSPARTIDO | Matarazzo: “Para ganar hay que jugar mejor” | Villarreal CF 3-1 Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "eCrSdPbT2BY",
+   "match_id": 564855,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "home",
+   "published": "2026-12-05T20:55:00Z",
+   "title": "POSPARTIDO | Matarazzo: “Para ganar hay que jugar mejor” | Villarreal CF 3-1 Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "eTKkH5YXatQ",
+   "match_id": 560672,
+   "channel": "UCEg25rdRZXg32iwai6N6l0w",
+   "side": "home",
+   "published": "2026-12-07T17:00:00Z",
+   "title": "Every angle of Mohammed Kudus' acrobatic STUNNING goal! | Tottenham 1-1 Arsenal",
+   "expect": false
+  },
+  {
+   "video_id": "eyYRJoj9jLU",
+   "match_id": 565863,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "home",
+   "published": "2026-11-22T19:59:00Z",
+   "title": "DERBYSIEGER 💚 I 360-Grad Szenen nach Abpfiff I Werder Bremen 4:0 Hamburger SV",
+   "expect": false
+  },
+  {
+   "video_id": "fTCdiImqoks",
+   "match_id": 559625,
+   "channel": "UCYh5fX_dsAbmpoh5Ihee45A",
+   "side": "home",
+   "published": "2026-11-23T09:55:00Z",
+   "title": "TOTAL RÉGAL | PARIS FC 4-0 ANGERS | RÉSUMÉ J11 LIGUE 1 MCDONALDS",
+   "expect": true
+  },
+  {
+   "video_id": "fjraRsr6eTA",
+   "match_id": 565863,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "home",
+   "published": "2026-11-24T15:08:00Z",
+   "title": "POV: Du schießt das 1:0 im Nordderby 🔥💚 #svw #bundesliga #fussball",
+   "expect": false
+  },
+  {
+   "video_id": "fnETTWkYjAY",
+   "match_id": 560664,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "home",
+   "published": "2026-12-03T17:15:00Z",
+   "title": "McBurnie Scores Again! 🔥 Hull City 1-1 Nottingham Forest | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "fnPpx1Mszeg",
+   "match_id": 560679,
+   "channel": "UCWB9N0012fG6bGyj486Qxmg",
+   "side": "away",
+   "published": "2026-12-07T08:00:00Z",
+   "title": "EXTENDED HIGHLIGHTS | Aston Villa 3-3 Crystal Palace | Premier League",
+   "expect": true
+  },
+  {
+   "video_id": "fs40Wuuvwck",
+   "match_id": 559615,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "away",
+   "published": "2026-11-29T22:22:00Z",
+   "title": "ET ÇA CRIE FORT DANS LE VESTIAIRE ! ❤️ OL 1-3 AS Monaco",
+   "expect": false
+  },
+  {
+   "video_id": "g53ZgYTKr7U",
+   "match_id": 565869,
+   "channel": "UCdjedrfgyFQEkqbkq1DJf3w",
+   "side": "home",
+   "published": "2026-11-27T22:53:00Z",
+   "title": "Werder Bremen 3:3 Borussia Mönchengladbach I Pressekonferenz I SV Werder Bremen",
+   "expect": false
+  },
+  {
+   "video_id": "g9jUkYt1hG8",
+   "match_id": 558514,
+   "channel": "UCVtDCsB0UlIkDn2kjsva3WA",
+   "side": "away",
+   "published": "2026-11-28T22:00:00Z",
+   "title": "📽️ HIGHLIGHTS | SERIE A ENILIVE, TORINO-LAZIO 1-2",
+   "expect": true
+  },
+  {
+   "video_id": "hd4dckakDsQ",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-07T21:05:00Z",
+   "title": "Il film della partita, Lazio-Atalanta 2-2 | 14ª giornata Serie A 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "hioPRZF4iFk",
+   "match_id": 558509,
+   "channel": "UCok6j2Pw2VsM-QYP_bmwU6g",
+   "side": "home",
+   "published": "2026-11-29T16:19:00Z",
+   "title": "Primavera 1 | Gli highlights di Sassuolo-Inter 0-3",
+   "expect": false
+  },
+  {
+   "video_id": "htV-fYzFaq4",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-06T11:31:00Z",
+   "title": "INSIDE | Toca levantarse | Villarreal CF 3-1 Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "i3dtQjXxByQ",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-07T10:50:00Z",
+   "title": "\"We wanted to put our footprint on the game\" | Simon Wood | Thornaby Women 0-4 Leeds United Women",
+   "expect": false
+  },
+  {
+   "video_id": "iKS_w7qxkI0",
+   "match_id": 559626,
+   "channel": "UC1LeTxFgKYwMeQjRjLyGRTQ",
+   "side": "home",
+   "published": "2026-11-23T09:08:00Z",
+   "title": "La réaction d'Alexandre Dujeux après FC Lorient - Stade Rennais FC (1-1) 26-27",
+   "expect": false
+  },
+  {
+   "video_id": "iRwNOdmYu3E",
+   "match_id": 565876,
+   "channel": "UCK8rTVgp3-MebXkmeJcQb1Q",
+   "side": "away",
+   "published": "2026-12-06T17:56:00Z",
+   "title": "DERBYSIEGER Kobel & Beier im Interview | Schalke 04- BVB 0:1",
+   "expect": false
+  },
+  {
+   "video_id": "iXI12r2-cTM",
+   "match_id": 559615,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "away",
+   "published": "2026-11-30T14:43:00Z",
+   "title": "La conf' de presse de Filipe Luis après le succès à Lyon (1-3)",
+   "expect": false
+  },
+  {
+   "video_id": "icOqzKDqwng",
+   "match_id": 558518,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "away",
+   "published": "2026-11-29T18:00:00Z",
+   "title": "HL U20 | GENOA 2-1 CESENA | PRIMAVERA 1 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "j0J3P-VwmMA",
+   "match_id": 559620,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "home",
+   "published": "2026-11-29T23:00:00Z",
+   "title": "Résumé : OGC Nice 4-1 ESTAC Troyes I Ligue 1 McDonald's 26-27",
+   "expect": true
+  },
+  {
+   "video_id": "j9S7yZHx2wc",
+   "match_id": 1002594876,
+   "channel": "UCeOCuVSSweaEj6oVtJZEKQw",
+   "side": "away",
+   "published": "2026-11-28T00:00:00Z",
+   "title": "Rodríguez and Rayan goals help Cherries to TENTH win in a row | Celta Vigo 1-2 AFC Bournemouth",
+   "expect": false
+  },
+  {
+   "video_id": "jPGsmbXelcE",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "HIGHLIGHTS | LaLiga Hypermotion | J17 | Sanse 2-0 CD Leganés | Zubieta | Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "jPGsmbXelcE",
+   "match_id": 564855,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "HIGHLIGHTS | LaLiga Hypermotion | J17 | Sanse 2-0 CD Leganés | Zubieta | Real Sociedad",
+   "expect": false
+  },
+  {
+   "video_id": "jxkLC5yx-u8",
+   "match_id": 559612,
+   "channel": "UCE-f1Taamum6q2S-Ve4koSw",
+   "side": "away",
+   "published": "2026-11-30T16:00:00Z",
+   "title": "U19 NATIONAL I Les buts lensois de RC Lens - USL Dunkerque (3-2)",
+   "expect": false
+  },
+  {
+   "video_id": "k25r4JbaC4g",
+   "match_id": 1002594935,
+   "channel": "UCIr5bpTRrkwJprfaG1owIZw",
+   "side": "away",
+   "published": "2026-11-26T23:47:00Z",
+   "title": "HIGHLIGHTS: OFI Crete FC - RSC Anderlecht | 2026-2027",
+   "expect": true
+  },
+  {
+   "video_id": "kcL1M-5aQJ4",
+   "match_id": 575408,
+   "channel": "UCLttSYJ6kPtlcurY96kXkQw",
+   "side": "away",
+   "published": "2026-11-27T16:53:00Z",
+   "title": "📹 TUNNEL CAM | PSG 2-2 ROMA",
+   "expect": false
+  },
+  {
+   "video_id": "kcw6Oi3MH7c",
+   "match_id": 558503,
+   "channel": "UC9nwpWq73kl4e2a51d1aCog",
+   "side": "home",
+   "published": "2026-12-08T12:11:00Z",
+   "title": "Il gol di Christ Oulaï | Fiorentina-Cagliari 3-1",
+   "expect": false
+  },
+  {
+   "video_id": "kgnNlAEicBA",
+   "match_id": 564769,
+   "channel": "UCo_PhWZulZooYfQRo00vU-Q",
+   "side": "away",
+   "published": "2026-12-08T13:16:00Z",
+   "title": "Atlético Malagueño 3 - 0 UD Torre del Mar (Tercera Federación)",
+   "expect": false
+  },
+  {
+   "video_id": "lLKba0bTr4s",
+   "match_id": 558500,
+   "channel": "UCLzKhsxrExAC6yAdtZ-BOWw",
+   "side": "home",
+   "published": "2026-12-08T18:09:00Z",
+   "title": "SOSNA ON TARGET AGAINST CESENA! ⚽ | Cesena 1-1 Juventus U20 | Highlights Primavera 1",
+   "expect": false
+  },
+  {
+   "video_id": "lX_NVKRfynY",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-08T07:32:00Z",
+   "title": "Stockport County U21 1-3 Leeds United U21 | Premier League Cup highlights",
+   "expect": false
+  },
+  {
+   "video_id": "lcXXeltm6WU",
+   "match_id": 564772,
+   "channel": "UCY2s1XaPzO60Hu6M_YZCTgA",
+   "side": "away",
+   "published": "2026-12-06T17:58:00Z",
+   "title": "Resumen del Fabril 1 - 2 Real Avilés Industrial",
+   "expect": false
+  },
+  {
+   "video_id": "lhodVnPYiNM",
+   "match_id": 560669,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "away",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Leeds United 2-1 Ipswich Town | Premier League highlights | Calvert-Lewin 91st-minute winner!",
+   "expect": false
+  },
+  {
+   "video_id": "lhodVnPYiNM",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "Leeds United 2-1 Ipswich Town | Premier League highlights | Calvert-Lewin 91st-minute winner!",
+   "expect": true
+  },
+  {
+   "video_id": "m2HP5LCb_5Q",
+   "match_id": 558507,
+   "channel": "UCgFNZmFK4tLKPpXpvJGS9dQ",
+   "side": "home",
+   "published": "2026-12-05T20:00:00Z",
+   "title": "MONZA 2 - 0 COMO | HIGHLIGHTS SERIE A ENILIVE",
+   "expect": true
+  },
+  {
+   "video_id": "m8LdEByh_mA",
+   "match_id": 558505,
+   "channel": "UCKcx1uK38H4AOkmfv4ywlrg",
+   "side": "home",
+   "published": "2026-12-09T14:57:00Z",
+   "title": "Rabiot firma la vittoria in Sardegna | Cagliari-Milan 0-1 | Full Match | Serie A 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "mG9a48o6quI",
+   "match_id": 560672,
+   "channel": "UCEg25rdRZXg32iwai6N6l0w",
+   "side": "home",
+   "published": "2026-12-07T00:33:00Z",
+   "title": "토트넘 1-1 아스널 | 14R 프리미어리그 하이라이트",
+   "expect": false
+  },
+  {
+   "video_id": "muyt8pHkOyw",
+   "match_id": 559604,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "home",
+   "published": "2026-12-06T23:08:00Z",
+   "title": "HIGHLIGHTS - AS Monaco 2-1 SCO Angers (Abline x2)",
+   "expect": true
+  },
+  {
+   "video_id": "myrOPKgmtU4",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-06T22:00:00Z",
+   "title": "Highlights | Athletic Club 1-1 Real Madrid | LaLiga 2026/27 J15",
+   "expect": true
+  },
+  {
+   "video_id": "n5ScniZlmJM",
+   "match_id": 560662,
+   "channel": "UC2VLfz92cTT8jHIFOecC-LA",
+   "side": "away",
+   "published": "2026-12-04T02:00:00Z",
+   "title": "Rodrigo Strike Earns The Point 🇧🇷 | Tottenham Hotspur 1-1 Fulham | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "n9Q2G1GPM2Q",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-07T00:00:00Z",
+   "title": "EXTENDED HIGHLIGHTS | Brentford 1-1 Man City | Haaland on target as City draw at Brentford",
+   "expect": true
+  },
+  {
+   "video_id": "nlt9NoM3Fzs",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-08T21:04:00Z",
+   "title": "MATCHDAY LIVE! CITY TRAILING AT THE BREAK | Barcelona 1-0 Man City | UEFA Champions League",
+   "expect": false
+  },
+  {
+   "video_id": "nlt9NoM3Fzs",
+   "match_id": 575415,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-08T21:04:00Z",
+   "title": "MATCHDAY LIVE! CITY TRAILING AT THE BREAK | Barcelona 1-0 Man City | UEFA Champions League",
+   "expect": false
+  },
+  {
+   "video_id": "nvMsB9p0zUE",
+   "match_id": 558503,
+   "channel": "UC9nwpWq73kl4e2a51d1aCog",
+   "side": "home",
+   "published": "2026-12-08T12:11:00Z",
+   "title": "La doppietta di Mateo Pellegrino | Fiorentina-Cagliari 3-1",
+   "expect": false
+  },
+  {
+   "video_id": "nvbP548cg7g",
+   "match_id": 564776,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "away",
+   "published": "2026-12-05T16:02:00Z",
+   "title": "POSPARTIDO | Ansotegi, Aguirre, Carrera: “Sólidos” | Sanse 2-0 CD Leganés",
+   "expect": false
+  },
+  {
+   "video_id": "nvbP548cg7g",
+   "match_id": 564855,
+   "channel": "UCfeqewEKWQ8CXY8OiXoMxxw",
+   "side": "home",
+   "published": "2026-12-05T16:02:00Z",
+   "title": "POSPARTIDO | Ansotegi, Aguirre, Carrera: “Sólidos” | Sanse 2-0 CD Leganés",
+   "expect": false
+  },
+  {
+   "video_id": "oAgXyujJ3T0",
+   "match_id": 575418,
+   "channel": "UCr4sbmZGQY9T4p4KcknxSNw",
+   "side": "away",
+   "published": "2026-12-08T13:59:00Z",
+   "title": "CLUB BRUGGE | EUROPEAN TOUR | CHAMPIONS LEAGUE: SSC NAPOLI - CLUB BRUGGE | 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "oKFGebF_wAw",
+   "match_id": 559612,
+   "channel": "UCE-f1Taamum6q2S-Ve4koSw",
+   "side": "away",
+   "published": "2026-11-30T15:00:00Z",
+   "title": "U17 NATIONAL I Les buts lensois de USL Dunkerque - RC Lens (0-3)",
+   "expect": false
+  },
+  {
+   "video_id": "oRFrsx8tBNw",
+   "match_id": 564772,
+   "channel": "UCPkCdE745MkHLx8YWOwi8ew",
+   "side": "home",
+   "published": "2026-12-05T22:05:00Z",
+   "title": "Real Racing Club 1-2 RC Deportivo | HIGHLIGHTS | Jornada 15 | Temporada 26/27 LaLiga EA Sports",
+   "expect": true
+  },
+  {
+   "video_id": "oXFqIaWQ1-c",
+   "match_id": 560661,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "away",
+   "published": "2026-11-29T17:16:00Z",
+   "title": "Crystal Palace 2-3 Hull City | Sergej Jakirović's Post-Match Reaction",
+   "expect": false
+  },
+  {
+   "video_id": "oXp6csBG7oQ",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-08T11:27:00Z",
+   "title": "\"There are a lot of positives\" | Scott Gardner | Stockport County U21s 1-3 Leeds United U21s",
+   "expect": false
+  },
+  {
+   "video_id": "pW9cgWWSsQM",
+   "match_id": 558517,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "home",
+   "published": "2026-11-29T17:30:00Z",
+   "title": "Udinese 1-0 Fiorentina | Highlights | Serie A 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "poz872PNiS8",
+   "match_id": 560665,
+   "channel": "UCWB9N0012fG6bGyj486Qxmg",
+   "side": "away",
+   "published": "2026-12-04T22:26:00Z",
+   "title": "THRILLING COMEBACK BY PALACE | Crystal Palace (4) 2-2 (3) Millwall | FA Youth Cup Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "pwaAaEkcahI",
+   "match_id": 559609,
+   "channel": "UCYXs6c0q6Fdlltd5SyrQnjw",
+   "side": "home",
+   "published": "2026-12-07T11:41:00Z",
+   "title": "Le résumé vidéo de TéFéCé - Paris Saint-Germain (0-2), 13ème journée de Ligue 1 McDonald's",
+   "expect": true
+  },
+  {
+   "video_id": "pz2fwWqzJHI",
+   "match_id": 575406,
+   "channel": "UCNjHTx_URHNiZvjW-uzIf4Q",
+   "side": "away",
+   "published": "2026-11-25T23:00:00Z",
+   "title": "Starke U19 belohnt sich mit 3:0-Sieg bei Inter Mailand | Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "qKT5B1Mr1JI",
+   "match_id": 559604,
+   "channel": "UCHy548EHHX9f-ETJlm18Jiw",
+   "side": "home",
+   "published": "2026-12-05T23:26:00Z",
+   "title": "Les reacs' d'Abline & Balogun après Angers (2-1)",
+   "expect": false
+  },
+  {
+   "video_id": "qRFehlGWU0I",
+   "match_id": 558503,
+   "channel": "UC9nwpWq73kl4e2a51d1aCog",
+   "side": "home",
+   "published": "2026-12-07T22:02:00Z",
+   "title": "Highlights: Fiorentina - Cagliari  3 - 1",
+   "expect": true
+  },
+  {
+   "video_id": "rFzbLIhZwnA",
+   "match_id": 559616,
+   "channel": "UCYh5fX_dsAbmpoh5Ihee45A",
+   "side": "away",
+   "published": "2026-11-30T09:39:00Z",
+   "title": "BREST 1-0 PARIS FC  | RÉSUMÉ J12 LIGUE 1 MCDONALDS",
+   "expect": true
+  },
+  {
+   "video_id": "rIYYSoDvTw0",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-07T10:50:00Z",
+   "title": "\"Overall I think we were in full control\" | Kathryn Smith | Thornaby Women 0-4 Leeds United Women",
+   "expect": false
+  },
+  {
+   "video_id": "rJgJIdnOrLY",
+   "match_id": 558505,
+   "channel": "UCKcx1uK38H4AOkmfv4ywlrg",
+   "side": "home",
+   "published": "2026-12-07T20:30:00Z",
+   "title": "HIGHLIGHTS | Nibbiano Valtidone - Milan Futuro 3-1 | Serie D",
+   "expect": false
+  },
+  {
+   "video_id": "rLjNpOJGRKc",
+   "match_id": 564774,
+   "channel": "UC34fUqq4rxJc0cj5Hart0zQ",
+   "side": "home",
+   "published": "2026-12-07T12:17:00Z",
+   "title": "RESUMEN J14 | GETAFE C.F. B 1- 0 REAL MADRID C",
+   "expect": false
+  },
+  {
+   "video_id": "rNr2FcbFxh8",
+   "match_id": 559607,
+   "channel": "UCoKweTwEeA-D9vuSVw_Z_DQ",
+   "side": "home",
+   "published": "2026-12-06T23:29:00Z",
+   "title": "OM 1 - 0 OGC Nice : Le derby de la Méditerranée est Marseillais ! 😍",
+   "expect": true
+  },
+  {
+   "video_id": "rTJ33rZsEMo",
+   "match_id": 564772,
+   "channel": "UCY2s1XaPzO60Hu6M_YZCTgA",
+   "side": "away",
+   "published": "2026-12-06T17:36:00Z",
+   "title": "Rueda de prensa de Manuel Pablo tras el Fabril 1 - 2 Real Avilés Industrial",
+   "expect": false
+  },
+  {
+   "video_id": "rkYlHXh77O4",
+   "match_id": 558512,
+   "channel": "UCLttSYJ6kPtlcurY96kXkQw",
+   "side": "home",
+   "published": "2026-11-30T17:19:00Z",
+   "title": "🎥 TUNNEL CAM | ROMA 4-0 MONZA",
+   "expect": false
+  },
+  {
+   "video_id": "rnMOttMTmdw",
+   "match_id": 560665,
+   "channel": "UCU2PacFf99vhb3hNiYDmxww",
+   "side": "home",
+   "published": "2026-12-05T23:11:00Z",
+   "title": "Chelsea 3-0 Liverpool | HIGHLIGHTS | Premier League 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "rnMOttMTmdw",
+   "match_id": 560676,
+   "channel": "UCU2PacFf99vhb3hNiYDmxww",
+   "side": "home",
+   "published": "2026-12-05T23:11:00Z",
+   "title": "Chelsea 3-0 Liverpool | HIGHLIGHTS | Premier League 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "rqLj1KiuwM8",
+   "match_id": 564775,
+   "channel": "UCWV3obpZVGgJ3j9FVhEjF2Q",
+   "side": "away",
+   "published": "2026-12-06T22:16:00Z",
+   "title": "HIGHLIGHTS | Athletic Club 1-1 Real Madrid | LaLiga",
+   "expect": true
+  },
+  {
+   "video_id": "s51n0Qn-C3A",
+   "match_id": 558500,
+   "channel": "UCbz89vmhZ0uerNuVKxur9lA",
+   "side": "away",
+   "published": "2026-12-09T15:27:00Z",
+   "title": "Udinese 0-0 Reggiana | Highlights | Primavera 2 Girone A 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "sCAw5wK2wNk",
+   "match_id": 560668,
+   "channel": "UCch_NWdo3JWKngAyO9XlycA",
+   "side": "home",
+   "published": "2026-12-02T00:48:00Z",
+   "title": "Coventry City 2-0 Ipswich Town | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "sRsIlbrt4o4",
+   "match_id": 560673,
+   "channel": "UCch_NWdo3JWKngAyO9XlycA",
+   "side": "away",
+   "published": "2026-12-05T22:01:00Z",
+   "title": "Manchester United 3-1 Coventry City | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "snvqnbQzHmw",
+   "match_id": 558499,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "home",
+   "published": "2026-12-07T12:38:00Z",
+   "title": "HL | GENOA 2-2 TORINO | SERIE A ENILIVE 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "t3x2GHvJPc4",
+   "match_id": 560665,
+   "channel": "UCWB9N0012fG6bGyj486Qxmg",
+   "side": "away",
+   "published": "2026-12-05T21:45:00Z",
+   "title": "Aston Villa 3-3 Crystal Palace | Premier League Highlights",
+   "expect": false
+  },
+  {
+   "video_id": "t3x2GHvJPc4",
+   "match_id": 560679,
+   "channel": "UCWB9N0012fG6bGyj486Qxmg",
+   "side": "away",
+   "published": "2026-12-05T21:45:00Z",
+   "title": "Aston Villa 3-3 Crystal Palace | Premier League Highlights",
+   "expect": true
+  },
+  {
+   "video_id": "tBtdNzhhIBU",
+   "match_id": 558508,
+   "channel": "UCTnCzHi0P6MH83er5OfZbzQ",
+   "side": "home",
+   "published": "2026-12-07T15:38:00Z",
+   "title": "LIVE ore 16:00 | La conferenza stampa di Mister Allegri e Beukema alla vigilia di #NapoliClubBrugge",
+   "expect": false
+  },
+  {
+   "video_id": "tCqa7WrIhMQ",
+   "match_id": 575409,
+   "channel": "UCr4sbmZGQY9T4p4KcknxSNw",
+   "side": "home",
+   "published": "2026-11-25T14:00:00Z",
+   "title": "CLUB BRUGGE | EUROPEAN TOUR | CHAMPIONS LEAGUE: CLUB BRUGGE - LIVERPOOL | 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "tDK8dhzT3_U",
+   "match_id": 564776,
+   "channel": "UC0MLWyQ0L7uEZY8wbkDSTkw",
+   "side": "home",
+   "published": "2026-12-05T22:00:00Z",
+   "title": "HIGHLIGHTS | VILLARREAL 3-1 REAL SOCIEDAD | LALIGA",
+   "expect": true
+  },
+  {
+   "video_id": "tXWD6-V95hg",
+   "match_id": 1002594907,
+   "channel": "UCFzwA2WTexgusRXuBLTGPgw",
+   "side": "away",
+   "published": "2026-11-27T18:25:00Z",
+   "title": "UEFA Еuropa League | FC Salzburg vs FC Ararat-Armenia [2:0]",
+   "expect": true
+  },
+  {
+   "video_id": "u0obsxRhhXY",
+   "match_id": 564769,
+   "channel": "UCLy9lmj_0cqffXUzbGHNmYA",
+   "side": "home",
+   "published": "2026-12-07T14:31:00Z",
+   "title": "🔴DIRECTO| La previa del #SevillaMálaga |Sólo el Sevilla | Lunes 07-12-26|",
+   "expect": false
+  },
+  {
+   "video_id": "u0pX4M-gt-4",
+   "match_id": 558512,
+   "channel": "UCgFNZmFK4tLKPpXpvJGS9dQ",
+   "side": "away",
+   "published": "2026-12-01T18:23:00Z",
+   "title": "MONZA 4 - 0 VIRTUS ENTELLA I HIGHLIGHTS COPPA ITALIA PRIMAVERA",
+   "expect": false
+  },
+  {
+   "video_id": "u7sF9XWeSdQ",
+   "match_id": 558504,
+   "channel": "UC0R-isVeRhMDe3vFTWP5Spg",
+   "side": "away",
+   "published": "2026-12-06T17:00:00Z",
+   "title": "Terza vittoria di fila. 😎 | Highlights Atalanta-Sassuolo 2-1 | 13ª Primavera 1 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "uN_OOsA5Mgo",
+   "match_id": 558528,
+   "channel": "UCzc84VvVxLbeCQ2wYXV0VOg",
+   "side": "away",
+   "published": "2026-11-22T11:00:00Z",
+   "title": "Lazio-Lecce 3-0 | HL Serie A Enilive 2026/27",
+   "expect": true
+  },
+  {
+   "video_id": "uVrpxiPnsJI",
+   "match_id": 559610,
+   "channel": "UCfxu0LuxvMKtHjPX9faYVpg",
+   "side": "home",
+   "published": "2026-12-07T15:28:00Z",
+   "title": "Racing-FC Lorient (0-2) : le résumé du match 📺",
+   "expect": true
+  },
+  {
+   "video_id": "uZBMezkKmho",
+   "match_id": 558524,
+   "channel": "UCok6j2Pw2VsM-QYP_bmwU6g",
+   "side": "home",
+   "published": "2026-11-22T20:00:00Z",
+   "title": "Serie A Enilive | Gli highlights di Sassuolo-Genoa 0-2",
+   "expect": true
+  },
+  {
+   "video_id": "ulLcplB_XIw",
+   "match_id": 564774,
+   "channel": "UCgvyo5x49J8ht5H9imKfxMQ",
+   "side": "away",
+   "published": "2026-12-08T21:41:00Z",
+   "title": "SOUTHAMPTON FC - VALENCIA CF MESTALLA | JORNADA 3 DE LA PREMIER LEAGUE INTERNATIONAL CUP 2026-2027",
+   "expect": false
+  },
+  {
+   "video_id": "umbuoHDz9VA",
+   "match_id": 558524,
+   "channel": "UCcFYiZvNtDbvVak3wEj3usA",
+   "side": "away",
+   "published": "2026-11-24T11:00:00Z",
+   "title": "HL U20 | ALBINOLEFFE 0-4 GENOA | PRIMAVERA 1 2026/27",
+   "expect": false
+  },
+  {
+   "video_id": "vEeH5aTqMnI",
+   "match_id": 559620,
+   "channel": "UCAvm8jHWe-8K2kZK-7ynIHA",
+   "side": "home",
+   "published": "2026-11-28T22:28:00Z",
+   "title": "La conférence de presse après Nice 4-1 Troyes",
+   "expect": false
+  },
+  {
+   "video_id": "vH4nxpIg49Y",
+   "match_id": 564774,
+   "channel": "UCgvyo5x49J8ht5H9imKfxMQ",
+   "side": "away",
+   "published": "2026-12-06T23:00:00Z",
+   "title": "RESUMEN| GETAFE CF - VALENCIA CF (0-3)",
+   "expect": true
+  },
+  {
+   "video_id": "wVxDDEYlgbY",
+   "match_id": 575408,
+   "channel": "UCLttSYJ6kPtlcurY96kXkQw",
+   "side": "away",
+   "published": "2026-11-26T18:00:00Z",
+   "title": "PSG 2-2 ROMA | UCL HIGHLIGHTS 2026-27",
+   "expect": true
+  },
+  {
+   "video_id": "wsZTQq9vnlM",
+   "match_id": 558528,
+   "channel": "UCVtDCsB0UlIkDn2kjsva3WA",
+   "side": "home",
+   "published": "2026-11-22T15:00:00Z",
+   "title": "📽️ HIGHLIGHTS | PRIMAVERA1, LAZIO-MILAN 0-1",
+   "expect": false
+  },
+  {
+   "video_id": "xyt15dO5yOY",
+   "match_id": 560677,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-08T22:59:00Z",
+   "title": "MATCHDAY LIVE! HAALAND ON TARGET IN CITY DEFEAT | Barcelona 2-1 Man City | UEFA Champions League",
+   "expect": false
+  },
+  {
+   "video_id": "xyt15dO5yOY",
+   "match_id": 575415,
+   "channel": "UCkzCjdRMrW2vXLx8mvPVLdQ",
+   "side": "away",
+   "published": "2026-12-08T22:59:00Z",
+   "title": "MATCHDAY LIVE! HAALAND ON TARGET IN CITY DEFEAT | Barcelona 2-1 Man City | UEFA Champions League",
+   "expect": false
+  },
+  {
+   "video_id": "yjrlHthoCC0",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-07T10:29:00Z",
+   "title": "Thornaby Women 0-4 Leeds United Women | FA Women's National League Highlights | Top of the League!",
+   "expect": false
+  },
+  {
+   "video_id": "ytgVIVLoN9c",
+   "match_id": 564771,
+   "channel": "UCuzKFwdh7z2GHcIOX_tXgxA",
+   "side": "home",
+   "published": "2026-12-06T22:23:00Z",
+   "title": "Atlético de Madrid 5-6 Betis | ⚽ Pubill, Giuliano, Baena, J. David & Grimaldo | HIGHLIGHTS",
+   "expect": true
+  },
+  {
+   "video_id": "zA1exD9gsAw",
+   "match_id": 564775,
+   "channel": "UCUiLE_NqFKarAXFhhmXiIFA",
+   "side": "home",
+   "published": "2026-12-08T15:21:00Z",
+   "title": "Víctor Martín, Amaia Martínez & Ane Azkona | Athletic Club 2-2 Deportivo Alavés | Liga F 2026/27 J13",
+   "expect": false
+  },
+  {
+   "video_id": "zEmMbljK6n0",
+   "match_id": 558499,
+   "channel": "UCD-Q9QNPEmhrxyZb2yn3juA",
+   "side": "away",
+   "published": "2026-12-07T09:46:00Z",
+   "title": "Il SORPASSO di RADICE: primi in classifica | Highlights Torino-Milan 2-1 (1975/76) | GRANATA REWIND",
+   "expect": false
+  },
+  {
+   "video_id": "zKSkF4rEGc8",
+   "match_id": 560664,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "home",
+   "published": "2026-12-05T18:12:00Z",
+   "title": "Bournemouth 0-2 Hull City | Sergej Jakirović's Post-Match Reaction",
+   "expect": false
+  },
+  {
+   "video_id": "zKSkF4rEGc8",
+   "match_id": 560678,
+   "channel": "UC8MRV5E-Bi5qWomGjOF0ZQg",
+   "side": "away",
+   "published": "2026-12-05T18:12:00Z",
+   "title": "Bournemouth 0-2 Hull City | Sergej Jakirović's Post-Match Reaction",
+   "expect": false
+  },
+  {
+   "video_id": "zSMPTAC2T7A",
+   "match_id": 558521,
+   "channel": "UCnEHLZTZugy5GHk8yhTH1JA",
+   "side": "away",
+   "published": "2026-11-23T10:59:00Z",
+   "title": "Serie A Enilive | Giornata 12 | Juventus - Venezia FC | 4-0",
+   "expect": false
+  },
+  {
+   "video_id": "zay8JDhBRDw",
+   "match_id": 560674,
+   "channel": "UCyQcJHDN4uYfPa1DHzKVSnw",
+   "side": "home",
+   "published": "2026-12-07T17:00:00Z",
+   "title": "91st-minute winner LIMBS!  | Uncut exclusive footage | Leeds United 2-1 Ipswich Town",
+   "expect": false
+  }
+ ]
+}

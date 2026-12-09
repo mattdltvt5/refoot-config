@@ -60,6 +60,10 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     match whose last check is older is due again (the re-check moves ``last``
     past it, so once). Aliases approved in the Web Admin (team-aliases.json)
     record their time under its ``_changed`` key and count the same way.
+  * The club-channel title rules changing (CLUB_TITLE_RULES_VERSION, recorded
+    per check as ``club_rules``) re-opens once every match with a club channel
+    played in the last CLUB_RULES_REOPEN_DAYS (older uploads are past the
+    matcher's page cap anyway). One rule for every club, not a list of teams.
   * A competition's title rules changing (TITLE_RULES_VERSION, in its
     fingerprint) re-opens its matches once, the same way.
   * A FINISHED match with no clip at all (the fetch found none) gets one
@@ -167,6 +171,12 @@ CLUBS_CHANGED_UNSTAMPED = frozenset({
 ALIASES_CHANGED: dict[str, str] = {
     "Cape Verde Islands": "2026-12-04T14:00:00Z",
 }
+# Version of the club-channel (tier 1) title rules; bump it when they change.
+# 1: a club's own channel may name only the opponent when the title states the
+# real final score (Leverkusen "4–0 at Lech Poznan | Highlights"), and stylised
+# Unicode titles are folded (Paris FC "𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́"), 2026-12-09.
+CLUB_TITLE_RULES_VERSION = 1
+CLUB_RULES_REOPEN_DAYS = 60
 ALT_RECENT_DAYS = 7
 ALT_MAX_RECENT_CHECKS = 6            # 2+4+8+16+32+64 h ~= 5 days of re-checks
 ALT_CATCHUP_UNITS_PER_RUN = 20
@@ -299,6 +309,22 @@ def aliases_changed(match: dict) -> bool:
     return False
 
 
+def club_rules_changed(match: dict, clubs: "list[str] | None", now: datetime) -> bool:
+    """Whether the club-channel title rules changed since this match's last
+    check (CLUB_TITLE_RULES_VERSION): only for a match with a club channel,
+    played in the last CLUB_RULES_REOPEN_DAYS."""
+    if not clubs:
+        return False
+    state = match.get("alternatives") or {}
+    if int(state.get("club_rules", 0)) >= CLUB_TITLE_RULES_VERSION:
+        return False
+    try:
+        day = datetime.strptime(match.get("date", ""), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return now - day <= timedelta(days=CLUB_RULES_REOPEN_DAYS)
+
+
 def due(match: dict, now: datetime, comp: "str | None" = None,
         fingerprint: "str | None" = None, clubs: "list[str] | None" = None) -> bool:
     """Whether to check this match for alternatives now (see module doc).
@@ -314,7 +340,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         if is_recent(match, now):
             return False
         return (checks == 0 or sources_changed(state, comp, fingerprint)
-                or ("clubs" in state and clubs_changed(match, clubs)) or aliases_changed(match))
+                or ("clubs" in state and clubs_changed(match, clubs)) or aliases_changed(match)
+                or (checks > 0 and club_rules_changed(match, clubs, now)))
     if not needs_alternatives(match):
         return False
     if checks and sources_changed(state, comp, fingerprint):
@@ -327,6 +354,8 @@ def due(match: dict, now: datetime, comp: "str | None" = None,
         return True                              # a club channel was added: once
     if checks and aliases_changed(match):
         return True                              # a team alias was added: once
+    if checks and club_rules_changed(match, clubs, now):
+        return True                              # club title rules changed: once
     if not is_recent(match, now):
         return checks == 0                       # catch-up: once
     if checks >= ALT_MAX_RECENT_CHECKS:
@@ -549,7 +578,8 @@ def find_alternatives(
                                      "sources": fingerprints.get(comp),
                                      "covered": covered(match.get("videos") or []),
                                      "countries": list(LAUNCH_COUNTRIES),
-                                     "clubs": club_channels(team_channels, match)}
+                                     "clubs": club_channels(team_channels, match),
+                                     "club_rules": CLUB_TITLE_RULES_VERSION}
             if added:
                 found += added
                 data["generated_at"] = utc_now_iso()

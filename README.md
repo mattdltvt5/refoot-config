@@ -4,6 +4,27 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Club channels: one title rule for every club (2026-12-09)
+
+Started from "Leverkusen's UEL clips aren't cached", fixed as a general rule, measured on 283 real title/fixture
+pairs from 116 club channels (public RSS feeds): +12 real highlights packages, 1 wrong youth clip dropped, nothing
+else changed.
+
+- **`scripts/highlights_common.py`**:
+  - Every club's own channel (tier 1a/1b) may name only the opponent ("4–0 at Lech Poznan | Highlights",
+    Strasbourg "Racing-FC Lorient (0-2) : le résumé du match") when the title states the real final score and passes
+    the normal title gate (`search_playlist(own_side=...)`, `states_final_score`). No per-channel list.
+  - Title gates fold stylised Unicode first (`fold_title`, NFKC): Paris FC "𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́" reads as "le résumé".
+  - Allowlist: whole-word "HL" (Genoa, Lecce) and "match recap" (FC Bayern).
+  - Youth / women's markers widened (under 17/19/20, Primavera, juvenil, women, femenino, ...) and checked on cached
+    clips too (`youth_reserve_guard` in `EXISTING_RECORD_GUARDS`).
+- **`scripts/highlight_alternatives.py`**: `CLUB_TITLE_RULES_VERSION` (stored per check as `club_rules`) re-opens once
+  every match with a club channel from the last 60 days (59 uncovered today) - one version, not per-team timestamps.
+- **`scripts/gap_finder.py`**: classifies an opponent-only clip on the missing side's own channel as matchable.
+- **Harness**: `CLAUDE.md` "Coverage fixes: general first"; `scripts/tests/test_club_title_corpus.py` +
+  `scripts/tests/fixtures/club_channel_titles_2026_12.json` (the real-title corpus every rule change must pass).
+- Tests: `scripts/tests/test_club_opponent_only.py`, `test_club_title_corpus.py`.
+
 ### Europa League: official channels for ten more clubs (2026-12-09)
 
 - **`sources.json` `teams`**: club channels for Anderlecht, Omonia Nicosia, SK Sturm Graz, Viktoria Plzeň,

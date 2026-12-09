@@ -450,14 +450,23 @@ def title_has_token(norm_title: str, token: str) -> bool:
 # names — to avoid excluding a senior clip (e.g. "Premier League 2025/26" is NOT
 # matched; "academy" is omitted as a senior title may mention an academy product).
 _YOUTH_RESERVE_KWS: tuple[str, ...] = (
+    "u-17", "u17", "under 17", "under-17",
     "u-18", "u18", "under 18", "under-18",
-    "u-19", "u19",
-    "u-20", "u20",
+    "u-19", "u19", "under 19", "under-19",
+    "u-20", "u20", "under 20", "under-20",
     "u-21", "u21", "under 21", "under-21",
     "u-23", "u23", "under 23", "under-23",
     "b-team", "b team",
     "reserves", "reserve team",
     "youth league", "youth cup", "youth highlights", "youth match",
+    # Youth leagues by name: Italy's Primavera (Fiorentina "UNDER 20 | Highlights |
+    # Fiorentina-Cagliari 3-1 | PRIMAVERA 1" has the senior game's score), Spain's
+    # juvenil sides.
+    "primavera", "juvenil",
+    # Women's sides share the club names (Leeds "Thornaby Women 0-4 Leeds United
+    # Women", Atlético "Atlético de Madrid Femenino 1-0 Tenerife", Paris FC's
+    # Arkema Première Ligue); ReFoot covers men's competitions only.
+    "women", "femenino", "femenina", "feminine", "femminile", "frauen", "arkema",
 )
 
 
@@ -1231,9 +1240,16 @@ TITLE_BLOCKLIST_PATTERNS: list["re.Pattern[str]"] = [
 ]
 
 
+def fold_title(title: str) -> str:
+    """[title] lowercased after NFKC folding, so stylised Unicode letters
+    (Paris FC: "𝐥𝐞 𝐫𝐞́𝐬𝐮𝐦𝐞́", full-width "ＨＩＧＨＬＩＧＨＴＳ") read as the plain
+    words the title gates look for. Accents stay (NFKC composes them)."""
+    return unicodedata.normalize("NFKC", title).lower()
+
+
 def title_block_reason(title: str) -> "str | None":
     """The blocklist entry (term or pattern) that rejects [title], else None."""
-    lower = title.lower()
+    lower = fold_title(title)
     for term in TITLE_BLOCKLIST:
         if term in lower:
             return term
@@ -1253,6 +1269,7 @@ TITLE_ALLOWLIST: list[str] = [
     "higlights",             # ITV's Euro 2024 misspelling: "HIGLIGHTS - Austria v Turkey"
     "extended highlights",
     "match highlights",
+    "match recap",           # FC Bayern: "FC Bayern vs. Slavia Praha 3-5 | Champions League Match Recap"
     # "full match" intentionally excluded: bare "FULL MATCH | ..." titles are
     # full 90-min replays (e.g. FC Barcelona's channel), not highlight packages.
     # "Full Match Highlights" still passes because "highlights" is in the list.
@@ -1356,7 +1373,7 @@ def has_required_term(title: str, required_terms: "list[str] | tuple[str, ...]")
     hashtag-stripped, lowercase [title]."""
     if not required_terms:
         return True
-    lower_no_tags = re.sub(r"#\S+", "", title.lower())
+    lower_no_tags = re.sub(r"#\S+", "", fold_title(title))
     return any(term in lower_no_tags for term in required_terms)
 
 
@@ -1378,8 +1395,8 @@ def looks_like_social_post(title: str) -> bool:
     titles like "VALENCIA 0 vs 5 FC BARCELONA | LALIGA 🔵🔴" are kept."""
     if not _EMOJI_RE.search(title):
         return False
-    lower_no_tags = re.sub(r"#\S+", "", title.lower())
-    if any(term in lower_no_tags for term in TITLE_ALLOWLIST):
+    lower_no_tags = re.sub(r"#\S+", "", fold_title(title))
+    if any(term in lower_no_tags for term in TITLE_ALLOWLIST) or TITLE_ALLOWLIST_WORDS_RE.search(lower_no_tags):
         return False
     return not _FIXTURE_SHAPE_RE.search(lower_no_tags)
 
@@ -1415,13 +1432,20 @@ def is_score_recap_title(title: str, fixture: dict) -> bool:
     The caller has already required both team names."""
     if not title or title_block_reason(title) or looks_like_social_post(title):
         return False
-    lower = title.lower()
+    lower = fold_title(title)
     if any(term in lower for term in SCORE_RECAP_NOT_TERMS):
         return False
     accepted = acceptable_scores(fixture)
     if not accepted:
         return False
     return any(s in accepted for s in extract_title_scorelines(title))
+
+
+def states_final_score(title: str, fixture: dict) -> bool:
+    """True when [title] states this FINISHED fixture's final score (either
+    order; a fixture without a score never passes)."""
+    accepted = acceptable_scores(fixture)
+    return bool(accepted) and any(s in accepted for s in extract_title_scorelines(title))
 
 
 def published_before_kickoff(published_at: str, kickoff: str) -> bool:
@@ -1440,6 +1464,14 @@ def published_before_kickoff(published_at: str, kickoff: str) -> bool:
     if ko.tzinfo is None:
         ko = ko.replace(tzinfo=timezone.utc)
     return pub < ko
+
+
+# Allowlist terms too short for substring matching: whole words only. "HL" is
+# Genoa's and Lecce's highlights label ("HL | INTER 4-0 GENOA | SERIE A",
+# "Napoli-Lecce 0-1 | HL Serie A Enilive"), 2026-12-09.
+TITLE_ALLOWLIST_WORDS: tuple[str, ...] = ("hl",)
+TITLE_ALLOWLIST_WORDS_RE = re.compile(
+    r"(?<![\w])(?:" + "|".join(map(re.escape, TITLE_ALLOWLIST_WORDS)) + r")(?![\w])")
 
 
 def is_highlight_title(
@@ -1470,10 +1502,11 @@ def is_highlight_title(
     the hashtag-stripped title.  It is checked even when ``require_allowlist``
     is False.
 
-    Both checks are case-insensitive and cover 11 languages: English, Spanish,
-    French, German, Italian, Portuguese, Arabic, Dutch, Turkish, Japanese, Korean.
+    Both checks are case-insensitive (stylised Unicode folded, fold_title) and
+    cover 11 languages: English, Spanish, French, German, Italian, Portuguese,
+    Arabic, Dutch, Turkish, Japanese, Korean.
     """
-    lower = title.lower()
+    lower = fold_title(title)
 
     # Step 1 — blocklist on the raw title (hashtags included so "#shorts" fires)
     blocked_by = title_block_reason(title)
@@ -1497,6 +1530,8 @@ def is_highlight_title(
     for term in (*TITLE_ALLOWLIST, *extra_allowlist):
         if term in lower_no_tags:
             return True
+    if TITLE_ALLOWLIST_WORDS_RE.search(lower_no_tags):
+        return True
 
     log.debug(f"Title failed allowlist: {title!r}")
     return False
@@ -2510,10 +2545,17 @@ def title_gate_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | 
     return None
 
 
+def youth_reserve_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | None":
+    """Existing-record guard: a cached youth / reserve / women's clip
+    (is_youth_reserve_title) is dropped, so a widened marker list cleans the
+    cache the same way it filters new searches."""
+    return "youth_reserve" if is_youth_reserve_title(video.get("title") or "") else None
+
+
 # Checks re-run on every cached video before it is reused.  Each takes
 # (cached video entry, fixture, competition name) and returns a rejection
 # reason or None.
-EXISTING_RECORD_GUARDS = [scoreline_guard, title_gate_guard]
+EXISTING_RECORD_GUARDS = [scoreline_guard, title_gate_guard, youth_reserve_guard]
 
 
 def apply_existing_record_guards(
@@ -2571,6 +2613,7 @@ def search_playlist(
     page_cache: "dict | None" = None,
     exclude_ids: "frozenset[str] | set[str]" = frozenset(),
     score_recap: bool = False,
+    own_side: "str | None" = None,
 ) -> list[dict]:
     """
     Search a playlist for videos matching the given fixture.
@@ -2597,6 +2640,12 @@ def search_playlist(
     ``page_cache`` (one dict per run, shared across fixtures) memoises fetched pages
     by (playlist_id, page_token): a page another fixture already fetched this run
     costs no quota and no request.
+    ``own_side`` ("home" / "away"): the playlist is that team's own club channel
+    (tier 1a / 1b). Clubs often title their highlights from their own side and
+    name only the opponent ("4–0 at Lech Poznan | Highlights"). With
+    requires_both_teams, a title missing that side's name but naming the
+    opponent is kept only if it states the real final score
+    (states_final_score); it then needs the title gate like any other title.
     ``exclude_ids``: videos to skip as if absent (alternatives mode: candidates
     an earlier round refused), so the search pages on past them.
     Calls quota.increment(cap) per page fetched — raises QuotaCapReached if cap hit.
@@ -2693,7 +2742,18 @@ def search_playlist(
             home_hit = any(title_has_token(norm_title, tok) for tok in home_tokens)
             away_hit = any(title_has_token(norm_title, tok) for tok in away_tokens)
 
-            if requires_both_teams:
+            # On a club's own channel (own_side) the club's own name may be
+            # missing when the opponent's is there and the title states the
+            # real final score; the title gate below still applies.
+            opponent_only = bool(requires_both_teams and (
+                (own_side == "home" and not home_hit and away_hit)
+                or (own_side == "away" and not away_hit and home_hit)
+            ))
+            if opponent_only:
+                if not states_final_score(title, fixture):
+                    _rec(video_id, title, norm_title, "opponent-only:no-final-score")
+                    continue
+            elif requires_both_teams:
                 # Report which team is missing to distinguish cross-match-guard
                 # failures from genuine token mismatches (diacritics, aliases).
                 if not home_hit:
@@ -2867,6 +2927,7 @@ def resolve_videos_for_fixture(
         required_terms: "list[str] | tuple[str, ...]" = (),
         exclude_ids: "frozenset[str]" = frozenset(),
         score_recap: bool = False,
+        own_side: "str | None" = None,
     ) -> list[dict] | None:
         last_candidates.clear()
         if not playlist_id:
@@ -2877,6 +2938,8 @@ def resolve_videos_for_fixture(
         search_kw = {"exclude_ids": exclude_ids} if exclude_ids else {}
         if score_recap:
             search_kw["score_recap"] = True
+        if own_side:
+            search_kw["own_side"] = own_side
         vids = search_playlist(
             playlist_id, yt_key, fixture, comp_name, quota, cap,
             requires_competition_filter=comp_filter,
@@ -3213,7 +3276,8 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
-                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
+                      own_side="home")
         if result:
             return result
 
@@ -3222,7 +3286,8 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
-                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
+                      own_side="away")
         if result:
             return result
 

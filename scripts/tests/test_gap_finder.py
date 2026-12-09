@@ -401,7 +401,8 @@ def test_club_channel_added_reopens_a_no_clip_match():
     now = datetime(2026, 12, 6, tzinfo=timezone.utc)
     m = {"match_id": 1, "home_team": "AC Sparta Praha", "away_team": "Celtic FC", "date": "2026-10-23",
          "videos": [], "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
-                                        "clubs": ["UCcel"]}}
+                                        "clubs": ["UCcel"],
+                                        "club_rules": ha.CLUB_TITLE_RULES_VERSION}}
     assert ha.due(m, now, "Europa League", "fp", ["UCcel", "UCspa"])
     assert not ha.due(m, now, "Europa League", "fp", ["UCcel"])
 

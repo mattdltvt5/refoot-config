@@ -187,7 +187,8 @@ def test_pass_appends_found_clip_and_books_the_check(tmp_path, monkeypatch):
                                  "sources": ha.sources_fingerprint({}, "Serie A"),
                                  "covered": hc.LAUNCH_COUNTRIES,
                                  "countries": hc.LAUNCH_COUNTRIES,
-                                 "clubs": []}
+                                 "clubs": [],
+                                 "club_rules": ha.CLUB_TITLE_RULES_VERSION}
     assert ha.uncovered(m["videos"]) == []
     # Covered now: never checked again.
     assert ha.find_alternatives("k", _Quota(), 10**9, {}, now=NOW + timedelta(days=1),
@@ -581,7 +582,8 @@ def test_club_channel_change_reopens_the_check_once():
     m = {"match_id": 5, "home_team": "Feyenoord Rotterdam", "away_team": "Como 1907",
          "date": "2026-10-14", "videos": [vid("us", {"allowed": ["US"]})],
          "alternatives": {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
-                          "countries": list(hc.LAUNCH_COUNTRIES), "clubs": ["UCcomo"]}}
+                          "countries": list(hc.LAUNCH_COUNTRIES), "clubs": ["UCcomo"],
+                          "club_rules": ha.CLUB_TITLE_RULES_VERSION}}
     channels = {"Como 1907": "UCcomo"}
     assert not ha.due(m, NOW, "Champions League", "fp", ha.club_channels(channels, m))
     channels["Feyenoord Rotterdam"] = "UCfeye"
@@ -594,7 +596,7 @@ def test_club_channel_change_reopens_the_check_once():
 
 def test_unstamped_records_reopen_only_for_the_fixed_clubs():
     rec = {"checks": 1, "last": "2026-11-01T00:00:00Z", "sources": "fp",
-           "countries": list(hc.LAUNCH_COUNTRIES)}
+           "countries": list(hc.LAUNCH_COUNTRIES), "club_rules": ha.CLUB_TITLE_RULES_VERSION}
     fixed = {"match_id": 6, "home_team": "VfB Stuttgart", "away_team": "Club Atlético de Madrid",
              "date": "2026-10-20", "videos": [vid("us", {"allowed": ["US"]})], "alternatives": dict(rec)}
     other = {**fixed, "match_id": 7, "away_team": "SSC Napoli", "alternatives": dict(rec)}
