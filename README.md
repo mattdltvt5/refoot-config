@@ -4,6 +4,21 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: no "Checking your sign-in…" flash on refresh (2026-12-09)
+
+- **A signed-in admin who refreshes goes straight into the admin view.** `admin.html` no longer opens the
+  "Checking your sign-in…" pane as soon as it boots.
+  - **How it works:** a `localStorage` hint, `refootAdmin.wasSignedIn = "1"`, is set whenever Firebase's
+    `onAuthStateChanged` reports a user. It's cleared when the listener reports no user, and on sign-out.
+  - **With the hint**, no modal shows while Firebase restores the session. "Checking…" appears only if that
+    takes more than 3 s (`CHECKING_DELAY_HINT_MS`, e.g. offline).
+  - **Without the hint** (first visit, private window, blocked storage), "Checking…" appears only if
+    sign-in hasn't resolved after 400 ms (`CHECKING_DELAY_MS`), so fast resolves don't flash.
+  - The listener cancels the timer the moment it fires, so the modal can't pop up after the page has loaded.
+  - With no user, or a stale hint, the sign-in pane shows as before.
+- **The hint is a display hint only, never proof of sign-in.** Admin data and actions still start only from
+  `afterUnlock()`, after the listener confirms the user and loads their credentials, exactly as before.
+
 ### Lyon and Marseille recaps count as highlights (2026-12-09)
 
 - **Club recaps that state the final score are accepted** from the channels in
