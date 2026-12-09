@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD5",
   "stem": "matchday-5",
-  "generated_at": "2026-12-09T16:01:37Z",
+  "generated_at": "2026-12-09T16:51:37Z",
   "matches": [
     {
       "match_id": 1002594827,
@@ -267,14 +267,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "c2uPpmySZtA",
+          "title": "SESTŘIH: 5. kolo ligové fáze Evropské Ligy - FC Viktoria Plzeň vs. SL Benfica",
+          "published_at": "2026-11-28",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 12,
-        "last": "2026-12-09T15:21:22Z",
+        "checks": 13,
+        "last": "2026-12-09T16:51:28Z",
         "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -285,7 +297,8 @@
           "FR"
         ],
         "clubs": [
-          "UC8zrah5cNf2c3jKKeD_Z3fw"
+          "UC8zrah5cNf2c3jKKeD_Z3fw",
+          "UCemUcP3Rwmz6d9yrW1Vn3tw"
         ]
       }
     },
