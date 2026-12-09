@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:41:32Z",
+  "generated_at": "2026-12-09T19:46:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -7703,7 +7703,7 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -7893,6 +7893,15 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 575423,
+              "home": "ŠK Slovan Bratislava",
+              "away": "FK Shakhtar Donetsk",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

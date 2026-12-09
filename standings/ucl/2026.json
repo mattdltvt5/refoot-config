@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:41:47.226060Z",
+  "generated_at": "2026-12-09T19:46:37.585291Z",
   "competition": "Champions League",
   "slug": "ucl",
   "season": 2026,
@@ -70,18 +70,37 @@
         "tla": "COM",
         "crest": "https://crests.football-data.org/7397.png"
       },
-      "playedGames": 5,
-      "form": "W,W,W,L,W",
+      "playedGames": 6,
+      "form": "D,W,W,W,L",
       "won": 4,
-      "draw": 0,
+      "draw": 1,
       "lost": 1,
-      "points": 12,
+      "points": 13,
       "goalsFor": 20,
       "goalsAgainst": 6,
       "goalDifference": 14
     },
     {
       "position": 5,
+      "team": {
+        "id": 90,
+        "name": "Real Betis Balompié",
+        "shortName": "Real Betis",
+        "tla": "BET",
+        "crest": "https://crests.football-data.org/90.png"
+      },
+      "playedGames": 6,
+      "form": "D,W,L,W,W",
+      "won": 4,
+      "draw": 1,
+      "lost": 1,
+      "points": 13,
+      "goalsFor": 10,
+      "goalsAgainst": 6,
+      "goalDifference": 4
+    },
+    {
+      "position": 6,
       "team": {
         "id": 64,
         "name": "Liverpool FC",
@@ -98,25 +117,6 @@
       "goalsFor": 17,
       "goalsAgainst": 10,
       "goalDifference": 7
-    },
-    {
-      "position": 6,
-      "team": {
-        "id": 90,
-        "name": "Real Betis Balompié",
-        "shortName": "Real Betis",
-        "tla": "BET",
-        "crest": "https://crests.football-data.org/90.png"
-      },
-      "playedGames": 5,
-      "form": "W,L,W,W,W",
-      "won": 4,
-      "draw": 0,
-      "lost": 1,
-      "points": 12,
-      "goalsFor": 10,
-      "goalsAgainst": 6,
-      "goalDifference": 4
     },
     {
       "position": 7,
