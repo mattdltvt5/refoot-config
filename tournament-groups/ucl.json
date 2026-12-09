@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:06:32.189541Z",
+  "generated_at": "2026-12-09T20:11:23.875177Z",
   "slug": "ucl",
   "standings": [
     {
@@ -18,13 +18,13 @@
           },
           "playedGames": 6,
           "form": null,
-          "won": 5,
-          "draw": 1,
+          "won": 6,
+          "draw": 0,
           "lost": 0,
-          "points": 16,
-          "goalsFor": 18,
+          "points": 18,
+          "goalsFor": 20,
           "goalsAgainst": 8,
-          "goalDifference": 10
+          "goalDifference": 12
         },
         {
           "position": 2,
@@ -124,25 +124,6 @@
         {
           "position": 7,
           "team": {
-            "id": 57,
-            "name": "Arsenal FC",
-            "shortName": "Arsenal",
-            "tla": "ARS",
-            "crest": "https://crests.football-data.org/57.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 3,
-          "draw": 3,
-          "lost": 0,
-          "points": 12,
-          "goalsFor": 9,
-          "goalsAgainst": 4,
-          "goalDifference": 5
-        },
-        {
-          "position": 8,
-          "team": {
             "id": 498,
             "name": "Sporting Clube de Portugal",
             "shortName": "Sporting CP",
@@ -158,6 +139,25 @@
           "goalsFor": 10,
           "goalsAgainst": 6,
           "goalDifference": 4
+        },
+        {
+          "position": 8,
+          "team": {
+            "id": 57,
+            "name": "Arsenal FC",
+            "shortName": "Arsenal",
+            "tla": "ARS",
+            "crest": "https://crests.football-data.org/57.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 2,
+          "lost": 1,
+          "points": 11,
+          "goalsFor": 9,
+          "goalsAgainst": 6,
+          "goalDifference": 3
         },
         {
           "position": 9,
@@ -333,25 +333,6 @@
         {
           "position": 18,
           "team": {
-            "id": 10,
-            "name": "VfB Stuttgart",
-            "shortName": "Stuttgart",
-            "tla": "VFB",
-            "crest": "https://crests.football-data.org/10.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 2,
-          "lost": 2,
-          "points": 8,
-          "goalsFor": 7,
-          "goalsAgainst": 6,
-          "goalDifference": 1
-        },
-        {
-          "position": 19,
-          "team": {
             "id": 78,
             "name": "Club Atlético de Madrid",
             "shortName": "Atleti",
@@ -369,7 +350,7 @@
           "goalDifference": 1
         },
         {
-          "position": 20,
+          "position": 19,
           "team": {
             "id": 66,
             "name": "Manchester United FC",
@@ -388,7 +369,7 @@
           "goalDifference": 0
         },
         {
-          "position": 21,
+          "position": 20,
           "team": {
             "id": 5721,
             "name": "FK Bodø/Glimt",
@@ -407,7 +388,7 @@
           "goalDifference": -4
         },
         {
-          "position": 22,
+          "position": 21,
           "team": {
             "id": 1887,
             "name": "FK Shakhtar Donetsk",
@@ -426,7 +407,7 @@
           "goalDifference": 2
         },
         {
-          "position": 23,
+          "position": 22,
           "team": {
             "id": 2016,
             "name": "LASK Linz",
@@ -445,13 +426,32 @@
           "goalDifference": 0
         },
         {
-          "position": 24,
+          "position": 23,
           "team": {
             "id": 503,
             "name": "FC Porto",
             "shortName": "Porto",
             "tla": "FCP",
             "crest": "https://crests.football-data.org/503.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 7,
+          "goalsAgainst": 7,
+          "goalDifference": 0
+        },
+        {
+          "position": 23,
+          "team": {
+            "id": 10,
+            "name": "VfB Stuttgart",
+            "shortName": "Stuttgart",
+            "tla": "VFB",
+            "crest": "https://crests.football-data.org/10.png"
           },
           "playedGames": 6,
           "form": null,
@@ -523,6 +523,25 @@
         {
           "position": 28,
           "team": {
+            "id": 521,
+            "name": "Lille OSC",
+            "shortName": "Lille",
+            "tla": "LIL",
+            "crest": "https://crests.football-data.org/521.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 7,
+          "goalsAgainst": 11,
+          "goalDifference": -4
+        },
+        {
+          "position": 29,
+          "team": {
             "id": 100,
             "name": "AS Roma",
             "shortName": "Roma",
@@ -538,25 +557,6 @@
           "goalsFor": 12,
           "goalsAgainst": 10,
           "goalDifference": 2
-        },
-        {
-          "position": 29,
-          "team": {
-            "id": 521,
-            "name": "Lille OSC",
-            "shortName": "Lille",
-            "tla": "LIL",
-            "crest": "https://crests.football-data.org/521.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 1,
-          "draw": 2,
-          "lost": 3,
-          "points": 5,
-          "goalsFor": 6,
-          "goalsAgainst": 11,
-          "goalDifference": -5
         },
         {
           "position": 30,
@@ -7130,12 +7130,12 @@
       "score": {
         "fullTime": {
           "home": 0,
-          "away": 0
+          "away": 1
         }
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:47Z",
       "video_id": null
     },
     {
@@ -7164,7 +7164,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:46Z",
       "video_id": null
     },
     {
@@ -7193,7 +7193,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:47Z",
       "video_id": null
     },
     {
@@ -7222,7 +7222,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:47Z",
       "video_id": null
     },
     {
@@ -7251,7 +7251,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:47Z",
       "video_id": null
     },
     {
@@ -7280,7 +7280,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:06:03Z",
+      "lastUpdated": "2026-12-09T20:10:19Z",
       "video_id": null
     },
     {
@@ -7304,12 +7304,12 @@
       "score": {
         "fullTime": {
           "home": 0,
-          "away": 0
+          "away": 1
         }
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:05:31Z",
+      "lastUpdated": "2026-12-09T20:09:15Z",
       "video_id": null
     },
     {
