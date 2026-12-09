@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:46:30.934638Z",
+  "generated_at": "2026-12-09T17:52:25.101982Z",
   "slug": "ucl",
   "standings": [
     {
@@ -73,18 +73,37 @@
             "tla": "COM",
             "crest": "https://crests.football-data.org/7397.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 4,
-          "draw": 0,
+          "draw": 1,
           "lost": 1,
-          "points": 12,
+          "points": 13,
           "goalsFor": 20,
           "goalsAgainst": 6,
           "goalDifference": 14
         },
         {
           "position": 5,
+          "team": {
+            "id": 90,
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis",
+            "tla": "BET",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 4,
+          "draw": 1,
+          "lost": 1,
+          "points": 13,
+          "goalsFor": 10,
+          "goalsAgainst": 6,
+          "goalDifference": 4
+        },
+        {
+          "position": 6,
           "team": {
             "id": 64,
             "name": "Liverpool FC",
@@ -101,25 +120,6 @@
           "goalsFor": 17,
           "goalsAgainst": 10,
           "goalDifference": 7
-        },
-        {
-          "position": 6,
-          "team": {
-            "id": 90,
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis",
-            "tla": "BET",
-            "crest": "https://crests.football-data.org/90.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 4,
-          "draw": 0,
-          "lost": 1,
-          "points": 12,
-          "goalsFor": 10,
-          "goalsAgainst": 6,
-          "goalDifference": 4
         },
         {
           "position": 7,
@@ -390,6 +390,25 @@
         {
           "position": 21,
           "team": {
+            "id": 1887,
+            "name": "FK Shakhtar Donetsk",
+            "shortName": "Shaktar",
+            "tla": "SHD",
+            "crest": "https://crests.football-data.org/1887.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 5,
+          "goalsAgainst": 5,
+          "goalDifference": 0
+        },
+        {
+          "position": 22,
+          "team": {
             "id": 5720,
             "name": "Viking FK",
             "shortName": "Viking",
@@ -407,7 +426,7 @@
           "goalDifference": -2
         },
         {
-          "position": 22,
+          "position": 23,
           "team": {
             "id": 113,
             "name": "SSC Napoli",
@@ -426,7 +445,7 @@
           "goalDifference": -4
         },
         {
-          "position": 23,
+          "position": 24,
           "team": {
             "id": 721,
             "name": "RB Leipzig",
@@ -445,7 +464,7 @@
           "goalDifference": -4
         },
         {
-          "position": 24,
+          "position": 25,
           "team": {
             "id": 5721,
             "name": "FK Bodø/Glimt",
@@ -464,7 +483,7 @@
           "goalDifference": -4
         },
         {
-          "position": 25,
+          "position": 26,
           "team": {
             "id": 100,
             "name": "AS Roma",
@@ -483,7 +502,7 @@
           "goalDifference": 2
         },
         {
-          "position": 26,
+          "position": 27,
           "team": {
             "id": 2016,
             "name": "LASK Linz",
@@ -502,7 +521,7 @@
           "goalDifference": 0
         },
         {
-          "position": 27,
+          "position": 28,
           "team": {
             "id": 503,
             "name": "FC Porto",
@@ -519,25 +538,6 @@
           "goalsFor": 7,
           "goalsAgainst": 7,
           "goalDifference": 0
-        },
-        {
-          "position": 28,
-          "team": {
-            "id": 1887,
-            "name": "FK Shakhtar Donetsk",
-            "shortName": "Shaktar",
-            "tla": "SHD",
-            "crest": "https://crests.football-data.org/1887.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 1,
-          "draw": 1,
-          "lost": 3,
-          "points": 4,
-          "goalsFor": 4,
-          "goalsAgainst": 5,
-          "goalDifference": -1
         },
         {
           "position": 29,
@@ -681,15 +681,15 @@
             "tla": "SBA",
             "crest": "https://crests.football-data.org/7509.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 0,
           "draw": 0,
-          "lost": 5,
+          "lost": 6,
           "points": 0,
           "goalsFor": 1,
-          "goalsAgainst": 19,
-          "goalDifference": -18
+          "goalsAgainst": 20,
+          "goalDifference": -19
         }
       ]
     }
@@ -7046,13 +7046,13 @@
       },
       "score": {
         "fullTime": {
-          "home": null,
-          "away": null
+          "home": 0,
+          "away": 0
         }
       },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T01:32:00Z",
+      "status": "IN_PLAY",
+      "status_normalized": "live",
+      "lastUpdated": "2026-12-09T17:51:38Z",
       "video_id": null
     },
     {
@@ -7075,13 +7075,13 @@
       },
       "score": {
         "fullTime": {
-          "home": null,
-          "away": null
+          "home": 0,
+          "away": 0
         }
       },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T01:32:00Z",
+      "status": "IN_PLAY",
+      "status_normalized": "live",
+      "lastUpdated": "2026-12-09T17:51:39Z",
       "video_id": null
     },
     {
