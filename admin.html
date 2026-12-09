@@ -379,6 +379,7 @@
         .cov-match-row:last-child { border-bottom: none; }
         .cov-match-icon { flex-shrink: 0; width: 14px; font-size: 12px; display: flex; align-items: center; }
         .cov-match-teams { flex: 1; color: var(--text); }
+        .cov-match-status { flex-shrink: 0; color: var(--muted); font-size: 11px; }
         .cov-goto-btn { color: var(--blue); font-size: 11px; font-weight: 500; flex-shrink: 0; }
         .cov-goto-btn:hover { background: var(--blue-bg); }
         .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
@@ -2168,6 +2169,13 @@ const COV_GROUPS = [
 // Icons whose PNG is white-on-transparent - must be darkened on the
 // light coverage card background via the .coverage-icon CSS class.
 const COV_WHITE_ICONS = new Set(['Champions League', 'Europa League', 'Euro Cup', 'Copa America', 'World Cup']);
+// fixture_providers.normalize_status values -> the label the app shows.
+const STATUS_NORMALIZED_LABELS = {
+    time_tbc: 'Time TBC', not_started: 'Not started', live: 'Live', interrupted: 'Interrupted',
+    finished: 'Finished', suspended: 'Suspended', postponed: 'Postponed', cancelled: 'Cancelled',
+    abandoned: 'Abandoned', awarded: 'Awarded', unknown: 'Status unavailable',
+};
+
 // Competitions whose fixture files use "matchday" (MD) rather than "gameweek" (GW).
 const COV_MATCHDAY = new Set(['Champions League', 'Europa League']);
 
@@ -4886,6 +4894,15 @@ function renderCoverage(data) {
 
                     mRow.appendChild(icon);
                     mRow.appendChild(teams);
+
+                    // The fixture's status_normalized as plain text, when it isn't
+                    // a plain finished match (counts don't change).
+                    if (m.status && m.status !== 'finished') {
+                        const st = document.createElement('span');
+                        st.className   = 'cov-match-status';
+                        st.textContent = STATUS_NORMALIZED_LABELS[m.status] || STATUS_NORMALIZED_LABELS.unknown;
+                        mRow.appendChild(st);
+                    }
 
                     if (state === 'pending') {
                         const lbl = document.createElement('span');

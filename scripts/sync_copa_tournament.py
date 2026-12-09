@@ -30,9 +30,12 @@ from fixture_providers import (
     APISPORTS_COMPETITIONS,
     ApiSportsProvider,
     ApisportsQuotaTracker,
+    normalize_status,
     preserve_finished,
+    stamp_all,
 )
 from highlights_common import (
+    PROVIDER_APISPORTS,
     REPO_ROOT,
     season_for_competition,
     utc_now_iso,
@@ -92,6 +95,13 @@ _FINISHED_SHORT = {"FT", "AET", "PEN"}
 def _status(fix: dict) -> str:
     short = fix.get("fixture", {}).get("status", {}).get("short", "")
     return "FINISHED" if short in _FINISHED_SHORT else short
+
+
+def _status_normalized(fix: dict) -> str:
+    """status_normalized from API-Sports' own short code (see
+    fixture_providers.normalize_status)."""
+    return normalize_status(
+        PROVIDER_APISPORTS, (fix.get("fixture") or {}).get("status", {}).get("short", ""))
 
 
 def _final_score(score: dict) -> dict:
@@ -273,6 +283,7 @@ def normalize_group(body: dict, team_group_map: dict) -> list:
                 "fullTime": _final_score(score),
             },
             "status": status,
+            "status_normalized": _status_normalized(fix),
         })
 
     return matches
@@ -341,6 +352,7 @@ def normalize_knockout(body: dict) -> list:
                 "penalties":  penalties,
             },
             "status": _status(fix),
+            "status_normalized": _status_normalized(fix),
         })
 
     return matches
@@ -357,6 +369,10 @@ def write_tournament(
     edition, recorded so readers can tell which edition the rows belong to."""
     path = out_path or OUT_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
+    # Copa rows use API-Sports short codes (FINISHED for a played match); keep
+    # status_normalized in step with a status preserve_finished re-asserted.
+    stamp_all(matches, PROVIDER_APISPORTS)
+    stamp_all(group_matches, PROVIDER_APISPORTS)
     data = {
         "generated_at": utc_now_iso(),
         "slug":         SLUG,

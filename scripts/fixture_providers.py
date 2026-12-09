@@ -128,6 +128,129 @@ def sanitize_status(status, full_time: dict, match_id=None) -> tuple[str, dict]:
     return "SCHEDULED", {"home": None, "away": None}
 
 
+# ── Normalized status (status_normalized) ─────────────────────────────────────
+#
+# One app-facing state per fixture, worked out from the ORIGINAL provider code
+# before sanitize_status / the football-data translation run, so nothing is lost:
+# TheSportsDB's ABD and INT both become SUSPENDED in `status`, and an unreadable
+# football-data status becomes SCHEDULED, but status_normalized keeps
+# "abandoned" / "interrupted" / "unknown". `status` and sanitize_status are
+# unchanged (older app versions read them). Values:
+#   time_tbc     date set, kickoff time not confirmed (football-data SCHEDULED:
+#                every one sits at a 00:00 UTC placeholder, audit 2026-12-09)
+#   not_started  date and time confirmed
+#   live         in play (the app's live gate stays {IN_PLAY, PAUSED})
+#   interrupted  the referee paused play, expected to restart within minutes
+#   finished     played to the end
+#   suspended    play stopped; may resume, be rescheduled, awarded or cancelled
+#   postponed    moved to another day
+#   cancelled    won't be played
+#   abandoned    stopped for good; the score at the time isn't a result
+#   awarded      result decided off the pitch (technical loss / walkover)
+#   unknown      a code this table doesn't know (logged once per run)
+# None (field null): football-data's EXTRA_TIME / PENALTY_SHOOTOUT statuses, which
+# have never appeared in the cache - the app keeps its existing handling for them.
+STATUS_NORMALIZED_VALUES = frozenset({
+    "time_tbc", "not_started", "live", "interrupted", "finished", "suspended",
+    "postponed", "cancelled", "abandoned", "awarded", "unknown",
+})
+
+_FD_NORMALIZED = {
+    "SCHEDULED": "time_tbc", "TIMED": "not_started",
+    "IN_PLAY": "live", "PAUSED": "live",
+    "EXTRA_TIME": None, "PENALTY_SHOOTOUT": None,
+    "FINISHED": "finished", "SUSPENDED": "suspended", "POSTPONED": "postponed",
+    "CANCELLED": "cancelled", "AWARDED": "awarded",
+}
+# API-Sports fixture.status.short (also its long forms TheSportsDB echoes).
+_APISPORTS_NORMALIZED = {
+    "TBD": "time_tbc", "NS": "not_started",
+    "1H": "live", "HT": "live", "2H": "live", "ET": "live", "BT": "live", "P": "live",
+    "LIVE": "live",
+    "INT": "interrupted",
+    "FT": "finished", "AET": "finished", "PEN": "finished",
+    "SUSP": "suspended", "PST": "postponed", "CANC": "cancelled", "ABD": "abandoned",
+    "AWD": "awarded", "WO": "awarded",
+}
+_TSDB_NORMALIZED = {
+    **_APISPORTS_NORMALIZED,
+    "": "not_started", "Not Started": "not_started",
+    "Time to be defined": "time_tbc",
+    "AP": "finished", "Match Finished": "finished",
+    "Postponed": "postponed", "Cancelled": "cancelled", "Abandoned": "abandoned",
+}
+_NORMALIZED_BY_PROVIDER = {
+    PROVIDER_FOOTBALLDATA: _FD_NORMALIZED,
+    PROVIDER_APISPORTS:    _APISPORTS_NORMALIZED,
+    PROVIDER_THESPORTSDB:  _TSDB_NORMALIZED,
+}
+_unknown_logged: set = set()
+
+
+def normalize_status(provider: str, raw_code, *, log_unknown: bool = True):
+    """The status_normalized state for [raw_code] as [provider] sends it
+    (PROVIDER_FOOTBALLDATA / PROVIDER_APISPORTS / PROVIDER_THESPORTSDB).
+    Unrecognized codes give "unknown", logged once per run per (provider, code)."""
+    table = _NORMALIZED_BY_PROVIDER.get(provider, {})
+    code = (raw_code or "").strip() if isinstance(raw_code, str) else raw_code
+    if code in table:
+        return table[code]
+    if log_unknown and (provider, code) not in _unknown_logged:
+        _unknown_logged.add((provider, code))
+        log.warning(f"unknown {provider} status {raw_code!r}: status_normalized 'unknown'")
+    return "unknown"
+
+
+def tsdb_status_normalized(event: dict) -> str:
+    """status_normalized for a TheSportsDB event, from its own strStatus (its
+    strPostponed flag wins, as in tsdb_status)."""
+    if (event.get("strPostponed") or "").strip().lower() == "yes":
+        return "postponed"
+    return normalize_status(PROVIDER_THESPORTSDB, event.get("strStatus") or "")
+
+
+# status_normalized values a translated `status` legitimately hides: TheSportsDB /
+# API-Sports INT and ABD are published as SUSPENDED, and an unreadable code as
+# SCHEDULED (sanitize_status).
+_LOSSY_PAIRS = frozenset({
+    ("SUSPENDED", "interrupted"), ("SUSPENDED", "abandoned"), ("SCHEDULED", "unknown"),
+})
+_MISSING = object()
+
+
+def stamp_status_normalized(record: dict, vocabulary: str = PROVIDER_FOOTBALLDATA) -> dict:
+    """Make record["status_normalized"] agree with record["status"], in place.
+
+    Run just before a cache file is written: the merge, the stale-live
+    finalizer and the results ledger can change `status` after the provider
+    built the record (e.g. re-assert FINISHED). A build-time value that still
+    fits the status is kept (so "abandoned" survives under SUSPENDED); any other
+    is worked out again from `status`, read in [vocabulary] - the codes the
+    cache file uses (football-data's everywhere except Copa América's API-Sports
+    short codes, whose finished matches read "FINISHED")."""
+    status = record.get("status")
+    status = status if isinstance(status, str) else ""
+    if vocabulary == PROVIDER_APISPORTS and status == "FINISHED":
+        derived = "finished"
+    elif vocabulary == PROVIDER_APISPORTS and status == "":
+        derived = None          # older Copa files carry no status: app infers it
+    else:
+        derived = normalize_status(vocabulary, status)
+    current = record.get("status_normalized", _MISSING)
+    if current is not _MISSING and (current == derived or (status, current) in _LOSSY_PAIRS):
+        return record
+    record["status_normalized"] = derived
+    return record
+
+
+def stamp_all(records, vocabulary: str = PROVIDER_FOOTBALLDATA):
+    """stamp_status_normalized on every dict in [records]; returns [records]."""
+    for r in records or []:
+        if isinstance(r, dict):
+            stamp_status_normalized(r, vocabulary)
+    return records
+
+
 # football-data.org's score.winner values. Kept only on a FINISHED match (the
 # app reads it from the team's side, right for a game the score alone can't
 # settle); anything else is dropped.
@@ -712,6 +835,8 @@ class FootballDataProvider(FixtureProvider):
             away    = m.get("awayTeam", {}) or {}
             score   = m.get("score", {}) or {}
             ft      = score.get("fullTime", {}) or {}
+            # From the original code, before sanitize_status rewrites it.
+            normalized = normalize_status(PROVIDER_FOOTBALLDATA, status)
             status, ft = sanitize_status(status, ft, m.get("id"))
             result.append({
                 "match_id":    m.get("id"),
@@ -736,6 +861,7 @@ class FootballDataProvider(FixtureProvider):
                 # a FINISHED match.
                 "score":   _score_out(ft, finished_winner(status, score)),
                 "status":  status,
+                "status_normalized": normalized,
                 "utcDate": utc_str,
                 # football-data.org's own "last changed" time: the merge never
                 # replaces a record with an older copy of it.
@@ -873,6 +999,8 @@ class ApiSportsProvider(FixtureProvider):
                 "matchday":   matchday,
                 "stage":      stage_val,
                 "status":     _apisports_status(fix),
+                "status_normalized": normalize_status(
+                    PROVIDER_APISPORTS, ((fix.get("fixture") or {}).get("status") or {}).get("short")),
                 "score":      _apisports_score(fix),
             })
 
@@ -1119,7 +1247,10 @@ def tsdb_score(event: dict, status: str) -> dict:
     empty = {"home": None, "away": None}
     score = {"winner": None, "duration": "REGULAR", "fullTime": dict(empty),
              "halfTime": dict(empty)}
-    if status not in ("FINISHED", "IN_PLAY", "PAUSED") or home is None or away is None:
+    # SUSPENDED (TheSportsDB ABD / INT / SUSP) keeps the score when play stopped:
+    # the app shows it, never as a result (status_normalized); older app
+    # versions ignore a score next to SUSPENDED (scoreCounts).
+    if status not in ("FINISHED", "IN_PLAY", "PAUSED", "SUSPENDED") or home is None or away is None:
         return score
     raw = (event.get("strStatus") or "").strip()
     if raw in ("PEN", "AP"):
@@ -1473,6 +1604,9 @@ class TheSportsDBProvider(FixtureProvider):
                     "id":       TSDB_ID_OFFSET + event_id,
                     "utcDate":  kickoff,
                     "status":   status,
+                    # From TheSportsDB's own strStatus, before tsdb_status /
+                    # sanitize_status fold ABD and INT into SUSPENDED.
+                    "status_normalized": tsdb_status_normalized(e),
                     "matchday": code if stage == "LEAGUE_STAGE" else None,
                     "stage":    stage,
                     "group":    None,

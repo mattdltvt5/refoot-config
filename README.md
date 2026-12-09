@@ -53,6 +53,33 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   - The password-manager username field keeps "ReFoot Admin", so saved passwords still match.
 - Tests: `scripts/tests/test_admin_launch_config_icon.py`.
 
+### Match status: `status_normalized` on every fixture (2026-12-09)
+
+- Every cached fixture now carries **`status_normalized`**, one app-facing state from the provider's **original**
+  code (table: [Match status](#match-status-status_normalized)). It is worked out **before** `sanitize_status`,
+  so the original code isn't lost:
+  - TheSportsDB's `ABD` / `INT`, published as `SUSPENDED`, keep `abandoned` / `interrupted`.
+  - football-data's `SCHEDULED` (always a 00:00 UTC placeholder) reads `time_tbc`.
+  - an unreadable code (published as `SCHEDULED`) reads `unknown`, logged once per run.
+- `status`, `sanitize_status` and every score are unchanged; older app versions read them.
+- `fixture_providers.normalize_status(provider, raw_code)` and `tsdb_status_normalized(event)` set it in each
+  provider's write path:
+  - football-data: `_normalize_artifact`, `sync_tournaments.build_group_matches` and the knockout passthrough;
+  - TheSportsDB: its `strStatus`, in `season_matches`;
+  - API-Sports: the provider and `sync_copa_tournament.py`.
+- `stamp_status_normalized` runs just before each fixtures / tournament-groups write. The merge, stale-live
+  finalizer and results ledger can change `status` after the build (a suspended match later FINISHED); a value
+  that no longer fits is worked out again from `status`.
+- `build_home_index.py` carries the field into the Home index.
+- `tsdb_score` keeps the score under `SUSPENDED` (TheSportsDB `ABD` / `INT` / `SUSP`), so the app can show the score
+  when play stopped (never as a result); older app versions ignore a score next to `SUSPENDED`.
+- Web Admin: `summary.json` match rows carry the fixture's `status_normalized` as `status`; the Coverage rows show
+  its label as plain text when it isn't `finished` (e.g. "Awarded"). Coverage counts don't read it.
+- One-off `scripts/backfill_status_normalized.py` filled in the existing cache, with no API calls. UEL reads
+  `strStatus` from `highlights/thesportsdb-rounds.json` by event id.
+- Highlight matching still reads only FINISHED fixtures, and the match_id merge is unchanged (no duplicates).
+- Tests: `scripts/tests/test_status_normalized.py`.
+
 ### Europa League: CBS Sports Golazo - Europe playlists (2026-12-09)
 
 - **`sources.json`**: two new Europa League broadcaster playlists under a new label, `CBS Sports Golazo Europe`.
@@ -2432,6 +2459,33 @@ Champions League (in that order, via `job_order`), then the Europa League.
 3. Add the competition to `COMPETITION_CONFIG` with that `provider`, its `slug` (also in
    `COMPETITION_SLUG_MAP`) and its `jobs`, plus any provider-specific fields the class reads.
 4. Add tests with mocked HTTP. The four job scripts need no change.
+
+## Match status (`status_normalized`)
+
+Each fixture keeps its provider `status` (sanitized by `sanitize_status`; older app versions read it) and adds
+`status_normalized`, worked out by `fixture_providers.normalize_status(provider, raw_code)` from the provider's
+original code **before** `sanitize_status` runs. The app (refoot_flutter `MatchStatus`) reads it, falling back
+to `status` through the same table when it is missing.
+
+| `status_normalized` | football-data | TheSportsDB `strStatus` | API-Sports `status.short` | App card |
+|---|---|---|---|---|
+| `time_tbc` | `SCHEDULED` | `TBD`, `Time to be defined` | `TBD` | date only, "Time TBC", dashes |
+| `not_started` | `TIMED` | `NS`, `Not Started`, empty | `NS` | kickoff time |
+| `live` | `IN_PLAY`, `PAUSED` | `1H` `HT` `2H` `ET` `BT` `P` `LIVE` | same | live |
+| `interrupted` | - | `INT` | `INT` | "Interrupted", current score, live style |
+| `finished` | `FINISHED` | `FT` `AET` `PEN` `AP`, `Match Finished` | `FT` `AET` `PEN` | result |
+| `suspended` | `SUSPENDED` | `SUSP` | `SUSP` | "Suspended", score so far, warning tone |
+| `postponed` | `POSTPONED` | `PST`, `Postponed`, or `strPostponed` = yes | `PST` | "Postponed", dashes, muted |
+| `cancelled` | `CANCELLED` | `CANC`, `Cancelled` | `CANC` | "Cancelled", dashes (a leftover score ignored), muted |
+| `abandoned` | - | `ABD`, `Abandoned` | `ABD` | "Abandoned", score when play stopped, never styled as final, muted |
+| `awarded` | `AWARDED` | `AWD`, `WO` | `AWD`, `WO` | "Awarded" chip; the score unless 0-0, else dashes |
+| `unknown` | anything else | anything else | anything else | "Status unavailable", dashes, muted |
+| `null` | `EXTRA_TIME`, `PENALTY_SHOOTOUT` (never seen) | - | - | existing handling (not live) |
+
+There is no "Delayed" state. Copa América rows use API-Sports codes, with `FINISHED` for a played match. Before
+each cache write, `stamp_status_normalized` keeps a value that still fits `status` (`abandoned` /
+`interrupted` under `SUSPENDED`, `unknown` under `SCHEDULED`) and works out any other from `status`. A
+suspended or interrupted match that later finishes, or is postponed, awarded or cancelled, follows the latest cache.
 
 ## Files
 

@@ -48,6 +48,7 @@ from highlights_common import (
     FD_SLEEP_SECONDS,
     INCREMENTAL_CAP,
     POLL_STATE_PATH,
+    PROVIDER_FOOTBALLDATA,
     QuotaCapReached,
     season_for_competition,
     QuotaTracker,
@@ -75,6 +76,7 @@ from fixture_providers import (
     coerce_stale_live_to_finished,
     update_results_ledger,
     apply_results_ledger,
+    stamp_all,
 )
 from playlist_discovery import apply_discovered_overrides
 from poll_backoff import (
@@ -332,6 +334,9 @@ def write_fixtures_artifacts(artifacts: dict[str, list[dict]]) -> None:
             "generated_at": utc_now_iso(),
             "results":      ledger,
         })
+        # The merge, stale-live finalizer and ledger heal can change a status
+        # after the provider built the record: keep status_normalized in step.
+        stamp_all(healed, PROVIDER_FOOTBALLDATA)
         write_json_atomic(path, {
             "competition":  comp_name,
             "season":       season,
