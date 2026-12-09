@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:41:27Z",
+  "generated_at": "2026-12-09T15:46:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -8438,7 +8438,7 @@
           "gameweek": "MD5",
           "stem": "matchday-5",
           "total": 18,
-          "covered": 16,
+          "covered": 17,
           "matches": [
             {
               "match_id": 1002594827,
@@ -8626,7 +8626,25 @@
               "home": "NEC Nijmegen",
               "away": "Stade Rennais FC 1901",
               "date": "2026-11-26",
-              "covered": false
+              "covered": true,
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594875,

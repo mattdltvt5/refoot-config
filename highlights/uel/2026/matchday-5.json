@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD5",
   "stem": "matchday-5",
-  "generated_at": "2026-12-09T12:46:25Z",
+  "generated_at": "2026-12-09T15:46:32Z",
   "matches": [
     {
       "match_id": 1002594827,
@@ -618,12 +618,26 @@
       "home_team": "NEC Nijmegen",
       "away_team": "Stade Rennais FC 1901",
       "date": "2026-11-26",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "q6j9rSyziZY",
+          "title": "NEC Nijmegen vs. Rennes: Extended Highlights | UEL League Phase MD 5 | CBS Sports Golazo",
+          "published_at": "2026-11-26",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-09T12:56:15Z",
-        "sources": "bcaa8bf1d1",
-        "covered": [],
+        "checks": 4,
+        "last": "2026-12-09T15:46:24Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
