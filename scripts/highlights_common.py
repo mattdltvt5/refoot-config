@@ -3337,6 +3337,19 @@ def _within_highlight_grace(kickoff_iso, now=None) -> bool:
     return now < kdt + timedelta(hours=EST_MATCH_DURATION_HOURS + HIGHLIGHT_GRACE_HOURS)
 
 
+def _fixture_records(slug: str, season: int):
+    """Every fixture record in fixtures/{slug}/{season}.json and
+    tournament-groups/{slug}.json. Missing files yield nothing."""
+    fx = FIXTURES_DIR / slug / f"{season}.json"
+    if fx.exists():
+        yield from (load_json_file(fx) or {}).get("fixtures", []) or []
+    tg = REPO_ROOT / "tournament-groups" / f"{slug}.json"
+    if tg.exists():
+        data = load_json_file(tg) or {}
+        for key in ("groupMatches", "matches"):
+            yield from data.get(key, []) or []
+
+
 def _kickoff_map(slug: str, season: int) -> dict:
     """match_id -> kickoff utcDate (ISO str), from fixtures/ and tournament-groups/.
 
@@ -3344,21 +3357,21 @@ def _kickoff_map(slug: str, season: int) -> dict:
     post-full-time grace window. Missing files degrade to {}.
     """
     out: dict = {}
-    fx = FIXTURES_DIR / slug / f"{season}.json"
-    if fx.exists():
-        for f in (load_json_file(fx) or {}).get("fixtures", []) or []:
-            mid, ko = f.get("match_id"), f.get("utcDate")
-            if mid is not None and ko:
-                out[mid] = ko
-    tg = REPO_ROOT / "tournament-groups" / f"{slug}.json"
-    if tg.exists():
-        data = load_json_file(tg) or {}
-        for key in ("groupMatches", "matches"):
-            for m in data.get(key, []) or []:
-                mid, ko = m.get("match_id"), m.get("utcDate")
-                if mid is not None and ko:
-                    out[mid] = ko
+    for m in _fixture_records(slug, season):
+        mid, ko = m.get("match_id"), m.get("utcDate")
+        if mid is not None and ko:
+            out[mid] = ko
     return out
+
+
+def _status_normalized_map(slug: str, season: int) -> dict:
+    """match_id -> status_normalized (fixture_providers.normalize_status), for the
+    admin's Coverage match rows. Records without one are left out."""
+    return {
+        m["match_id"]: m["status_normalized"]
+        for m in _fixture_records(slug, season)
+        if m.get("match_id") is not None and m.get("status_normalized")
+    }
 
 
 def generate_summary() -> None:
@@ -3407,6 +3420,7 @@ def generate_summary() -> None:
             continue
 
         kickoff = _kickoff_map(slug, season)
+        normalized = _status_normalized_map(slug, season)
         stems = COMPETITION_FILE_STEMS.get(comp_name, [])
 
         gameweeks: list[dict] = []
@@ -3430,6 +3444,9 @@ def generate_summary() -> None:
                         "away":     m["away_team"],
                         "date":     m.get("date", ""),
                         "covered":  bool(m.get("videos")),
+                        # The fixture's status_normalized, shown as plain text in
+                        # the admin's Coverage rows; counts don't read it.
+                        **({"status": st} if (st := normalized.get(m["match_id"])) else {}),
                         **({"not_in": not_in}
                            if (not_in := _not_playable_in(m.get("videos"), countries)) else {}),
                         # `pending` = finished < grace window ago; the admin shows

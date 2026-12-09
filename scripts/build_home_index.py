@@ -150,6 +150,10 @@ def normalize_match(raw: dict, video_id: str | None,
         "status": raw.get("status", ""),  # RAW token — client owns the live gate
         "utcDate": utc_date,
     }
+    # The app-facing state (fixture_providers.normalize_status), when the
+    # source file carries one; the app falls back to `status` without it.
+    if "status_normalized" in raw:
+        out["status_normalized"] = raw["status_normalized"]
     vid = video_id if video_id is not None else raw.get("video_id")
     if vid:
         out["videoId"] = vid

@@ -45,8 +45,18 @@ from highlights_common import (
 from season_paths import tournament_groups_path, tournament_season
 from fixture_providers import (
     CAP_TOURNAMENT_GROUPS, coerce_stale_live_to_finished, iter_job_providers,
-    preserve_finished, sanitize_status,
+    preserve_finished, sanitize_status, normalize_status, stamp_all,
 )
+from highlights_common import PROVIDER_FOOTBALLDATA
+
+
+def _status_normalized(m):
+    """status_normalized for a provider match: the provider's own value when it
+    set one (TheSportsDB reads its strStatus), else football-data's raw status
+    - always before sanitize_status runs."""
+    if "status_normalized" in m:
+        return m["status_normalized"]
+    return normalize_status(PROVIDER_FOOTBALLDATA, m.get("status", ""))
 
 # The tournaments whose full cache this script rebuilds are COMPETITION_CONFIG's
 # "tournament_groups" job (highlights_common), each fetched through its provider's
@@ -165,6 +175,7 @@ def build_group_matches(matches_payload, normalize_crest=_identity_crest):
         at    = m.get("awayTeam", {}) or {}
         score = m.get("score", {}) or {}
         ft    = score.get("fullTime", {}) or {}
+        normalized = _status_normalized(m)
         status, ft = sanitize_status(m.get("status", ""), ft, m.get("id"))
         group_matches.append({
             "match_id":    m.get("id"),
@@ -192,6 +203,7 @@ def build_group_matches(matches_payload, normalize_crest=_identity_crest):
                 "fullTime": {"home": ft.get("home"), "away": ft.get("away")},
             },
             "status": status,
+            "status_normalized": normalized,
             # football-data.org's own "last changed" time: the merge never
             # replaces a record with an older copy of it.
             "lastUpdated": m.get("lastUpdated"),
@@ -234,7 +246,8 @@ def build_tournament_data(slug, standings_payload, matches_payload,
     ncrest = normalize_national_crest if is_national else _identity_crest
 
     def _knockout(m):
-        base = {**m, "video_id": existing_video_ids.get(m.get("id"))}
+        base = {**m, "video_id": existing_video_ids.get(m.get("id")),
+                "status_normalized": _status_normalized(m)}
         # The passthrough stays verbatim except an unreadable status (see
         # fixture_providers.FD_STATUSES), which can't carry a result.
         score = base.get("score") or {}
@@ -383,6 +396,10 @@ def write_tournament(slug, data, out_dir="."):
     os.makedirs(os.path.join(out_dir, "tournament-groups"), exist_ok=True)
     path = os.path.join(out_dir, "tournament-groups", f"{slug}.json")
     tmp  = path + ".tmp"
+    # The merge / stale-live finalizer may have changed a status since the
+    # build: keep status_normalized in step with it.
+    for key in ("matches", "groupMatches"):
+        stamp_all(data.get(key), PROVIDER_FOOTBALLDATA)
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
