@@ -31,6 +31,7 @@ from pathlib import Path
 from highlights_common import (
     JOB_HIGHLIGHTS,
     BACKFILL_CAP,
+    BACKFILL_MAX_YT_PAGES,
     BACKFILL_PROGRESS_PATH,
     COMPETITION_FILE_STEMS,
     COMPETITION_SLUG_MAP,
@@ -298,6 +299,7 @@ def tier4_recheck_mode(comp_name: str, yt_key: str, config: dict) -> None:
                     fix, comp_name, config, yt_key, quota, BACKFILL_CAP,
                     gw_playlist_cache=gw_playlist_cache,
                     page_cache=page_cache,
+                    max_pages=BACKFILL_MAX_YT_PAGES,
                 )
             except QuotaCapReached as exc:
                 log.info(f"Quota cap reached during tier-4 re-check: {exc}")
@@ -532,6 +534,7 @@ def main() -> None:
                             fix, comp_name, config, yt_key, quota, BACKFILL_CAP,
                             gw_playlist_cache=gw_playlist_cache,
                             page_cache=page_cache,
+                            max_pages=BACKFILL_MAX_YT_PAGES,
                         )
                     except QuotaCapReached as exc:
                         # Raised for both internal cap hits AND YouTube 403 responses
