@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD4",
   "stem": "matchday-4",
-  "generated_at": "2026-12-09T18:26:30Z",
+  "generated_at": "2026-12-09T18:36:22Z",
   "matches": [
     {
       "match_id": 1002594828,
@@ -936,14 +936,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "F_mi4eqH2Rk",
+          "title": "UEFA Еuropa League | SCU Torreense vs FC Ararat-Armenia [3:2]",
+          "published_at": "2026-11-07",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 6,
-        "last": "2026-12-09T14:06:26Z",
-        "sources": "bcaa8bf1d1",
+        "checks": 7,
+        "last": "2026-12-09T18:36:16Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -953,7 +965,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCFzwA2WTexgusRXuBLTGPgw"
+        ],
+        "club_rules": 1
       }
     }
   ]
