@@ -1247,7 +1247,10 @@ def tsdb_score(event: dict, status: str) -> dict:
     empty = {"home": None, "away": None}
     score = {"winner": None, "duration": "REGULAR", "fullTime": dict(empty),
              "halfTime": dict(empty)}
-    if status not in ("FINISHED", "IN_PLAY", "PAUSED") or home is None or away is None:
+    # SUSPENDED (TheSportsDB ABD / INT / SUSP) keeps the score when play stopped:
+    # the app shows it, never as a result (status_normalized); older app
+    # versions ignore a score next to SUSPENDED (scoreCounts).
+    if status not in ("FINISHED", "IN_PLAY", "PAUSED", "SUSPENDED") or home is None or away is None:
         return score
     raw = (event.get("strStatus") or "").strip()
     if raw in ("PEN", "AP"):

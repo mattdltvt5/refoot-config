@@ -71,6 +71,8 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   finalizer and results ledger can change `status` after the build (a suspended match later FINISHED); a value
   that no longer fits is worked out again from `status`.
 - `build_home_index.py` carries the field into the Home index.
+- `tsdb_score` keeps the score under `SUSPENDED` (TheSportsDB `ABD` / `INT` / `SUSP`), so the app can show the score
+  when play stopped (never as a result); older app versions ignore a score next to `SUSPENDED`.
 - Web Admin: `summary.json` match rows carry the fixture's `status_normalized` as `status`; the Coverage rows show
   its label as plain text when it isn't `finished` (e.g. "Awarded"). Coverage counts don't read it.
 - One-off `scripts/backfill_status_normalized.py` filled in the existing cache, with no API calls. UEL reads

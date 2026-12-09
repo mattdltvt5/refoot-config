@@ -243,3 +243,12 @@ def test_admin_labels_cover_every_value():
     html = (pathlib.Path(__file__).resolve().parents[2] / "admin.html").read_text(encoding="utf-8")
     block = re.search(r"const STATUS_NORMALIZED_LABELS = \{(.*?)\};", html, re.S).group(1)
     assert set(re.findall(r"(\w+):", block)) == set(STATUS_NORMALIZED_VALUES)
+
+
+def test_tsdb_suspended_keeps_the_score_when_play_stopped():
+    from fixture_providers import tsdb_score
+    for raw in ("ABD", "INT", "SUSP"):
+        ev = {"strStatus": raw, "intHomeScore": "2", "intAwayScore": "0"}
+        s = tsdb_score(ev, tsdb_status(ev))
+        assert s["fullTime"] == {"home": 2, "away": 0}, raw
+        assert s["winner"] is None, raw          # not a result
