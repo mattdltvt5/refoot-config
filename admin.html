@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Admin / dev tool on GitHub Pages: never in search results (see SEO.md in refoot_flutter). -->
 <meta name="robots" content="noindex, nofollow">
-<title>ReFoot Channel Admin</title>
+<title>ReFoot Config</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -15,8 +15,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="refoot-admin-icon-192.png?v=4">
     <link rel="apple-touch-icon" href="refoot-admin-icon-180.png?v=4">
     <link rel="manifest" href="site.webmanifest">
+    <!-- Launch screen images: fetched first so the logo and ring paint together. -->
+    <link rel="preload" href="refoot-admin-icon-192.png?v=4" as="image">
+    <link rel="preload" href="launch-spinner.svg" as="image" type="image/svg+xml">
     <meta name="theme-color" content="#1976D2">
-    <meta name="apple-mobile-web-app-title" content="ReFoot Admin">
+    <meta name="apple-mobile-web-app-title" content="ReFoot Config">
     <style>
         :root {
             /* ── Light surface - brand & greys (existing 12 tokens; names unchanged) ──
@@ -654,29 +657,37 @@
         .label-icon [class*=" fi-br-"]::before  { font-size: 12px; }
 
         /* ── Launch screen ───────────────────────────────── */
-        /* Full-screen ReFoot logo with a spinner ring around it while sign-in
-           resolves and the first data loads - the ReFoot app's splash
-           (refoot_flutter/web/index.html #splash): 92px round logo, 4px brand
-           ring on a faint track just outside it, 1.4s turn; a CSS border here
-           (no inline SVG in this repo). Static markup, so it shows on first
-           paint; finishLaunch() fades it (250ms) and reveals the page. */
+        /* Full-screen ReFoot Config icon with the ReFoot app's spinner ring around
+           it while sign-in resolves and the first data loads. A copy of the app's
+           splash (refoot_flutter/web/index.html #splash, light theme): white
+           #FFFFFF backdrop (continues the white Android splash), 92px round logo in
+           a 120px mark, ring r=54 / 4px just outside it, brand blue #2196F3 arc on
+           a 14% track that grows and chases (launch-spinner.svg) while the ring
+           turns every 1.4s, and a 420ms ease fade. The ring is an <img> of
+           launch-spinner.svg because admin pages allow no inline SVG. Static
+           markup, so it shows on first paint; finishLaunch() fades it and reveals
+           the page. */
         #launch-screen { position: fixed; inset: 0; z-index: 2147483647;
-            display: grid; place-items: center; background: var(--bg);
-            opacity: 1; transition: opacity 250ms ease; }
+            display: grid; place-items: center; background-color: #FFFFFF;
+            opacity: 1; transition: opacity 420ms ease; }
         #launch-screen.is-fading { opacity: 0; pointer-events: none; }
         #launch-screen.is-gone { display: none; }
         .launch-mark { position: relative; width: 120px; height: 120px; }
         .launch-logo { position: absolute; inset: 14px; width: 92px; height: 92px;
             border-radius: 50%; object-fit: cover; display: block; }
-        .launch-ring { position: absolute; inset: 0; border-radius: 50%; box-sizing: border-box;
-            border: 4px solid rgba(25, 118, 210, .14); border-top-color: var(--blue);
+        .launch-ring { position: absolute; inset: 0; width: 120px; height: 120px; display: block;
             animation: launch-rotate 1.4s linear infinite; }
         @keyframes launch-rotate { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) {
+            /* Still signals "loading": one slow, steady fixed-length arc (the
+               arc's own reduced-motion rule is in launch-spinner.svg). */
             .launch-ring { animation-duration: 3s; }
             #launch-screen { transition: opacity 200ms linear; }
         }
-        /* The admin page stays hidden (laid out, not shown) until the launch ends. */
+        /* The admin page stays hidden (laid out, not shown) until the launch ends,
+           on white like the launch screen, so nothing grey or ghostly shows
+           around or through it. */
+        body.is-loading { background-color: #FFFFFF; }
         body.is-loading > :not(#launch-screen):not(#auth-gate):not(script) { visibility: hidden; }
 
         /* ── Loading ─────────────────────────────────────── */
@@ -1726,11 +1737,11 @@
 <body class="is-loading">
 
 <!-- Launch screen: shown from first paint until sign-in resolves and the first
-     data loads (finishLaunch). Logo = the header's ReFoot mark. -->
-<div id="launch-screen" role="progressbar" aria-label="ReFoot Admin is loading" aria-busy="true">
+     data loads (finishLaunch). Logo = the ReFoot Config icon (site.webmanifest). -->
+<div id="launch-screen" role="progressbar" aria-label="ReFoot Config is loading" aria-busy="true">
     <div class="launch-mark" aria-hidden="true">
-        <img class="launch-logo" src="refoot-logo-192.png" width="92" height="92" alt="">
-        <div class="launch-ring"></div>
+        <img class="launch-logo" src="refoot-admin-icon-192.png?v=4" width="92" height="92" alt="">
+        <img class="launch-ring" src="launch-spinner.svg" width="120" height="120" alt="">
     </div>
 </div>
 
@@ -1739,7 +1750,7 @@
     <div class="gate-card">
         <div class="gate-brand">
             <span class="gate-logo"><i class="fi-br-lock"></i></span>
-            <span class="gate-title">ReFoot Admin</span>
+            <span class="gate-title">ReFoot Config</span>
         </div>
 
         <!-- Restoring an existing sign-in (Firebase resolves persistence async) -->
@@ -1883,8 +1894,8 @@
 <!-- Header -->
 <header>
     <div class="header-brand">
-        <img class="header-logo" src="refoot-logo-96.png" srcset="refoot-logo-96.png 96w, refoot-logo-192.png 192w" sizes="36px" width="36" height="36" alt="ReFoot Admin">
-        <span class="header-wordmark">ReFoot</span>
+        <img class="header-logo" src="refoot-admin-icon-192.png?v=4" width="36" height="36" alt="ReFoot Config">
+        <span class="header-wordmark">ReFoot Config</span>
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
     <div class="header-right">
@@ -6163,7 +6174,7 @@ function revealActiveTab(tab) {
 // stuck - a slow or failed section then shows its own error state. It only
 // changes what is visible: data still loads only after sign-in (afterUnlock).
 const LAUNCH_MIN_MS    = 700;     // as the app's splash: never just flash it
-const LAUNCH_FADE_MS   = 250;
+const LAUNCH_FADE_MS   = 420;     // as the app's splash fade (#launch-screen transition)
 const LAUNCH_SAFETY_MS = 10000;
 const launchStarted = performance.now();
 let launchDone = false;

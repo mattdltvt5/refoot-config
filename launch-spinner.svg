@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Web Admin launch ring: a copy of the ReFoot app's splash ring
+       (refoot_flutter/web/index.html, #splash .sb-ring, light theme). Track and
+       arc on r=54, 4px stroke, brand blue #2196F3 on a 14% track; the arc grows
+       and chases (sb-dash, 1.4s ease-in-out) while admin.html turns the whole ring
+       (1.4s linear). A file, not inline, because admin pages allow no inline SVG
+       (scripts/tests/test_pages_icons.py). -->
+  <style>
+    circle { fill: none; stroke-width: 4; }
+    .sb-track { stroke: rgba(33, 150, 243, .14); }
+    .sb-arc {
+      stroke: #2196F3; stroke-linecap: round;
+      stroke-dasharray: 1 340; stroke-dashoffset: 0;
+      transform-origin: 50% 50%; transform: rotate(-90deg);
+      animation: sb-dash 1.4s ease-in-out infinite;
+    }
+    /* Indeterminate arc (circumference of r=54 ≈ 339): grow, then chase. */
+    @keyframes sb-dash {
+      0%   { stroke-dasharray: 1 340;  stroke-dashoffset: 0; }
+      50%  { stroke-dasharray: 200 340; stroke-dashoffset: -40; }
+      100% { stroke-dasharray: 200 340; stroke-dashoffset: -338; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sb-arc { animation: none; stroke-dasharray: 90 340; }
+    }
+  </style>
+  <circle class="sb-track" cx="60" cy="60" r="54"/>
+  <circle class="sb-arc" cx="60" cy="60" r="54"/>
+</svg>
