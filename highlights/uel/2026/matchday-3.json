@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD3",
   "stem": "matchday-3",
-  "generated_at": "2026-12-09T19:26:24Z",
+  "generated_at": "2026-12-09T19:31:32Z",
   "matches": [
     {
       "match_id": 1002594862,
@@ -785,14 +785,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "phiMS8XEx5U",
+          "title": "SESTŘIH: 3. kolo ligové fáze Evropské Ligy - FC Viktoria Plzeň vs. PFC Levski Sofia",
+          "published_at": "2026-10-24",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 7,
-        "last": "2026-12-09T14:51:17Z",
-        "sources": "bcaa8bf1d1",
+        "checks": 8,
+        "last": "2026-12-09T19:31:21Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -802,7 +814,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCemUcP3Rwmz6d9yrW1Vn3tw"
+        ],
+        "club_rules": 1
       }
     },
     {
