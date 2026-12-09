@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:56:32.221804Z",
+  "generated_at": "2026-12-09T19:01:44.080461Z",
   "slug": "ucl",
   "standings": [
     {
@@ -371,6 +371,25 @@
         {
           "position": 20,
           "team": {
+            "id": 1887,
+            "name": "FK Shakhtar Donetsk",
+            "shortName": "Shaktar",
+            "tla": "SHD",
+            "crest": "https://crests.football-data.org/1887.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 6,
+          "goalsAgainst": 5,
+          "goalDifference": 1
+        },
+        {
+          "position": 21,
+          "team": {
             "id": 78,
             "name": "Club Atlético de Madrid",
             "shortName": "Atleti",
@@ -386,25 +405,6 @@
           "goalsFor": 6,
           "goalsAgainst": 5,
           "goalDifference": 1
-        },
-        {
-          "position": 21,
-          "team": {
-            "id": 1887,
-            "name": "FK Shakhtar Donetsk",
-            "shortName": "Shaktar",
-            "tla": "SHD",
-            "crest": "https://crests.football-data.org/1887.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 5,
-          "goalsAgainst": 5,
-          "goalDifference": 0
         },
         {
           "position": 22,
@@ -688,8 +688,8 @@
           "lost": 6,
           "points": 0,
           "goalsFor": 1,
-          "goalsAgainst": 20,
-          "goalDifference": -19
+          "goalsAgainst": 21,
+          "goalDifference": -20
         }
       ]
     }
