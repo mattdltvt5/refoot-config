@@ -4,6 +4,20 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Clips that show a different game (2026-12-09)
+
+- **`scripts/highlights_common.py`**: `names_other_club(title, fixture, comp)` spots a title that writes out another
+  club's fixture (a scoreline or "A vs B", at most one of the match's teams, another club of the same competition):
+  "ROMA 0-1 INTER" cached for Sassuolo 0-1 Roma, "Chelsea 1-1 Arsenal" for Leeds 1-1 Chelsea. The score check
+  missed them because the scores agree.
+  - `other_match_guard` (in `EXISTING_RECORD_GUARDS`) drops such cached clips; `search_playlist` refuses them when
+    only one team is named (team playlists, opponent-only club titles), so a re-search can't take them back.
+  - Clubs come from the competition's own roster (`teamLists` + every cached season), so beIN's "| USA" is no club.
+  - Measured on all 4,582 cached clips: 14 wrong-game clips (8 LaLiga 2025, 5 Premier League / ESPN, 1 Serie A 2025),
+    no false alarm; the 283-pair club-title corpus is unchanged.
+- **`scripts/gap_finder.py`**: learns no alias from another club's fixture.
+- Tests: `scripts/tests/test_other_match_guard.py`.
+
 ### Club channels: one title rule for every club (2026-12-09)
 
 Started from "Leverkusen's UEL clips aren't cached", fixed as a general rule, measured on 283 real title/fixture

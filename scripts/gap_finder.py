@@ -106,6 +106,7 @@ from highlights_common import (  # noqa: E402
     load_json_file,
     load_sources,
     max_video_duration,
+    names_other_club,
     published_before_kickoff,
     states_final_score,
     region_is_playable_in,
@@ -550,6 +551,8 @@ def classify(target: dict, source: dict, item: dict) -> "dict | None":
         return None
     if not (gate_ok and in_window):
         return None
+    if names_other_club(title, fx, comp):
+        return None                       # another club's fixture: no alias to learn
     side = "away" if home_hit else "home"
     # The missing side's own channel naming only the opponent, with the real
     # final score: the matcher takes it (search_playlist own_side).
