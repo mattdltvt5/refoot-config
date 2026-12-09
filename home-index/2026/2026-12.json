@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:56:42Z",
+  "generated_at": "2026-12-09T20:06:39Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -3076,7 +3076,23 @@
             "awayScore": 0,
             "status": "FINISHED",
             "utcDate": "2026-12-09T17:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "jgLh6rg-Tc0",
+            "videoOptions": [
+              {
+                "videoId": "jgLh6rg-Tc0",
+                "region": {
+                  "allowed": [
+                    "GB",
+                    "GG",
+                    "GI",
+                    "IE",
+                    "IM",
+                    "JE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 575423,
@@ -3127,11 +3143,11 @@
               "tla": "RMA",
               "crest": "https://crests.football-data.org/86.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575286,
@@ -3149,11 +3165,11 @@
               "tla": "INT",
               "crest": "https://crests.football-data.org/108.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575290,
@@ -3171,11 +3187,11 @@
               "tla": "ATL",
               "crest": "https://crests.football-data.org/78.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575295,
@@ -3193,11 +3209,11 @@
               "tla": "FCP",
               "crest": "https://crests.football-data.org/503.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575315,
@@ -3215,11 +3231,11 @@
               "tla": "FK",
               "crest": "https://crests.football-data.org/5721.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575317,
@@ -3237,11 +3253,11 @@
               "tla": "FEN",
               "crest": "https://crests.football-data.org/613.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 575322,
@@ -3259,11 +3275,11 @@
               "tla": "LIL",
               "crest": "https://crests.football-data.org/521.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           }
         ]
       }
