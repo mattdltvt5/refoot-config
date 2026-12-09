@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD3",
   "stem": "matchday-3",
-  "generated_at": "2026-12-09T19:21:25Z",
+  "generated_at": "2026-12-09T19:26:24Z",
   "matches": [
     {
       "match_id": 1002594862,
@@ -627,12 +627,38 @@
       "home_team": "Jagiellonia Białystok",
       "away_team": "Anderlecht",
       "date": "2026-10-22",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "ZkOy_90d0Fg",
+          "title": "Jagiellonia vs. Anderlecht: Extended Highlights | UEL League Phase MD3 | CBS Sports Golazo",
+          "published_at": "2026-10-22",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "pzp713IRqW0",
+          "title": "HIGHLIGHTS: Jagiellonia Bialystok - RSC Anderlecht | 2026-2027",
+          "published_at": "2026-10-22",
+          "tier_used": 1,
+          "region": {}
+        }
+      ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-09T14:46:18Z",
-        "sources": "bcaa8bf1d1",
-        "covered": [],
+        "checks": 4,
+        "last": "2026-12-09T19:26:15Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
         "countries": [
           "US",
           "GB",
@@ -641,7 +667,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCIr5bpTRrkwJprfaG1owIZw"
+        ],
+        "club_rules": 1
       }
     },
     {
