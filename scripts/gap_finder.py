@@ -107,6 +107,7 @@ from highlights_common import (  # noqa: E402
     load_sources,
     max_video_duration,
     published_before_kickoff,
+    states_final_score,
     region_is_playable_in,
     scoreline_contradicts,
     team_tokens,
@@ -550,6 +551,11 @@ def classify(target: dict, source: dict, item: dict) -> "dict | None":
     if not (gate_ok and in_window):
         return None
     side = "away" if home_hit else "home"
+    # The missing side's own channel naming only the opponent, with the real
+    # final score: the matcher takes it (search_playlist own_side).
+    if (source["kind"] == "team_channel" and source.get("label") == fx[f"{side}_team"]
+            and states_final_score(title, fx)):
+        return {**rec, "class": "matchable"}
     other = home_tok if side == "away" else away_tok
     alias = propose_alias(title, fx[f"{side}_team"], fx.get(f"{side}_short", ""),
                           fx.get(f"{side}_tla", ""), away_tok if side == "away" else home_tok, other)

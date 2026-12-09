@@ -67,6 +67,28 @@ Common icons already in use in this project:
   - `run-tests.yml` (pytest, `scripts/tests`), `pages.yml` (admin + legal pages on GitHub Pages)
   - diagnostics / discovery: `audit-no-highlight-buckets.yml`, `detect-alias-gaps.yml`, `discover-playlists-readonly.yml`, `discover-season-playlists.yml`, `find-channel-candidates.yml`, `verify-playlist-owners.yml`, `source-health-scan.yml` (weekly, read-only; commits only `reports/source-health/`), `gap-finder.yml` (daily, read-only proposals for country-coverage gaps; commits only `reports/gap-finder/latest.json`; approved in the admin's Countries tab)
 
+## Coverage fixes: general first (ENFORCED)
+
+A report like "no clips for team X / league Y / country Z" is a symptom. Fix the cause at the widest level that is
+safe, so every team, channel, league and country with the same cause is fixed too. No data surgery: never hand-edit
+`highlights/` records or add one-off lists to make a single case pass.
+
+1. **Name the pattern, not the case.** What class of title, source, team or country fails, and why? (Leverkusen,
+   2026-12-09: "club channels title their highlights naming only the opponent", not "Leverkusen's four clips".)
+2. **Measure it everywhere before changing a rule.** Run the change against real titles from every club channel:
+   `scripts/tests/fixtures/club_channel_titles_2026_12.json` (283 real title/fixture pairs, 116 channels, guarded by
+   `test_club_title_corpus.py`). To add fresh titles, read the channels' public RSS feeds in the browser (no API
+   quota). Report what the rule gains AND what it would wrongly take elsewhere.
+3. **Prefer a rule over a list.** A per-channel / per-team / per-country constant (like `CLUB_SCORE_RECAP_CHANNELS`)
+   is allowed only when the measurement shows the general rule is unsafe. Its comment must say so, with the evidence.
+   Title vocabulary (allowlist / blocklist / youth markers / Unicode folding) applies to every source.
+4. **Fix the cache with the same rule.** A guard in `EXISTING_RECORD_GUARDS` or a rule-driven pass
+   (`strip_youth_reserve.py`, `--dry-run` first) cleans existing records; re-opening goes through a version
+   (`TITLE_RULES_VERSION` per competition, `CLUB_TITLE_RULES_VERSION` for club channels), not per-team timestamps.
+5. **Teach the detectors.** `gap_finder.py` must classify what the matcher now takes the same way (reuse the matcher's
+   helpers), so the next team with the same pattern shows up as matchable or as a proposal, unasked.
+6. **Say what is left.** List the cases the general fix doesn't cover and why (rights, no source, per-channel style).
+
 ## SEO (GitHub Pages)
 
 `pages.yml` publishes every root-level file. This is an internal tool: nothing here belongs in search, and
