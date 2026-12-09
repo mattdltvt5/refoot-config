@@ -6122,7 +6122,28 @@ function revealActiveTab(tab) {
 })();
 
 // ── Auth gate + init ─────────────────────────────────────
+// "Was signed in" hint: set when Firebase reports a user, cleared on sign-out or
+// no user. It only decides whether the "Checking your sign-in…" pane shows while
+// Firebase restores the session on load - never proof of sign-in: data and
+// actions still wait for onAuthStateChanged. Storage blocked → no hint.
+const SIGNED_IN_HINT_KEY = 'refootAdmin.wasSignedIn';
+const CHECKING_DELAY_MS = 400;        // no hint: show "Checking…" only if resolving is slower
+const CHECKING_DELAY_HINT_MS = 3000;  // hint: only when it is really slow (offline)
+let checkingTimer = null;
+function signedInHint() {
+    try { return localStorage.getItem(SIGNED_IN_HINT_KEY) === '1'; } catch (_) { return false; }
+}
+function setSignedInHint(on) {
+    try {
+        if (on) localStorage.setItem(SIGNED_IN_HINT_KEY, '1');
+        else localStorage.removeItem(SIGNED_IN_HINT_KEY);
+    } catch (_) { /* storage unavailable: the delayed-modal path covers it */ }
+}
+function cancelCheckingGate() {
+    if (checkingTimer !== null) { clearTimeout(checkingTimer); checkingTimer = null; }
+}
 function showGate(pane) {
+    cancelCheckingGate();                 // a real pane replaces any pending "Checking…"
     document.querySelectorAll('.gate-pane').forEach(p =>
         p.style.display = (p.id === 'gate-' + pane) ? 'block' : 'none');
     document.getElementById('auth-gate').classList.add('show');
@@ -6212,6 +6233,7 @@ document.getElementById('gate-reset-btn').addEventListener('click', () => {
 });
 // Lock/sign-out: end the Google session when in account mode, else re-lock the vault.
 async function signOutAll() {
+    setSignedInHint(false);
     if (authMode === 'account' && _fb.auth && _fb.auth.currentUser) {
         try { await _fb.auth.signOut(); }       // onAuthStateChanged routes back to the gate
         catch (e) { dbg('Sign-out failed: ' + e, 'error'); }
@@ -6244,6 +6266,7 @@ document.getElementById('gate-acc-save-btn').addEventListener('click', async () 
     catch (e) { err.textContent = 'Could not save to your account: ' + (e.message || e); err.style.display = 'block'; }
 });
 document.getElementById('gate-acc-signout-btn').addEventListener('click', () => {
+    setSignedInHint(false);
     if (_fb.auth) _fb.auth.signOut().catch(() => {});
 });
 document.getElementById('gate-use-pass-btn').addEventListener('click', () => {
@@ -6262,6 +6285,8 @@ function initFirebaseAuth() {
     } catch (e) { console.warn('Firebase services unavailable:', e); return false; }
     _fb.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
     _fb.auth.onAuthStateChanged(async (user) => {
+        cancelCheckingGate();                     // resolved: no late "Checking…" pop-up
+        setSignedInHint(!!user);
         if (user) {
             authMode = 'account';
             const nameEl = document.getElementById('gate-acc-name');
@@ -6299,7 +6324,12 @@ function initFirebaseAuth() {
         return;
     }
     if (initFirebaseAuth()) {
-        showGate('checking');                  // onAuthStateChanged routes from here
+        // onAuthStateChanged routes from here. "Checking your sign-in…" shows only
+        // if it hasn't fired after a short delay (longer for a returning admin), so
+        // a signed-in refresh loads straight into the admin view. The listener
+        // cancels the timer; it's also the only thing that unlocks data.
+        const delay = signedInHint() ? CHECKING_DELAY_HINT_MS : CHECKING_DELAY_MS;
+        checkingTimer = setTimeout(() => { checkingTimer = null; showGate('checking'); }, delay);
     } else if (localStorage.getItem(VAULT_KEY)) {
         showGate('unlock');                    // Firebase unavailable → passphrase fallback
     } else {
