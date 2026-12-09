@@ -1390,9 +1390,14 @@ def looks_like_social_post(title: str) -> bool:
 # Marseille ("OM 1-0 LEVSKI SOFIA : Les Olympiens enchaînent en Europa League").
 # Their Europa League recaps play in France (OL) or everywhere, where no
 # broadcaster clip does (Gap finder, 2026-12-07). Club uploads only (tier 1a/1b).
+# 2026-12-09: Stade Rennais ("UEL - J3 | Rennes tient tête à la Juventus ! (2-2)",
+# Ligue 1 "J12 | Le SRFC s'incline à Toulouse (3-2)") and FC Ararat-Armenia
+# ("UEFA Europa League | FC Salzburg vs FC Ararat-Armenia [2:0]").
 CLUB_SCORE_RECAP_CHANNELS: frozenset[str] = frozenset({
     "UCzHCZXmqIdjqRnpdp0l_T6g",   # Olympique Lyonnais
     "UCoKweTwEeA-D9vuSVw_Z_DQ",   # Olympique de Marseille
+    "UC96bdUrtQVEqx_OmKwFAgXg",   # Stade Rennais F.C.
+    "UCFzwA2WTexgusRXuBLTGPgw",   # FC Ararat-Armenia
 })
 # Recap-shaped titles that aren't the match package (only checked by the recap
 # rule; the main blocklist still applies first).
