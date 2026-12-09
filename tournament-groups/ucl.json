@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:11:45.310169Z",
+  "generated_at": "2026-12-09T21:21:24.637361Z",
   "slug": "ucl",
   "standings": [
     {
@@ -48,6 +48,25 @@
         {
           "position": 3,
           "team": {
+            "id": 64,
+            "name": "Liverpool FC",
+            "shortName": "Liverpool",
+            "tla": "LIV",
+            "crest": "https://crests.football-data.org/64.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 5,
+          "draw": 0,
+          "lost": 1,
+          "points": 15,
+          "goalsFor": 18,
+          "goalsAgainst": 10,
+          "goalDifference": 8
+        },
+        {
+          "position": 4,
+          "team": {
             "id": 524,
             "name": "Paris Saint-Germain FC",
             "shortName": "PSG",
@@ -65,7 +84,7 @@
           "goalDifference": 15
         },
         {
-          "position": 4,
+          "position": 5,
           "team": {
             "id": 7397,
             "name": "Como 1907",
@@ -82,25 +101,6 @@
           "goalsFor": 20,
           "goalsAgainst": 6,
           "goalDifference": 14
-        },
-        {
-          "position": 5,
-          "team": {
-            "id": 64,
-            "name": "Liverpool FC",
-            "shortName": "Liverpool",
-            "tla": "LIV",
-            "crest": "https://crests.football-data.org/64.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 4,
-          "draw": 1,
-          "lost": 1,
-          "points": 13,
-          "goalsFor": 17,
-          "goalsAgainst": 10,
-          "goalDifference": 7
         },
         {
           "position": 6,
@@ -181,25 +181,6 @@
         {
           "position": 10,
           "team": {
-            "id": 613,
-            "name": "Fenerbahçe SK",
-            "shortName": "Fenerbahçe",
-            "tla": "FEN",
-            "crest": "https://crests.football-data.org/613.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 3,
-          "draw": 2,
-          "lost": 1,
-          "points": 11,
-          "goalsFor": 8,
-          "goalsAgainst": 11,
-          "goalDifference": -3
-        },
-        {
-          "position": 11,
-          "team": {
             "id": 58,
             "name": "Aston Villa FC",
             "shortName": "Aston Villa",
@@ -217,7 +198,7 @@
           "goalDifference": 5
         },
         {
-          "position": 12,
+          "position": 11,
           "team": {
             "id": 65,
             "name": "Manchester City FC",
@@ -236,7 +217,7 @@
           "goalDifference": 4
         },
         {
-          "position": 13,
+          "position": 12,
           "team": {
             "id": 78,
             "name": "Club Atlético de Madrid",
@@ -255,7 +236,7 @@
           "goalDifference": 2
         },
         {
-          "position": 14,
+          "position": 13,
           "team": {
             "id": 4,
             "name": "Borussia Dortmund",
@@ -274,7 +255,7 @@
           "goalDifference": 1
         },
         {
-          "position": 15,
+          "position": 14,
           "team": {
             "id": 610,
             "name": "Galatasaray SK",
@@ -293,7 +274,7 @@
           "goalDifference": 0
         },
         {
-          "position": 16,
+          "position": 15,
           "team": {
             "id": 851,
             "name": "Club Brugge KV",
@@ -312,7 +293,7 @@
           "goalDifference": 0
         },
         {
-          "position": 17,
+          "position": 16,
           "team": {
             "id": 94,
             "name": "Villarreal CF",
@@ -329,6 +310,25 @@
           "goalsFor": 13,
           "goalsAgainst": 16,
           "goalDifference": -3
+        },
+        {
+          "position": 17,
+          "team": {
+            "id": 613,
+            "name": "Fenerbahçe SK",
+            "shortName": "Fenerbahçe",
+            "tla": "FEN",
+            "crest": "https://crests.football-data.org/613.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 3,
+          "lost": 1,
+          "points": 9,
+          "goalsFor": 8,
+          "goalsAgainst": 12,
+          "goalDifference": -4
         },
         {
           "position": 18,
@@ -390,11 +390,11 @@
         {
           "position": 21,
           "team": {
-            "id": 503,
-            "name": "FC Porto",
-            "shortName": "Porto",
-            "tla": "FCP",
-            "crest": "https://crests.football-data.org/503.png"
+            "id": 2016,
+            "name": "LASK Linz",
+            "shortName": "LASK",
+            "tla": "LIN",
+            "crest": "https://crests.football-data.org/2016.png"
           },
           "playedGames": 6,
           "form": null,
@@ -402,12 +402,12 @@
           "draw": 1,
           "lost": 3,
           "points": 7,
-          "goalsFor": 7,
-          "goalsAgainst": 7,
+          "goalsFor": 11,
+          "goalsAgainst": 11,
           "goalDifference": 0
         },
         {
-          "position": 21,
+          "position": 22,
           "team": {
             "id": 10,
             "name": "VfB Stuttgart",
@@ -517,8 +517,8 @@
           "lost": 3,
           "points": 7,
           "goalsFor": 5,
-          "goalsAgainst": 11,
-          "goalDifference": -6
+          "goalsAgainst": 12,
+          "goalDifference": -7
         },
         {
           "position": 28,
@@ -542,11 +542,11 @@
         {
           "position": 29,
           "team": {
-            "id": 2016,
-            "name": "LASK Linz",
-            "shortName": "LASK",
-            "tla": "LIN",
-            "crest": "https://crests.football-data.org/2016.png"
+            "id": 503,
+            "name": "FC Porto",
+            "shortName": "Porto",
+            "tla": "FCP",
+            "crest": "https://crests.football-data.org/503.png"
           },
           "playedGames": 6,
           "form": null,
@@ -554,8 +554,8 @@
           "draw": 0,
           "lost": 4,
           "points": 6,
-          "goalsFor": 10,
-          "goalsAgainst": 11,
+          "goalsFor": 7,
+          "goalsAgainst": 8,
           "goalDifference": -1
         },
         {
@@ -573,9 +573,9 @@
           "draw": 0,
           "lost": 4,
           "points": 6,
-          "goalsFor": 7,
+          "goalsFor": 8,
           "goalsAgainst": 19,
-          "goalDifference": -12
+          "goalDifference": -11
         },
         {
           "position": 31,
@@ -7135,7 +7135,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:39Z",
+      "lastUpdated": "2026-12-09T21:20:11Z",
       "video_id": null
     },
     {
@@ -7164,7 +7164,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:55:39Z",
+      "lastUpdated": "2026-12-09T21:20:11Z",
       "video_id": null
     },
     {
@@ -7193,7 +7193,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:38Z",
+      "lastUpdated": "2026-12-09T21:20:11Z",
       "video_id": null
     },
     {
@@ -7222,7 +7222,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:06Z",
+      "lastUpdated": "2026-12-09T21:20:42Z",
       "video_id": null
     },
     {
@@ -7251,7 +7251,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:39Z",
+      "lastUpdated": "2026-12-09T21:20:11Z",
       "video_id": null
     },
     {
@@ -7280,7 +7280,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:07Z",
+      "lastUpdated": "2026-12-09T21:20:43Z",
       "video_id": null
     },
     {
@@ -7309,7 +7309,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T21:11:39Z",
+      "lastUpdated": "2026-12-09T21:19:39Z",
       "video_id": null
     },
     {
