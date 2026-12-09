@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:51:30Z",
+  "generated_at": "2026-12-09T19:56:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -7704,7 +7704,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 11,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 575413,
@@ -7899,9 +7899,26 @@
               "home": "ŠK Slovan Bratislava",
               "away": "FK Shakhtar Donetsk",
               "date": "2026-12-09",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575422,
@@ -7909,7 +7926,7 @@
               "away": "Como 1907",
               "date": "2026-12-09",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             }
           ]
