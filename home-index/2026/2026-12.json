@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:01:54Z",
+  "generated_at": "2026-12-09T22:06:53Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -3048,7 +3048,8 @@
             "awayScore": 5,
             "status": "FINISHED",
             "utcDate": "2026-12-09T19:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "oE1Luuptl5g"
           }
         ]
       },
@@ -3089,6 +3090,14 @@
                     "IE",
                     "IM",
                     "JE"
+                  ]
+                }
+              },
+              {
+                "videoId": "OPlag2bZqCU",
+                "region": {
+                  "allowed": [
+                    "US"
                   ]
                 }
               }
@@ -3178,11 +3187,11 @@
               "tla": "INT",
               "crest": "https://crests.football-data.org/108.png"
             },
-            "homeScore": 1,
+            "homeScore": 2,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575290,
@@ -3270,7 +3279,23 @@
             "awayScore": 2,
             "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "EqgsWhRSxZ0",
+            "videoOptions": [
+              {
+                "videoId": "EqgsWhRSxZ0",
+                "region": {
+                  "allowed": [
+                    "GB",
+                    "GG",
+                    "GI",
+                    "IE",
+                    "IM",
+                    "JE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 575322,

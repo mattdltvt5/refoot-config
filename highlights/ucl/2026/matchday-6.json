@@ -2,7 +2,7 @@
   "competition": "Champions League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-09T22:01:32Z",
+  "generated_at": "2026-12-09T22:06:30Z",
   "matches": [
     {
       "match_id": 575413,
@@ -870,13 +870,25 @@
               "JE"
             ]
           }
+        },
+        {
+          "video_id": "OPlag2bZqCU",
+          "title": "Real Betis vs. Como: Extended Highlights | UCL League Phase MD 6 | CBS Sports",
+          "published_at": "2026-12-09",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-09T20:06:23Z",
+        "checks": 2,
+        "last": "2026-12-09T22:06:29Z",
         "sources": "073bc1fffd",
         "covered": [
+          "US",
           "GB",
           "IE"
         ],
@@ -928,12 +940,55 @@
       "home_team": "LASK Linz",
       "away_team": "Fenerbahçe SK",
       "date": "2026-12-09",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "EqgsWhRSxZ0",
+          "title": "Four-Goal Thriller In Linz 🍿 | LASK 2-2 Fenerbahçe | UEFA Champions League Highlights",
+          "published_at": "2026-12-09",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-09T22:06:29Z",
+        "sources": "073bc1fffd",
+        "covered": [
+          "GB",
+          "IE"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [],
+        "club_rules": 1
+      }
     },
     {
       "match_id": 575322,
       "home_team": "VfB Stuttgart",
       "away_team": "Lille OSC",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575286,
+      "home_team": "Borussia Dortmund",
+      "away_team": "FC Internazionale Milano",
       "date": "2026-12-09",
       "videos": []
     }

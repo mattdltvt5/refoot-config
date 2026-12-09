@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:01:33Z",
+  "generated_at": "2026-12-09T22:06:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1863,7 +1863,7 @@
           "gameweek": "GW8",
           "stem": "gameweek-8",
           "total": 10,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 564706,
@@ -1942,9 +1942,8 @@
               "home": "Rayo Vallecano de Madrid",
               "away": "Athletic Club",
               "date": "2026-12-09",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -7712,8 +7711,8 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 17,
-          "covered": 11,
+          "total": 18,
+          "covered": 12,
           "matches": [
             {
               "match_id": 575413,
@@ -7935,7 +7934,6 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "US",
                 "CA",
                 "ES",
                 "FR",
@@ -7958,7 +7956,7 @@
               "away": "Real Madrid CF",
               "date": "2026-12-09",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -7967,7 +7965,7 @@
               "away": "Club Atlético de Madrid",
               "date": "2026-12-09",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -7976,7 +7974,7 @@
               "away": "FC Porto",
               "date": "2026-12-09",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -7985,7 +7983,7 @@
               "away": "FK Bodø/Glimt",
               "date": "2026-12-09",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -7993,14 +7991,39 @@
               "home": "LASK Linz",
               "away": "Fenerbahçe SK",
               "date": "2026-12-09",
-              "covered": false,
-              "status": "live",
-              "pending": true
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575322,
               "home": "VfB Stuttgart",
               "away": "Lille OSC",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 575286,
+              "home": "Borussia Dortmund",
+              "away": "FC Internazionale Milano",
               "date": "2026-12-09",
               "covered": false,
               "status": "live",
