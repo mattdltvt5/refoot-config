@@ -127,7 +127,7 @@ def test_admin_countries_tab_wired():
     admin = (ROOT / "admin.html").read_text(encoding="utf-8")
     assert 'id="tab-countries"' in admin and 'id="panel-countries"' in admin
     assert "const COUNTRIES_FILE        = 'countries.json';" in admin
-    assert "loadCountries();" in admin
+    assert "loadCountries()," in admin      # one of loadAll()'s initial section loads
     assert "withSpin(e.currentTarget, loadCountries)" in admin
     assert "ghWriteJson(COUNTRIES_FILE" in admin
 
