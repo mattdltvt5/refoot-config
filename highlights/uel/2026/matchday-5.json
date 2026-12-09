@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD5",
   "stem": "matchday-5",
-  "generated_at": "2026-12-09T17:11:36Z",
+  "generated_at": "2026-12-09T17:16:27Z",
   "matches": [
     {
       "match_id": 1002594827,
@@ -841,14 +841,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "sNqIH3OldsU",
+          "title": "Sparta Praag - AZ // Highlights",
+          "published_at": "2026-11-27",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 11,
-        "last": "2026-12-09T15:51:16Z",
+        "checks": 12,
+        "last": "2026-12-09T17:16:20Z",
         "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -859,7 +871,8 @@
           "FR"
         ],
         "clubs": [
-          "UCJcXzTZcKukYq9O4ZBtVxdw"
+          "UCJcXzTZcKukYq9O4ZBtVxdw",
+          "UCXuBAfEJGzrDI962POtwOdA"
         ]
       }
     },
