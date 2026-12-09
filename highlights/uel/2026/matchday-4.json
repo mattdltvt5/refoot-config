@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD4",
   "stem": "matchday-4",
-  "generated_at": "2026-12-09T16:36:24Z",
+  "generated_at": "2026-12-09T17:26:35Z",
   "matches": [
     {
       "match_id": 1002594828,
@@ -115,14 +115,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "6sBhgoB6R7w",
+          "title": "SESTŘIH: 4. kolo ligové fáze Evropské Ligy - Lillestrøm SK vs. FC Viktoria Plzeň",
+          "published_at": "2026-11-07",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 8,
-        "last": "2026-12-09T16:06:30Z",
+        "checks": 9,
+        "last": "2026-12-09T17:26:28Z",
         "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -132,7 +144,9 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCemUcP3Rwmz6d9yrW1Vn3tw"
+        ]
       }
     },
     {
