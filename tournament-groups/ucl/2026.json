@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:26:23.213799Z",
+  "generated_at": "2026-12-09T20:31:34.550760Z",
   "slug": "ucl",
   "standings": [
     {
@@ -181,6 +181,25 @@
         {
           "position": 10,
           "team": {
+            "id": 613,
+            "name": "Fenerbahçe SK",
+            "shortName": "Fenerbahçe",
+            "tla": "FEN",
+            "crest": "https://crests.football-data.org/613.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 2,
+          "lost": 1,
+          "points": 11,
+          "goalsFor": 8,
+          "goalsAgainst": 11,
+          "goalDifference": -3
+        },
+        {
+          "position": 11,
+          "team": {
             "id": 58,
             "name": "Aston Villa FC",
             "shortName": "Aston Villa",
@@ -198,7 +217,7 @@
           "goalDifference": 5
         },
         {
-          "position": 11,
+          "position": 12,
           "team": {
             "id": 65,
             "name": "Manchester City FC",
@@ -217,7 +236,7 @@
           "goalDifference": 4
         },
         {
-          "position": 12,
+          "position": 13,
           "team": {
             "id": 108,
             "name": "FC Internazionale Milano",
@@ -236,7 +255,7 @@
           "goalDifference": 4
         },
         {
-          "position": 13,
+          "position": 14,
           "team": {
             "id": 78,
             "name": "Club Atlético de Madrid",
@@ -255,7 +274,7 @@
           "goalDifference": 2
         },
         {
-          "position": 14,
+          "position": 15,
           "team": {
             "id": 610,
             "name": "Galatasaray SK",
@@ -274,7 +293,7 @@
           "goalDifference": 0
         },
         {
-          "position": 15,
+          "position": 16,
           "team": {
             "id": 851,
             "name": "Club Brugge KV",
@@ -293,7 +312,7 @@
           "goalDifference": 0
         },
         {
-          "position": 16,
+          "position": 17,
           "team": {
             "id": 94,
             "name": "Villarreal CF",
@@ -310,25 +329,6 @@
           "goalsFor": 13,
           "goalsAgainst": 16,
           "goalDifference": -3
-        },
-        {
-          "position": 17,
-          "team": {
-            "id": 613,
-            "name": "Fenerbahçe SK",
-            "shortName": "Fenerbahçe",
-            "tla": "FEN",
-            "crest": "https://crests.football-data.org/613.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 3,
-          "lost": 1,
-          "points": 9,
-          "goalsFor": 7,
-          "goalsAgainst": 11,
-          "goalDifference": -4
         },
         {
           "position": 18,
@@ -371,25 +371,6 @@
         {
           "position": 20,
           "team": {
-            "id": 5721,
-            "name": "FK Bodø/Glimt",
-            "shortName": "Bodø/Glimt",
-            "tla": "FK",
-            "crest": "https://crests.football-data.org/5721.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 2,
-          "lost": 2,
-          "points": 8,
-          "goalsFor": 5,
-          "goalsAgainst": 9,
-          "goalDifference": -4
-        },
-        {
-          "position": 21,
-          "team": {
             "id": 1887,
             "name": "FK Shakhtar Donetsk",
             "shortName": "Shaktar",
@@ -407,26 +388,7 @@
           "goalDifference": 2
         },
         {
-          "position": 22,
-          "team": {
-            "id": 2016,
-            "name": "LASK Linz",
-            "shortName": "LASK",
-            "tla": "LIN",
-            "crest": "https://crests.football-data.org/2016.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 10,
-          "goalsAgainst": 10,
-          "goalDifference": 0
-        },
-        {
-          "position": 23,
+          "position": 21,
           "team": {
             "id": 503,
             "name": "FC Porto",
@@ -445,7 +407,7 @@
           "goalDifference": 0
         },
         {
-          "position": 23,
+          "position": 21,
           "team": {
             "id": 10,
             "name": "VfB Stuttgart",
@@ -464,7 +426,7 @@
           "goalDifference": 0
         },
         {
-          "position": 25,
+          "position": 23,
           "team": {
             "id": 5720,
             "name": "Viking FK",
@@ -483,7 +445,7 @@
           "goalDifference": -2
         },
         {
-          "position": 26,
+          "position": 24,
           "team": {
             "id": 113,
             "name": "SSC Napoli",
@@ -502,7 +464,7 @@
           "goalDifference": -4
         },
         {
-          "position": 27,
+          "position": 25,
           "team": {
             "id": 721,
             "name": "RB Leipzig",
@@ -521,7 +483,7 @@
           "goalDifference": -4
         },
         {
-          "position": 28,
+          "position": 26,
           "team": {
             "id": 521,
             "name": "Lille OSC",
@@ -540,7 +502,26 @@
           "goalDifference": -4
         },
         {
-          "position": 29,
+          "position": 27,
+          "team": {
+            "id": 5721,
+            "name": "FK Bodø/Glimt",
+            "shortName": "Bodø/Glimt",
+            "tla": "FK",
+            "crest": "https://crests.football-data.org/5721.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 5,
+          "goalsAgainst": 10,
+          "goalDifference": -5
+        },
+        {
+          "position": 28,
           "team": {
             "id": 100,
             "name": "AS Roma",
@@ -559,7 +540,45 @@
           "goalDifference": 2
         },
         {
+          "position": 29,
+          "team": {
+            "id": 2016,
+            "name": "LASK Linz",
+            "shortName": "LASK",
+            "tla": "LIN",
+            "crest": "https://crests.football-data.org/2016.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 0,
+          "lost": 4,
+          "points": 6,
+          "goalsFor": 10,
+          "goalsAgainst": 11,
+          "goalDifference": -1
+        },
+        {
           "position": 30,
+          "team": {
+            "id": 546,
+            "name": "Racing Club de Lens",
+            "shortName": "RC Lens",
+            "tla": "RCL",
+            "crest": "https://crests.football-data.org/546.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 0,
+          "lost": 4,
+          "points": 6,
+          "goalsFor": 6,
+          "goalsAgainst": 19,
+          "goalDifference": -13
+        },
+        {
+          "position": 31,
           "team": {
             "id": 930,
             "name": "SK Slavia Praha",
@@ -578,7 +597,7 @@
           "goalDifference": -3
         },
         {
-          "position": 31,
+          "position": 32,
           "team": {
             "id": 674,
             "name": "PSV",
@@ -597,7 +616,7 @@
           "goalDifference": -6
         },
         {
-          "position": 32,
+          "position": 33,
           "team": {
             "id": 1899,
             "name": "PAE AEK",
@@ -614,25 +633,6 @@
           "goalsFor": 8,
           "goalsAgainst": 15,
           "goalDifference": -7
-        },
-        {
-          "position": 33,
-          "team": {
-            "id": 546,
-            "name": "Racing Club de Lens",
-            "shortName": "RC Lens",
-            "tla": "RCL",
-            "crest": "https://crests.football-data.org/546.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 1,
-          "draw": 1,
-          "lost": 4,
-          "points": 4,
-          "goalsFor": 5,
-          "goalsAgainst": 19,
-          "goalDifference": -14
         },
         {
           "position": 34,
@@ -7135,7 +7135,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:47Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
@@ -7164,7 +7164,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:46Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
@@ -7193,7 +7193,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:47Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
@@ -7222,7 +7222,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:26:19Z",
+      "lastUpdated": "2026-12-09T20:30:34Z",
       "video_id": null
     },
     {
@@ -7251,7 +7251,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:47Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
@@ -7280,7 +7280,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:15Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
@@ -7309,7 +7309,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T20:25:47Z",
+      "lastUpdated": "2026-12-09T20:30:03Z",
       "video_id": null
     },
     {
