@@ -9,7 +9,8 @@ on:
   workflow_dispatch:   # external cron-job.org every 5 min (and manual from the Actions tab)
 
 jobs:
-  # Fetch and the highlights backfill never run at the same time: both sit in
+  # Fetch and the highlights backfill (and the weekly archive-gaps job) never
+  # run at the same time: all of them sit in
   # the `youtube-quota` concurrency group (it replaces the old
   # highlights/backfill.lock, which was never committed, so a fetch on another
   # runner could not see it).
@@ -25,7 +26,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     permissions:
-      actions: read     # list backfill-highlights runs
+      actions: read     # list backfill-highlights / archive-gaps runs
     outputs:
       youtube: ${{ steps.check.outputs.youtube }}
     steps:
@@ -34,16 +35,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Fail open: if the API call fails, fetch runs normally.
-          if n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow backfill-highlights.yml \
-                   --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length'); then
-            :
-          else
-            echo "::warning::could not list backfill runs - fetching normally"
-            n=0
-          fi
+          # Fail open: if an API call fails, that workflow's runs aren't counted.
+          n=0
+          for workflow in backfill-highlights.yml archive-gaps.yml; do
+            if m=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$workflow" \
+                     --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length'); then
+              n=$((n + ${m:-0}))
+            else
+              echo "::warning::could not list $workflow runs - not counting them"
+            fi
+          done
           if [ "${n:-0}" -gt 0 ]; then
-            echo "::notice::backfill-highlights run queued or in progress - this fetch skips YouTube and stays out of the youtube-quota group"
+            echo "::notice::backfill-highlights / archive-gaps run queued or in progress - this fetch skips YouTube and stays out of the youtube-quota group"
             echo "youtube=false" >> "$GITHUB_OUTPUT"
           else
             echo "youtube=true" >> "$GITHUB_OUTPUT"

@@ -70,12 +70,20 @@ Copa America 2024 - TSN (CA). See rights/{season}.json.
     catch-up search past the recent window, and one more when its
     competition's sources change, or a club channel or title alias of one of
     its teams does (gap_finder.py proposals approved in the Web Admin).
+  * Past seasons' matches with no clip at all (every competition but the
+    summer tournaments, ARCHIVE_PAST_SEASONS back) are left to the weekly
+    archive-gaps job (scripts/archive_gaps.py, ``archive=True``): same due()
+    rules, searched at backfill depth (BACKFILL_MAX_YT_PAGES) with one page
+    cache for the run. A season-old clip sits past the fetch's 10-page cap
+    (2026-12-09: UCL 2025's Paphos v Bayern / Inter v Slavia in the clubs'
+    uploads, a "Villareal" alias added after the last backfill), and a deep
+    search per match would not fit the fetch's catch-up budget.
   * Bookkeeping per match: ``alternatives: {"checks": n, "last": ISO,
     "sources": fingerprint, "covered": [countries], "countries": [looked for],
     "clubs": [the teams' channel IDs]}``.
 
-Never touches a match with full coverage, a match without clips, or anything
-outside the current season's domestic league files.
+Never touches a match with full coverage, or a past season's match without
+clips outside archive mode.
 """
 from __future__ import annotations
 
@@ -93,6 +101,8 @@ from highlights_common import (
     HIGHLIGHTS_DIR,
     REPO_ROOT,
     LAUNCH_COUNTRIES,
+    BACKFILL_MAX_YT_PAGES,
+    MAX_YT_PAGES,
     QuotaCapReached,
     SUMMER_TOURNAMENT_COMPS,
     SUMMER_TOURNAMENT_CYCLE,
@@ -117,6 +127,10 @@ ALT_PAST_SEASONS = 1                 # catch-up also covers last season
 # 2026-11-23: 32 UCL 2025 matches checked, none gained a TNT clip.
 # Europa League: TNT Sports' playlist starts with 2026/27; 2025/26 had no GB source.
 ALT_CURRENT_SEASON_ONLY = {"Champions League", "Europa League"} | set(SUMMER_TOURNAMENT_COMPS)
+# Archive mode (archive_gaps.py): past seasons whose no-clip matches are retried,
+# for every competition but the summer tournaments (their last edition stays in
+# the normal pass, see alt_seasons).
+ARCHIVE_PAST_SEASONS = 1
 # Unstamped records (checked before source fingerprints existed) of these
 # competitions are re-checked once: their sources changed on 2026-11-23 (UCL:
 # DAZN Football for Canada; "Feyenoord Rotterdam" titles now match).
@@ -482,12 +496,24 @@ def alt_seasons(comp: str, slug_dir: Path, now: datetime) -> list[int]:
     return seasons
 
 
+def archive_seasons(comp: str, now: datetime) -> list[int]:
+    """Past seasons of [comp] archive mode retries, newest first (none for the
+    summer tournaments)."""
+    if comp in SUMMER_TOURNAMENT_COMPS:
+        return []
+    current = season_for_competition(comp, now)
+    return list(range(current - 1, current - ARCHIVE_PAST_SEASONS - 1, -1))
+
+
 def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path | None" = None,
                 fingerprints: "dict[str, str] | None" = None,
-                team_channels: "dict[str, str] | None" = None):
+                team_channels: "dict[str, str] | None" = None,
+                archive: bool = False):
     """(comp, path, data, match, fixture) for every due match, recent first,
     then catch-up newest first. [fingerprints]: comp -> sources_fingerprint;
-    [team_channels]: the config's club channels (None: club changes ignored)."""
+    [team_channels]: the config's club channels (None: club changes ignored).
+    [archive]: only past seasons' matches with no clip (archive_seasons);
+    otherwise those are left out."""
     recent, catchup = [], []
     fingerprints = fingerprints or {}
     for comp in sorted(ALT_COMPS):
@@ -495,7 +521,9 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
         if not slug:
             continue
         fp = fingerprints.get(comp)
-        for season in alt_seasons(comp, root / slug, now):
+        past = set(archive_seasons(comp, now))
+        seasons = sorted(past, reverse=True) if archive else alt_seasons(comp, root / slug, now)
+        for season in seasons:
             season_dir = root / slug / str(season)
             if not season_dir.is_dir():
                 continue
@@ -505,6 +533,11 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
                 if not isinstance(data, dict):
                     continue
                 for match in data.get("matches", []):
+                    no_clip = not (match.get("videos") or [])
+                    if archive and not no_clip:
+                        continue        # archive mode: gaps only
+                    if not archive and no_clip and season in past:
+                        continue        # a past season's gap: archive mode's
                     clubs = None if team_channels is None else club_channels(team_channels, match)
                     if not due(match, now, comp, fp, clubs):
                         continue
@@ -512,9 +545,13 @@ def _candidates(root: Path, fixtures_dir: Path, now: datetime, groups_dir: "Path
                     fixture = known or fixture_from_record(match, path)
                     if fixture is None:
                         continue
-                    if not (match.get("videos") or []) and not (
-                            known and known.get("status") == "FINISHED"):
-                        continue        # no clip: only a match the fixture data says was played
+                    if no_clip and not (known and known.get("status") == "FINISHED") and not (
+                            archive and known is None):
+                        # No clip: only a match the fixture data says was played. A
+                        # past season's record the fixture data no longer lists (the
+                        # UCL 2025 archive holds only knockouts) was written for a
+                        # finished match.
+                        continue
                     if not fixture.get("date") and match.get("date"):
                         # Undated fixture rows (Copa America 2024's rebuilt file):
                         # the cached record's date keeps the clip window working.
@@ -538,15 +575,19 @@ def find_alternatives(
     groups_dir: "Path | None" = None,
     catchup_units: int = ALT_CATCHUP_UNITS_PER_RUN,
     catchup_ceiling: int = ALT_CATCHUP_CEILING,
+    archive: bool = False,
 ) -> list[Path]:
     """Run the pass; returns the files written. QuotaCapReached propagates after
-    what was found so far is written."""
+    what was found so far is written. [archive]: past seasons' no-clip matches
+    only, searched at BACKFILL_MAX_YT_PAGES (archive_gaps.py)."""
     now = now or datetime.now(timezone.utc)
     gw_playlist_cache = {} if gw_playlist_cache is None else gw_playlist_cache
     page_cache = {} if page_cache is None else page_cache
     fingerprints = {comp: sources_fingerprint(config, comp) for comp in ALT_COMPS}
     team_channels = config.get("team_channels") or {}
-    recent, catchup = _candidates(root, fixtures_dir, now, groups_dir, fingerprints, team_channels)
+    recent, catchup = _candidates(root, fixtures_dir, now, groups_dir, fingerprints, team_channels,
+                                  archive=archive)
+    max_pages = BACKFILL_MAX_YT_PAGES if archive else MAX_YT_PAGES
     touched: dict[Path, dict] = {}
     found = 0
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -565,7 +606,7 @@ def find_alternatives(
                 extra = resolve_videos_for_fixture(
                     fixture, comp, config, yt_key, quota, cap,
                     gw_playlist_cache=gw_playlist_cache, page_cache=page_cache,
-                    accept=make_accept(vids),
+                    accept=make_accept(vids), max_pages=max_pages,
                 )
                 if not extra:
                     break

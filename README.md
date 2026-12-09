@@ -4,6 +4,22 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Weekly retry of last season's gaps (2026-12-09)
+
+- **`archive-gaps.yml`** (new, Tuesday 10:30 UTC; `scripts/archive_gaps.py`) runs the alternatives pass in archive
+  mode (`find_alternatives(archive=True)`): every competition's last season (`ARCHIVE_PAST_SEASONS = 1`; the summer
+  tournaments keep their last edition in the fetch's pass), only FINISHED matches with no clip at all, under the same
+  `due()` rules - once, then once more after a source, club channel, title alias or title rule changes. Searched
+  `BACKFILL_MAX_YT_PAGES` deep with one page cache for the run. Budget: `ARCHIVE_BUDGET` (default 1,000) and job
+  `archive-gaps` in `quota-config.json`; commits `highlights/` with [skip ci].
+- The fetch's catch-up now leaves those past-season gaps to it (a deep search per match doesn't fit its 20-unit
+  catch-up); matches with clips that miss countries stay with the fetch. UCL / Europa League past seasons were never
+  retried at all (`ALT_CURRENT_SEASON_ONLY`).
+- Same `youtube-quota` group as fetch and backfill; fetch's gate now waits for `archive-gaps.yml` runs too.
+- Why: UCL 2025's last three gaps (2026-12-09) needed a manual backfill: a "Villareal" alias added after the last
+  backfill, and Bayern's / Inter's clips past the 10-page cap. First run: Europa League 2025's 89 no-clip matches
+  (mostly no source in 2025/26) are searched once.
+
 ### Deep backfill paging + scorer-list titles (2026-12-09)
 
 - **Backfill reads deeper**: `BACKFILL_MAX_YT_PAGES = 60` (3,000 items) instead of `MAX_YT_PAGES = 10` (500), for
