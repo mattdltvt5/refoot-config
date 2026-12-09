@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:51:37Z",
+  "generated_at": "2026-12-09T16:56:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6637,7 +6637,8 @@
               "home": "Club Brugge KV",
               "away": "Aston Villa FC",
               "date": "2026-09-08",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575324,
@@ -6645,6 +6646,7 @@
               "away": "LASK Linz",
               "date": "2026-09-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -6666,35 +6668,40 @@
               "home": "Real Madrid CF",
               "away": "FC Internazionale Milano",
               "date": "2026-09-08",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575326,
               "home": "FC Porto",
               "away": "Manchester City FC",
               "date": "2026-09-08",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575327,
               "home": "Borussia Dortmund",
               "away": "Villarreal CF",
               "date": "2026-09-08",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575328,
               "home": "Lille OSC",
               "away": "Real Betis Balompié",
               "date": "2026-09-08",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575329,
               "home": "FC Barcelona",
               "away": "Feyenoord Rotterdam",
               "date": "2026-09-09",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575330,
@@ -6702,6 +6709,7 @@
               "away": "Viking FK",
               "date": "2026-09-09",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -6724,7 +6732,8 @@
               "home": "Liverpool FC",
               "away": "Club Atlético de Madrid",
               "date": "2026-09-09",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575332,
@@ -6732,6 +6741,7 @@
               "away": "ŠK Slovan Bratislava",
               "date": "2026-09-09",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -6753,21 +6763,24 @@
               "home": "SSC Napoli",
               "away": "Arsenal FC",
               "date": "2026-09-09",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575334,
               "home": "Sporting Clube de Portugal",
               "away": "Galatasaray SK",
               "date": "2026-09-09",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575335,
               "home": "Fenerbahçe SK",
               "away": "AS Roma",
               "date": "2026-09-10",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575336,
@@ -6775,6 +6788,7 @@
               "away": "FK Shakhtar Donetsk",
               "date": "2026-09-10",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -6797,21 +6811,24 @@
               "home": "Manchester United FC",
               "away": "Sabah FK",
               "date": "2026-09-10",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575337,
               "home": "FC Bayern München",
               "away": "FK Bodø/Glimt",
               "date": "2026-09-10",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575339,
               "home": "Como 1907",
               "away": "RB Leipzig",
               "date": "2026-09-10",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575340,
@@ -6819,6 +6836,7 @@
               "away": "Racing Club de Lens",
               "date": "2026-09-10",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -6848,7 +6866,8 @@
               "home": "Racing Club de Lens",
               "away": "Sporting Clube de Portugal",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575342,
@@ -6856,6 +6875,7 @@
               "away": "SK Slavia Praha",
               "date": "2026-10-13",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -6878,77 +6898,88 @@
               "home": "Arsenal FC",
               "away": "Lille OSC",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575349,
               "home": "Villarreal CF",
               "away": "SSC Napoli",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575343,
               "home": "FC Internazionale Milano",
               "away": "Club Brugge KV",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575344,
               "home": "Galatasaray SK",
               "away": "FC Barcelona",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575345,
               "home": "Club Atlético de Madrid",
               "away": "Manchester United FC",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575347,
               "home": "Viking FK",
               "away": "FC Bayern München",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575348,
               "home": "RB Leipzig",
               "away": "PSV",
               "date": "2026-10-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575350,
               "home": "LASK Linz",
               "away": "Liverpool FC",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575351,
               "home": "Feyenoord Rotterdam",
               "away": "Como 1907",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575355,
               "home": "Aston Villa FC",
               "away": "Fenerbahçe SK",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575354,
               "home": "FK Bodø/Glimt",
               "away": "Borussia Dortmund",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575357,
@@ -6956,6 +6987,7 @@
               "away": "PAE AEK",
               "date": "2026-10-14",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -6979,6 +7011,7 @@
               "away": "VfB Stuttgart",
               "date": "2026-10-14",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -7001,21 +7034,24 @@
               "home": "AS Roma",
               "away": "Real Madrid CF",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575353,
               "home": "Manchester City FC",
               "away": "Paris Saint-Germain FC",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575356,
               "home": "Real Betis Balompié",
               "away": "FC Porto",
               "date": "2026-10-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -7030,49 +7066,56 @@
               "home": "Sabah FK",
               "away": "Borussia Dortmund",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575360,
               "home": "Fenerbahçe SK",
               "away": "SK Slavia Praha",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575361,
               "home": "Manchester City FC",
               "away": "PAE AEK",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575362,
               "home": "VfB Stuttgart",
               "away": "Club Atlético de Madrid",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575363,
               "home": "Liverpool FC",
               "away": "Villarreal CF",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575364,
               "home": "AS Roma",
               "away": "ŠK Slovan Bratislava",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575365,
               "home": "FC Porto",
               "away": "PSV",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575366,
@@ -7080,6 +7123,7 @@
               "away": "FK Bodø/Glimt",
               "date": "2026-10-20",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7101,21 +7145,24 @@
               "home": "Paris Saint-Germain FC",
               "away": "FC Barcelona",
               "date": "2026-10-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575368,
               "home": "Como 1907",
               "away": "Manchester United FC",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575369,
               "home": "Lille OSC",
               "away": "Galatasaray SK",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575371,
@@ -7123,6 +7170,7 @@
               "away": "FK Shakhtar Donetsk",
               "date": "2026-10-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7144,42 +7192,48 @@
               "home": "FC Bayern München",
               "away": "Arsenal FC",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575373,
               "home": "Club Brugge KV",
               "away": "Racing Club de Lens",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575376,
               "home": "Real Betis Balompié",
               "away": "Feyenoord Rotterdam",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575370,
               "home": "Real Madrid CF",
               "away": "RB Leipzig",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575374,
               "home": "Aston Villa FC",
               "away": "Viking FK",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575375,
               "home": "Sporting Clube de Portugal",
               "away": "LASK Linz",
               "date": "2026-10-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -7194,14 +7248,16 @@
               "home": "FK Shakhtar Donetsk",
               "away": "Sporting Clube de Portugal",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575378,
               "home": "Galatasaray SK",
               "away": "VfB Stuttgart",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575384,
@@ -7209,6 +7265,7 @@
               "away": "Lille OSC",
               "date": "2026-11-03",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7230,21 +7287,24 @@
               "home": "FC Barcelona",
               "away": "Aston Villa FC",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575381,
               "home": "Club Atlético de Madrid",
               "away": "FC Bayern München",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575382,
               "home": "Villarreal CF",
               "away": "Paris Saint-Germain FC",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575385,
@@ -7252,6 +7312,7 @@
               "away": "ŠK Slovan Bratislava",
               "date": "2026-11-03",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -7274,35 +7335,40 @@
               "home": "Feyenoord Rotterdam",
               "away": "FC Internazionale Milano",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575383,
               "home": "Manchester United FC",
               "away": "AS Roma",
               "date": "2026-11-03",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575386,
               "home": "PAE AEK",
               "away": "Real Madrid CF",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575387,
               "home": "Fenerbahçe SK",
               "away": "Liverpool FC",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575389,
               "home": "SK Slavia Praha",
               "away": "Arsenal FC",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575392,
@@ -7310,6 +7376,7 @@
               "away": "SSC Napoli",
               "date": "2026-11-04",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7332,6 +7399,7 @@
               "away": "Sabah FK",
               "date": "2026-11-04",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -7354,21 +7422,24 @@
               "home": "RB Leipzig",
               "away": "Manchester City FC",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575390,
               "home": "PSV",
               "away": "Club Brugge KV",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575391,
               "home": "Borussia Dortmund",
               "away": "Real Betis Balompié",
               "date": "2026-11-04",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575393,
@@ -7376,6 +7447,7 @@
               "away": "Como 1907",
               "date": "2026-11-04",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7406,6 +7478,7 @@
               "away": "LASK Linz",
               "date": "2026-11-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7427,21 +7500,24 @@
               "home": "Galatasaray SK",
               "away": "Aston Villa FC",
               "date": "2026-11-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575397,
               "home": "Real Madrid CF",
               "away": "PSV",
               "date": "2026-11-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575398,
               "home": "Manchester City FC",
               "away": "SSC Napoli",
               "date": "2026-11-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575399,
@@ -7449,6 +7525,7 @@
               "away": "Borussia Dortmund",
               "date": "2026-11-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "NL",
                 "CH",
@@ -7464,7 +7541,8 @@
               "home": "ŠK Slovan Bratislava",
               "away": "Real Betis Balompié",
               "date": "2026-11-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575402,
@@ -7472,6 +7550,7 @@
               "away": "Racing Club de Lens",
               "date": "2026-11-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "PT",
                 "MX",
@@ -7486,6 +7565,7 @@
               "away": "PAE AEK",
               "date": "2026-11-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7507,21 +7587,24 @@
               "home": "Feyenoord Rotterdam",
               "away": "FC Porto",
               "date": "2026-11-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575404,
               "home": "Sabah FK",
               "away": "FC Barcelona",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575405,
               "home": "SK Slavia Praha",
               "away": "Villarreal CF",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575406,
@@ -7529,6 +7612,7 @@
               "away": "VfB Stuttgart",
               "date": "2026-11-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7550,7 +7634,8 @@
               "home": "Club Atlético de Madrid",
               "away": "Viking FK",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575410,
@@ -7558,6 +7643,7 @@
               "away": "FC Bayern München",
               "date": "2026-11-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "MX",
                 "BR",
@@ -7571,6 +7657,7 @@
               "away": "Fenerbahçe SK",
               "date": "2026-11-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7592,21 +7679,24 @@
               "home": "Paris Saint-Germain FC",
               "away": "AS Roma",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575409,
               "home": "Club Brugge KV",
               "away": "Liverpool FC",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 575411,
               "home": "Sporting Clube de Portugal",
               "away": "Manchester United FC",
               "date": "2026-11-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -7622,6 +7712,7 @@
               "away": "Sabah FK",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7644,6 +7735,7 @@
               "away": "Feyenoord Rotterdam",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7666,6 +7758,7 @@
               "away": "Manchester City FC",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7688,6 +7781,7 @@
               "away": "Paris Saint-Germain FC",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7710,6 +7804,7 @@
               "away": "SK Slavia Praha",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7732,6 +7827,7 @@
               "away": "Club Brugge KV",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7754,6 +7850,7 @@
               "away": "Sporting Clube de Portugal",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7776,6 +7873,7 @@
               "away": "RB Leipzig",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "PT",
@@ -7791,6 +7889,7 @@
               "away": "Galatasaray SK",
               "date": "2026-12-08",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -7826,14 +7925,16 @@
               "home": "Omonia Nicosia",
               "away": "RC Celta de Vigo",
               "date": "2026-09-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594946,
               "home": "Ararat-Armenia",
               "away": "AC Sparta Praha",
               "date": "2026-09-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594839,
@@ -7841,6 +7942,7 @@
               "away": "Celje",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -7865,6 +7967,7 @@
               "away": "Sport Lisboa e Benfica",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "ES",
@@ -7888,6 +7991,7 @@
               "away": "Jagiellonia Białystok",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -7912,6 +8016,7 @@
               "away": "Olympique Lyonnais",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -7936,6 +8041,7 @@
               "away": "GNK Dinamo Zagreb",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -7960,6 +8066,7 @@
               "away": "Stade Rennais FC 1901",
               "date": "2026-09-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -7983,7 +8090,8 @@
               "home": "Sunderland AFC",
               "away": "AZ Alkmaar",
               "date": "2026-09-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594923,
@@ -7991,6 +8099,7 @@
               "away": "FC Red Bull Salzburg",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8015,6 +8124,7 @@
               "away": "TSG 1899 Hoffenheim",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8039,6 +8149,7 @@
               "away": "Lech Poznań",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "ES",
@@ -8062,6 +8173,7 @@
               "away": "Ferencváros TC",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "ES",
@@ -8085,6 +8197,7 @@
               "away": "Torreense",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8109,6 +8222,7 @@
               "away": "NEC Nijmegen",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8132,7 +8246,8 @@
               "home": "Real Sociedad de Fútbol",
               "away": "AFC Bournemouth",
               "date": "2026-09-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594885,
@@ -8140,6 +8255,7 @@
               "away": "Olympique de Marseille",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8164,6 +8280,7 @@
               "away": "Royale Union Saint-Gilloise",
               "date": "2026-09-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8196,6 +8313,7 @@
               "away": "Crystal Palace FC",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "DE",
@@ -8216,6 +8334,7 @@
               "away": "Hapoel Be'er Sheva",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8241,6 +8360,7 @@
               "away": "Bayer 04 Leverkusen",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8266,6 +8386,7 @@
               "away": "AC Milan",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8289,14 +8410,16 @@
               "home": "AC Sparta Praha",
               "away": "Lillestrøm",
               "date": "2026-10-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594938,
               "home": "Royale Union Saint-Gilloise",
               "away": "Real Sociedad de Fútbol",
               "date": "2026-10-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594951,
@@ -8304,6 +8427,7 @@
               "away": "Omonia Nicosia",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8328,7 +8452,8 @@
               "home": "Torreense",
               "away": "Sunderland AFC",
               "date": "2026-10-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594815,
@@ -8336,6 +8461,7 @@
               "away": "SK Sturm Graz",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "CA",
@@ -8360,6 +8486,7 @@
               "away": "PAE Olympiakos SFP",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8385,6 +8512,7 @@
               "away": "OFI",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8409,7 +8537,8 @@
               "home": "TSG 1899 Hoffenheim",
               "away": "Beşiktaş JK",
               "date": "2026-10-15",
-              "covered": false
+              "covered": false,
+              "status": "finished"
             },
             {
               "match_id": 1002594845,
@@ -8417,6 +8546,7 @@
               "away": "Celtic FC",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "CA",
@@ -8441,6 +8571,7 @@
               "away": "Ararat-Armenia",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8465,14 +8596,16 @@
               "home": "NEC Nijmegen",
               "away": "Levski Sofia",
               "date": "2026-10-15",
-              "covered": false
+              "covered": false,
+              "status": "finished"
             },
             {
               "match_id": 1002594878,
               "home": "RC Celta de Vigo",
               "away": "Juventus FC",
               "date": "2026-10-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594910,
@@ -8480,6 +8613,7 @@
               "away": "Anderlecht",
               "date": "2026-10-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8504,7 +8638,8 @@
               "home": "Ferencváros TC",
               "away": "Viktoria Plzeň",
               "date": "2026-10-15",
-              "covered": false
+              "covered": false,
+              "status": "finished"
             }
           ]
         },
@@ -8519,14 +8654,16 @@
               "home": "Lech Poznań",
               "away": "Sunderland AFC",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594872,
               "home": "Juventus FC",
               "away": "Stade Rennais FC 1901",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594909,
@@ -8534,6 +8671,7 @@
               "away": "NEC Nijmegen",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8559,6 +8697,7 @@
               "away": "Olympique de Marseille",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8583,6 +8722,7 @@
               "away": "Torreense",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8608,6 +8748,7 @@
               "away": "Bayer 04 Leverkusen",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8631,7 +8772,8 @@
               "home": "Royale Union Saint-Gilloise",
               "away": "Hapoel Be'er Sheva",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594944,
@@ -8639,6 +8781,7 @@
               "away": "AZ Alkmaar",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8663,49 +8806,56 @@
               "home": "AFC Bournemouth",
               "away": "AC Milan",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594832,
               "home": "TSG 1899 Hoffenheim",
               "away": "Olympique Lyonnais",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594849,
               "home": "Celtic FC",
               "away": "RC Celta de Vigo",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594853,
               "home": "Lillestrøm",
               "away": "Real Sociedad de Fútbol",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594858,
               "home": "Jagiellonia Białystok",
               "away": "Anderlecht",
               "date": "2026-10-22",
-              "covered": false
+              "covered": false,
+              "status": "finished"
             },
             {
               "match_id": 1002594884,
               "home": "Beşiktaş JK",
               "away": "Crystal Palace FC",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594891,
               "home": "PAE Olympiakos SFP",
               "away": "AC Sparta Praha",
               "date": "2026-10-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594902,
@@ -8713,6 +8863,7 @@
               "away": "Levski Sofia",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8738,6 +8889,7 @@
               "away": "Sport Lisboa e Benfica",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "US",
                 "GB",
@@ -8763,6 +8915,7 @@
               "away": "FC Red Bull Salzburg",
               "date": "2026-10-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8796,6 +8949,7 @@
               "away": "PAE Olympiakos SFP",
               "date": "2026-11-04",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8820,7 +8974,8 @@
               "home": "Crystal Palace FC",
               "away": "TSG 1899 Hoffenheim",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594854,
@@ -8828,6 +8983,7 @@
               "away": "Viktoria Plzeň",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8853,6 +9009,7 @@
               "away": "Omonia Nicosia",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8877,7 +9034,8 @@
               "home": "AC Milan",
               "away": "Ferencváros TC",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594881,
@@ -8885,6 +9043,7 @@
               "away": "Olympique Lyonnais",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8907,6 +9066,7 @@
               "away": "FC Red Bull Salzburg",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8930,7 +9090,8 @@
               "home": "AC Sparta Praha",
               "away": "AFC Bournemouth",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594921,
@@ -8938,6 +9099,7 @@
               "away": "Jagiellonia Białystok",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8963,6 +9125,7 @@
               "away": "Olympique de Marseille",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -8986,7 +9149,8 @@
               "home": "AZ Alkmaar",
               "away": "Juventus FC",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594846,
@@ -8994,6 +9158,7 @@
               "away": "Lech Poznań",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9018,6 +9183,7 @@
               "away": "Beşiktaş JK",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9039,7 +9205,8 @@
               "home": "RC Celta de Vigo",
               "away": "Royale Union Saint-Gilloise",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594899,
@@ -9047,6 +9214,7 @@
               "away": "OFI",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9071,14 +9239,16 @@
               "home": "SK Sturm Graz",
               "away": "Celje",
               "date": "2026-11-05",
-              "covered": false
+              "covered": false,
+              "status": "finished"
             },
             {
               "match_id": 1002594930,
               "home": "Sunderland AFC",
               "away": "GNK Dinamo Zagreb",
               "date": "2026-11-05",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594955,
@@ -9086,6 +9256,7 @@
               "away": "Ararat-Armenia",
               "date": "2026-11-05",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9118,14 +9289,16 @@
               "home": "Olympique de Marseille",
               "away": "Levski Sofia",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594876,
               "home": "RC Celta de Vigo",
               "away": "AFC Bournemouth",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594886,
@@ -9133,6 +9306,7 @@
               "away": "Hapoel Be'er Sheva",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9157,14 +9331,16 @@
               "home": "PAE Olympiakos SFP",
               "away": "AC Milan",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594900,
               "home": "Viktoria Plzeň",
               "away": "Sport Lisboa e Benfica",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594907,
@@ -9172,24 +9348,7 @@
               "away": "Ararat-Armenia",
               "date": "2026-11-26",
               "covered": true,
-              "not_in": [
-                "GB",
-                "IE",
-                "CA",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 1002594908,
@@ -9197,6 +9356,7 @@
               "away": "Bayer 04 Leverkusen",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9220,14 +9380,16 @@
               "home": "Royale Union Saint-Gilloise",
               "away": "Lech Poznań",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594818,
               "home": "Crystal Palace FC",
               "away": "Real Sociedad de Fútbol",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594822,
@@ -9235,6 +9397,7 @@
               "away": "Lillestrøm",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9257,6 +9420,7 @@
               "away": "SK Sturm Graz",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9282,6 +9446,7 @@
               "away": "Stade Rennais FC 1901",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9306,7 +9471,8 @@
               "home": "Juventus FC",
               "away": "Omonia Nicosia",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594914,
@@ -9314,6 +9480,7 @@
               "away": "AZ Alkmaar",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9339,6 +9506,7 @@
               "away": "Celje",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9363,7 +9531,8 @@
               "home": "Sunderland AFC",
               "away": "Jagiellonia Białystok",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 1002594935,
@@ -9371,6 +9540,7 @@
               "away": "Anderlecht",
               "date": "2026-11-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9395,7 +9565,8 @@
               "home": "Torreense",
               "away": "Celtic FC",
               "date": "2026-11-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
@@ -9417,6 +9588,7 @@
               "away": "Scotland",
               "date": "2024-06-14",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "CA",
                 "ES",
@@ -9440,6 +9612,7 @@
               "away": "Switzerland",
               "date": "2024-06-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9462,6 +9635,7 @@
               "away": "Croatia",
               "date": "2024-06-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9484,6 +9658,7 @@
               "away": "Albania",
               "date": "2024-06-15",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9506,6 +9681,7 @@
               "away": "Netherlands",
               "date": "2024-06-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9528,6 +9704,7 @@
               "away": "Denmark",
               "date": "2024-06-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9550,6 +9727,7 @@
               "away": "England",
               "date": "2024-06-16",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9572,6 +9750,7 @@
               "away": "Ukraine",
               "date": "2024-06-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9594,6 +9773,7 @@
               "away": "Slovakia",
               "date": "2024-06-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9616,6 +9796,7 @@
               "away": "France",
               "date": "2024-06-17",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "IE",
                 "ES",
@@ -9639,6 +9820,7 @@
               "away": "Georgia",
               "date": "2024-06-18",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9661,6 +9843,7 @@
               "away": "Czechia",
               "date": "2024-06-18",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9691,6 +9874,7 @@
               "away": "Albania",
               "date": "2024-06-19",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9713,6 +9897,7 @@
               "away": "Hungary",
               "date": "2024-06-19",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9735,6 +9920,7 @@
               "away": "Switzerland",
               "date": "2024-06-19",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9757,6 +9943,7 @@
               "away": "Serbia",
               "date": "2024-06-20",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9779,6 +9966,7 @@
               "away": "England",
               "date": "2024-06-20",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9801,6 +9989,7 @@
               "away": "Italy",
               "date": "2024-06-20",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9823,6 +10012,7 @@
               "away": "Ukraine",
               "date": "2024-06-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9845,6 +10035,7 @@
               "away": "Austria",
               "date": "2024-06-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9867,6 +10058,7 @@
               "away": "France",
               "date": "2024-06-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9889,6 +10081,7 @@
               "away": "Czechia",
               "date": "2024-06-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9911,6 +10104,7 @@
               "away": "Portugal",
               "date": "2024-06-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9933,6 +10127,7 @@
               "away": "Romania",
               "date": "2024-06-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "IE",
                 "ES",
@@ -9964,6 +10159,7 @@
               "away": "Hungary",
               "date": "2024-06-23",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -9986,6 +10182,7 @@
               "away": "Germany",
               "date": "2024-06-23",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10008,6 +10205,7 @@
               "away": "Spain",
               "date": "2024-06-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10030,6 +10228,7 @@
               "away": "Italy",
               "date": "2024-06-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10052,6 +10251,7 @@
               "away": "Poland",
               "date": "2024-06-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10074,6 +10274,7 @@
               "away": "Austria",
               "date": "2024-06-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10096,6 +10297,7 @@
               "away": "Serbia",
               "date": "2024-06-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10118,6 +10320,7 @@
               "away": "Slovenia",
               "date": "2024-06-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10140,6 +10343,7 @@
               "away": "Belgium",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "IE",
                 "ES",
@@ -10163,6 +10367,7 @@
               "away": "Romania",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10185,6 +10390,7 @@
               "away": "Turkey",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10207,6 +10413,7 @@
               "away": "Portugal",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "ES",
                 "FR",
@@ -10613,168 +10820,192 @@
               "home": "Mexico",
               "away": "South Africa",
               "date": "2026-06-11",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537328,
               "home": "South Korea",
               "away": "Czechia",
               "date": "2026-06-12",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537333,
               "home": "Canada",
               "away": "Bosnia-Herzegovina",
               "date": "2026-06-12",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537345,
               "home": "United States",
               "away": "Paraguay",
               "date": "2026-06-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537334,
               "home": "Qatar",
               "away": "Switzerland",
               "date": "2026-06-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537339,
               "home": "Brazil",
               "away": "Morocco",
               "date": "2026-06-13",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537340,
               "home": "Haiti",
               "away": "Scotland",
               "date": "2026-06-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537346,
               "home": "Australia",
               "away": "Turkey",
               "date": "2026-06-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537351,
               "home": "Germany",
               "away": "Curaçao",
               "date": "2026-06-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537357,
               "home": "Netherlands",
               "away": "Japan",
               "date": "2026-06-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537358,
               "home": "Sweden",
               "away": "Tunisia",
               "date": "2026-06-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537352,
               "home": "Ivory Coast",
               "away": "Ecuador",
               "date": "2026-06-14",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537369,
               "home": "Spain",
               "away": "Cape Verde Islands",
               "date": "2026-06-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537363,
               "home": "Belgium",
               "away": "Egypt",
               "date": "2026-06-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537370,
               "home": "Saudi Arabia",
               "away": "Uruguay",
               "date": "2026-06-15",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537364,
               "home": "Iran",
               "away": "New Zealand",
               "date": "2026-06-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537391,
               "home": "France",
               "away": "Senegal",
               "date": "2026-06-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537392,
               "home": "Iraq",
               "away": "Norway",
               "date": "2026-06-16",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537397,
               "home": "Argentina",
               "away": "Algeria",
               "date": "2026-06-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537398,
               "home": "Austria",
               "away": "Jordan",
               "date": "2026-06-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537403,
               "home": "Portugal",
               "away": "Congo DR",
               "date": "2026-06-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537409,
               "home": "England",
               "away": "Croatia",
               "date": "2026-06-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537410,
               "home": "Ghana",
               "away": "Panama",
               "date": "2026-06-17",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537404,
               "home": "Uzbekistan",
               "away": "Colombia",
               "date": "2026-06-18",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -10789,77 +11020,88 @@
               "home": "Czechia",
               "away": "South Africa",
               "date": "2026-06-18",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537335,
               "home": "Switzerland",
               "away": "Bosnia-Herzegovina",
               "date": "2026-06-18",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537336,
               "home": "Canada",
               "away": "Qatar",
               "date": "2026-06-18",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537330,
               "home": "Mexico",
               "away": "South Korea",
               "date": "2026-06-19",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537348,
               "home": "United States",
               "away": "Australia",
               "date": "2026-06-19",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537342,
               "home": "Scotland",
               "away": "Morocco",
               "date": "2026-06-19",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537341,
               "home": "Brazil",
               "away": "Haiti",
               "date": "2026-06-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537347,
               "home": "Turkey",
               "away": "Paraguay",
               "date": "2026-06-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537359,
               "home": "Netherlands",
               "away": "Sweden",
               "date": "2026-06-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537353,
               "home": "Germany",
               "away": "Ivory Coast",
               "date": "2026-06-20",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537354,
               "home": "Ecuador",
               "away": "Curaçao",
               "date": "2026-06-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537360,
@@ -10867,6 +11109,7 @@
               "away": "Japan",
               "date": "2026-06-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -10891,84 +11134,96 @@
               "home": "Spain",
               "away": "Saudi Arabia",
               "date": "2026-06-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537365,
               "home": "Belgium",
               "away": "Iran",
               "date": "2026-06-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537372,
               "home": "Uruguay",
               "away": "Cape Verde Islands",
               "date": "2026-06-21",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537366,
               "home": "New Zealand",
               "away": "Egypt",
               "date": "2026-06-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537399,
               "home": "Argentina",
               "away": "Austria",
               "date": "2026-06-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537393,
               "home": "France",
               "away": "Iraq",
               "date": "2026-06-22",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537394,
               "home": "Norway",
               "away": "Senegal",
               "date": "2026-06-23",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537400,
               "home": "Jordan",
               "away": "Algeria",
               "date": "2026-06-23",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537405,
               "home": "Portugal",
               "away": "Uzbekistan",
               "date": "2026-06-23",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537411,
               "home": "England",
               "away": "Ghana",
               "date": "2026-06-23",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537412,
               "home": "Panama",
               "away": "Croatia",
               "date": "2026-06-23",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537406,
               "home": "Colombia",
               "away": "Congo DR",
               "date": "2026-06-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -10983,168 +11238,192 @@
               "home": "Switzerland",
               "away": "Canada",
               "date": "2026-06-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537338,
               "home": "Bosnia-Herzegovina",
               "away": "Qatar",
               "date": "2026-06-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537344,
               "home": "Morocco",
               "away": "Haiti",
               "date": "2026-06-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537343,
               "home": "Scotland",
               "away": "Brazil",
               "date": "2026-06-24",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537331,
               "home": "Czechia",
               "away": "Mexico",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537332,
               "home": "South Africa",
               "away": "South Korea",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537355,
               "home": "Ecuador",
               "away": "Germany",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537356,
               "home": "Curaçao",
               "away": "Ivory Coast",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537361,
               "home": "Tunisia",
               "away": "Netherlands",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537362,
               "home": "Japan",
               "away": "Sweden",
               "date": "2026-06-25",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537349,
               "home": "Turkey",
               "away": "United States",
               "date": "2026-06-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537350,
               "home": "Paraguay",
               "away": "Australia",
               "date": "2026-06-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537395,
               "home": "Norway",
               "away": "France",
               "date": "2026-06-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537396,
               "home": "Senegal",
               "away": "Iraq",
               "date": "2026-06-26",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537373,
               "home": "Uruguay",
               "away": "Spain",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537374,
               "home": "Cape Verde Islands",
               "away": "Saudi Arabia",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537367,
               "home": "New Zealand",
               "away": "Belgium",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537368,
               "home": "Egypt",
               "away": "Iran",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537413,
               "home": "Panama",
               "away": "England",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537414,
               "home": "Croatia",
               "away": "Ghana",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537407,
               "home": "Colombia",
               "away": "Portugal",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537408,
               "home": "Congo DR",
               "away": "Uzbekistan",
               "date": "2026-06-27",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537401,
               "home": "Jordan",
               "away": "Argentina",
               "date": "2026-06-28",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 537402,
               "home": "Algeria",
               "away": "Austria",
               "date": "2026-06-28",
-              "covered": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -11456,6 +11735,7 @@
               "away": "Canada",
               "date": "2024-06-21",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11480,6 +11760,7 @@
               "away": "Chile",
               "date": "2024-06-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11504,6 +11785,7 @@
               "away": "Venezuela",
               "date": "2024-06-22",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11528,6 +11810,7 @@
               "away": "Jamaica",
               "date": "2024-06-23",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11552,6 +11835,7 @@
               "away": "Bolivia",
               "date": "2024-06-23",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11576,6 +11860,7 @@
               "away": "Panama",
               "date": "2024-06-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11600,6 +11885,7 @@
               "away": "Paraguay",
               "date": "2024-06-24",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11624,6 +11910,7 @@
               "away": "Costa Rica",
               "date": "2024-06-25",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11656,6 +11943,7 @@
               "away": "Argentina",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11680,6 +11968,7 @@
               "away": "Canada",
               "date": "2024-06-26",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11704,6 +11993,7 @@
               "away": "Mexico",
               "date": "2024-06-27",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11728,6 +12018,7 @@
               "away": "Jamaica",
               "date": "2024-06-27",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11752,6 +12043,7 @@
               "away": "Bolivia",
               "date": "2024-06-28",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11776,6 +12068,7 @@
               "away": "USA",
               "date": "2024-06-28",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11800,6 +12093,7 @@
               "away": "Brazil",
               "date": "2024-06-29",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11824,6 +12118,7 @@
               "away": "Costa Rica",
               "date": "2024-06-29",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11856,6 +12151,7 @@
               "away": "Peru",
               "date": "2024-06-30",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11880,6 +12176,7 @@
               "away": "Chile",
               "date": "2024-06-30",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11904,6 +12201,7 @@
               "away": "Ecuador",
               "date": "2024-07-01",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11928,6 +12226,7 @@
               "away": "Venezuela",
               "date": "2024-07-01",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11952,6 +12251,7 @@
               "away": "Panama",
               "date": "2024-07-02",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -11976,6 +12276,7 @@
               "away": "Uruguay",
               "date": "2024-07-02",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -12000,6 +12301,7 @@
               "away": "Colombia",
               "date": "2024-07-03",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -12024,6 +12326,7 @@
               "away": "Paraguay",
               "date": "2024-07-03",
               "covered": true,
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
