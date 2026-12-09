@@ -2501,6 +2501,60 @@ def _record_guard_rejection(fixture: dict, video: dict, reason: str, action: str
     return entry
 
 
+@functools.lru_cache(maxsize=16)
+def _known_teams(comp_name: str) -> frozenset:
+    """The clubs of [comp_name] ReFoot knows: its sources.json teamLists entry
+    and every team in its cached highlights (all seasons, so relegated and
+    promoted clubs count). Per competition, so a club title's "| USA" (beIN
+    SPORTS USA) never reads as the national team. Local files only."""
+    names: set = set()
+    raw = load_json_file(SOURCES_JSON)
+    if isinstance(raw, dict):
+        teams = (raw.get("teamLists") or {}).get(comp_name) or []
+        names.update(t["name"] for t in teams if isinstance(t, dict) and t.get("name"))
+    slug = COMPETITION_SLUG_MAP.get(comp_name)
+    for path in (HIGHLIGHTS_DIR.glob(f"{slug}/*/*.json") if slug else ()):
+        data = load_json_file(path)
+        for m in (data.get("matches") or []) if isinstance(data, dict) else []:
+            names.update(m.get(k) for k in ("home_team", "away_team") if isinstance(m.get(k), str))
+    names.discard("")
+    return frozenset(names)
+
+
+def names_other_club(title: str, fixture: dict, comp_name: str) -> "str | None":
+    """The club a title writes out a fixture for, when that fixture isn't this
+    one: the title has a fixture shape (a scoreline or "A vs B"), names at most
+    one of [fixture]'s teams, and names another club of [comp_name] (_known_teams).
+    "ROMA 0-1 INTER" for Sassuolo v Roma -> "FC Internazionale Milano". A
+    token of the other club that sits inside a named fixture team's token
+    ("city" in "hull city") doesn't count. None when both teams are named."""
+    if not title or not _FIXTURE_SHAPE_RE.search(fold_title(title)):
+        return None
+    norm = _normalize(title)
+    home, away = fixture.get("home_team", ""), fixture.get("away_team", "")
+    hit = [t for name, short, tla in ((home, fixture.get("home_short") or home, fixture.get("home_tla", "")),
+                                      (away, fixture.get("away_short") or away, fixture.get("away_tla", "")))
+           for t in team_tokens(name, short, tla) if title_has_token(norm, t)]
+    home_hit = any(title_has_token(norm, t) for t in team_tokens(home, fixture.get("home_short") or home,
+                                                                  fixture.get("home_tla", "")))
+    away_hit = any(title_has_token(norm, t) for t in team_tokens(away, fixture.get("away_short") or away,
+                                                                  fixture.get("away_tla", "")))
+    if home_hit and away_hit:
+        return None
+    for other in sorted(_known_teams(comp_name) - {home, away}):
+        for tok in team_tokens(other, other, ""):
+            if title_has_token(norm, tok) and not any(tok in h for h in hit):
+                return other
+    return None
+
+
+def other_match_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | None":
+    """Existing-record guard: a cached clip whose title writes out another
+    club's fixture (names_other_club) shows a different game; dropped so the
+    match is searched again."""
+    return "other_match" if names_other_club(video.get("title") or "", fixture, comp_name) else None
+
+
 def scoreline_guard(video: dict, fixture: dict, comp_name: str = "") -> "str | None":
     """Existing-record guard: 'scoreline_mismatch' when the cached video's title
     contradicts the fixture's final score, else None."""
@@ -2555,7 +2609,7 @@ def youth_reserve_guard(video: dict, fixture: dict, comp_name: str = "") -> "str
 # Checks re-run on every cached video before it is reused.  Each takes
 # (cached video entry, fixture, competition name) and returns a rejection
 # reason or None.
-EXISTING_RECORD_GUARDS = [scoreline_guard, title_gate_guard, youth_reserve_guard]
+EXISTING_RECORD_GUARDS = [scoreline_guard, title_gate_guard, youth_reserve_guard, other_match_guard]
 
 
 def apply_existing_record_guards(
@@ -2769,6 +2823,15 @@ def search_playlist(
             else:
                 if not home_hit and not away_hit:
                     _rec(video_id, title, norm_title, "no-token-overlap")
+                    continue
+
+            # One team named (team playlists, opponent-only club titles): a title
+            # that writes out another club's fixture is a different game
+            # ("ROMA 0-1 INTER" in Roma's playlist, for Sassuolo v Roma).
+            if not (home_hit and away_hit):
+                other = names_other_club(title, fixture, comp_name)
+                if other:
+                    _rec(video_id, title, norm_title, f"cross-match:other-club ({other})")
                     continue
 
             # Reject press conferences, interviews, previews, training clips, etc.
