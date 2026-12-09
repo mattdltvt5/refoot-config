@@ -1384,6 +1384,41 @@ def looks_like_social_post(title: str) -> bool:
     return not _FIXTURE_SHAPE_RE.search(lower_no_tags)
 
 
+# Club channels (sources.json ``teams`` channel IDs) whose match recaps carry no
+# highlights word but always state the final score: Olympique Lyonnais
+# ("OL - Crystal Palace : Une victoire sous pression (3-2)") and Olympique de
+# Marseille ("OM 1-0 LEVSKI SOFIA : Les Olympiens enchaînent en Europa League").
+# Their Europa League recaps play in France (OL) or everywhere, where no
+# broadcaster clip does (Gap finder, 2026-12-07). Club uploads only (tier 1a/1b).
+CLUB_SCORE_RECAP_CHANNELS: frozenset[str] = frozenset({
+    "UCzHCZXmqIdjqRnpdp0l_T6g",   # Olympique Lyonnais
+    "UCoKweTwEeA-D9vuSVw_Z_DQ",   # Olympique de Marseille
+})
+# Recap-shaped titles that aren't the match package (only checked by the recap
+# rule; the main blocklist still applies first).
+SCORE_RECAP_NOT_TERMS: tuple[str, ...] = (
+    "coulisses", "immersion", "vestiaire", "bord terrain", "bord du terrain",
+    "behind the scenes", "unique angle", "tunnel", "inside", "en tribune",
+)
+
+
+def is_score_recap_title(title: str, fixture: dict) -> bool:
+    """True when a club recap title (CLUB_SCORE_RECAP_CHANNELS) states this
+    fixture's final score: not blocked, not a social post, none of
+    SCORE_RECAP_NOT_TERMS, and at least one stated scoreline is an acceptable
+    score for the FINISHED fixture (so a fixture without a score never passes).
+    The caller has already required both team names."""
+    if not title or title_block_reason(title) or looks_like_social_post(title):
+        return False
+    lower = title.lower()
+    if any(term in lower for term in SCORE_RECAP_NOT_TERMS):
+        return False
+    accepted = acceptable_scores(fixture)
+    if not accepted:
+        return False
+    return any(s in accepted for s in extract_title_scorelines(title))
+
+
 def published_before_kickoff(published_at: str, kickoff: str) -> bool:
     """True when the ISO [published_at] (a playlist item's time added, or a
     video's upload time) is earlier than the ISO [kickoff]: such a clip can't
@@ -2530,6 +2565,7 @@ def search_playlist(
     required_terms: "list[str] | tuple[str, ...]" = (),
     page_cache: "dict | None" = None,
     exclude_ids: "frozenset[str] | set[str]" = frozenset(),
+    score_recap: bool = False,
 ) -> list[dict]:
     """
     Search a playlist for videos matching the given fixture.
@@ -2681,7 +2717,7 @@ def search_playlist(
                 title, extra_allowlist,
                 require_allowlist=not bypass_highlight_allowlist,
                 required_terms=required_terms,
-            ):
+            ) and not (score_recap and is_score_recap_title(title, fixture)):
                 blocked_by = title_block_reason(title)
                 if blocked_by:
                     reason = f"title-filter:blocked:{blocked_by!r}"
@@ -2825,6 +2861,7 @@ def resolve_videos_for_fixture(
         highlight_playlist: bool = False,
         required_terms: "list[str] | tuple[str, ...]" = (),
         exclude_ids: "frozenset[str]" = frozenset(),
+        score_recap: bool = False,
     ) -> list[dict] | None:
         last_candidates.clear()
         if not playlist_id:
@@ -2833,6 +2870,8 @@ def resolve_videos_for_fixture(
         # tag the tier number on all records that search_playlist() appends.
         _sink_start = len(debug_sink) if debug_sink is not None else 0
         search_kw = {"exclude_ids": exclude_ids} if exclude_ids else {}
+        if score_recap:
+            search_kw["score_recap"] = True
         vids = search_playlist(
             playlist_id, yt_key, fixture, comp_name, quota, cap,
             requires_competition_filter=comp_filter,
@@ -3168,7 +3207,8 @@ def resolve_videos_for_fixture(
     ch = team_ch.get(home, "")
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
-                      comp_exclusion_kws=_excl)
+                      comp_exclusion_kws=_excl,
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
         if result:
             return result
 
@@ -3176,7 +3216,8 @@ def resolve_videos_for_fixture(
     ch = team_ch.get(away, "")
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
-                      comp_exclusion_kws=_excl)
+                      comp_exclusion_kws=_excl,
+                      score_recap=ch in CLUB_SCORE_RECAP_CHANNELS)
         if result:
             return result
 

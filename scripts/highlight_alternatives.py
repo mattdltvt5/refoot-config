@@ -136,7 +136,9 @@ ACCEPT_VERSION = 3
 # matches inside "Villarreal" (whole word), 2026-12-05. ("lech" no longer matching
 # inside "Anderlecht" only removes wrong matches, so the Europa League needs no bump.)
 # Euro Cup 1: ITV "Portgual v Slovenia" and RTÉ "Netherland 2-3 Austria" (GB / IE gaps), 2026-12-05.
-TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 1, "Europa League": 1, "Champions League": 1, "Euro Cup": 1}
+# Europa League 2 / Ligue 1 2: Lyon and Marseille club recaps that state the
+# final score count as highlights (CLUB_SCORE_RECAP_CHANNELS), 2026-12-09.
+TITLE_RULES_VERSION: dict[str, int] = {"Ligue 1": 2, "Europa League": 2, "Champions League": 1, "Euro Cup": 1}
 # What checks looked for before they recorded ``countries`` (2026-12-03).
 LEGACY_COUNTRIES = ("US", "GB", "CA", "IE", "ES")
 # Teams whose sources.json channel was added or fixed when ``clubs`` began
