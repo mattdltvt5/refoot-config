@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD3",
   "stem": "matchday-3",
-  "generated_at": "2026-12-09T19:16:29Z",
+  "generated_at": "2026-12-09T19:21:25Z",
   "matches": [
     {
       "match_id": 1002594862,
@@ -422,14 +422,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "K-zlxd1HpUc",
+          "title": "UEFA Еuropa League | FC Ararat-Armenia - AZ Alkmaar [0:4]",
+          "published_at": "2026-10-23",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-09T14:41:19Z",
-        "sources": "bcaa8bf1d1",
+        "checks": 4,
+        "last": "2026-12-09T19:21:18Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -439,7 +451,11 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCFzwA2WTexgusRXuBLTGPgw",
+          "UCXuBAfEJGzrDI962POtwOdA"
+        ],
+        "club_rules": 1
       }
     },
     {
