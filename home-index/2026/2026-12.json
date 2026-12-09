@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:56:28Z",
+  "generated_at": "2026-12-09T22:01:54Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -3124,6 +3124,19 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "k4nuNwmZSwY",
+                "region": {
+                  "allowed": [
+                    "GB",
+                    "GG",
+                    "GI",
+                    "IE",
+                    "IM",
+                    "JE"
+                  ]
+                }
               }
             ]
           },
@@ -3145,9 +3158,9 @@
             },
             "homeScore": 2,
             "awayScore": 4,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575286,
@@ -3189,9 +3202,9 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575295,
@@ -3211,9 +3224,9 @@
             },
             "homeScore": 1,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575315,
@@ -3233,9 +3246,9 @@
             },
             "homeScore": 4,
             "awayScore": 0,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575317,
@@ -3255,9 +3268,9 @@
             },
             "homeScore": 2,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 575322,
@@ -3277,9 +3290,9 @@
             },
             "homeScore": 0,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-09T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           }
         ]
       }

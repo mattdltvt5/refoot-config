@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:56:14Z",
+  "generated_at": "2026-12-09T22:01:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -7712,7 +7712,7 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 11,
+          "total": 17,
           "covered": 11,
           "matches": [
             {
@@ -7911,8 +7911,6 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "GB",
-                "IE",
                 "CA",
                 "ES",
                 "FR",
@@ -7953,6 +7951,60 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 575280,
+              "home": "Arsenal FC",
+              "away": "Real Madrid CF",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 575290,
+              "home": "PSV",
+              "away": "Club Atlético de Madrid",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 575295,
+              "home": "Liverpool FC",
+              "away": "FC Porto",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 575315,
+              "home": "Racing Club de Lens",
+              "away": "FK Bodø/Glimt",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 575317,
+              "home": "LASK Linz",
+              "away": "Fenerbahçe SK",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 575322,
+              "home": "VfB Stuttgart",
+              "away": "Lille OSC",
+              "date": "2026-12-09",
+              "covered": false,
+              "status": "live",
+              "pending": true
             }
           ]
         }

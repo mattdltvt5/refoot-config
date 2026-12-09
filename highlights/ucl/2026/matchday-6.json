@@ -2,7 +2,7 @@
   "competition": "Champions League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-09T20:06:23Z",
+  "generated_at": "2026-12-09T22:01:32Z",
   "matches": [
     {
       "match_id": 575413,
@@ -810,14 +810,32 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "k4nuNwmZSwY",
+          "title": "Shakhtar Run Riot 😮‍💨 | Slovan Bratislava 0-3 Shakhtar Donetsk | UEFA Champions League Highlights",
+          "published_at": "2026-12-09",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-09T19:56:27Z",
+        "checks": 2,
+        "last": "2026-12-09T22:01:32Z",
         "sources": "073bc1fffd",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE"
         ],
         "countries": [
           "US",
@@ -876,6 +894,48 @@
         ],
         "club_rules": 1
       }
+    },
+    {
+      "match_id": 575280,
+      "home_team": "Arsenal FC",
+      "away_team": "Real Madrid CF",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575290,
+      "home_team": "PSV",
+      "away_team": "Club Atlético de Madrid",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575295,
+      "home_team": "Liverpool FC",
+      "away_team": "FC Porto",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575315,
+      "home_team": "Racing Club de Lens",
+      "away_team": "FK Bodø/Glimt",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575317,
+      "home_team": "LASK Linz",
+      "away_team": "Fenerbahçe SK",
+      "date": "2026-12-09",
+      "videos": []
+    },
+    {
+      "match_id": 575322,
+      "home_team": "VfB Stuttgart",
+      "away_team": "Lille OSC",
+      "date": "2026-12-09",
+      "videos": []
     }
   ]
 }
