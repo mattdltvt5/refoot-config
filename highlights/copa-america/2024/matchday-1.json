@@ -2,7 +2,7 @@
   "competition": "Copa America",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-12-06T09:41:21Z",
+  "generated_at": "2026-12-09T11:41:20Z",
   "matches": [
     {
       "match_id": 1189120,
@@ -29,16 +29,28 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "RGQc_wM4dYk",
+          "title": "Argentina vs. Canada Full Highlights | Copa America 2024",
+          "published_at": "2024-06-21",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA"
+            ]
+          }
         }
       ],
       "home_crest": "https://media.api-sports.io/football/teams/26.png",
       "away_crest": "https://media.api-sports.io/football/teams/5529.png",
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-06T09:56:24Z",
-        "sources": "848251cf59",
+        "checks": 3,
+        "last": "2026-12-09T11:41:16Z",
+        "sources": "0d8042d67c",
         "covered": [
-          "US"
+          "US",
+          "CA"
         ],
         "countries": [
           "US",
