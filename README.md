@@ -4,6 +4,31 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Europa League: official channels for ten more clubs (2026-12-09)
+
+- **`sources.json` `teams`**: club channels for Anderlecht, Omonia Nicosia, SK Sturm Graz, Viktoria Plzeň,
+  NEC Nijmegen, AZ Alkmaar, Stade Rennais FC 1901, FC Red Bull Salzburg, GNK Dinamo Zagreb and Ararat-Armenia.
+  - Before this, 20 of the 36 UEL clubs had no channel, and almost every uncovered match was between two of them.
+    GB/IE had 52 of 90 played matches uncovered, ES 59 and FR 56.
+  - I found each channel by its UEL highlights on the public YouTube pages (no API calls) and took the ID from the
+    channel page.
+  - Offline, 32 of 39 sampled titles pass the club tier (both teams + allowlist), e.g. "HIGHLIGHTS: RSC Anderlecht
+    - Olympique Lyonnais", "SESTŘIH: … FC Viktoria Plzeň vs. SL Benfica", "AZ - Hapoel Beer-Sheva // Highlights".
+- **`CLUB_SCORE_RECAP_CHANNELS`** (`highlights_common.py`): adds Stade Rennais and FC Ararat-Armenia. Their recaps
+  carry no highlights word but always state the score ("Rennes tient tête à la Juventus ! (2-2)", "FC Salzburg vs
+  FC Ararat-Armenia [2:0]"). That brings the sample to 38 of 39.
+- **`CLUBS_CHANGED_UNSTAMPED`** (`highlight_alternatives.py`): lists the ten clubs, so their checks recorded before
+  club stamps re-open once.
+  - The 67 UEL records that already carry a stamp re-open by themselves.
+  - Rennes' channel also serves Ligue 1.
+- **Not covered:**
+  - No official channel with UEL highlights was found for Beşiktaş, Ferencváros, Lech, Jagiellonia, Celje, Hapoel
+    Be'er Sheva, OFI, Torreense or Lillestrøm.
+  - Levski posts Cyrillic titles only.
+  - Leverkusen's channel does post UEL highlights, but none were cached; that needs its own look.
+  - Region availability is read by the pipeline.
+- Tests: `scripts/tests/test_uel_club_channels.py`.
+
 ### Europa League: CBS Sports Golazo - Europe playlists (2026-12-09)
 
 - **`sources.json`**: two new Europa League broadcaster playlists under a new label, `CBS Sports Golazo Europe`.

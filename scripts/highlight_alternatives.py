@@ -153,6 +153,12 @@ CLUBS_CHANGED_UNSTAMPED = frozenset({
     # 2026-12-04, Europa League: channels added (Sparta's "SESTŘIH" highlights,
     # Celtic's "Match Highlights"), both playable everywhere.
     "AC Sparta Praha", "Celtic FC",
+    # 2026-12-09, Europa League: official channels added for ten clubs that had
+    # none (their highlights found on the public channel pages). Rennes' also
+    # serves Ligue 1.
+    "Anderlecht", "Omonia Nicosia", "SK Sturm Graz", "Viktoria Plzeň", "NEC Nijmegen",
+    "AZ Alkmaar", "Stade Rennais FC 1901", "FC Red Bull Salzburg", "GNK Dinamo Zagreb",
+    "Ararat-Armenia",
 })
 # Teams whose TEAM_TITLE_ALIASES gained a form, with when: their matches checked
 # before then are checked once more. Cape Verde Islands: FIFA's World Cup 2026
