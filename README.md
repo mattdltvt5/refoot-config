@@ -29,6 +29,30 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
   - Region availability is read by the pipeline.
 - Tests: `scripts/tests/test_uel_club_channels.py`.
 
+### Web Admin: ReFoot Config icon + the ReFoot app's launch spinner (2026-12-09)
+
+- **Launch screen matches the ReFoot app's spinner.** It's copied from `refoot_flutter/web/index.html` `#splash`
+  (light theme), which is plain HTML/CSS.
+  - Background: white `#FFFFFF`, so it continues from the white Android splash.
+  - Mark and logo: a 92px round logo in a 120px mark.
+  - Ring: r=54 with a 4px stroke. The arc is `#2196F3` with a round cap, on a `rgba(33,150,243,.14)` track.
+  - Motion: the Material indeterminate arc grows and chases (`sb-dash`, 1.4s ease-in-out) while the ring turns
+    (1.4s linear). The fade is 420ms ease.
+  - Reduced motion: a slow steady arc, as in the app.
+- **`launch-spinner.svg`** (new): the ring as a file, shown with an `<img>`. Admin pages allow no inline SVG
+  (`test_pages_icons.py`). The logo and ring are preloaded.
+- **No gray page behind it:** `body.is-loading` is white, and the page under it stays `visibility: hidden` until
+  `finishLaunch()`. The hide logic is unchanged.
+- **The ReFoot Config icon is used everywhere.** It's `refoot-admin-icon-192.png`, the icon in `site.webmanifest`
+  and the Android splash. It replaces the ReFoot app logo (`refoot-logo-96/192.png`, no longer referenced) on the
+  launch screen and in the top bar. The favicon and `apple-touch-icon` already used it.
+- **Name "ReFoot Config":** the top-bar wordmark (was "ReFoot"), the page `<title>` (was "ReFoot Channel Admin"),
+  `apple-mobile-web-app-title`, the sign-in card, and `site.webmanifest` `name`/`short_name` (both were "ReFoot
+  Admin").
+  - An installed home-screen app may need reinstalling before the new label shows.
+  - The password-manager username field keeps "ReFoot Admin", so saved passwords still match.
+- Tests: `scripts/tests/test_admin_launch_config_icon.py`.
+
 ### Europa League: CBS Sports Golazo - Europe playlists (2026-12-09)
 
 - **`sources.json`**: two new Europa League broadcaster playlists under a new label, `CBS Sports Golazo Europe`.
