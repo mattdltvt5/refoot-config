@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:06:34.679959Z",
+  "generated_at": "2026-12-09T19:11:32.337179Z",
   "slug": "ucl",
   "standings": [
     {
@@ -352,6 +352,25 @@
         {
           "position": 19,
           "team": {
+            "id": 1887,
+            "name": "FK Shakhtar Donetsk",
+            "shortName": "Shaktar",
+            "tla": "SHD",
+            "crest": "https://crests.football-data.org/1887.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 7,
+          "goalsAgainst": 5,
+          "goalDifference": 2
+        },
+        {
+          "position": 20,
+          "team": {
             "id": 10,
             "name": "VfB Stuttgart",
             "shortName": "Stuttgart",
@@ -366,25 +385,6 @@
           "points": 7,
           "goalsFor": 7,
           "goalsAgainst": 6,
-          "goalDifference": 1
-        },
-        {
-          "position": 20,
-          "team": {
-            "id": 1887,
-            "name": "FK Shakhtar Donetsk",
-            "shortName": "Shaktar",
-            "tla": "SHD",
-            "crest": "https://crests.football-data.org/1887.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 6,
-          "goalsAgainst": 5,
           "goalDifference": 1
         },
         {
@@ -688,8 +688,8 @@
           "lost": 6,
           "points": 0,
           "goalsFor": 1,
-          "goalsAgainst": 21,
-          "goalDifference": -20
+          "goalsAgainst": 22,
+          "goalDifference": -21
         }
       ]
     }
@@ -7052,7 +7052,7 @@
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T19:05:15Z",
+      "lastUpdated": "2026-12-09T19:09:30Z",
       "video_id": null
     },
     {
@@ -7076,12 +7076,12 @@
       "score": {
         "fullTime": {
           "home": 0,
-          "away": 2
+          "away": 3
         }
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
-      "lastUpdated": "2026-12-09T19:05:15Z",
+      "lastUpdated": "2026-12-09T19:09:31Z",
       "video_id": null
     },
     {
