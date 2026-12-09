@@ -4,6 +4,23 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Lyon and Marseille recaps count as highlights (2026-12-09)
+
+- **Club recaps that state the final score are accepted** from the channels in
+  `CLUB_SCORE_RECAP_CHANNELS` (`scripts/highlights_common.py`): Olympique Lyonnais
+  ("OL - Crystal Palace : Une victoire sous pression (3-2)") and Olympique de Marseille
+  ("OM 1-0 LEVSKI SOFIA : …"). These titles have no highlights word, so the allowlist used to refuse them.
+  - The title must name both teams and state a score that matches the FINISHED result (`is_score_recap_title`).
+  - The blocklist still wins, and `SCORE_RECAP_NOT_TERMS` keeps out behind-the-scenes videos
+    ("coulisses", "immersion", "vestiaire" …).
+  - It applies to those two channels' uploads only (tier 1a/1b).
+- **Gaps it closes:** the Gap finder's 2026-12-07 run found these recaps for 5 Europa League matches.
+  - Lyon's recaps play in France; Anderlecht–OL and OM–Levski play everywhere.
+  - That's +5 FR and +2 GB/IE/ES; it may also cover OM–PSG (Ligue 1) in France.
+- **Re-checks:** `TITLE_RULES_VERSION` moves to Europa League 2 and Ligue 1 2, so matches still missing a
+  country are checked once more. The Gap finder now treats these recaps as matchable instead of proposing
+  a title rule.
+
 ### Kick-off notification events (2026-12-08)
 
 - **`scripts/push_events.py` emits a new `kickoff` event**, keyed `{id}:kickoff` (one per match). It fires

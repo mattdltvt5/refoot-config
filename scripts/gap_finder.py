@@ -73,6 +73,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).parent))
 from highlights_common import (  # noqa: E402
     BROADCASTER_PLAYLIST_REQUIRED_TERMS,
+    CLUB_SCORE_RECAP_CHANNELS,
     COMP_CHANNEL_REQUIRED_TERMS,
     COMP_EXCLUSION_KEYWORDS,
     COMPETITION_SLUG_MAP,
@@ -100,6 +101,7 @@ from highlights_common import (  # noqa: E402
     fetch_video_details,
     has_required_term,
     is_highlight_title,
+    is_score_recap_title,
     is_youth_reserve_title,
     load_json_file,
     load_sources,
@@ -474,6 +476,9 @@ def alternatives_only(target: dict, now: datetime) -> bool:
     return now - day >= timedelta(hours=tiers[-1]["max_age_hours"])
 
 
+_RECAP_UPLOADS = frozenset(channel_to_uploads(c) for c in CLUB_SCORE_RECAP_CHANNELS)
+
+
 def gate_passes(target: dict, source: dict, comp: str, title: str, required: list[str]) -> bool:
     """The title gate the pass that would take this clip applies. The matcher's
     curated broadcaster playlists skip the highlight-word allowlist, but the
@@ -482,7 +487,13 @@ def gate_passes(target: dict, source: dict, comp: str, title: str, required: lis
     interview or a "GAME IN 25" condensed match in TSN's Copa playlist is no
     "Pending" clip (it never would be taken)."""
     if not title_passes(source["kind"], comp, title, required):
-        return False
+        # Club recaps stating the final score (CLUB_SCORE_RECAP_CHANNELS).
+        if not (source["kind"] == "team_channel"
+                and source.get("playlist_id") in _RECAP_UPLOADS
+                and is_score_recap_title(title, target["fixture"])
+                and not any(kw in _normalize(title)
+                            for kw in COMP_EXCLUSION_KEYWORDS.get(comp, ()))):
+            return False
     if (source["kind"] == "broadcaster_playlist" and target.get("alt_only")
             and not is_highlight_title(title)):
         return False
