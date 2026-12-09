@@ -2,14 +2,14 @@
   "schema_version": 2,
   "date": "2026-12-08",
   "day_basis": "America/Los_Angeles",
-  "units_used": 4701,
-  "last_updated": "2026-12-09T05:46:46Z",
+  "units_used": 4727,
+  "last_updated": "2026-12-09T05:51:39Z",
   "jobs": {
     "fetch-highlights": {
-      "units": 4670,
+      "units": 4696,
       "methods": {
-        "playlistItems.list": 4360,
-        "playlists.list": 58,
+        "playlistItems.list": 4385,
+        "playlists.list": 59,
         "videos.list": 252
       }
     },
