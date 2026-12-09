@@ -4,6 +4,26 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin launch screen (2026-12-09)
+
+- **On load or refresh, the Web Admin now shows a full-screen launch screen**, the same as the ReFoot app's
+  splash: the round ReFoot logo (`refoot-logo-192.png`, the header's mark) with a spinning ring around it.
+  - It's static markup and CSS (`#launch-screen`, `body.is-loading`), so it's there from first paint.
+  - The admin page stays hidden behind it.
+  - Reduced motion slows the ring to one turn every 3 s.
+- **It hides (`finishLaunch()`, a 250 ms fade) at the first of:**
+  - a signed-in admin's first data load has settled: `loadAll()` returns `Promise.allSettled` over the section
+    loads (coverage, candidates, alias gaps, countries, Gap finder, fetch log, pipeline runs). The page then
+    appears fully drawn, without "Initialising…" or "Loading …" placeholders;
+  - sign-in needs the user (any sign-in pane): the launch screen fades into the sign-in modal;
+  - 10 s have passed (`LAUNCH_SAFETY_MS`). A slow section then shows its own state, and if sign-in still hasn't
+    resolved, "Checking your sign-in…" shows.
+- **Timing:** it stays up at least 700 ms (as the app's splash), so it never just flashes.
+- **Nothing loads earlier than before:** data still loads only after sign-in (`afterUnlock()`).
+  Feedback for things you start later (Reload, refresh buttons, Save) is unchanged.
+- **Replaces** the previous change's 400 ms / 3 s "Checking…" timer and its `refootAdmin.wasSignedIn` hint.
+  Both are removed: the launch screen covers that wait. A stale key left in `localStorage` is ignored.
+
 ### Web Admin: no "Checking your sign-in…" flash on refresh (2026-12-09)
 
 - **A signed-in admin who refreshes goes straight into the admin view.** `admin.html` no longer opens the
