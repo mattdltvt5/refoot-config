@@ -36,7 +36,7 @@ def test_rights_registry_approves_tudn_us_and_tnt_gb_ie():
                 if e["status"] == "approved" and e["role"] == "highlights"]
 
     us = approved("US")
-    assert [e["holder"] for e in us] == ["TUDN"]
+    assert [e["holder"] for e in us] == ["TUDN", "CBS / Paramount+"]   # CBS: test_uel_cbs_europe.py
     assert rr.entry_source_ids(us[0]) == {"UU" + TUDN[2:], *TUDN_PLAYLISTS}
     for cc in ("GB", "IE"):
         got = approved(cc)
