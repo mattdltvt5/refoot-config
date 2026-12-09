@@ -4,6 +4,23 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Deep backfill paging + scorer-list titles (2026-12-09)
+
+- **Backfill reads deeper**: `BACKFILL_MAX_YT_PAGES = 60` (3,000 items) instead of `MAX_YT_PAGES = 10` (500), for
+  every playlist the backfill searches (`search_playlist(max_pages=...)`, threaded by `resolve_videos_for_fixture`).
+  An old match's clip sits past item 500 once its source posts 500 newer videos: Leeds' "Brighton & Hove Albion 3-0
+  Leeds United" in their uploads, ESPN's "Alaves vs. Sevilla" at item 524 of 1,415. Past page 10 a page stops the
+  search once its own dates show the fixture is behind it (newest-first or oldest-first), and the run's
+  `page_cache` shares deep pages across fixtures. Fetch runs keep the 10-page cap.
+- **Title rule**: the blocklist substring `"goals |"` (June, for "Real Madrid 2-0 Oviedo | GOALS | LaLiga") also
+  blocked highlights whose scorer list ends before a pipe: "HIGHLIGHTS! Arsenal 1-1 Man City | Haaland & Martinelli
+  Goals | Premier League" (Man City / Burnley / Spurs style). It is now a pattern: a pipe-separated part that is just
+  "GOALS" / "ALL GOALS". Measured on 4,515 cached titles + the 283-pair corpus: the 3 cached "GOALS |" compilations
+  stay blocked, no new block; the corpus is unchanged.
+- Found by the 2025 backfills: Alavés v Sevilla, Arsenal v Man City, Brighton v Leeds were the only matches left
+  without clips. Alavés' own clip says "0-1" for a 1-2 result (the score check refuses it), so that match's only
+  correct clip is ESPN's (US only).
+
 ### Clips that show a different game (2026-12-09)
 
 - **`scripts/highlights_common.py`**: `names_other_club(title, fixture, comp)` spots a title that writes out another

@@ -210,3 +210,79 @@ def test_run_scripts_share_one_cache_per_run():
         src = (root / name).read_text(encoding="utf-8")
         assert src.count("page_cache=page_cache") == src.count(
             "gw_playlist_cache=gw_playlist_cache"), name
+
+
+# ── 3. backfill depth (BACKFILL_MAX_YT_PAGES) ─────────────────────────────────
+
+def _deep(playlist_id, feed, fixture, max_pages=hc.BACKFILL_MAX_YT_PAGES):
+    quota = _Quota()
+    with patch("highlights_common.requests.get", side_effect=feed):
+        got = search_playlist(playlist_id, "k", fixture, "Premier League", quota,
+                              10**9, requires_both_teams=True, max_pages=max_pages)
+    return got, quota
+
+
+def test_backfill_reaches_a_clip_past_the_default_cap():
+    # ESPN-style curated playlist, newest first: the match sits at item ~524.
+    old = dict(_FIXTURE, date="2025-09-20")
+    pages = _endless([["2026-11-01", "2026-10-01"]] * MAX_YT_PAGES)
+    pages.append(_page([_item("hit", _HIGHLIGHT, "2025-09-21"),
+                        _item("x", "Training", "2025-09-01")], "t99"))
+    got, quota = _deep("PLespn", _Feed(pages), old)
+    assert [v["video_id"] for v in got] == ["hit"] and quota.units == MAX_YT_PAGES + 1
+    # The default depth (fetch runs) still stops at MAX_YT_PAGES.
+    got, quota = _deep("PLespn", _Feed(pages), old, max_pages=MAX_YT_PAGES)
+    assert got == [] and quota.units == MAX_YT_PAGES
+
+
+def test_deep_pages_stop_once_a_newest_first_list_passes_the_fixture():
+    old = dict(_FIXTURE, date="2025-09-20")
+    pages = _endless([["2026-11-01", "2026-10-01"]] * MAX_YT_PAGES
+                     + [["2025-09-10", "2025-08-01"]] * 30)
+    _, quota = _deep("PLespn", _Feed(pages), old)
+    assert quota.units == MAX_YT_PAGES + 1
+
+
+def test_deep_pages_stop_once_an_oldest_first_list_passes_the_window():
+    old = dict(_FIXTURE, date="2025-09-20")
+    pages = _endless([["2024-01-01", "2024-02-01"]] * MAX_YT_PAGES
+                     + [["2025-10-01", "2025-11-01"]] * 30)
+    _, quota = _deep("PLsevilla", _Feed(pages), old)
+    assert quota.units == MAX_YT_PAGES + 1
+
+
+def test_deep_paging_never_passes_its_cap():
+    old = dict(_FIXTURE, date="2025-09-20")
+    feed = _Feed(_endless([["2026-01-01"]] * (hc.BACKFILL_MAX_YT_PAGES + 5)))
+    _, quota = _deep("PLx", feed, old)
+    assert quota.units == hc.BACKFILL_MAX_YT_PAGES
+
+
+def test_resolver_threads_max_pages_only_when_set(monkeypatch):
+    seen = []
+
+    def fake_search(playlist_id, *a, **k):
+        seen.append(k.get("max_pages"))
+        return []
+
+    monkeypatch.setattr(hc, "search_playlist", fake_search)
+    monkeypatch.setattr(hc, "find_gameweek_playlist", lambda *a, **k: None)
+    config = {
+        "team_playlists": {"Premier League": {"Arsenal FC": "PLh"}},
+        "competition_channels": {},
+        "competition_playlists": {},
+        "team_channels": {"Arsenal FC": "UCh", "Chelsea FC": "UCa"},
+    }
+    hc.resolve_videos_for_fixture(_FIXTURE, "Premier League", config, "k", _Quota(), 10**9)
+    assert seen and all(m is None for m in seen)
+    seen.clear()
+    hc.resolve_videos_for_fixture(_FIXTURE, "Premier League", config, "k", _Quota(), 10**9,
+                                  max_pages=hc.BACKFILL_MAX_YT_PAGES)
+    assert seen and all(m == hc.BACKFILL_MAX_YT_PAGES for m in seen)
+
+
+def test_backfill_searches_at_backfill_depth():
+    from pathlib import Path
+    src = (Path(hc.__file__).parent / "backfill_highlights.py").read_text(encoding="utf-8")
+    assert src.count("max_pages=BACKFILL_MAX_YT_PAGES") == src.count(
+        "page_cache=page_cache")

@@ -101,6 +101,13 @@ MAX_YT_PAGES      = 10  # cap per playlist (50 items/page → max 500 items, 10 
 # club uploads feeds to MAX_YT_PAGES on every run: 22 units per Premier League
 # fixture every 5 minutes on 2026-11-21, roughly 80% of the 8,000 daily cap.
 UPLOADS_EARLY_STOP_MARGIN = timedelta(days=1)
+# Backfill / re-search depth: an old match's clip sits deeper than MAX_YT_PAGES
+# once its source has posted 500 newer videos (2026-12-09: Leeds' 3-0 at
+# Brighton in their uploads, ESPN's Alaves v Sevilla at item 524 of 1,415).
+# backfill_highlights.py pages up to this many; past MAX_YT_PAGES a page stops
+# the search as soon as its dates show the fixture is behind it (either order),
+# and the run's page_cache shares deep pages across fixtures.
+BACKFILL_MAX_YT_PAGES = 60  # 3,000 items
 FD_SLEEP_SECONDS  = 6   # pause between football-data.org requests (10 req/min free tier)
 INCREMENTAL_CAP   = 8_000  # max YouTube units/day for incremental runs
 BACKFILL_CAP      = 9_500  # max YouTube units/day for backfill runs
@@ -1086,7 +1093,10 @@ TITLE_BLOCKLIST: list[str] = [
     "watch along", "live stream", "matchday live",
     "top 10", "best goals", "best of the season", "season review",
     "all goals of the week",
-    "goals |",               # goals-compilation pipe label: "Real Madrid 2-0 Oviedo | GOALS | LaLiga"
+    # Goals-compilation pipe label ("Real Madrid 2-0 Oviedo | GOALS | LaLiga") is a
+    # pattern (TITLE_BLOCKLIST_PATTERNS): a bare "goals |" substring also caught
+    # scorer lists in real highlights ("Arsenal 1-1 Man City | Haaland & Martinelli
+    # Goals | Premier League", Man City / Burnley / Spurs style).
     "#shorts",               # YouTube Shorts — social clips, not highlight packages
 
     # ── Single-goal clips (all languages) ──────────────────────────────────────
@@ -1237,6 +1247,10 @@ TITLE_BLOCKLIST_PATTERNS: list["re.Pattern[str]"] = [
     re.compile(rf"^\W*(?:{_LIVE_SEP_ALT})\s*(?:[|:\-–—]|$)"),
     # Historical season clip, French: "de la saison 2012/13" (a season year follows).
     re.compile(r"de la saison \d{2,4}"),
+    # Goals-compilation label: a whole pipe-separated part that is just "GOALS"
+    # ("2-0 Oviedo | GOALS | LaLiga", "ALL GOALS | ..."). A part naming scorers
+    # ("Haaland & Martinelli Goals") is a highlights package and passes.
+    re.compile(r"(?:^|\|)\s*(?:all (?:the )?)?goals\s*(?:\||$)"),
 ]
 
 
@@ -1274,7 +1288,7 @@ TITLE_ALLOWLIST: list[str] = [
     # full 90-min replays (e.g. FC Barcelona's channel), not highlight packages.
     # "Full Match Highlights" still passes because "highlights" is in the list.
     # "goals" intentionally excluded: covered by "gol" substring below, and
-    # "goals |" is now in the blocklist to reject goals-compilation pipe labels.
+    # a bare "| GOALS |" label is blocked by TITLE_BLOCKLIST_PATTERNS.
 
     # ── French ──
     "résumé",                # summary/highlights
@@ -2668,6 +2682,7 @@ def search_playlist(
     exclude_ids: "frozenset[str] | set[str]" = frozenset(),
     score_recap: bool = False,
     own_side: "str | None" = None,
+    max_pages: int = MAX_YT_PAGES,
 ) -> list[dict]:
     """
     Search a playlist for videos matching the given fixture.
@@ -2688,7 +2703,11 @@ def search_playlist(
     (tiers 1a–1d) leave it False because the channel/playlist is already restricted
     to one club, so only the opponent needs to appear in the title.
 
-    Pagination capped at MAX_YT_PAGES; stops after the first page with an accepted video.
+    Pagination capped at ``max_pages`` (default MAX_YT_PAGES; the backfill passes
+    BACKFILL_MAX_YT_PAGES); stops after the first page with an accepted video.
+    Past MAX_YT_PAGES a page also stops the search once its dates show the
+    fixture is behind it: newest-first and older than the fixture, or
+    oldest-first and newer than the date window.
     Channel uploads playlists (``UU…``, newest first) also stop once a page reaches
     items older than the fixture date minus UPLOADS_EARLY_STOP_MARGIN.
     ``page_cache`` (one dict per run, shared across fixtures) memoises fetched pages
@@ -2751,6 +2770,9 @@ def search_playlist(
     def _scan_page(data: dict) -> bool:
         """Match one page's items into ``accepted``; True = stop paginating."""
         oldest: "datetime | None" = None
+        newest: "datetime | None" = None
+        first:  "datetime | None" = None
+        last:   "datetime | None" = None
         for item in data.get("items", []):
             snippet  = item.get("snippet", {})
             title    = snippet.get("title", "")
@@ -2772,6 +2794,11 @@ def search_playlist(
                 continue
             if oldest is None or pub_date < oldest:
                 oldest = pub_date
+            if newest is None or pub_date > newest:
+                newest = pub_date
+            if first is None:
+                first = pub_date
+            last = pub_date
 
             # Normalise up front so every debug record sees the same form
             # the matcher actually compares against.
@@ -2877,9 +2904,18 @@ def search_playlist(
         if accepted:
             return True
         # Newest-first uploads: this page already reaches before the fixture.
-        return bool(newest_first and oldest is not None and oldest < early_stop_before)
+        if newest_first and oldest is not None and oldest < early_stop_before:
+            return True
+        # Deep pages (backfill only): stop once the page's own order shows the
+        # fixture is behind it, whatever kind of playlist this is.
+        if pages_fetched > MAX_YT_PAGES and first is not None and last is not None:
+            if first >= last and oldest < early_stop_before:
+                return True
+            if first < last and newest > window_end + UPLOADS_EARLY_STOP_MARGIN:
+                return True
+        return False
 
-    while pages_fetched < MAX_YT_PAGES:
+    while pages_fetched < max_pages:
         cache_key = (playlist_id, page_token)
         if page_cache is not None and cache_key in page_cache:
             data = page_cache[cache_key]
@@ -2949,6 +2985,7 @@ def resolve_videos_for_fixture(
     page_cache: "dict | None" = None,
     skip_broadcasters: bool = False,
     accept=None,
+    max_pages: int = MAX_YT_PAGES,
 ) -> list[dict]:
     """
     Try each tier in priority order, stopping at the first that yields ≥1 video.
@@ -2961,6 +2998,7 @@ def resolve_videos_for_fixture(
 
     ``page_cache``: pass one dict per run (like ``gw_playlist_cache``) so playlist
     pages shared by several fixtures are fetched once; see search_playlist().
+    ``max_pages``: paging depth per playlist (backfill: BACKFILL_MAX_YT_PAGES).
 
     Tier order: 1c → 1d → 2 → 4 → 1a → 1b
     """
@@ -3003,6 +3041,8 @@ def resolve_videos_for_fixture(
             search_kw["score_recap"] = True
         if own_side:
             search_kw["own_side"] = own_side
+        if max_pages != MAX_YT_PAGES:
+            search_kw["max_pages"] = max_pages
         vids = search_playlist(
             playlist_id, yt_key, fixture, comp_name, quota, cap,
             requires_competition_filter=comp_filter,
