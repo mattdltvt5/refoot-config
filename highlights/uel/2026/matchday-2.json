@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T09:21:31Z",
+  "generated_at": "2026-12-10T09:26:28Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -966,12 +966,26 @@
       "home_team": "Ferencváros TC",
       "away_team": "Viktoria Plzeň",
       "date": "2026-10-15",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "0Ycj6tFVbc0",
+          "title": "Ferencváros vs. Viktoria Plzeň: Extended Highlights | UEL League Phase MD2 | CBS Sports",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-08T23:16:18Z",
-        "sources": "a4a032e3c3",
-        "covered": [],
+        "checks": 4,
+        "last": "2026-12-10T09:26:19Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
@@ -980,7 +994,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCemUcP3Rwmz6d9yrW1Vn3tw"
+        ],
+        "club_rules": 1
       }
     }
   ]
