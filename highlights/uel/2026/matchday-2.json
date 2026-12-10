@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T08:26:20Z",
+  "generated_at": "2026-12-10T08:31:50Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -171,14 +171,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "nUGaZ9delYI",
+          "title": "4–0 at Lech Poznan | Highlights: Schick brace, Tillman and Maza score | Europa League",
+          "published_at": "2026-10-15",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 6,
-        "last": "2026-12-09T15:01:41Z",
-        "sources": "bcaa8bf1d1",
+        "checks": 7,
+        "last": "2026-12-10T08:31:41Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -190,7 +202,8 @@
         ],
         "clubs": [
           "UCSMZmPVql528Cph9WPvt0GA"
-        ]
+        ],
+        "club_rules": 1
       }
     },
     {
