@@ -1,49 +1,61 @@
 {
   "schema_version": 2,
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "day_basis": "America/Los_Angeles",
-  "units_used": 6020,
-  "last_updated": "2026-12-10T04:31:44Z",
+  "units_used": 46,
+  "last_updated": "2026-12-10T08:01:53Z",
   "jobs": {
-    "backfill-highlights": {
-      "units": 305,
-      "methods": {
-        "playlistItems.list": 282,
-        "playlists.list": 5,
-        "videos.list": 18
-      }
-    },
-    "detect-alias-gaps": {
-      "units": 27,
-      "methods": {
-        "playlistItems.list": 24,
-        "videos.list": 3
-      }
-    },
     "fetch-highlights": {
-      "units": 5545,
+      "units": 46,
       "methods": {
-        "playlistItems.list": 4864,
-        "playlists.list": 17,
-        "videos.list": 664
-      }
-    },
-    "gap-finder": {
-      "units": 141,
-      "methods": {
-        "channels.list": 10,
-        "playlistItems.list": 129,
-        "videos.list": 2
-      }
-    },
-    "verify-playlist-owners": {
-      "units": 2,
-      "methods": {
-        "playlists.list": 2
+        "playlistItems.list": 43,
+        "videos.list": 3
       }
     }
   },
   "history": {
+    "2026-12-09": {
+      "units_used": 6020,
+      "jobs": {
+        "backfill-highlights": {
+          "units": 305,
+          "methods": {
+            "playlistItems.list": 282,
+            "playlists.list": 5,
+            "videos.list": 18
+          }
+        },
+        "detect-alias-gaps": {
+          "units": 27,
+          "methods": {
+            "playlistItems.list": 24,
+            "videos.list": 3
+          }
+        },
+        "fetch-highlights": {
+          "units": 5545,
+          "methods": {
+            "playlistItems.list": 4864,
+            "playlists.list": 17,
+            "videos.list": 664
+          }
+        },
+        "gap-finder": {
+          "units": 141,
+          "methods": {
+            "channels.list": 10,
+            "playlistItems.list": 129,
+            "videos.list": 2
+          }
+        },
+        "verify-playlist-owners": {
+          "units": 2,
+          "methods": {
+            "playlists.list": 2
+          }
+        }
+      }
+    },
     "2026-12-08": {
       "units_used": 5005,
       "jobs": {
