@@ -1,7 +1,7 @@
 {
   "competition": "Ligue 1",
   "gameweek": 4,
-  "generated_at": "2026-11-24T13:56:19Z",
+  "generated_at": "2026-12-10T12:46:24Z",
   "matches": [
     {
       "match_id": 542436,
@@ -176,15 +176,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "mSKVmjvDW_Q",
+          "title": "Le résumé de Brest - Paris FC",
+          "published_at": "2025-09-14",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 4,
-        "last": "2026-12-09T05:06:14Z",
-        "sources": "3b006d3064",
+        "checks": 5,
+        "last": "2026-12-10T12:46:19Z",
+        "sources": "f26754db93",
         "covered": [
           "US",
-          "CA"
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -197,7 +208,8 @@
         "clubs": [
           "UC0IUjVIiL24hZx73DahzITA",
           "UCYh5fX_dsAbmpoh5Ihee45A"
-        ]
+        ],
+        "club_rules": 1
       }
     },
     {
