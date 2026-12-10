@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T21:51:31.933086Z",
+  "generated_at": "2026-12-10T21:56:36.463915Z",
   "slug": "uel",
   "standings": [
     {
@@ -54,15 +54,15 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/wk17od1688115265.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 4,
           "draw": 1,
-          "lost": 0,
+          "lost": 1,
           "points": 13,
-          "goalsFor": 11,
-          "goalsAgainst": 3,
-          "goalDifference": 8
+          "goalsFor": 12,
+          "goalsAgainst": 5,
+          "goalDifference": 7
         },
         {
           "position": 4,
@@ -561,6 +561,25 @@
         {
           "position": 30,
           "team": {
+            "id": 1000134010,
+            "name": "Lech Poznań",
+            "shortName": "Lech Poznań",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/8zfxyx1685597440.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 1,
+          "draw": 2,
+          "lost": 3,
+          "points": 5,
+          "goalsFor": 6,
+          "goalsAgainst": 15,
+          "goalDifference": -9
+        },
+        {
+          "position": 31,
+          "team": {
             "id": 1000134007,
             "name": "AC Sparta Praha",
             "shortName": "Sparta Prague",
@@ -578,7 +597,7 @@
           "goalDifference": -2
         },
         {
-          "position": 31,
+          "position": 32,
           "team": {
             "id": 558,
             "name": "RC Celta de Vigo",
@@ -597,7 +616,7 @@
           "goalDifference": -3
         },
         {
-          "position": 32,
+          "position": 33,
           "team": {
             "id": 1000137743,
             "name": "SK Sturm Graz",
@@ -616,7 +635,7 @@
           "goalDifference": -6
         },
         {
-          "position": 33,
+          "position": 34,
           "team": {
             "id": 1000134569,
             "name": "Lillestrøm",
@@ -633,25 +652,6 @@
           "goalsFor": 2,
           "goalsAgainst": 10,
           "goalDifference": -8
-        },
-        {
-          "position": 34,
-          "team": {
-            "id": 1000134010,
-            "name": "Lech Poznań",
-            "shortName": "Lech Poznań",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/8zfxyx1685597440.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 0,
-          "draw": 2,
-          "lost": 3,
-          "points": 2,
-          "goalsFor": 4,
-          "goalsAgainst": 14,
-          "goalDifference": -10
         },
         {
           "position": 35,
@@ -5719,6 +5719,19 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "N3WkcOxkiHw",
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
         }
       ]
     },
@@ -5811,7 +5824,7 @@
       "score": {
         "fullTime": {
           "home": 2,
-          "away": 2
+          "away": 3
         }
       },
       "status": "IN_PLAY",
@@ -5839,8 +5852,8 @@
       },
       "score": {
         "fullTime": {
-          "home": 1,
-          "away": 1
+          "home": 2,
+          "away": 2
         }
       },
       "status": "IN_PLAY",
@@ -5868,7 +5881,7 @@
       },
       "score": {
         "fullTime": {
-          "home": 1,
+          "home": 2,
           "away": 0
         }
       },
@@ -5897,8 +5910,8 @@
       },
       "score": {
         "fullTime": {
-          "home": 5,
-          "away": 0
+          "home": 6,
+          "away": 1
         }
       },
       "status": "IN_PLAY",
@@ -5930,8 +5943,8 @@
           "away": 1
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
       "video_id": null
     },
@@ -5984,8 +5997,8 @@
       },
       "score": {
         "fullTime": {
-          "home": 0,
-          "away": 1
+          "home": 3,
+          "away": 2
         }
       },
       "status": "IN_PLAY",
@@ -6042,8 +6055,8 @@
       },
       "score": {
         "fullTime": {
-          "home": 2,
-          "away": 1
+          "home": 3,
+          "away": 3
         }
       },
       "status": "IN_PLAY",

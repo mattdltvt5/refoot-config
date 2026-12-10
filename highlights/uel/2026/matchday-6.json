@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD6",
   "stem": "matchday-6",
-  "generated_at": "2026-12-10T20:21:29Z",
+  "generated_at": "2026-12-10T21:56:23Z",
   "matches": [
     {
       "match_id": 1002594824,
@@ -179,14 +179,32 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "N3WkcOxkiHw",
+          "title": "Late Penalty For The Win! 👏 | Omonia 2-3 Celtic | UEFA Europa League Highlights",
+          "published_at": "2026-12-10",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "GB",
+              "GG",
+              "GI",
+              "IE",
+              "IM",
+              "JE"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-10T19:51:31Z",
+        "checks": 2,
+        "last": "2026-12-10T21:56:22Z",
         "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE"
         ],
         "countries": [
           "US",
@@ -354,6 +372,13 @@
         ],
         "club_rules": 1
       }
+    },
+    {
+      "match_id": 1002594861,
+      "home_team": "Lech Poznań",
+      "away_team": "Ferencváros TC",
+      "date": "2026-12-10",
+      "videos": []
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T21:51:18Z",
+  "generated_at": "2026-12-10T21:56:23Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -9341,7 +9341,7 @@
         {
           "gameweek": "MD6",
           "stem": "matchday-6",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -9456,8 +9456,6 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "GB",
-                "IE",
                 "CA",
                 "ES",
                 "FR",
@@ -9557,6 +9555,15 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 1002594861,
+              "home": "Lech Poznań",
+              "away": "Ferencváros TC",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
             }
           ]
         }
