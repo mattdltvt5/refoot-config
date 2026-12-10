@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:46:36Z",
+  "generated_at": "2026-12-10T19:51:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -9342,7 +9342,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 7,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 1002594824,
@@ -9350,7 +9350,7 @@
               "away": "RC Celta de Vigo",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -9359,7 +9359,7 @@
               "away": "SK Sturm Graz",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -9368,7 +9368,7 @@
               "away": "TSG 1899 Hoffenheim",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -9377,7 +9377,7 @@
               "away": "Juventus FC",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -9385,9 +9385,26 @@
               "home": "Omonia Nicosia",
               "away": "Celtic FC",
               "date": "2026-12-10",
-              "covered": false,
-              "status": "live",
-              "pending": true
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594945,
@@ -9395,7 +9412,7 @@
               "away": "NEC Nijmegen",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             },
             {
@@ -9404,7 +9421,7 @@
               "away": "PAE Olympiakos SFP",
               "date": "2026-12-10",
               "covered": false,
-              "status": "live",
+              "status": "finished",
               "pending": true
             }
           ]
