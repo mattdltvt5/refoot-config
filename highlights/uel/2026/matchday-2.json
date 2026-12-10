@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T08:41:28Z",
+  "generated_at": "2026-12-10T08:46:26Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -513,15 +513,37 @@
               "JE"
             ]
           }
+        },
+        {
+          "video_id": "RCPJF7wpoOA",
+          "title": "Bournemouth vs. Sturm Graz: Extended Highlights | UEL League Phase MD 2 | CBS Sports Golazo",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "qdEK2ttny8Q",
+          "title": "UEFA Europa League Highlights: AFC Bournemouth vs. SK Sturm Graz | Matchday 2",
+          "published_at": "2026-10-16",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 5,
-        "last": "2026-12-08T22:36:15Z",
-        "sources": "a4a032e3c3",
+        "checks": 6,
+        "last": "2026-12-10T08:46:18Z",
+        "sources": "85d006fbad",
         "covered": [
+          "US",
           "GB",
-          "IE"
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -532,8 +554,10 @@
           "FR"
         ],
         "clubs": [
+          "UCcReHK9o6bc5NT2cj4mpJKQ",
           "UCeOCuVSSweaEj6oVtJZEKQw"
-        ]
+        ],
+        "club_rules": 1
       }
     },
     {
