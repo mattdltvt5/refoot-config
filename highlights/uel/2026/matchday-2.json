@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T09:11:28Z",
+  "generated_at": "2026-12-10T09:16:21Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -795,12 +795,26 @@
       "home_team": "NEC Nijmegen",
       "away_team": "Levski Sofia",
       "date": "2026-10-15",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "j3zEqDhWkqY",
+          "title": "NEC Nijmegen vs. Levski Sofia: Extended Highlights | UEL League Phase MD 2 | CBS Sports Golazo",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-08T23:06:19Z",
-        "sources": "a4a032e3c3",
-        "covered": [],
+        "checks": 3,
+        "last": "2026-12-10T09:16:15Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
@@ -809,7 +823,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UClDif_C8e6wNvQBz9Na5aGQ"
+        ],
+        "club_rules": 1
       }
     },
     {

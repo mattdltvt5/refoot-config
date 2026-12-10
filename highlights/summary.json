@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:11:28Z",
+  "generated_at": "2026-12-10T09:16:21Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -8493,7 +8493,7 @@
           "gameweek": "MD2",
           "stem": "matchday-2",
           "total": 18,
-          "covered": 16,
+          "covered": 17,
           "matches": [
             {
               "match_id": 1002594820,
@@ -8695,8 +8695,26 @@
               "home": "NEC Nijmegen",
               "away": "Levski Sofia",
               "date": "2026-10-15",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594878,
