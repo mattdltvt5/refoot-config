@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:26:33Z",
+  "generated_at": "2026-12-10T22:31:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -9342,7 +9342,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 18,
-          "covered": 17,
+          "covered": 18,
           "matches": [
             {
               "match_id": 1002594824,
@@ -9587,9 +9587,24 @@
               "home": "AFC Bournemouth",
               "away": "Viktoria Plzeň",
               "date": "2026-12-10",
-              "covered": false,
-              "status": "live",
-              "pending": true
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594823,
@@ -9597,7 +9612,7 @@
               "away": "Royale Union Saint-Gilloise",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9623,7 +9638,7 @@
               "away": "Beşiktaş JK",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9649,7 +9664,7 @@
               "away": "OFI",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9675,7 +9690,7 @@
               "away": "Sunderland AFC",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9701,7 +9716,7 @@
               "away": "Torreense",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9727,7 +9742,7 @@
               "away": "AC Sparta Praha",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
@@ -9753,7 +9768,7 @@
               "away": "Lillestrøm",
               "date": "2026-12-10",
               "covered": true,
-              "status": "live",
+              "status": "finished",
               "not_in": [
                 "GB",
                 "IE",
