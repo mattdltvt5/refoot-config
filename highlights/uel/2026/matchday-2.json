@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-09T15:01:44Z",
+  "generated_at": "2026-12-10T08:26:20Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -107,14 +107,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "oz1U5UBNqKA",
+          "title": "AZ - Hapoel Beer-Sheva // Highlights",
+          "published_at": "2026-10-16",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 6,
-        "last": "2026-12-09T15:01:41Z",
-        "sources": "bcaa8bf1d1",
+        "checks": 7,
+        "last": "2026-12-10T08:26:12Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -124,7 +136,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCXuBAfEJGzrDI962POtwOdA"
+        ],
+        "club_rules": 1
       }
     },
     {
