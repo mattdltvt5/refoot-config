@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:51:33Z",
+  "generated_at": "2026-12-10T19:56:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -9342,7 +9342,7 @@
           "gameweek": "MD6",
           "stem": "matchday-6",
           "total": 7,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 1002594824,
@@ -9367,9 +9367,26 @@
               "home": "Anderlecht",
               "away": "TSG 1899 Hoffenheim",
               "date": "2026-12-10",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594896,
