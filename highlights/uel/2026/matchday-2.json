@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T08:46:26Z",
+  "generated_at": "2026-12-10T09:01:32Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -646,12 +646,26 @@
       "home_team": "TSG 1899 Hoffenheim",
       "away_team": "Beşiktaş JK",
       "date": "2026-10-15",
-      "videos": [],
+      "videos": [
+        {
+          "video_id": "cUXU1e8-Dyc",
+          "title": "Hoffenheim vs. Beşiktaş: Extended Highlights | UEL League Phase MD 2 | CBS Sports Golazo",
+          "published_at": "2026-10-15",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-08T22:51:14Z",
-        "sources": "a4a032e3c3",
-        "covered": [],
+        "checks": 3,
+        "last": "2026-12-10T09:01:24Z",
+        "sources": "85d006fbad",
+        "covered": [
+          "US"
+        ],
         "countries": [
           "US",
           "GB",
@@ -662,7 +676,8 @@
         ],
         "clubs": [
           "UCYnzpk_ECf4E2QWc9DBWjBQ"
-        ]
+        ],
+        "club_rules": 1
       }
     },
     {

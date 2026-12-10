@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T08:56:27Z",
+  "generated_at": "2026-12-10T09:01:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -8493,7 +8493,7 @@
           "gameweek": "MD2",
           "stem": "matchday-2",
           "total": 18,
-          "covered": 15,
+          "covered": 16,
           "matches": [
             {
               "match_id": 1002594820,
@@ -8637,8 +8637,26 @@
               "home": "TSG 1899 Hoffenheim",
               "away": "Beşiktaş JK",
               "date": "2026-10-15",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 1002594845,
