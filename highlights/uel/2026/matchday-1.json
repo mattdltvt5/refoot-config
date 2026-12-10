@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-12-10T10:11:32Z",
+  "generated_at": "2026-12-10T10:21:33Z",
   "matches": [
     {
       "match_id": 1002594942,
@@ -1107,15 +1107,26 @@
               "NZ"
             ]
           }
+        },
+        {
+          "video_id": "CHZKaDvkb9Y",
+          "title": "SESTŘIH: 1. kolo ligové fáze Evropské Ligy - FC Viktoria Plzeň vs. Royale Union SG",
+          "published_at": "2026-09-19",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 6,
-        "last": "2026-12-09T00:11:18Z",
-        "sources": "a4a032e3c3",
+        "checks": 7,
+        "last": "2026-12-10T10:21:25Z",
+        "sources": "85d006fbad",
         "covered": [
           "US",
-          "CA"
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -1126,8 +1137,10 @@
           "FR"
         ],
         "clubs": [
+          "UCemUcP3Rwmz6d9yrW1Vn3tw",
           "UCk9RAl0uUwjYbTaFQMFaX5g"
-        ]
+        ],
+        "club_rules": 1
       }
     }
   ]
