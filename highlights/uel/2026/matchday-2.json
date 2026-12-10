@@ -2,7 +2,7 @@
   "competition": "Europa League",
   "gameweek": "MD2",
   "stem": "matchday-2",
-  "generated_at": "2026-12-10T09:06:29Z",
+  "generated_at": "2026-12-10T09:11:28Z",
   "matches": [
     {
       "match_id": 1002594820,
@@ -755,14 +755,26 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "p2F_j5i8ZAc",
+          "title": "UEFA Еuropa League | Jagiellonia - FC Ararat-Armenia [3:1]",
+          "published_at": "2026-10-18",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 5,
-        "last": "2026-12-08T23:01:28Z",
-        "sources": "a4a032e3c3",
+        "checks": 6,
+        "last": "2026-12-10T09:11:21Z",
+        "sources": "85d006fbad",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -772,7 +784,10 @@
           "ES",
           "FR"
         ],
-        "clubs": []
+        "clubs": [
+          "UCFzwA2WTexgusRXuBLTGPgw"
+        ],
+        "club_rules": 1
       }
     },
     {
