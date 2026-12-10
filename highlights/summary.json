@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:41:18Z",
+  "generated_at": "2026-12-10T19:46:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -9335,6 +9335,77 @@
               "date": "2026-11-26",
               "covered": true,
               "status": "finished"
+            }
+          ]
+        },
+        {
+          "gameweek": "MD6",
+          "stem": "matchday-6",
+          "total": 7,
+          "covered": 0,
+          "matches": [
+            {
+              "match_id": 1002594824,
+              "home": "Olympique de Marseille",
+              "away": "RC Celta de Vigo",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594843,
+              "home": "AZ Alkmaar",
+              "away": "SK Sturm Graz",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594893,
+              "home": "Anderlecht",
+              "away": "TSG 1899 Hoffenheim",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594896,
+              "home": "Hapoel Be'er Sheva",
+              "away": "Juventus FC",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594941,
+              "home": "Omonia Nicosia",
+              "away": "Celtic FC",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594945,
+              "home": "Ararat-Armenia",
+              "away": "NEC Nijmegen",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
+            },
+            {
+              "match_id": 1002594949,
+              "home": "Celje",
+              "away": "PAE Olympiakos SFP",
+              "date": "2026-12-10",
+              "covered": false,
+              "status": "live",
+              "pending": true
             }
           ]
         }
