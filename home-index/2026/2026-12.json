@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:11:45Z",
+  "generated_at": "2026-12-10T20:16:42Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -3631,9 +3631,9 @@
             },
             "homeScore": 2,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-10T17:45:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 1002594843,
@@ -3686,9 +3686,9 @@
             },
             "homeScore": 2,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-10T17:45:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           },
           {
             "match_id": 1002594893,
@@ -3743,7 +3743,18 @@
             "awayScore": 5,
             "status": "FINISHED",
             "utcDate": "2026-12-10T17:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "kNtBInAWewg",
+            "videoOptions": [
+              {
+                "videoId": "kNtBInAWewg",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 1002594941,
@@ -3831,7 +3842,8 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-10T17:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "5hF6Srr1GkU"
           },
           {
             "match_id": 1002594814,
@@ -3849,11 +3861,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/at8i2h1679265942.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 1,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594823,
@@ -3871,11 +3883,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/ljszp41654601742.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594837,
@@ -3915,11 +3927,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/02xrl91602773672.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 2,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594861,
@@ -3937,11 +3949,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/wk17od1688115265.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 1,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594870,
@@ -3959,11 +3971,11 @@
               "tla": "SUN",
               "crest": "https://crests.football-data.org/71.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 1,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594883,
@@ -3981,11 +3993,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/byn6c21659694982.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594906,
@@ -4003,11 +4015,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/j00qct1718287150.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 1002594920,
@@ -4025,11 +4037,11 @@
               "tla": "",
               "crest": "https://r2.thesportsdb.com/images/media/team/badge/txpuvv1448823342.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 1,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-10T20:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           }
         ]
       }
