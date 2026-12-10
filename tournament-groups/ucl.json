@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T01:06:21.815074Z",
+  "generated_at": "2026-12-10T01:16:29.616443Z",
   "slug": "ucl",
   "standings": [
     {
@@ -9,25 +9,6 @@
       "table": [
         {
           "position": 1,
-          "team": {
-            "id": 86,
-            "name": "Real Madrid CF",
-            "shortName": "Real Madrid",
-            "tla": "RMA",
-            "crest": "https://crests.football-data.org/86.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 6,
-          "draw": 0,
-          "lost": 0,
-          "points": 18,
-          "goalsFor": 22,
-          "goalsAgainst": 10,
-          "goalDifference": 12
-        },
-        {
-          "position": 2,
           "team": {
             "id": 81,
             "name": "FC Barcelona",
@@ -44,6 +25,25 @@
           "goalsFor": 20,
           "goalsAgainst": 8,
           "goalDifference": 12
+        },
+        {
+          "position": 2,
+          "team": {
+            "id": 86,
+            "name": "Real Madrid CF",
+            "shortName": "Real Madrid",
+            "tla": "RMA",
+            "crest": "https://crests.football-data.org/86.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 5,
+          "draw": 0,
+          "lost": 0,
+          "points": 15,
+          "goalsFor": 18,
+          "goalsAgainst": 8,
+          "goalDifference": 10
         },
         {
           "position": 3,
@@ -73,12 +73,12 @@
             "tla": "COM",
             "crest": "https://crests.football-data.org/7397.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 4,
-          "draw": 1,
+          "draw": 0,
           "lost": 1,
-          "points": 13,
+          "points": 12,
           "goalsFor": 20,
           "goalsAgainst": 6,
           "goalDifference": 14
@@ -86,59 +86,59 @@
         {
           "position": 5,
           "team": {
-            "id": 90,
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis",
-            "tla": "BET",
-            "crest": "https://crests.football-data.org/90.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 4,
-          "draw": 1,
-          "lost": 1,
-          "points": 13,
-          "goalsFor": 10,
-          "goalsAgainst": 6,
-          "goalDifference": 4
-        },
-        {
-          "position": 6,
-          "team": {
-            "id": 4,
-            "name": "Borussia Dortmund",
-            "shortName": "Dortmund",
-            "tla": "BVB",
-            "crest": "https://crests.football-data.org/4.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 4,
-          "draw": 1,
-          "lost": 1,
-          "points": 13,
-          "goalsFor": 10,
-          "goalsAgainst": 7,
-          "goalDifference": 3
-        },
-        {
-          "position": 7,
-          "team": {
             "id": 64,
             "name": "Liverpool FC",
             "shortName": "Liverpool",
             "tla": "LIV",
             "crest": "https://crests.football-data.org/64.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 4,
           "draw": 0,
-          "lost": 2,
+          "lost": 1,
           "points": 12,
-          "goalsFor": 18,
-          "goalsAgainst": 12,
-          "goalDifference": 6
+          "goalsFor": 17,
+          "goalsAgainst": 10,
+          "goalDifference": 7
+        },
+        {
+          "position": 6,
+          "team": {
+            "id": 90,
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis",
+            "tla": "BET",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 4,
+          "draw": 0,
+          "lost": 1,
+          "points": 12,
+          "goalsFor": 10,
+          "goalsAgainst": 6,
+          "goalDifference": 4
+        },
+        {
+          "position": 7,
+          "team": {
+            "id": 57,
+            "name": "Arsenal FC",
+            "shortName": "Arsenal",
+            "tla": "ARS",
+            "crest": "https://crests.football-data.org/57.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 3,
+          "draw": 2,
+          "lost": 0,
+          "points": 11,
+          "goalsFor": 9,
+          "goalsAgainst": 4,
+          "goalDifference": 5
         },
         {
           "position": 8,
@@ -162,25 +162,6 @@
         {
           "position": 9,
           "team": {
-            "id": 57,
-            "name": "Arsenal FC",
-            "shortName": "Arsenal",
-            "tla": "ARS",
-            "crest": "https://crests.football-data.org/57.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 3,
-          "draw": 2,
-          "lost": 1,
-          "points": 11,
-          "goalsFor": 11,
-          "goalsAgainst": 8,
-          "goalDifference": 3
-        },
-        {
-          "position": 10,
-          "team": {
             "id": 58,
             "name": "Aston Villa FC",
             "shortName": "Aston Villa",
@@ -198,7 +179,7 @@
           "goalDifference": 5
         },
         {
-          "position": 11,
+          "position": 10,
           "team": {
             "id": 65,
             "name": "Manchester City FC",
@@ -215,6 +196,25 @@
           "goalsFor": 15,
           "goalsAgainst": 11,
           "goalDifference": 4
+        },
+        {
+          "position": 11,
+          "team": {
+            "id": 4,
+            "name": "Borussia Dortmund",
+            "shortName": "Dortmund",
+            "tla": "BVB",
+            "crest": "https://crests.football-data.org/4.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 3,
+          "draw": 1,
+          "lost": 1,
+          "points": 10,
+          "goalsFor": 8,
+          "goalsAgainst": 6,
+          "goalDifference": 2
         },
         {
           "position": 12,
@@ -244,37 +244,18 @@
             "tla": "INT",
             "crest": "https://crests.football-data.org/108.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 3,
           "draw": 0,
-          "lost": 3,
+          "lost": 2,
           "points": 9,
-          "goalsFor": 11,
-          "goalsAgainst": 8,
-          "goalDifference": 3
+          "goalsFor": 10,
+          "goalsAgainst": 6,
+          "goalDifference": 4
         },
         {
           "position": 14,
-          "team": {
-            "id": 503,
-            "name": "FC Porto",
-            "shortName": "Porto",
-            "tla": "FCP",
-            "crest": "https://crests.football-data.org/503.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 3,
-          "draw": 0,
-          "lost": 3,
-          "points": 9,
-          "goalsFor": 9,
-          "goalsAgainst": 8,
-          "goalDifference": 1
-        },
-        {
-          "position": 15,
           "team": {
             "id": 851,
             "name": "Club Brugge KV",
@@ -293,7 +274,7 @@
           "goalDifference": 0
         },
         {
-          "position": 16,
+          "position": 15,
           "team": {
             "id": 94,
             "name": "Villarreal CF",
@@ -312,26 +293,7 @@
           "goalDifference": -3
         },
         {
-          "position": 17,
-          "team": {
-            "id": 613,
-            "name": "Fenerbahçe SK",
-            "shortName": "Fenerbahçe",
-            "tla": "FEN",
-            "crest": "https://crests.football-data.org/613.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 3,
-          "lost": 1,
-          "points": 9,
-          "goalsFor": 9,
-          "goalsAgainst": 13,
-          "goalDifference": -4
-        },
-        {
-          "position": 18,
+          "position": 16,
           "team": {
             "id": 5,
             "name": "FC Bayern München",
@@ -350,26 +312,7 @@
           "goalDifference": 4
         },
         {
-          "position": 19,
-          "team": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti",
-            "tla": "ATL",
-            "crest": "https://crests.football-data.org/78.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 2,
-          "lost": 2,
-          "points": 8,
-          "goalsFor": 7,
-          "goalsAgainst": 6,
-          "goalDifference": 1
-        },
-        {
-          "position": 20,
+          "position": 17,
           "team": {
             "id": 66,
             "name": "Manchester United FC",
@@ -388,45 +331,26 @@
           "goalDifference": 0
         },
         {
-          "position": 21,
+          "position": 18,
           "team": {
-            "id": 1887,
-            "name": "FK Shakhtar Donetsk",
-            "shortName": "Shaktar",
-            "tla": "SHD",
-            "crest": "https://crests.football-data.org/1887.png"
+            "id": 613,
+            "name": "Fenerbahçe SK",
+            "shortName": "Fenerbahçe",
+            "tla": "FEN",
+            "crest": "https://crests.football-data.org/613.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
+          "draw": 2,
+          "lost": 1,
+          "points": 8,
           "goalsFor": 7,
-          "goalsAgainst": 5,
-          "goalDifference": 2
+          "goalsAgainst": 11,
+          "goalDifference": -4
         },
         {
-          "position": 22,
-          "team": {
-            "id": 2016,
-            "name": "LASK Linz",
-            "shortName": "LASK",
-            "tla": "LIN",
-            "crest": "https://crests.football-data.org/2016.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 12,
-          "goalsAgainst": 12,
-          "goalDifference": 0
-        },
-        {
-          "position": 23,
+          "position": 19,
           "team": {
             "id": 10,
             "name": "VfB Stuttgart",
@@ -434,18 +358,37 @@
             "tla": "VFB",
             "crest": "https://crests.football-data.org/10.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 2,
           "draw": 1,
-          "lost": 3,
+          "lost": 2,
           "points": 7,
           "goalsFor": 7,
-          "goalsAgainst": 7,
-          "goalDifference": 0
+          "goalsAgainst": 6,
+          "goalDifference": 1
         },
         {
-          "position": 24,
+          "position": 20,
+          "team": {
+            "id": 78,
+            "name": "Club Atlético de Madrid",
+            "shortName": "Atleti",
+            "tla": "ATL",
+            "crest": "https://crests.football-data.org/78.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 2,
+          "points": 7,
+          "goalsFor": 6,
+          "goalsAgainst": 5,
+          "goalDifference": 1
+        },
+        {
+          "position": 21,
           "team": {
             "id": 5720,
             "name": "Viking FK",
@@ -464,7 +407,7 @@
           "goalDifference": -2
         },
         {
-          "position": 25,
+          "position": 22,
           "team": {
             "id": 113,
             "name": "SSC Napoli",
@@ -483,7 +426,7 @@
           "goalDifference": -4
         },
         {
-          "position": 26,
+          "position": 23,
           "team": {
             "id": 721,
             "name": "RB Leipzig",
@@ -502,26 +445,7 @@
           "goalDifference": -4
         },
         {
-          "position": 27,
-          "team": {
-            "id": 521,
-            "name": "Lille OSC",
-            "shortName": "Lille",
-            "tla": "LIL",
-            "crest": "https://crests.football-data.org/521.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 7,
-          "goalsAgainst": 11,
-          "goalDifference": -4
-        },
-        {
-          "position": 28,
+          "position": 24,
           "team": {
             "id": 5721,
             "name": "FK Bodø/Glimt",
@@ -529,18 +453,18 @@
             "tla": "FK",
             "crest": "https://crests.football-data.org/5721.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 2,
           "draw": 1,
-          "lost": 3,
+          "lost": 2,
           "points": 7,
           "goalsFor": 5,
-          "goalsAgainst": 13,
-          "goalDifference": -8
+          "goalsAgainst": 9,
+          "goalDifference": -4
         },
         {
-          "position": 29,
+          "position": 25,
           "team": {
             "id": 100,
             "name": "AS Roma",
@@ -559,45 +483,64 @@
           "goalDifference": 2
         },
         {
-          "position": 30,
+          "position": 26,
           "team": {
-            "id": 546,
-            "name": "Racing Club de Lens",
-            "shortName": "RC Lens",
-            "tla": "RCL",
-            "crest": "https://crests.football-data.org/546.png"
+            "id": 2016,
+            "name": "LASK Linz",
+            "shortName": "LASK",
+            "tla": "LIN",
+            "crest": "https://crests.football-data.org/2016.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 2,
           "draw": 0,
-          "lost": 4,
+          "lost": 3,
           "points": 6,
-          "goalsFor": 9,
-          "goalsAgainst": 19,
-          "goalDifference": -10
+          "goalsFor": 10,
+          "goalsAgainst": 10,
+          "goalDifference": 0
         },
         {
-          "position": 31,
+          "position": 27,
           "team": {
-            "id": 674,
-            "name": "PSV",
-            "shortName": "PSV",
-            "tla": "PSV",
-            "crest": "https://crests.football-data.org/674.png"
+            "id": 503,
+            "name": "FC Porto",
+            "shortName": "Porto",
+            "tla": "FCP",
+            "crest": "https://crests.football-data.org/503.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
+          "form": null,
+          "won": 2,
+          "draw": 0,
+          "lost": 3,
+          "points": 6,
+          "goalsFor": 7,
+          "goalsAgainst": 7,
+          "goalDifference": 0
+        },
+        {
+          "position": 28,
+          "team": {
+            "id": 1887,
+            "name": "FK Shakhtar Donetsk",
+            "shortName": "Shaktar",
+            "tla": "SHD",
+            "crest": "https://crests.football-data.org/1887.png"
+          },
+          "playedGames": 5,
           "form": null,
           "won": 1,
-          "draw": 2,
+          "draw": 1,
           "lost": 3,
-          "points": 5,
-          "goalsFor": 5,
-          "goalsAgainst": 10,
-          "goalDifference": -5
+          "points": 4,
+          "goalsFor": 4,
+          "goalsAgainst": 5,
+          "goalDifference": -1
         },
         {
-          "position": 32,
+          "position": 29,
           "team": {
             "id": 930,
             "name": "SK Slavia Praha",
@@ -616,7 +559,45 @@
           "goalDifference": -3
         },
         {
-          "position": 33,
+          "position": 30,
+          "team": {
+            "id": 521,
+            "name": "Lille OSC",
+            "shortName": "Lille",
+            "tla": "LIL",
+            "crest": "https://crests.football-data.org/521.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 1,
+          "draw": 1,
+          "lost": 3,
+          "points": 4,
+          "goalsFor": 6,
+          "goalsAgainst": 11,
+          "goalDifference": -5
+        },
+        {
+          "position": 31,
+          "team": {
+            "id": 674,
+            "name": "PSV",
+            "shortName": "PSV",
+            "tla": "PSV",
+            "crest": "https://crests.football-data.org/674.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 1,
+          "draw": 1,
+          "lost": 3,
+          "points": 4,
+          "goalsFor": 4,
+          "goalsAgainst": 9,
+          "goalDifference": -5
+        },
+        {
+          "position": 32,
           "team": {
             "id": 1899,
             "name": "PAE AEK",
@@ -635,7 +616,7 @@
           "goalDifference": -7
         },
         {
-          "position": 34,
+          "position": 33,
           "team": {
             "id": 675,
             "name": "Feyenoord Rotterdam",
@@ -654,12 +635,12 @@
           "goalDifference": -9
         },
         {
-          "position": 35,
+          "position": 34,
           "team": {
             "id": 10233,
             "name": "Sabah FK",
             "shortName": "Sabah FK",
-            "tla": "SAB",
+            "tla": null,
             "crest": "https://crests.football-data.org/10233.png"
           },
           "playedGames": 6,
@@ -673,6 +654,25 @@
           "goalDifference": -11
         },
         {
+          "position": 35,
+          "team": {
+            "id": 546,
+            "name": "Racing Club de Lens",
+            "shortName": "RC Lens",
+            "tla": "RCL",
+            "crest": "https://crests.football-data.org/546.png"
+          },
+          "playedGames": 5,
+          "form": null,
+          "won": 1,
+          "draw": 0,
+          "lost": 4,
+          "points": 3,
+          "goalsFor": 5,
+          "goalsAgainst": 19,
+          "goalDifference": -14
+        },
+        {
           "position": 36,
           "team": {
             "id": 7509,
@@ -681,15 +681,15 @@
             "tla": "SBA",
             "crest": "https://crests.football-data.org/7509.png"
           },
-          "playedGames": 6,
+          "playedGames": 5,
           "form": null,
           "won": 0,
           "draw": 0,
-          "lost": 6,
+          "lost": 5,
           "points": 0,
           "goalsFor": 1,
-          "goalsAgainst": 22,
-          "goalDifference": -21
+          "goalsAgainst": 19,
+          "goalDifference": -18
         }
       ]
     }
@@ -722,7 +722,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "XgqVXSOGtCw",
       "video_options": [
         {
@@ -778,7 +778,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "is5uZYIIHSA",
       "video_options": [
         {
@@ -839,7 +839,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "m-Er4N3eVpE",
       "video_options": [
         {
@@ -904,7 +904,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "SEtYQhJAMTA"
     },
     {
@@ -933,7 +933,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "d6yIgsNGZ5Y",
       "video_options": [
         {
@@ -989,7 +989,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "klu6Xk-DL-4",
       "video_options": [
         {
@@ -1054,7 +1054,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "kPdMCaxCNJQ",
       "video_options": [
         {
@@ -1119,7 +1119,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "oc0Su0XNufI",
       "video_options": [
         {
@@ -1171,7 +1171,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "GRp9iiO-I3k",
       "video_options": [
         {
@@ -1231,7 +1231,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "WFvEejQvVlk",
       "video_options": [
         {
@@ -1292,7 +1292,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "7HFHdzIMgZ8",
       "video_options": [
         {
@@ -1357,7 +1357,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "BtFR9xVI9aw",
       "video_options": [
         {
@@ -1413,7 +1413,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "O83kM__1F5Q",
       "video_options": [
         {
@@ -1478,7 +1478,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "glFWbS_yJ1Q",
       "video_options": [
         {
@@ -1530,7 +1530,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "DW68WzlQ2l4",
       "video_options": [
         {
@@ -1595,7 +1595,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ch_4efPW8xc"
     },
     {
@@ -1624,7 +1624,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "CPE5kdgkOA4",
       "video_options": [
         {
@@ -1680,7 +1680,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "oC5pM4Z4jDI",
       "video_options": [
         {
@@ -1741,7 +1741,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "O0dFStaNdKc",
       "video_options": [
         {
@@ -1797,7 +1797,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "FN6WFsfNGLg",
       "video_options": [
         {
@@ -1849,7 +1849,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "Fdh3QZ5O6gk",
       "video_options": [
         {
@@ -1914,7 +1914,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "lNECmgKBCEc",
       "video_options": [
         {
@@ -1979,7 +1979,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ZnAyNQG3gRg"
     },
     {
@@ -2008,7 +2008,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "XUOlW5FdU9U",
       "video_options": [
         {
@@ -2073,7 +2073,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "6IpZAD1bZy8",
       "video_options": [
         {
@@ -2138,7 +2138,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "Ne4AEa0SE_0",
       "video_options": [
         {
@@ -2203,7 +2203,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "rv_KVk0TUEc",
       "video_options": [
         {
@@ -2268,7 +2268,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "efpODGEGgjQ",
       "video_options": [
         {
@@ -2333,7 +2333,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "kbThokCccLE",
       "video_options": [
         {
@@ -2398,7 +2398,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ATFK8WRnhKk",
       "video_options": [
         {
@@ -2463,7 +2463,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "DY2ztASHFRM",
       "video_options": [
         {
@@ -2519,7 +2519,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "pYXp3B-eIsk",
       "video_options": [
         {
@@ -2575,7 +2575,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "0sM6Q35Uz6Q",
       "video_options": [
         {
@@ -2640,7 +2640,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "PzIp2qFER8c",
       "video_options": [
         {
@@ -2705,7 +2705,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "RSJmQVbmC7g",
       "video_options": [
         {
@@ -2757,7 +2757,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "3bv07599jg8",
       "video_options": [
         {
@@ -2809,7 +2809,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "lBsGEd9-DAk",
       "video_options": [
         {
@@ -2874,7 +2874,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "lEU-8RVWv0Q",
       "video_options": [
         {
@@ -2939,7 +2939,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "66tdvcWt1Gs",
       "video_options": [
         {
@@ -3004,7 +3004,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "sw58CPZlVxc",
       "video_options": [
         {
@@ -3069,7 +3069,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "xdP3MHBTUyw",
       "video_options": [
         {
@@ -3138,7 +3138,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "HusFslLtyYU",
       "video_options": [
         {
@@ -3203,7 +3203,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "RN4bibpa5lk",
       "video_options": [
         {
@@ -3268,7 +3268,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "PcoUK76DdAY",
       "video_options": [
         {
@@ -3329,7 +3329,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "LodI3d7Npe4",
       "video_options": [
         {
@@ -3394,7 +3394,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "BgPYZhHYOXA",
       "video_options": [
         {
@@ -3459,7 +3459,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "vnwCoch_eRE",
       "video_options": [
         {
@@ -3524,7 +3524,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "t0T5Ir_kiLk",
       "video_options": [
         {
@@ -3589,7 +3589,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "aB6XCeOH_r4",
       "video_options": [
         {
@@ -3650,7 +3650,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ImduvQP0Fv8",
       "video_options": [
         {
@@ -3715,7 +3715,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "obkAkSCfwRg",
       "video_options": [
         {
@@ -3780,7 +3780,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "9V7ac_O_eaM",
       "video_options": [
         {
@@ -3845,7 +3845,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "VnzhSE-RllI",
       "video_options": [
         {
@@ -3910,7 +3910,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "8yCJeZr4i3c",
       "video_options": [
         {
@@ -3975,7 +3975,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "sz8u-6MVL50",
       "video_options": [
         {
@@ -4040,7 +4040,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "OJocE17WtRE",
       "video_options": [
         {
@@ -4105,7 +4105,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "7v7yMAIcgZk",
       "video_options": [
         {
@@ -4170,7 +4170,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "O9TKyNJ0z3g",
       "video_options": [
         {
@@ -4235,7 +4235,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "C9NpQlpZn88",
       "video_options": [
         {
@@ -4300,7 +4300,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "GCGApH3n_pI",
       "video_options": [
         {
@@ -4356,7 +4356,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "qlPO-JhL7v8",
       "video_options": [
         {
@@ -4421,7 +4421,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "BcH0QU5wMt0",
       "video_options": [
         {
@@ -4482,7 +4482,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "Hnu1F1kj-14",
       "video_options": [
         {
@@ -4534,7 +4534,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "MNPIkN1U5u0",
       "video_options": [
         {
@@ -4599,7 +4599,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "DWFo06AZ31k",
       "video_options": [
         {
@@ -4668,7 +4668,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "r8CjZSVWsqM",
       "video_options": [
         {
@@ -4733,7 +4733,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "xR-AMBxuDTI",
       "video_options": [
         {
@@ -4798,7 +4798,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "J8G1Yaf1-6o",
       "video_options": [
         {
@@ -4854,7 +4854,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ub9PRDan2BA",
       "video_options": [
         {
@@ -4919,7 +4919,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "wHRzwD7Vijo",
       "video_options": [
         {
@@ -4980,7 +4980,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ok8H8i29yiA",
       "video_options": [
         {
@@ -5041,7 +5041,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "BHVT0N24dPU",
       "video_options": [
         {
@@ -5093,7 +5093,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "wWSpykREYU4",
       "video_options": [
         {
@@ -5158,7 +5158,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "HRosUsqQY4g",
       "video_options": [
         {
@@ -5219,7 +5219,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "shSau4ZXUtU",
       "video_options": [
         {
@@ -5284,7 +5284,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "gGs3UBkOV0Q",
       "video_options": [
         {
@@ -5349,7 +5349,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "bMZQg5aNuPA",
       "video_options": [
         {
@@ -5435,7 +5435,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "HKu377htIsM",
       "video_options": [
         {
@@ -5500,7 +5500,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "g417CXba3aI",
       "video_options": [
         {
@@ -5565,7 +5565,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "nXYH36qoPdY",
       "video_options": [
         {
@@ -5679,7 +5679,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "94iYNT_L5f4",
       "video_options": [
         {
@@ -5740,7 +5740,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "lvclSsS88PE",
       "video_options": [
         {
@@ -5805,7 +5805,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "h3Wr_nRPI7s",
       "video_options": [
         {
@@ -5861,7 +5861,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "6ii61Zqeb1k",
       "video_options": [
         {
@@ -5922,7 +5922,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "fKHaVNAFF3Q",
       "video_options": [
         {
@@ -5987,7 +5987,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "drhloSGnTXg",
       "video_options": [
         {
@@ -6060,7 +6060,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "dPKUyRLmsE8",
       "video_options": [
         {
@@ -6125,7 +6125,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "43HOYotZaFA",
       "video_options": [
         {
@@ -6237,7 +6237,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "jCPoBE0ZRgM",
       "video_options": [
         {
@@ -6294,7 +6294,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "VsUknsThnw4",
       "video_options": [
         {
@@ -6355,7 +6355,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "lTnvUgizzrI",
       "video_options": [
         {
@@ -6416,7 +6416,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "4BwN-TznOzA",
       "video_options": [
         {
@@ -6477,7 +6477,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "twWZ1ed44TM",
       "video_options": [
         {
@@ -6538,7 +6538,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "FOugTL_XctY",
       "video_options": [
         {
@@ -6599,7 +6599,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "MiWivjBePyE",
       "video_options": [
         {
@@ -6763,7 +6763,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "ggkEJsrw2AM",
       "video_options": [
         {
@@ -6824,7 +6824,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "SIdUKmZEk6M",
       "video_options": [
         {
@@ -6885,7 +6885,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "n-NTrN7hK6c",
       "video_options": [
         {
@@ -6991,7 +6991,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "-x3Zbvk5f9k",
       "video_options": [
         {
@@ -7052,7 +7052,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:00Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "jgLh6rg-Tc0",
       "video_options": [
         {
@@ -7104,7 +7104,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:00Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "CiioEkyUEvU",
       "video_options": [
         {
@@ -7156,7 +7156,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:00Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "GaA5It0Y-ZM",
       "video_options": [
         {
@@ -7237,7 +7237,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "l4JkXMj9YjQ",
       "video_options": [
         {
@@ -7289,7 +7289,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "DlXD-8qI-Hw",
       "video_options": [
         {
@@ -7341,7 +7341,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "raauoWTuzy8",
       "video_options": [
         {
@@ -7402,7 +7402,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "LBWRKQdmVr8",
       "video_options": [
         {
@@ -7454,7 +7454,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "EqgsWhRSxZ0",
       "video_options": [
         {
@@ -7506,7 +7506,7 @@
       },
       "status": "FINISHED",
       "status_normalized": "finished",
-      "lastUpdated": "2026-12-09T23:25:01Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": "kjbagsEFg2w",
       "video_options": [
         {
@@ -7567,7 +7567,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7596,7 +7596,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7625,7 +7625,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7654,7 +7654,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7683,7 +7683,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7712,7 +7712,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7741,7 +7741,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7770,7 +7770,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7799,7 +7799,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7828,7 +7828,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7857,7 +7857,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7886,7 +7886,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7915,7 +7915,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7944,7 +7944,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -7973,7 +7973,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8002,7 +8002,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8031,7 +8031,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8060,7 +8060,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8089,7 +8089,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8118,7 +8118,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8147,7 +8147,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8176,7 +8176,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8205,7 +8205,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8234,7 +8234,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8263,7 +8263,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8292,7 +8292,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8321,7 +8321,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8350,7 +8350,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8379,7 +8379,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8408,7 +8408,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8437,7 +8437,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8466,7 +8466,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8495,7 +8495,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8524,7 +8524,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8553,7 +8553,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     },
     {
@@ -8582,7 +8582,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "lastUpdated": "2026-12-09T00:20:32Z",
+      "lastUpdated": "2026-12-10T00:20:30Z",
       "video_id": null
     }
   ],
