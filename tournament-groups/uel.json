@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:21:45.672524Z",
+  "generated_at": "2026-12-10T22:26:46.930027Z",
   "slug": "uel",
   "standings": [
     {
@@ -29,24 +29,62 @@
         {
           "position": 2,
           "team": {
+            "id": 3,
+            "name": "Bayer 04 Leverkusen",
+            "shortName": "Leverkusen",
+            "tla": "B04",
+            "crest": "https://crests.football-data.org/3.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 5,
+          "draw": 0,
+          "lost": 1,
+          "points": 15,
+          "goalsFor": 14,
+          "goalsAgainst": 1,
+          "goalDifference": 13
+        },
+        {
+          "position": 3,
+          "team": {
+            "id": 1000134108,
+            "name": "Sport Lisboa e Benfica",
+            "shortName": "Benfica",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/s5kxf01794325225.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 5,
+          "draw": 0,
+          "lost": 1,
+          "points": 15,
+          "goalsFor": 19,
+          "goalsAgainst": 8,
+          "goalDifference": 11
+        },
+        {
+          "position": 4,
+          "team": {
             "id": 1044,
             "name": "AFC Bournemouth",
             "shortName": "Bournemouth",
             "tla": "BOU",
             "crest": "https://crests.football-data.org/bournemouth.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 5,
           "draw": 0,
-          "lost": 0,
+          "lost": 1,
           "points": 15,
-          "goalsFor": 13,
-          "goalsAgainst": 3,
-          "goalDifference": 10
+          "goalsFor": 15,
+          "goalsAgainst": 6,
+          "goalDifference": 9
         },
         {
-          "position": 3,
+          "position": 5,
           "team": {
             "id": 1000134620,
             "name": "Ferencváros TC",
@@ -65,7 +103,7 @@
           "goalDifference": 7
         },
         {
-          "position": 4,
+          "position": 6,
           "team": {
             "id": 1000133760,
             "name": "NEC Nijmegen",
@@ -84,45 +122,26 @@
           "goalDifference": 2
         },
         {
-          "position": 5,
-          "team": {
-            "id": 3,
-            "name": "Bayer 04 Leverkusen",
-            "shortName": "Leverkusen",
-            "tla": "B04",
-            "crest": "https://crests.football-data.org/3.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 4,
-          "draw": 0,
-          "lost": 1,
-          "points": 12,
-          "goalsFor": 10,
-          "goalsAgainst": 1,
-          "goalDifference": 9
-        },
-        {
-          "position": 6,
-          "team": {
-            "id": 1000134108,
-            "name": "Sport Lisboa e Benfica",
-            "shortName": "Benfica",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/s5kxf01794325225.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 4,
-          "draw": 0,
-          "lost": 1,
-          "points": 12,
-          "goalsFor": 13,
-          "goalsAgainst": 7,
-          "goalDifference": 6
-        },
-        {
           "position": 7,
+          "team": {
+            "id": 1000138141,
+            "name": "Royale Union Saint-Gilloise",
+            "shortName": "Union Saint-Gilloise",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/ljszp41654601742.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 3,
+          "lost": 0,
+          "points": 12,
+          "goalsFor": 14,
+          "goalsAgainst": 6,
+          "goalDifference": 8
+        },
+        {
+          "position": 8,
           "team": {
             "id": 1000133767,
             "name": "AZ Alkmaar",
@@ -139,25 +158,6 @@
           "goalsFor": 12,
           "goalsAgainst": 6,
           "goalDifference": 6
-        },
-        {
-          "position": 8,
-          "team": {
-            "id": 1000138141,
-            "name": "Royale Union Saint-Gilloise",
-            "shortName": "Union Saint-Gilloise",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/ljszp41654601742.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 3,
-          "draw": 2,
-          "lost": 0,
-          "points": 11,
-          "goalsFor": 12,
-          "goalsAgainst": 4,
-          "goalDifference": 8
         },
         {
           "position": 9,
@@ -206,18 +206,37 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/svo05k1776827439.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 3,
           "draw": 1,
-          "lost": 1,
+          "lost": 2,
           "points": 10,
           "goalsFor": 13,
-          "goalsAgainst": 9,
-          "goalDifference": 4
+          "goalsAgainst": 13,
+          "goalDifference": 0
         },
         {
           "position": 12,
+          "team": {
+            "id": 1000133970,
+            "name": "FC Red Bull Salzburg",
+            "shortName": "Red Bull Salzburg",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/nc2cua1781541639.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 1,
+          "lost": 2,
+          "points": 10,
+          "goalsFor": 6,
+          "goalsAgainst": 8,
+          "goalDifference": -2
+        },
+        {
+          "position": 13,
           "team": {
             "id": 354,
             "name": "Crystal Palace FC",
@@ -236,7 +255,26 @@
           "goalDifference": 4
         },
         {
-          "position": 13,
+          "position": 14,
+          "team": {
+            "id": 98,
+            "name": "AC Milan",
+            "shortName": "Milan",
+            "tla": "MIL",
+            "crest": "https://crests.football-data.org/98.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 0,
+          "lost": 3,
+          "points": 9,
+          "goalsFor": 11,
+          "goalsAgainst": 9,
+          "goalDifference": 2
+        },
+        {
+          "position": 15,
           "team": {
             "id": 1000133776,
             "name": "Anderlecht",
@@ -255,7 +293,26 @@
           "goalDifference": 2
         },
         {
-          "position": 14,
+          "position": 16,
+          "team": {
+            "id": 1000134015,
+            "name": "Viktoria Plzeň",
+            "shortName": "Viktoria Plzeň",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/at8i2h1679265942.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 3,
+          "draw": 0,
+          "lost": 3,
+          "points": 9,
+          "goalsFor": 10,
+          "goalsAgainst": 9,
+          "goalDifference": 1
+        },
+        {
+          "position": 17,
           "team": {
             "id": 529,
             "name": "Stade Rennais FC 1901",
@@ -274,7 +331,26 @@
           "goalDifference": 0
         },
         {
-          "position": 15,
+          "position": 18,
+          "team": {
+            "id": 523,
+            "name": "Olympique Lyonnais",
+            "shortName": "Olympique Lyon",
+            "tla": "LYO",
+            "crest": "https://crests.football-data.org/523.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 3,
+          "lost": 1,
+          "points": 9,
+          "goalsFor": 8,
+          "goalsAgainst": 9,
+          "goalDifference": -1
+        },
+        {
+          "position": 19,
           "team": {
             "id": 1000133647,
             "name": "Celtic FC",
@@ -293,45 +369,26 @@
           "goalDifference": -3
         },
         {
-          "position": 16,
+          "position": 20,
           "team": {
-            "id": 71,
-            "name": "Sunderland AFC",
-            "shortName": "Sunderland",
-            "tla": "SUN",
-            "crest": "https://crests.football-data.org/71.png"
+            "id": 92,
+            "name": "Real Sociedad de Fútbol",
+            "shortName": "Real Sociedad",
+            "tla": "RSO",
+            "crest": "https://crests.football-data.org/92.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 2,
           "draw": 2,
-          "lost": 1,
+          "lost": 2,
           "points": 8,
-          "goalsFor": 5,
-          "goalsAgainst": 5,
-          "goalDifference": 0
+          "goalsFor": 13,
+          "goalsAgainst": 8,
+          "goalDifference": 5
         },
         {
-          "position": 17,
-          "team": {
-            "id": 523,
-            "name": "Olympique Lyonnais",
-            "shortName": "Olympique Lyon",
-            "tla": "LYO",
-            "crest": "https://crests.football-data.org/523.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 2,
-          "lost": 1,
-          "points": 8,
-          "goalsFor": 6,
-          "goalsAgainst": 7,
-          "goalDifference": -1
-        },
-        {
-          "position": 18,
+          "position": 21,
           "team": {
             "id": 1000134085,
             "name": "Levski Sofia",
@@ -339,18 +396,37 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/9krgx71781149189.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 2,
-          "draw": 1,
+          "draw": 2,
           "lost": 2,
-          "points": 7,
-          "goalsFor": 4,
-          "goalsAgainst": 4,
+          "points": 8,
+          "goalsFor": 7,
+          "goalsAgainst": 7,
           "goalDifference": 0
         },
         {
-          "position": 19,
+          "position": 22,
+          "team": {
+            "id": 71,
+            "name": "Sunderland AFC",
+            "shortName": "Sunderland",
+            "tla": "SUN",
+            "crest": "https://crests.football-data.org/71.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 2,
+          "lost": 2,
+          "points": 8,
+          "goalsFor": 5,
+          "goalsAgainst": 8,
+          "goalDifference": -3
+        },
+        {
+          "position": 23,
           "team": {
             "id": 1000133961,
             "name": "GNK Dinamo Zagreb",
@@ -369,26 +445,7 @@
           "goalDifference": -2
         },
         {
-          "position": 20,
-          "team": {
-            "id": 1000133970,
-            "name": "FC Red Bull Salzburg",
-            "shortName": "Red Bull Salzburg",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/nc2cua1781541639.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 2,
-          "points": 7,
-          "goalsFor": 5,
-          "goalsAgainst": 8,
-          "goalDifference": -3
-        },
-        {
-          "position": 21,
+          "position": 24,
           "team": {
             "id": 516,
             "name": "Olympique de Marseille",
@@ -407,63 +464,6 @@
           "goalDifference": -3
         },
         {
-          "position": 22,
-          "team": {
-            "id": 1000134015,
-            "name": "Viktoria Plzeň",
-            "shortName": "Viktoria Plzeň",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/at8i2h1679265942.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 0,
-          "lost": 3,
-          "points": 6,
-          "goalsFor": 7,
-          "goalsAgainst": 7,
-          "goalDifference": 0
-        },
-        {
-          "position": 23,
-          "team": {
-            "id": 98,
-            "name": "AC Milan",
-            "shortName": "Milan",
-            "tla": "MIL",
-            "crest": "https://crests.football-data.org/98.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 0,
-          "lost": 3,
-          "points": 6,
-          "goalsFor": 8,
-          "goalsAgainst": 9,
-          "goalDifference": -1
-        },
-        {
-          "position": 24,
-          "team": {
-            "id": 1000133743,
-            "name": "OFI",
-            "shortName": "OFI",
-            "tla": "",
-            "crest": "https://r2.thesportsdb.com/images/media/team/badge/02xrl91602773672.png"
-          },
-          "playedGames": 5,
-          "form": null,
-          "won": 2,
-          "draw": 0,
-          "lost": 3,
-          "points": 6,
-          "goalsFor": 6,
-          "goalsAgainst": 7,
-          "goalDifference": -1
-        },
-        {
           "position": 25,
           "team": {
             "id": 1000143720,
@@ -472,15 +472,15 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/byn6c21659694982.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 2,
           "draw": 0,
-          "lost": 3,
+          "lost": 4,
           "points": 6,
-          "goalsFor": 8,
-          "goalsAgainst": 11,
-          "goalDifference": -3
+          "goalsFor": 10,
+          "goalsAgainst": 14,
+          "goalDifference": -4
         },
         {
           "position": 26,
@@ -523,21 +523,21 @@
         {
           "position": 28,
           "team": {
-            "id": 92,
-            "name": "Real Sociedad de Fútbol",
-            "shortName": "Real Sociedad",
-            "tla": "RSO",
-            "crest": "https://crests.football-data.org/92.png"
+            "id": 1000133743,
+            "name": "OFI",
+            "shortName": "OFI",
+            "tla": "",
+            "crest": "https://r2.thesportsdb.com/images/media/team/badge/02xrl91602773672.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
-          "won": 1,
-          "draw": 2,
-          "lost": 2,
-          "points": 5,
-          "goalsFor": 10,
-          "goalsAgainst": 6,
-          "goalDifference": 4
+          "won": 2,
+          "draw": 0,
+          "lost": 4,
+          "points": 6,
+          "goalsFor": 7,
+          "goalsAgainst": 13,
+          "goalDifference": -6
         },
         {
           "position": 29,
@@ -586,15 +586,15 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/j00qct1718287150.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 1,
           "draw": 1,
-          "lost": 3,
+          "lost": 4,
           "points": 4,
           "goalsFor": 8,
-          "goalsAgainst": 10,
-          "goalDifference": -2
+          "goalsAgainst": 11,
+          "goalDifference": -3
         },
         {
           "position": 32,
@@ -643,14 +643,14 @@
             "tla": "",
             "crest": "https://r2.thesportsdb.com/images/media/team/badge/txpuvv1448823342.png"
           },
-          "playedGames": 5,
+          "playedGames": 6,
           "form": null,
           "won": 0,
-          "draw": 2,
+          "draw": 3,
           "lost": 3,
-          "points": 2,
-          "goalsFor": 2,
-          "goalsAgainst": 10,
+          "points": 3,
+          "goalsFor": 5,
+          "goalsAgainst": 13,
           "goalDifference": -8
         },
         {
@@ -5827,8 +5827,8 @@
           "away": 3
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
       "video_id": null
     },
@@ -5856,10 +5856,20 @@
           "away": 2
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "MwMazEi1mgs",
+      "video_options": [
+        {
+          "video_id": "MwMazEi1mgs",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594837,
@@ -5881,14 +5891,24 @@
       },
       "score": {
         "fullTime": {
-          "home": 2,
+          "home": 4,
           "away": 0
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "1dDT3wcf7Mo",
+      "video_options": [
+        {
+          "video_id": "1dDT3wcf7Mo",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594847,
@@ -5914,10 +5934,20 @@
           "away": 1
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "xnQKjzV5OtU",
+      "video_options": [
+        {
+          "video_id": "xnQKjzV5OtU",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594861,
@@ -5946,7 +5976,17 @@
       "status": "FINISHED",
       "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "arP91m17xw4",
+      "video_options": [
+        {
+          "video_id": "arP91m17xw4",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594870,
@@ -5972,10 +6012,20 @@
           "away": 0
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "kO7Pj63-zVo",
+      "video_options": [
+        {
+          "video_id": "kO7Pj63-zVo",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594883,
@@ -6001,10 +6051,20 @@
           "away": 2
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "D6ZNlacBK_E",
+      "video_options": [
+        {
+          "video_id": "D6ZNlacBK_E",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594906,
@@ -6030,10 +6090,20 @@
           "away": 0
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "BPiqSzRUh0A",
+      "video_options": [
+        {
+          "video_id": "BPiqSzRUh0A",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594920,
@@ -6059,10 +6129,20 @@
           "away": 3
         }
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "lastUpdated": null,
-      "video_id": null
+      "video_id": "YOPCi2cORFc",
+      "video_options": [
+        {
+          "video_id": "YOPCi2cORFc",
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ]
     },
     {
       "match_id": 1002594852,
