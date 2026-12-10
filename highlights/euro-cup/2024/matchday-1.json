@@ -2,7 +2,7 @@
   "competition": "Euro Cup",
   "gameweek": "MD1",
   "stem": "matchday-1",
-  "generated_at": "2026-11-24T20:31:28Z",
+  "generated_at": "2026-12-10T14:31:33Z",
   "matches": [
     {
       "match_id": 428747,
@@ -54,16 +54,28 @@
               "IE"
             ]
           }
+        },
+        {
+          "video_id": "-VT9i_v4_fA",
+          "title": "Germany vs. Scotland Full Highlights | EURO2024",
+          "published_at": "2024-06-14",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-06T11:31:20Z",
-        "sources": "4341ed2236",
+        "checks": 3,
+        "last": "2026-12-10T14:31:26Z",
+        "sources": "8bb984f16f",
         "covered": [
           "US",
           "GB",
-          "IE"
+          "IE",
+          "CA"
         ],
         "countries": [
           "US",
@@ -76,7 +88,8 @@
         "clubs": [
           "UC7am34-1rGU_ky1vWYnoOJQ",
           "UChaFW_N-7dndut-HC4Exe-g"
-        ]
+        ],
+        "club_rules": 1
       }
     },
     {
