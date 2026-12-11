@@ -2,15 +2,15 @@
   "schema_version": 2,
   "date": "2026-12-10",
   "day_basis": "America/Los_Angeles",
-  "units_used": 4258,
-  "last_updated": "2026-12-11T04:16:34Z",
+  "units_used": 4285,
+  "last_updated": "2026-12-11T04:26:40Z",
   "jobs": {
     "fetch-highlights": {
-      "units": 4119,
+      "units": 4146,
       "methods": {
-        "playlistItems.list": 3721,
+        "playlistItems.list": 3738,
         "playlists.list": 31,
-        "videos.list": 367
+        "videos.list": 377
       }
     },
     "gap-finder": {
