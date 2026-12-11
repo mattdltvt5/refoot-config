@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:01:25Z",
+  "generated_at": "2026-12-11T22:06:58Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -4685,7 +4685,18 @@
             "awayScore": 3,
             "status": "FINISHED",
             "utcDate": "2026-12-11T19:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "79DgT2hnfZs",
+            "videoOptions": [
+              {
+                "videoId": "79DgT2hnfZs",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },
@@ -4756,7 +4767,20 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-11T19:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "epzuxXjuND4",
+            "videoOptions": [
+              {
+                "videoId": "epzuxXjuND4",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              }
+            ]
           }
         ]
       }

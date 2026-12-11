@@ -2,14 +2,47 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-11T21:51:25Z",
+  "generated_at": "2026-12-11T22:06:19Z",
   "matches": [
     {
       "match_id": 558491,
       "home_team": "Udinese Calcio",
       "away_team": "Frosinone Calcio",
       "date": "2026-12-11",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "79DgT2hnfZs",
+          "title": "Udinese vs. Frosinone: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-11",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-11T22:06:19Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC-lahCu_0mqWm8ZlUzhK4Wg",
+          "UCbz89vmhZ0uerNuVKxur9lA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

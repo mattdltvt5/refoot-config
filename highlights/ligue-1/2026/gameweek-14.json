@@ -2,14 +2,50 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-11T21:46:20Z",
+  "generated_at": "2026-12-11T22:06:17Z",
   "matches": [
     {
       "match_id": 559602,
       "home_team": "AJ Auxerre",
       "away_team": "Toulouse FC",
       "date": "2026-12-11",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "epzuxXjuND4",
+          "title": "Auxerre vs Toulouse | HIGHLIGHTS | Ligue 1 | 12/11/2026 | beIN SPORTS USA",
+          "published_at": "2026-12-11",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-11T22:06:19Z",
+        "sources": "f26754db93",
+        "covered": [
+          "US",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCSbKMu2GkvGa5-_K90SciAw",
+          "UCYXs6c0q6Fdlltd5SyrQnjw"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

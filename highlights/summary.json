@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:01:34Z",
+  "generated_at": "2026-12-11T22:06:21Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4092,16 +4092,33 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 558491,
               "home": "Udinese Calcio",
               "away": "Frosinone Calcio",
               "date": "2026-12-11",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
@@ -6687,16 +6704,32 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 559602,
               "home": "AJ Auxerre",
               "away": "Toulouse FC",
               "date": "2026-12-11",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
