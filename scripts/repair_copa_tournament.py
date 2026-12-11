@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild tournament-groups/copa-america.json offline, from data already in
+"""Rebuild tournament-groups/copa-america/2024.json offline, from data already in
 this repo - no API calls (the API-Sports account is suspended).
 
 Why: the only successful Copa sync (2026-07-01) used an old script, so the
@@ -9,7 +9,7 @@ marked FINISHED, the app treats the 3-month-old file as stale and shows an
 empty Copa screen.
 
 Inputs (all committed):
-  * tournament-groups/copa-america.json   - group tables + knockout scores
+  * tournament-groups/copa-america/2024.json - group tables + knockout scores
   * highlights/copa-america/2024/*.json   - every match's id, teams, crests,
                                              date and highlight videos
   * manual-data/copa-america-2024-results.json - the 24 group scores and the
@@ -40,8 +40,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOURNAMENT = ROOT / "tournament-groups" / "copa-america.json"
 EDITION = 2024
+TOURNAMENT = ROOT / "tournament-groups" / "copa-america" / f"{EDITION}.json"
 HIGHLIGHTS = ROOT / "highlights" / "copa-america" / str(EDITION)
 RESULTS = ROOT / "manual-data" / "copa-america-2024-results.json"
 

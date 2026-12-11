@@ -124,7 +124,7 @@ BACKFILL_CAP      = 9_500  # max YouTube units/day for backfill runs
 #             scheduled jobs only - never reached from the incremental run).
 #   jobs      "highlights"        fetch_highlights.py / backfill_highlights.py
 #             "standings"         sync_standings.py  -> standings/{slug}/{season}.json
-#             "tournament_groups" sync_tournaments.py -> tournament-groups/{slug}.json
+#             "tournament_groups" sync_tournaments.py -> tournament-groups/{slug}/{season}.json
 #   enabled   optional, default True; False keeps the entry but skips every job.
 #   job_order optional {job: rank}: within that job, ranked entries run first in
 #             rank order, the rest after them in table order. Used where request
@@ -3507,11 +3507,11 @@ def _within_highlight_grace(kickoff_iso, now=None) -> bool:
 
 def _fixture_records(slug: str, season: int):
     """Every fixture record in fixtures/{slug}/{season}.json and
-    tournament-groups/{slug}.json. Missing files yield nothing."""
+    tournament-groups/{slug}/{season}.json. Missing files yield nothing."""
     fx = FIXTURES_DIR / slug / f"{season}.json"
     if fx.exists():
         yield from (load_json_file(fx) or {}).get("fixtures", []) or []
-    tg = REPO_ROOT / "tournament-groups" / f"{slug}.json"
+    tg = REPO_ROOT / "tournament-groups" / slug / f"{season}.json"
     if tg.exists():
         data = load_json_file(tg) or {}
         for key in ("groupMatches", "matches"):
@@ -3574,7 +3574,7 @@ def generate_summary() -> None:
     Admin's Coverage tab can show one country at a time. ``not_in`` (covered
     matches only, omitted when empty) = those countries where none of the
     match's clips plays, from the cached per-video ``region``
-    (``region_is_playable_in``, the same test as reports/country-coverage.json).
+    (``region_is_playable_in``, the same test as reports/country-coverage/{season}.json).
     An uncovered match plays nowhere, so it carries no list. Cache only, no API.
     """
     competitions: list[dict] = []

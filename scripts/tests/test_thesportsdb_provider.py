@@ -214,11 +214,12 @@ def test_known_teams_come_from_league_fixtures_and_club_tournaments(tmp_path):
     (tmp_path / "fixtures" / "ligue-1").mkdir(parents=True)
     (tmp_path / "fixtures" / "ligue-1" / "2026.json").write_text(json.dumps({"fixtures": [
         {"homeTeam": FD_TEAMS[0], "awayTeam": {"id": 548, "name": "AS Monaco FC"}}]}))
-    (tmp_path / "tournament-groups").mkdir()
-    (tmp_path / "tournament-groups" / "ucl.json").write_text(json.dumps({
+    (tmp_path / "tournament-groups" / "ucl").mkdir(parents=True)
+    (tmp_path / "tournament-groups" / "world-cup").mkdir()
+    (tmp_path / "tournament-groups" / "ucl" / "2026.json").write_text(json.dumps({
         "matches": [{"homeTeam": FD_TEAMS[1], "awayTeam": {"id": OFF + 5, "name": "TSDB"}}],
         "groupMatches": []}))
-    (tmp_path / "tournament-groups" / "world-cup.json").write_text(json.dumps({
+    (tmp_path / "tournament-groups" / "world-cup" / "2026.json").write_text(json.dumps({
         "matches": [{"homeTeam": {"id": 770, "name": "England"}, "awayTeam": {}}]}))
     ids = sorted(t["id"] for t in fp.load_known_fd_teams(tmp_path))
     assert ids == [58, 521, 548]   # no national teams, no TheSportsDB ids
@@ -446,7 +447,7 @@ def test_jobs_write_uel_files_when_enabled(tmp_path, monkeypatch):
         sync_tournaments.main("fd-key", out_dir=str(tmp_path))
     standings = json.loads((tmp_path / "standings" / "uel" / "2026.json").read_text(encoding="utf-8"))
     assert [r["team"]["name"] for r in standings["standings"]][:2] == ["Aston Villa FC", "Lille OSC"]
-    uel = json.loads((tmp_path / "tournament-groups" / "uel.json").read_text(encoding="utf-8"))
+    uel = json.loads((tmp_path / "tournament-groups" / "uel" / "2026.json").read_text(encoding="utf-8"))
     assert uel["slug"] == "uel" and len(uel["groupMatches"]) == 5 and len(uel["matches"]) == 5
     # Two processes, one set of requests: the second job read the cache.
     assert len(fake.calls) == 8

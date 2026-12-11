@@ -49,7 +49,7 @@ DOMESTIC = {
     "premier-league": "Premier League", "laliga": "LaLiga", "serie-a": "Serie A",
     "bundesliga": "Bundesliga", "ligue-1": "Ligue 1",
 }
-# Tournaments (tournament-groups/{slug}.json). Scanned in addition to
+# Tournaments (tournament-groups/{slug}/{season}.json). Scanned in addition to
 # the domestic leagues so tournament clubs (e.g. UCL small clubs like PAE AEK,
 # ŠK Slovan Bratislava) get the same alias-gap coverage. Undated matches are
 # skipped in the gather (the matcher needs a kickoff date). The Europa League
@@ -68,6 +68,7 @@ from highlights_common import (          # noqa: E402
 )
 from playlist_discovery import apply_discovered_overrides  # noqa: E402
 from season_utils import current_season  # noqa: E402
+from season_paths import current_tournament_file  # noqa: E402
 
 SEASON = int(_SEASON_ENV) if _SEASON_ENV else current_season()
 
@@ -142,8 +143,8 @@ def tournament_no_hl():
     kickoff date for its window."""
     out = []
     for slug, comp in TOURNAMENTS.items():
-        p = REPO / "tournament-groups" / f"{slug}.json"
-        if not p.exists():
+        p = current_tournament_file(REPO / "tournament-groups", slug)
+        if p is None:
             continue
         d = jload(p)
         for m in (d.get("matches") or []) + (d.get("groupMatches") or []):

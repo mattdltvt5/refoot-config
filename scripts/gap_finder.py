@@ -8,7 +8,7 @@ for them and PROPOSES them for a person to approve in the Web Admin (Countries t
 highlights cache.
 
 1. Targets: for each live/testing country (countries.json) x competition below
-   100% in reports/country-coverage.json, the finished matches (same logic as
+   100% in reports/country-coverage/{season}.json, the finished matches (same logic as
    country_coverage.py: highlight_alternatives._raw_fixtures + the cached match
    records) with no clip that plays there (region_is_playable_in).
 2. Sources: per target, every source the matcher reads for it - the club
@@ -121,7 +121,7 @@ from highlight_alternatives import (  # noqa: E402
     fixture_from_record,
     fixture_index,
 )
-from country_coverage import COUNTRIES_JSON, REPORT_PATH as COVERAGE_PATH, load_countries  # noqa: E402
+from country_coverage import COUNTRIES_JSON, latest_report_path, load_countries  # noqa: E402
 from playlist_discovery import apply_discovered_overrides  # noqa: E402
 from source_health_scan import ScanQuota, title_passes  # noqa: E402
 from poll_backoff import backoff_config  # noqa: E402
@@ -617,7 +617,9 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
     if countries is None:
         countries = [c["code"] for c in load_countries(COUNTRIES_JSON)
                      if c["status"] in ("live", "testing")]
-    coverage = coverage if coverage is not None else (load_json_file(COVERAGE_PATH) or {})
+    if coverage is None:
+        latest = latest_report_path()
+        coverage = (load_json_file(latest) if latest else None) or {}
     config = config if config is not None else apply_discovered_overrides(load_sources())
     previous = previous or {}
     rejections = load_rejections() if rejections is None else rejections

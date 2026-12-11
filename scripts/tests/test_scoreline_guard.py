@@ -300,8 +300,8 @@ def test_graft_clears_video_id_when_highlights_record_emptied():
 
     season = season_for_competition("Champions League")
     with tempfile.TemporaryDirectory() as tmp:
-        os.makedirs(os.path.join(tmp, "tournament-groups"))
-        tg_path = os.path.join(tmp, "tournament-groups", "ucl.json")
+        os.makedirs(os.path.join(tmp, "tournament-groups", "ucl"))
+        tg_path = os.path.join(tmp, "tournament-groups", "ucl", f"{season}.json")
         with open(tg_path, "w", encoding="utf-8") as f:
             json.dump({"matches": [], "groupMatches": [
                 {"match_id": 575338, "matchday": 1, "video_id": "RQ5cGGjVzR0"},

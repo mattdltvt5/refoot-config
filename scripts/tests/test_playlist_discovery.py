@@ -142,11 +142,12 @@ def test_availability_signal(tmp_path):
     (tmp_path / "fixtures" / "premier-league").mkdir(parents=True)
     (tmp_path / "fixtures" / "premier-league" / "2026.json").write_text(
         json.dumps({"fixtures": [{"match_id": 1}]}), encoding="utf-8")
-    (tmp_path / "tournament-groups").mkdir()
-    (tmp_path / "tournament-groups" / "ucl.json").write_text(
+    (tmp_path / "tournament-groups" / "ucl").mkdir(parents=True)
+    (tmp_path / "tournament-groups" / "copa-america").mkdir()
+    (tmp_path / "tournament-groups" / "ucl" / "2026.json").write_text(
         json.dumps({"matches": [{"id": 1, "utcDate": "2026-03-10T20:00:00Z"}]}), encoding="utf-8")
     # Copa present but 0 dated matches → unavailable; no uel file → unavailable.
-    (tmp_path / "tournament-groups" / "copa-america.json").write_text(
+    (tmp_path / "tournament-groups" / "copa-america" / "2024.json").write_text(
         json.dumps({"matches": [{"homeTeam": {}, "score": {}}]}), encoding="utf-8")
 
     assert is_competition_available("Premier League", repo_root=tmp_path) is True

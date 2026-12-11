@@ -15,6 +15,12 @@ import highlight_alternatives as ha
 import highlights_common as hc
 from source_health_scan import ScanQuota
 
+
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 NOW = datetime(2026, 6, 30, 9, 0, tzinfo=timezone.utc)
 PL_FIFA = "PL" + "f" * 30
 SPARTA_CH = "UC" + "s" * 22
@@ -78,7 +84,7 @@ def repo(tmp_path, monkeypatch):
     monkeypatch.setitem(hc.TEAM_TITLE_ALIASES, "Cape Verde Islands", ["Cape Verde Islands", "Cape Verde"])
     tg = tmp_path / "tournament-groups"
     tg.mkdir()
-    (tg / "world-cup.json").write_text(json.dumps({"matches": [], "groupMatches": [
+    _mkparent(tg / "world-cup" / "2026.json").write_text(json.dumps({"matches": [], "groupMatches": [
         wc_match(1, "2026-06-15", "Spain", "Cape Verde Islands", (3, 0)),
         wc_match(2, "2026-06-16", "France", "Senegal", (2, 1)),
         wc_match(3, "2026-06-17", "Brazil", "Morocco"),
@@ -318,7 +324,7 @@ def test_near_misses_carry_forward_when_their_source_is_not_scanned(repo):
 def test_channel_probe_proposes_a_club_channel(tmp_path):
     tg = tmp_path / "tournament-groups"
     tg.mkdir()
-    (tg / "uel.json").write_text(json.dumps({"season": 2026, "matches": [], "groupMatches": [
+    _mkparent(tg / "uel" / "2026.json").write_text(json.dumps({"season": 2026, "matches": [], "groupMatches": [
         {"match_id": 9, "utcDate": "2026-10-23T16:45:00Z", "group": "LEAGUE_PHASE", "matchday": 3,
          "status": "FINISHED", "homeTeam": {"name": "AC Sparta Praha", "tla": "SPA"},
          "awayTeam": {"name": "Celtic FC", "tla": "CEL"}, "score": {"fullTime": {"home": 2, "away": 1}}}]}),

@@ -24,6 +24,12 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import fixture_providers as fp  # noqa: E402
 import sync_tournaments as st  # noqa: E402
 
+
+def _mkparent(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
+
+
 NOW = datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc)
 
 
@@ -110,9 +116,9 @@ def test_main_requests_only_the_champions_league_when_the_tournaments_are_done(
         tmp_path, capsys, monkeypatch):
     tg = tmp_path / "tournament-groups"
     tg.mkdir()
-    (tg / "euro-cup.json").write_text(json.dumps(
+    _mkparent(tg / "euro-cup" / "2024.json").write_text(json.dumps(
         _cache("2024-06-14T19:00:00Z", "2024-07-14T19:00:00Z")), encoding="utf-8")
-    (tg / "world-cup.json").write_text(json.dumps(
+    _mkparent(tg / "world-cup" / "2026.json").write_text(json.dumps(
         _cache("2026-06-11T19:00:00Z", "2026-07-19T19:00:00Z")), encoding="utf-8")
     monkeypatch.setattr(st, "graft_video_ids", lambda *_a, **_k: None)
     monkeypatch.setattr(st.time, "sleep", lambda *_: None)
@@ -127,7 +133,7 @@ def test_main_requests_only_the_champions_league_when_the_tournaments_are_done(
     out = capsys.readouterr().out
     assert "Euro Cup: 2024 edition complete" in out
     assert "World Cup: 2026 edition complete" in out
-    assert (tg / "ucl.json").exists()
+    assert (tg / "ucl" / "2026.json").exists()
     # The finished editions' files are untouched.
-    assert json.loads((tg / "euro-cup.json").read_text(encoding="utf-8"))["matches"][0]["utcDate"] \
+    assert json.loads((tg / "euro-cup" / "2024.json").read_text(encoding="utf-8"))["matches"][0]["utcDate"] \
         == "2024-07-14T19:00:00Z"

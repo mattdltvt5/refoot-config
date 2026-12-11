@@ -1,13 +1,14 @@
-"""Per-season file layout ({type}/{slug}/{season}.json) and its dual-writes.
+"""Per-season file layout ({type}/{slug}/{season}.json), now the only one.
 
-Every writer of a flat derived cache now also writes the per-season copy, and
-the flat (deprecated) path keeps exactly the content it always had: the Flutter
-app and the Web Admin read it until they switch. Covers:
+The flat tournament-groups/{slug}.json, home-index/{YYYY-MM}.json,
+home-index/index.json and reports/country-coverage.json are retired: nothing
+writes or reads them, and sync_tournaments deletes any left in the tree.
+Covers:
   * season keys at the 1 August boundary (leagues, UCL/UEL, home-index months)
     and tournament-year keys (World Cup / Euro / Copa);
-  * the dual-writes of sync_tournaments, build_home_index and country_coverage;
-  * the one-off migration script (on a temp tree, never the repo);
-  * the Web Admin's per-season read with its flat fallback.
+  * the per-season-only writes of sync_tournaments, build_home_index and
+    country_coverage, and the retired-file cleanup;
+  * the Web Admin's read of this season's report, then last season's.
 No network: every input is a local fixture written into tmp_path.
 """
 import json
@@ -21,7 +22,6 @@ import pytest
 
 import build_home_index as bhi
 import country_coverage as cc
-import migrate_per_season_files as mig
 import season_paths as sp
 import season_utils
 import sync_tournaments as st
@@ -107,7 +107,7 @@ def test_paths_follow_type_slug_season_layout(tmp_path):
     assert sp.home_index_month_path(tmp_path, "2026-08") == tmp_path / "home-index" / "2026" / "2026-08.json"
     assert sp.home_index_manifest_path(tmp_path, 2026) == tmp_path / "home-index" / "2026" / "index.json"
     assert sp.country_coverage_path(tmp_path, 2026) == tmp_path / "reports" / "country-coverage" / "2026.json"
-    assert cc.season_report_path(tmp_path / "reports" / "country-coverage.json", 2026) == \
+    assert cc.report_path(2026, tmp_path / "reports" / "country-coverage") == \
         sp.country_coverage_path(tmp_path, 2026)
 
 
@@ -121,75 +121,90 @@ def test_season_keys_agree_with_the_rights_registry_layout():
     assert "d.getUTCMonth() >= 7 ? d.getUTCFullYear() : d.getUTCFullYear() - 1" in admin
 
 
-# ── sync_tournaments: tournament-groups/{slug}/{season}.json ───────────────────
+# ── sync_tournaments: tournament-groups/{slug}/{season}.json only ──────────────
 
 
 def _wc(generated="2026-07-20T00:00:00Z", score=1):
     return {"generated_at": generated, "slug": "world-cup", "standings": [],
             "matches": [{"id": 9, "stage": "FINAL", "utcDate": "2026-07-19T19:00:00Z",
+                         "status": "FINISHED", "status_normalized": "finished",
                          "score": {"fullTime": {"home": score, "away": 0}}}],
-            "groupMatches": [{"match_id": 1, "utcDate": "2026-06-11T19:00:00Z"}]}
+            "groupMatches": [{"match_id": 1, "utcDate": "2026-06-11T19:00:00Z",
+                              "status": "FINISHED", "status_normalized": "finished"}]}
 
 
-def test_archive_dual_writes_world_cup_under_its_tournament_year(tmp_path):
-    flat = _write(tmp_path / "tournament-groups" / "world-cup.json", _wc())
-    before = flat.read_bytes()
-    dst = st.archive_season("world-cup", str(tmp_path))
+def test_world_cup_is_written_under_its_tournament_year_only(tmp_path):
+    dst = st.write_tournament("world-cup", _wc(), str(tmp_path))
     assert Path(dst) == tmp_path / "tournament-groups" / "world-cup" / "2026.json"
-    assert flat.read_bytes() == before          # old path untouched
-    assert _read(Path(dst)) == _read(flat)      # identical content
+    assert _read(Path(dst)) == _wc()
+    assert not (tmp_path / "tournament-groups" / "world-cup.json").exists()
 
 
-def test_archive_follows_every_change_including_generated_at(tmp_path):
-    flat = tmp_path / "tournament-groups" / "world-cup.json"
-    _write(flat, _wc())
-    st.archive_season("world-cup", str(tmp_path))
-    assert st.archive_season("world-cup", str(tmp_path)) is None  # nothing changed
-    # A timestamp-only change is copied too: the app's 7-day freshness gate
-    # reads generated_at on the current season's file.
-    _write(flat, _wc(generated="2026-07-21T00:00:00Z"))
-    dst = Path(st.archive_season("world-cup", str(tmp_path)))
-    assert dst.read_bytes() == flat.read_bytes()
-    _write(flat, _wc(generated="2026-07-22T00:00:00Z", score=2))
-    assert Path(st.archive_season("world-cup", str(tmp_path))).read_bytes() == flat.read_bytes()
+def test_every_write_lands_in_the_current_file_including_generated_at(tmp_path):
+    # The app's 7-day freshness gate reads generated_at on the current
+    # season's file, so a timestamp-only refresh must reach it.
+    st.write_tournament("world-cup", _wc(), str(tmp_path))
+    st.write_tournament("world-cup", _wc(generated="2026-07-21T00:00:00Z"), str(tmp_path))
+    current = st.current_path("world-cup", str(tmp_path))
+    assert _read(current)["generated_at"] == "2026-07-21T00:00:00Z"
 
 
-def test_archive_ucl_keeps_its_league_season(tmp_path):
+def test_ucl_keeps_its_league_season(tmp_path):
     ucl = {"generated_at": "x", "slug": "ucl", "season": 2026,
            "matches": _matches("2027-05-29T19:00:00Z")}
-    _write(tmp_path / "tournament-groups" / "ucl.json", ucl)
-    assert Path(st.archive_season("ucl", str(tmp_path))) == \
+    assert Path(st.write_tournament("ucl", ucl, str(tmp_path))) == \
         tmp_path / "tournament-groups" / "ucl" / "2026.json"
 
 
-def test_main_dual_writes_every_flat_file_even_unfetched_ones(tmp_path, monkeypatch):
+def test_main_leaves_unfetched_per_season_files_alone_and_drops_flat_ones(tmp_path, monkeypatch):
     tg = tmp_path / "tournament-groups"
-    _write(tg / "world-cup.json", _wc())
-    _write(tg / "euro-cup.json", {"slug": "euro-cup", "groupMatches": _matches("2024-06-14T19:00:00Z")})
-    _write(tg / "copa-america.json", {"slug": "copa-america", "season": 2024, "matches": [{"id": 1}]})
-    flats = {p.name: p.read_bytes() for p in tg.glob("*.json")}
+    kept = {
+        "world-cup/2026.json": _wc(),
+        "euro-cup/2024.json": {"slug": "euro-cup", "groupMatches": _matches("2024-06-14T19:00:00Z")},
+        "copa-america/2024.json": {"slug": "copa-america", "season": 2024, "matches": [{"id": 1}]},
+    }
+    for rel, obj in kept.items():
+        _write(tg / rel, obj)
+    for flat in ("world-cup.json", "euro-cup.json", "copa-america.json"):
+        _write(tg / flat, {"stale": True})
+    raw = {rel: (tg / rel).read_bytes() for rel in kept}
     monkeypatch.setattr(st, "tournament_providers", lambda api_key: [])  # nothing fetched
     monkeypatch.setattr(st, "graft_video_ids", lambda out_dir=".": None)
     st.main("unused-key", str(tmp_path))
-    assert {p.relative_to(tg).as_posix() for p in tg.rglob("*/*.json")} == {
-        "world-cup/2026.json", "euro-cup/2024.json", "copa-america/2024.json"}
-    for name, raw in flats.items():
-        assert (tg / name).read_bytes() == raw
-        slug = name[:-5]
-        (archived,) = (tg / slug).glob("*.json")
-        assert _read(archived) == json.loads(raw)
+    assert not list(tg.glob("*.json"))
+    assert {rel: (tg / rel).read_bytes() for rel in kept} == raw
 
 
-def test_graft_still_reads_only_the_flat_files(tmp_path):
-    # The graft rewrites the flat files; the per-season copy is refreshed after
-    # it (step 3), so a per-season folder must never be mistaken for a slug.
-    assert st.archive_slugs(str(tmp_path)) == []
-    _write(tmp_path / "tournament-groups" / "ucl.json", {"season": 2026})
-    _write(tmp_path / "tournament-groups" / "ucl" / "2025.json", {"season": 2025})
-    assert st.archive_slugs(str(tmp_path)) == ["ucl"]
+def test_current_file_is_the_newest_season_and_ignores_flat_files(tmp_path):
+    tg = tmp_path / "tournament-groups"
+    assert sp.current_tournament_file(tg, "ucl") is None
+    _write(tg / "ucl.json", {"season": 2027})              # retired: never read
+    _write(tg / "ucl" / "2025.json", {"season": 2025})
+    _write(tg / "ucl" / "2026.json", {"season": 2026})
+    _write(tg / "ucl" / "notes.json", {})                  # not a season
+    assert sp.current_tournament_file(tg, "ucl") == tg / "ucl" / "2026.json"
+    assert sp.tournament_slugs(tg) == ["ucl"]
 
 
-# ── build_home_index: home-index/{season}/... ──────────────────────────────────
+def test_remove_retired_flat_files_keeps_every_per_season_file(tmp_path):
+    flats = [tmp_path / "tournament-groups" / "ucl.json",
+             tmp_path / "home-index" / "2026-08.json",
+             tmp_path / "home-index" / "index.json",
+             tmp_path / "reports" / "country-coverage.json"]
+    keep = [tmp_path / "tournament-groups" / "ucl" / "2026.json",
+            tmp_path / "home-index" / "2026" / "2026-08.json",
+            tmp_path / "home-index" / "2026" / "index.json",
+            tmp_path / "reports" / "country-coverage" / "2026.json",
+            tmp_path / "reports" / "other.json"]
+    for p in flats + keep:
+        _write(p, {})
+    assert sorted(sp.remove_retired_flat_files(tmp_path)) == sorted(flats)
+    assert all(not p.exists() for p in flats)
+    assert all(p.exists() for p in keep)
+    assert sp.remove_retired_flat_files(tmp_path) == []   # idempotent
+
+
+# ── build_home_index: home-index/{season}/... only ─────────────────────────────
 
 
 def _manifest(months):
@@ -202,21 +217,17 @@ def _month_payload(month, gen="2026-08-02T00:00:00Z"):
             "dates": {f"{month}-15": {"ucl": [{"match_id": 1}]}}}
 
 
-def test_home_index_dual_writes_across_the_august_boundary(tmp_path, monkeypatch):
+def test_home_index_writes_per_season_across_the_august_boundary(tmp_path, monkeypatch):
     home = tmp_path / "home-index"
     monkeypatch.setattr(bhi, "HOME_INDEX_DIR", home)
     months = {m: _month_payload(m)["dates"] for m in ("2026-06", "2026-07", "2026-08")}
     manifest = _manifest(months)
     bhi.write_home_index(months, manifest)
 
-    # Flat (deprecated) files: exactly what they always were.
-    assert _read(home / "index.json") == manifest
-    for m in months:
-        assert _read(home / f"{m}.json") == _month_payload(m)
-    # Per-season copies: identical month files under their league season.
-    assert _read(home / "2025" / "2026-07.json") == _read(home / "2026-07.json")
-    assert _read(home / "2025" / "2026-06.json") == _read(home / "2026-06.json")
-    assert _read(home / "2026" / "2026-08.json") == _read(home / "2026-08.json")
+    assert not list(home.glob("*.json"))          # no flat months or manifest
+    assert _read(home / "2025" / "2026-06.json") == _month_payload("2026-06")
+    assert _read(home / "2025" / "2026-07.json") == _month_payload("2026-07")
+    assert _read(home / "2026" / "2026-08.json") == _month_payload("2026-08")
     assert _read(home / "2025" / "index.json") == {**manifest, "months": ["2026-06", "2026-07"]}
     assert _read(home / "2026" / "index.json") == {**manifest, "months": ["2026-08"]}
 
@@ -228,7 +239,6 @@ def test_home_index_prunes_stale_per_season_files(tmp_path, monkeypatch):
     bhi.write_home_index(months, _manifest(months))
     only_aug = {"2026-08": months["2026-08"]}
     bhi.write_home_index(only_aug, _manifest(only_aug))
-    assert not (home / "2026-07.json").exists()
     assert not (home / "2025" / "2026-07.json").exists()
     assert not (home / "2025" / "index.json").exists()
     assert (home / "2026" / "2026-08.json").exists()
@@ -245,21 +255,7 @@ def test_home_index_rerun_is_diff_free(tmp_path, monkeypatch):
     assert {p: p.read_bytes() for p in home.rglob("*.json")} == snap
 
 
-def test_home_index_copies_take_the_flat_files_stamp(tmp_path, monkeypatch):
-    # An unchanged flat file keeps its old generated_at; a per-season copy
-    # written later (first run after the switch) must equal it byte for byte.
-    home = tmp_path / "home-index"
-    monkeypatch.setattr(bhi, "HOME_INDEX_DIR", home)
-    months = {"2026-07": _month_payload("2026-07")["dates"]}
-    bhi.write_home_index(months, _manifest(months))
-    shutil.rmtree(home / "2025")
-    later = {**_manifest(months), "generated_at": "2026-12-08T00:00:00Z"}
-    bhi.write_home_index(months, later)
-    assert (home / "2025" / "2026-07.json").read_bytes() == (home / "2026-07.json").read_bytes()
-    assert _read(home / "2025" / "index.json")["generated_at"] == _read(home / "index.json")["generated_at"]
-
-
-def test_season_manifest_lists_new_tournament_archives_by_year(tmp_path, monkeypatch):
+def test_season_manifest_lists_tournament_archives_by_year(tmp_path, monkeypatch):
     tg = tmp_path / "tournament-groups"
     _write(tg / "world-cup" / "2026.json", {})
     _write(tg / "ucl" / "2025.json", {})
@@ -267,7 +263,7 @@ def test_season_manifest_lists_new_tournament_archives_by_year(tmp_path, monkeyp
     assert bhi._years_by_slug(tg) == {"ucl": [2026, 2025], "world-cup": [2026]}
 
 
-# ── country_coverage: reports/country-coverage/{season}.json ───────────────────
+# ── country_coverage: reports/country-coverage/{season}.json only ──────────────
 
 
 def _coverage_inputs(tmp_path):
@@ -275,94 +271,42 @@ def _coverage_inputs(tmp_path):
                        {"countries": [{"code": "US", "name": "US", "status": "live"}]})
     hl = tmp_path / "highlights"
     hl.mkdir()
-    return countries, hl, tmp_path / "reports" / "country-coverage.json"
+    return countries, hl, tmp_path / "reports" / "country-coverage"
 
 
-def test_coverage_dual_writes_an_identical_per_season_copy(tmp_path):
-    countries, hl, report = _coverage_inputs(tmp_path)
+def test_coverage_writes_the_season_report_only(tmp_path):
+    countries, hl, report_dir = _coverage_inputs(tmp_path)
     t = datetime(2026, 11, 23, 12, tzinfo=UTC)
-    assert cc.write_report(countries, hl, report, t) is True
-    copy = tmp_path / "reports" / "country-coverage" / "2026.json"
-    assert _read(copy) == _read(report)
-    assert _read(report)["generated_at"] == "2026-11-23T12:00:00Z"
+    assert cc.write_report(countries, hl, report_dir, t) is True
+    assert _read(report_dir / "2026.json")["generated_at"] == "2026-11-23T12:00:00Z"
+    assert not (tmp_path / "reports" / "country-coverage.json").exists()
+    assert cc.latest_report_path(report_dir) == report_dir / "2026.json"
 
 
 def test_coverage_season_key_rolls_over_on_1_august(tmp_path):
-    countries, hl, report = _coverage_inputs(tmp_path)
-    cc.write_report(countries, hl, report, datetime(2026, 7, 31, 23, 59, tzinfo=UTC))
-    flat = report.read_bytes()
-    assert (tmp_path / "reports" / "country-coverage" / "2025.json").exists()
-    # Same numbers on 1 August: the flat file is not rewritten (False), but the
-    # new season's copy is created, identical to it.
-    assert cc.write_report(countries, hl, report, datetime(2026, 8, 1, 0, 5, tzinfo=UTC)) is False
-    assert report.read_bytes() == flat
-    assert _read(tmp_path / "reports" / "country-coverage" / "2026.json") == json.loads(flat)
+    countries, hl, report_dir = _coverage_inputs(tmp_path)
+    assert cc.write_report(countries, hl, report_dir, datetime(2026, 7, 31, 23, 59, tzinfo=UTC))
+    assert (report_dir / "2025.json").exists()
+    # Same numbers on 1 August: the new season has no report yet, so it is written.
+    assert cc.write_report(countries, hl, report_dir, datetime(2026, 8, 1, 0, 5, tzinfo=UTC)) is True
+    assert _strip(_read(report_dir / "2026.json")) == _strip(_read(report_dir / "2025.json"))
+    assert cc.write_report(countries, hl, report_dir, datetime(2026, 8, 1, 1, 0, tzinfo=UTC)) is False
 
 
-def test_fetch_workflow_commits_the_per_season_report():
+def test_fetch_workflow_commits_per_season_files_and_drops_the_flat_report():
     wf = (ROOT / ".github" / "workflows" / "fetch-highlights.yml").read_text(encoding="utf-8")
-    assert "reports/country-coverage.json" in wf
     assert "if [ -d reports/country-coverage ]; then git add reports/country-coverage/; fi" in wf
-    # tournament-groups/ and home-index/ are added whole, so their season
-    # folders are committed with them.
+    assert "git rm -q --cached --ignore-unmatch reports/country-coverage.json" in wf
+    # tournament-groups/ and home-index/ are added whole, so the season
+    # folders and the flat files' deletions are both staged.
     assert re.search(r"git add highlights/ tournament-groups/ .*home-index/", wf)
 
 
-# ── One-off migration (temp tree only) ─────────────────────────────────────────
+def test_migration_script_is_gone():
+    assert not (ROOT / "scripts" / "migrate_per_season_files.py").exists()
 
 
-def _repo_tree(tmp_path):
-    root = tmp_path / "repo"
-    _write(root / "tournament-groups" / "world-cup.json", _wc())
-    _write(root / "tournament-groups" / "ucl.json", {"slug": "ucl", "season": 2026, "matches": []})
-    _write(root / "tournament-groups" / "ucl" / "2026.json", {"slug": "ucl", "season": 2026, "matches": []})
-    for m in ("2026-07", "2026-08"):
-        _write(root / "home-index" / f"{m}.json", _month_payload(m))
-    _write(root / "home-index" / "index.json", _manifest(["2026-07", "2026-08"]))
-    _write(root / "reports" / "country-coverage.json", {"generated_at": "g", "matches": 3})
-    return root
-
-
-def test_migration_dry_run_writes_nothing(tmp_path, capsys):
-    root = _repo_tree(tmp_path)
-    before = sorted(p.relative_to(root) for p in root.rglob("*"))
-    assert mig.main(["--root", str(root)]) == 0
-    out = capsys.readouterr().out
-    assert "would copy tournament-groups/world-cup.json -> tournament-groups/world-cup/2026.json" in out
-    assert "ucl/2026.json" not in out  # already up to date
-    assert sorted(p.relative_to(root) for p in root.rglob("*")) == before
-
-
-def test_migration_apply_copies_bytes_and_is_idempotent(tmp_path, capsys):
-    root = _repo_tree(tmp_path)
-    flats = {p: p.read_bytes() for p in root.glob("*/*.json")}
-    now = datetime(2026, 12, 8, tzinfo=UTC)
-    mig.apply(mig.plan(root, now))
-    for p, raw in flats.items():
-        assert p.read_bytes() == raw  # flat files never touched
-    assert (root / "tournament-groups" / "world-cup" / "2026.json").read_bytes() == \
-        flats[root / "tournament-groups" / "world-cup.json"]
-    assert (root / "home-index" / "2025" / "2026-07.json").read_bytes() == \
-        flats[root / "home-index" / "2026-07.json"]
-    assert _read(root / "home-index" / "2025" / "index.json")["months"] == ["2026-07"]
-    assert _read(root / "home-index" / "2026" / "index.json")["months"] == ["2026-08"]
-    assert _read(root / "reports" / "country-coverage" / "2026.json") == {"generated_at": "g", "matches": 3}
-    assert mig.plan(root, now) == []
-
-
-def test_migration_matches_what_the_writers_produce(tmp_path, monkeypatch):
-    # Seeding with the script, then running the writer, changes nothing.
-    root = _repo_tree(tmp_path)
-    mig.apply(mig.plan(root, datetime(2026, 12, 8, tzinfo=UTC)))
-    snap = {p: p.read_bytes() for p in root.rglob("*.json")}
-    assert st.archive_season("world-cup", str(root)) is None
-    monkeypatch.setattr(bhi, "HOME_INDEX_DIR", root / "home-index")
-    months = {m: _month_payload(m)["dates"] for m in ("2026-07", "2026-08")}
-    bhi.write_home_index(months, _manifest(months))
-    assert {p: p.read_bytes() for p in root.rglob("*.json")} == snap
-
-
-# ── Web Admin: per-season first, flat fallback ─────────────────────────────────
+# ── Web Admin: this season, then the last one ──────────────────────────────────
 
 ADMIN = (ROOT / "admin.html").read_text(encoding="utf-8")
 
@@ -380,12 +324,13 @@ def _js_function(name: str) -> str:
             return prefix + ADMIN[start:i]
 
 
-def test_admin_reads_per_season_report_before_the_flat_one():
+def test_admin_reads_this_seasons_report_then_last_seasons():
     body = _js_function("loadCountries")
     assert re.search(r"fetchFirstOk\(\[base \+ countryReportSeasonFile\(season\) \+ bust,\s*"
-                     r"base \+ COUNTRY_REPORT_FILE \+ bust\]\)", body)
+                     r"base \+ countryReportSeasonFile\(season - 1\) \+ bust\]\)", body)
     assert "const season = leagueSeasonOf(new Date());" in body
-    assert "const COUNTRY_REPORT_FILE   = 'reports/country-coverage.json';" in ADMIN
+    assert "COUNTRY_REPORT_FILE" not in ADMIN
+    assert "'reports/country-coverage.json'" not in ADMIN   # no fetch of the flat file
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
@@ -409,8 +354,8 @@ const fake = (status) => async (url) => { seen.push(url); return { ok: status[ur
 """
     out = json.loads(subprocess.run(["node", "-e", script], capture_output=True, text=True,
                                     check=True).stdout)
-    assert out["both"] == "a"            # per-season wins, flat not even fetched
-    assert out["fallback"] == "b"        # missing per-season -> flat path
+    assert out["both"] == "a"            # this season wins, last season not fetched
+    assert out["fallback"] == "b"        # no report yet (1 August) -> last season's
     assert out["none"] is False
     assert out["thrown"] == "b"
     assert out["seen"][:3] == ["a", "a", "b"]

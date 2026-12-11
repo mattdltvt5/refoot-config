@@ -351,13 +351,13 @@ def test_sync_tournaments_writes_the_same_paths_and_shape(tmp_path, monkeypatch)
          patch.object(fp, "fd_fetch_matches", side_effect=lambda *a, **k: json.loads(json.dumps(MATCHES))):
         sync_tournaments.main("k", out_dir=str(tmp_path))
     for _, _, slug in BEFORE_TOURNAMENTS:
-        written = json.loads((tmp_path / "tournament-groups" / f"{slug}.json").read_text(encoding="utf-8"))
+        written = json.loads((tmp_path / "tournament-groups" / slug / "2026.json").read_text(encoding="utf-8"))
         expected = sync_tournaments.build_tournament_data(
             slug, json.loads(json.dumps(STANDINGS)), json.loads(json.dumps(MATCHES)), {})
         drop = lambda d: {k: v for k, v in d.items() if k != "generated_at"}  # noqa: E731
         assert drop(written) == drop(expected)
-        # The per-season archive is still written next to it.
-        assert (tmp_path / "tournament-groups" / slug / "2026.json").exists()
+        # Per-season only: the retired flat file is not written.
+        assert not (tmp_path / "tournament-groups" / f"{slug}.json").exists()
 
 
 def test_tournament_http_error_keeps_existing_cache(tmp_path, capsys, monkeypatch):

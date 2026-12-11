@@ -301,7 +301,7 @@ def load_fixture_records(comp: str, slug: str, season: int) -> "list[dict] | Non
     if comp in DOMESTIC_LEAGUE_COMPS:
         data = load_json_file(FIXTURES_DIR / slug / f"{season}.json")
         return None if data is None else list(data.get("fixtures") or [])
-    data = load_json_file(REPO_ROOT / "tournament-groups" / f"{slug}.json")
+    data = load_json_file(REPO_ROOT / "tournament-groups" / slug / f"{season}.json")
     if data is None:
         return None
     if data.get("season") not in (None, season):
