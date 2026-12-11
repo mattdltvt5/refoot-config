@@ -1,28 +1,40 @@
 {
   "schema_version": 2,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "day_basis": "America/Los_Angeles",
-  "units_used": 4381,
-  "last_updated": "2026-12-11T04:36:47Z",
+  "units_used": 43,
+  "last_updated": "2026-12-11T10:01:52Z",
   "jobs": {
     "fetch-highlights": {
-      "units": 4242,
+      "units": 43,
       "methods": {
-        "playlistItems.list": 3801,
-        "playlists.list": 31,
-        "videos.list": 410
-      }
-    },
-    "gap-finder": {
-      "units": 139,
-      "methods": {
-        "channels.list": 7,
-        "playlistItems.list": 130,
-        "videos.list": 2
+        "playlistItems.list": 40,
+        "videos.list": 3
       }
     }
   },
   "history": {
+    "2026-12-10": {
+      "units_used": 4381,
+      "jobs": {
+        "fetch-highlights": {
+          "units": 4242,
+          "methods": {
+            "playlistItems.list": 3801,
+            "playlists.list": 31,
+            "videos.list": 410
+          }
+        },
+        "gap-finder": {
+          "units": 139,
+          "methods": {
+            "channels.list": 7,
+            "playlistItems.list": 130,
+            "videos.list": 2
+          }
+        }
+      }
+    },
     "2026-12-09": {
       "units_used": 6020,
       "jobs": {
