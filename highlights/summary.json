@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T21:36:20Z",
+  "generated_at": "2026-12-11T21:41:18Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5561,16 +5561,20 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 565888,
               "home": "Hamburger SV",
               "away": "FC Schalke 04",
               "date": "2026-12-11",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }
