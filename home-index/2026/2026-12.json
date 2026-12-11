@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:36:51Z",
+  "generated_at": "2026-12-11T02:06:36Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -3780,6 +3780,22 @@
                 "videoId": "C7jAuE69Pf0",
                 "region": {
                   "allowed": [
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "vuq6uLBDPrk",
+                "region": {
+                  "blocked": [
+                    "AU",
+                    "CN",
+                    "HK",
+                    "JP",
+                    "KR",
+                    "NZ",
+                    "SG",
+                    "TH",
                     "US"
                   ]
                 }
