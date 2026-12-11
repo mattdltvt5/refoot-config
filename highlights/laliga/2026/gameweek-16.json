@@ -2,14 +2,99 @@
   "competition": "LaLiga",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-11T22:01:34Z",
+  "generated_at": "2026-12-11T22:11:29Z",
   "matches": [
     {
       "match_id": 564783,
       "home_team": "Elche CF",
       "away_team": "Sevilla FC",
       "date": "2026-12-11",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "YPHi_6Afj34",
+          "title": "ELCHE CF 0 - 0 SEVILLA FC | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-11",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        },
+        {
+          "video_id": "xPxoLdCXOE8",
+          "title": "Elche vs. Sevilla | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-11",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-11T22:11:20Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "US",
+          "GB",
+          "IE",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCLy9lmj_0cqffXUzbGHNmYA",
+          "UCeY_BssoWHlT-juP90UcZZg"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

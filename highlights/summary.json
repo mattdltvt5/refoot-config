@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T22:06:21Z",
+  "generated_at": "2026-12-11T22:11:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2567,16 +2567,21 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 1,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 564783,
               "home": "Elche CF",
               "away": "Sevilla FC",
               "date": "2026-12-11",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
