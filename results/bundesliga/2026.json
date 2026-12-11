@@ -1,7 +1,7 @@
 {
   "competition": "Bundesliga",
   "season": 2026,
-  "generated_at": "2026-12-11T21:26:18Z",
+  "generated_at": "2026-12-11T21:31:17Z",
   "results": {
     "565776": {
       "status": "FINISHED",
@@ -1298,6 +1298,18 @@
       },
       "utcDate": "2026-12-06T16:30:00Z",
       "first_finished_at": "2026-12-06T18:36:08Z"
+    },
+    "565888": {
+      "status": "FINISHED",
+      "score": {
+        "fullTime": {
+          "home": 1,
+          "away": 3
+        },
+        "winner": "AWAY_TEAM"
+      },
+      "utcDate": "2026-12-11T19:30:00Z",
+      "first_finished_at": "2026-12-11T21:31:17Z"
     }
   }
 }
