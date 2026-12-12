@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:46:23Z",
+  "generated_at": "2026-12-12T19:51:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1240,7 +1240,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 3,
+          "total": 4,
           "covered": 0,
           "matches": [
             {
@@ -1265,6 +1265,15 @@
               "match_id": 560691,
               "home": "Fulham FC",
               "away": "Brentford FC",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560689,
+              "home": "Manchester City FC",
+              "away": "Chelsea FC",
               "date": "2026-12-12",
               "covered": false,
               "status": "finished",
@@ -5713,7 +5722,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 6,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 565888,
@@ -5773,9 +5782,13 @@
               "home": "Borussia Mönchengladbach",
               "away": "Eintracht Frankfurt",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }
