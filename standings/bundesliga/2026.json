@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:16:59.250610Z",
+  "generated_at": "2026-12-12T16:31:54.391130Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -13,15 +13,15 @@
         "tla": "BVB",
         "crest": "https://crests.football-data.org/4.png"
       },
-      "playedGames": 12,
-      "form": "W,L,W,W,D",
-      "won": 8,
+      "playedGames": 13,
+      "form": "W,W,L,W,W",
+      "won": 9,
       "draw": 3,
       "lost": 1,
-      "points": 27,
-      "goalsFor": 19,
-      "goalsAgainst": 9,
-      "goalDifference": 10
+      "points": 30,
+      "goalsFor": 23,
+      "goalsAgainst": 11,
+      "goalDifference": 12
     },
     {
       "position": 2,
@@ -89,15 +89,15 @@
         "tla": "RBL",
         "crest": "https://crests.football-data.org/721.png"
       },
-      "playedGames": 12,
-      "form": "L,D,W,W,W",
+      "playedGames": 13,
+      "form": "L,L,D,W,W",
       "won": 7,
       "draw": 1,
-      "lost": 4,
+      "lost": 5,
       "points": 22,
-      "goalsFor": 35,
-      "goalsAgainst": 19,
-      "goalDifference": 16
+      "goalsFor": 36,
+      "goalsAgainst": 23,
+      "goalDifference": 13
     },
     {
       "position": 6,
@@ -121,6 +121,25 @@
     {
       "position": 7,
       "team": {
+        "id": 719,
+        "name": "SV 07 Elversberg",
+        "shortName": "Elversberg",
+        "tla": "ELV",
+        "crest": "https://crests.football-data.org/719.png"
+      },
+      "playedGames": 13,
+      "form": "W,W,L,L,L",
+      "won": 6,
+      "draw": 1,
+      "lost": 6,
+      "points": 19,
+      "goalsFor": 26,
+      "goalsAgainst": 27,
+      "goalDifference": -1
+    },
+    {
+      "position": 8,
+      "team": {
         "id": 19,
         "name": "Eintracht Frankfurt",
         "shortName": "Frankfurt",
@@ -138,7 +157,7 @@
       "goalDifference": -3
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 16,
         "name": "FC Augsburg",
@@ -146,18 +165,56 @@
         "tla": "FCA",
         "crest": "https://crests.football-data.org/16.png"
       },
-      "playedGames": 12,
-      "form": "W,W,W,L,L",
+      "playedGames": 13,
+      "form": "L,W,W,W,L",
       "won": 5,
       "draw": 3,
-      "lost": 4,
+      "lost": 5,
       "points": 18,
-      "goalsFor": 29,
-      "goalsAgainst": 21,
-      "goalDifference": 8
+      "goalsFor": 31,
+      "goalsAgainst": 25,
+      "goalDifference": 6
     },
     {
-      "position": 9,
+      "position": 10,
+      "team": {
+        "id": 10,
+        "name": "VfB Stuttgart",
+        "shortName": "Stuttgart",
+        "tla": "VFB",
+        "crest": "https://crests.football-data.org/10.png"
+      },
+      "playedGames": 13,
+      "form": "W,L,D,D,W",
+      "won": 5,
+      "draw": 2,
+      "lost": 6,
+      "points": 17,
+      "goalsFor": 21,
+      "goalsAgainst": 23,
+      "goalDifference": -2
+    },
+    {
+      "position": 11,
+      "team": {
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
+      },
+      "playedGames": 13,
+      "form": "W,L,W,D,L",
+      "won": 4,
+      "draw": 4,
+      "lost": 5,
+      "points": 16,
+      "goalsFor": 20,
+      "goalsAgainst": 18,
+      "goalDifference": 2
+    },
+    {
+      "position": 12,
       "team": {
         "id": 15,
         "name": "1. FSV Mainz 05",
@@ -176,26 +233,7 @@
       "goalDifference": 0
     },
     {
-      "position": 10,
-      "team": {
-        "id": 719,
-        "name": "SV 07 Elversberg",
-        "shortName": "Elversberg",
-        "tla": "ELV",
-        "crest": "https://crests.football-data.org/719.png"
-      },
-      "playedGames": 12,
-      "form": "W,L,L,L,W",
-      "won": 5,
-      "draw": 1,
-      "lost": 6,
-      "points": 16,
-      "goalsFor": 22,
-      "goalsAgainst": 26,
-      "goalDifference": -4
-    },
-    {
-      "position": 11,
+      "position": 13,
       "team": {
         "id": 7,
         "name": "Hamburger SV",
@@ -214,26 +252,7 @@
       "goalDifference": -15
     },
     {
-      "position": 12,
-      "team": {
-        "id": 10,
-        "name": "VfB Stuttgart",
-        "shortName": "Stuttgart",
-        "tla": "VFB",
-        "crest": "https://crests.football-data.org/10.png"
-      },
-      "playedGames": 12,
-      "form": "L,D,D,W,W",
-      "won": 4,
-      "draw": 2,
-      "lost": 6,
-      "points": 14,
-      "goalsFor": 19,
-      "goalsAgainst": 22,
-      "goalDifference": -3
-    },
-    {
-      "position": 13,
+      "position": 14,
       "team": {
         "id": 29,
         "name": "SC Paderborn 07",
@@ -241,34 +260,15 @@
         "tla": "SCP",
         "crest": "https://crests.football-data.org/29.png"
       },
-      "playedGames": 12,
-      "form": "L,W,L,D,D",
+      "playedGames": 13,
+      "form": "L,L,W,L,D",
       "won": 3,
       "draw": 4,
-      "lost": 5,
+      "lost": 6,
       "points": 13,
-      "goalsFor": 16,
-      "goalsAgainst": 17,
-      "goalDifference": -1
-    },
-    {
-      "position": 14,
-      "team": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
-      },
-      "playedGames": 12,
-      "form": "L,W,D,L,D",
-      "won": 3,
-      "draw": 4,
-      "lost": 5,
-      "points": 13,
-      "goalsFor": 16,
-      "goalsAgainst": 17,
-      "goalDifference": -1
+      "goalsFor": 17,
+      "goalsAgainst": 21,
+      "goalDifference": -4
     },
     {
       "position": 15,
@@ -317,15 +317,15 @@
         "tla": "UNB",
         "crest": "https://crests.football-data.org/28.png"
       },
-      "playedGames": 12,
-      "form": "L,L,L,L,D",
+      "playedGames": 13,
+      "form": "L,L,L,L,L",
       "won": 1,
       "draw": 4,
-      "lost": 7,
+      "lost": 8,
       "points": 7,
-      "goalsFor": 10,
-      "goalsAgainst": 30,
-      "goalDifference": -20
+      "goalsFor": 11,
+      "goalsAgainst": 32,
+      "goalDifference": -21
     },
     {
       "position": 18,

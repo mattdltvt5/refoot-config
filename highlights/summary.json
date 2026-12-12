@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:26:16Z",
+  "generated_at": "2026-12-12T16:31:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5637,7 +5637,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -5652,6 +5652,15 @@
                 "CH",
                 "AT"
               ]
+            },
+            {
+              "match_id": 565890,
+              "home": "1. FC Köln",
+              "away": "RB Leipzig",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
