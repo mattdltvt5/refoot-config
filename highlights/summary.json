@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:31:25Z",
+  "generated_at": "2026-12-12T19:36:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2601,7 +2601,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 3,
+          "total": 4,
           "covered": 3,
           "matches": [
             {
@@ -2641,6 +2641,15 @@
                 "BR",
                 "AR"
               ]
+            },
+            {
+              "match_id": 564779,
+              "home": "Málaga CF",
+              "away": "FC Barcelona",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },

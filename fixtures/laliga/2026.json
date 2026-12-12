@@ -1,7 +1,7 @@
 {
   "competition": "LaLiga",
   "season": 2026,
-  "generated_at": "2026-12-12T19:31:19Z",
+  "generated_at": "2026-12-12T19:36:18Z",
   "fixtures": [
     {
       "match_id": 564634,
@@ -4769,12 +4769,13 @@
         "fullTime": {
           "home": 0,
           "away": 6
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-12T17:30:00Z",
-      "lastUpdated": "2026-12-12T19:28:42Z"
+      "lastUpdated": "2026-12-12T19:31:55Z"
     },
     {
       "match_id": 564785,
