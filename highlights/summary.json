@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:41:23Z",
+  "generated_at": "2026-12-12T21:46:35Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2650,14 +2650,7 @@
               "away": "FC Barcelona",
               "date": "2026-12-12",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "CA",
-                "ES",
-                "MX",
-                "BR",
-                "AR"
-              ]
+              "status": "finished"
             }
           ]
         },
@@ -4172,7 +4165,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 3,
+          "total": 4,
           "covered": 3,
           "matches": [
             {
@@ -4207,6 +4200,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558490,
+              "home": "Como 1907",
+              "away": "Bologna FC 1909",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
@@ -6844,7 +6846,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 2,
+          "total": 4,
           "covered": 2,
           "matches": [
             {
@@ -6896,6 +6898,24 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 559595,
+              "home": "OGC Nice",
+              "away": "Racing Club de Lens",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 559599,
+              "home": "Le Havre AC",
+              "away": "Le Mans FC",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

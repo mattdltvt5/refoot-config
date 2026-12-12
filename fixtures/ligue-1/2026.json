@@ -1,7 +1,7 @@
 {
   "competition": "Ligue 1",
   "season": 2026,
-  "generated_at": "2026-12-12T21:41:18Z",
+  "generated_at": "2026-12-12T21:46:19Z",
   "fixtures": [
     {
       "match_id": 559715,
@@ -3715,12 +3715,13 @@
         "fullTime": {
           "home": 1,
           "away": 2
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-12T19:45:00Z",
-      "lastUpdated": "2026-12-12T21:39:23Z"
+      "lastUpdated": "2026-12-12T21:43:39Z"
     },
     {
       "match_id": 559597,
@@ -3750,7 +3751,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-12T19:45:00Z",
-      "lastUpdated": "2026-12-12T21:39:23Z"
+      "lastUpdated": "2026-12-12T21:44:43Z"
     },
     {
       "match_id": 559598,
@@ -3780,7 +3781,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-12T19:45:00Z",
-      "lastUpdated": "2026-12-12T21:39:23Z"
+      "lastUpdated": "2026-12-12T21:44:43Z"
     },
     {
       "match_id": 559599,
@@ -3805,12 +3806,13 @@
         "fullTime": {
           "home": 2,
           "away": 0
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-12T19:45:00Z",
-      "lastUpdated": "2026-12-12T21:38:19Z"
+      "lastUpdated": "2026-12-12T21:44:43Z"
     },
     {
       "match_id": 559601,
