@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:26:27Z",
+  "generated_at": "2026-12-12T19:31:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5697,7 +5697,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 5,
+          "total": 6,
           "covered": 2,
           "matches": [
             {
@@ -5752,6 +5752,15 @@
                 "CH",
                 "AT"
               ]
+            },
+            {
+              "match_id": 565892,
+              "home": "Borussia Mönchengladbach",
+              "away": "Eintracht Frankfurt",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
