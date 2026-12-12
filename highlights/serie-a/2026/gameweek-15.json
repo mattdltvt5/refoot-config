@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-12T16:01:33Z",
+  "generated_at": "2026-12-12T16:26:15Z",
   "matches": [
     {
       "match_id": 558491,
@@ -65,7 +65,40 @@
       "home_team": "Cagliari Calcio",
       "away_team": "Venezia FC",
       "date": "2026-12-12",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "6Ia1Q7FUkwE",
+          "title": "Cagliari vs. Venezia: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-12",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-12T16:26:15Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCKPvGWyCL62gKy-i_Fz_CJA",
+          "UCnEHLZTZugy5GHk8yhTH1JA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

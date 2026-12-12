@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:16:15Z",
+  "generated_at": "2026-12-12T16:26:39Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -5142,7 +5142,18 @@
             "awayScore": 0,
             "status": "FINISHED",
             "utcDate": "2026-12-12T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "6Ia1Q7FUkwE",
+            "videoOptions": [
+              {
+                "videoId": "6Ia1Q7FUkwE",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558492,
@@ -5326,11 +5337,11 @@
               "tla": "PFC",
               "crest": "https://crests.football-data.org/1045.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-12T16:15:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 559595,
