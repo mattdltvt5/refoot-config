@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:56:17Z",
+  "generated_at": "2026-12-12T16:01:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4106,7 +4106,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -4119,6 +4119,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558494,
+              "home": "Cagliari Calcio",
+              "away": "Venezia FC",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
