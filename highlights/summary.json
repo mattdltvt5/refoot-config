@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:46:22Z",
+  "generated_at": "2026-12-12T22:51:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6874,7 +6874,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 6,
-          "covered": 3,
+          "covered": 4,
           "matches": [
             {
               "match_id": 559602,
@@ -6957,9 +6957,8 @@
               "home": "Stade Brestois 29",
               "away": "ES Troyes AC",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
