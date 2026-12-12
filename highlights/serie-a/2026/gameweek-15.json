@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-12T21:46:25Z",
+  "generated_at": "2026-12-12T22:06:32Z",
   "matches": [
     {
       "match_id": 558491,
@@ -177,7 +177,40 @@
       "home_team": "Como 1907",
       "away_team": "Bologna FC 1909",
       "date": "2026-12-12",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "TfmUmzYmkPE",
+          "title": "Como vs. Bologna: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-12",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-12T22:06:39Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCCSgBfz78cc9JmIN7a7MCSg",
+          "UCaUywe79ysewBvPXljIZ__w"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

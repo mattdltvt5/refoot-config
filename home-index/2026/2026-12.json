@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:02:01Z",
+  "generated_at": "2026-12-12T22:07:10Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -4976,7 +4976,8 @@
             "awayScore": 3,
             "status": "FINISHED",
             "utcDate": "2026-12-12T17:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "vzFtX1wyCSA"
           }
         ]
       },
@@ -5247,9 +5248,9 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-12T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           }
         ]
       },
@@ -5359,7 +5360,18 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-12T19:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "TfmUmzYmkPE",
+            "videoOptions": [
+              {
+                "videoId": "TfmUmzYmkPE",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },

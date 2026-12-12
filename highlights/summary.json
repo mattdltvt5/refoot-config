@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:01:39Z",
+  "generated_at": "2026-12-12T22:06:40Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1241,7 +1241,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 4,
-          "covered": 3,
+          "covered": 4,
           "matches": [
             {
               "match_id": 560686,
@@ -1272,9 +1272,8 @@
               "home": "Manchester City FC",
               "away": "Chelsea FC",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
@@ -2607,7 +2606,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 4,
+          "total": 5,
           "covered": 4,
           "matches": [
             {
@@ -2648,6 +2647,15 @@
               "date": "2026-12-12",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 564785,
+              "home": "Real Betis Balompié",
+              "away": "Real Racing Club de Santander",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
@@ -4163,7 +4171,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 4,
-          "covered": 3,
+          "covered": 4,
           "matches": [
             {
               "match_id": 558491,
@@ -4203,9 +4211,26 @@
               "home": "Como 1907",
               "away": "Bologna FC 1909",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
