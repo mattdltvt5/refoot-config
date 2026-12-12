@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:21:19Z",
+  "generated_at": "2026-12-12T17:26:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2602,7 +2602,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 3,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 564783,
@@ -2620,7 +2620,6 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "US",
                 "CA",
                 "ES",
                 "MX",
@@ -2633,9 +2632,16 @@
               "home": "Villarreal CF",
               "away": "Rayo Vallecano de Madrid",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
