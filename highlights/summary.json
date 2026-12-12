@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:36:22Z",
+  "generated_at": "2026-12-12T18:41:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6805,7 +6805,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 2,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 559602,
@@ -6837,9 +6837,25 @@
               "home": "Paris Saint-Germain FC",
               "away": "Paris FC",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }

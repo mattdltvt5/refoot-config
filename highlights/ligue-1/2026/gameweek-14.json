@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-12T18:21:19Z",
+  "generated_at": "2026-12-12T18:41:18Z",
   "matches": [
     {
       "match_id": 559602,
@@ -52,7 +52,43 @@
       "home_team": "Paris Saint-Germain FC",
       "away_team": "Paris FC",
       "date": "2026-12-12",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "rGB9-EadeCE",
+          "title": "Paris Saint-Germain vs Paris FC | HIGHLIGHTS | Ligue 1 | 12/12/2026 | beIN SPORTS USA",
+          "published_at": "2026-12-12",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-12T18:41:21Z",
+        "sources": "f26754db93",
+        "covered": [
+          "US",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCYh5fX_dsAbmpoh5Ihee45A",
+          "UCt9a_qP9CqHCNwilf-iULag"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
