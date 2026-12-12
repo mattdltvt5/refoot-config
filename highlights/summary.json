@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:06:40Z",
+  "generated_at": "2026-12-12T22:11:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2607,7 +2607,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 5,
-          "covered": 4,
+          "covered": 5,
           "matches": [
             {
               "match_id": 564783,
@@ -2653,9 +2653,14 @@
               "home": "Real Betis Balompié",
               "away": "Real Racing Club de Santander",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
