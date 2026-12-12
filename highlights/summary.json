@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:21:29Z",
+  "generated_at": "2026-12-12T15:26:28Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2567,7 +2567,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 2,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 564783,
@@ -2582,9 +2582,16 @@
               "home": "Levante UD",
               "away": "Deportivo Alavés",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
