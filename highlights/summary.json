@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:46:35Z",
+  "generated_at": "2026-12-12T21:51:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6846,7 +6846,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 4,
+          "total": 6,
           "covered": 2,
           "matches": [
             {
@@ -6912,6 +6912,24 @@
               "match_id": 559599,
               "home": "Le Havre AC",
               "away": "Le Mans FC",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 559597,
+              "home": "Angers SCO",
+              "away": "RC Strasbourg Alsace",
+              "date": "2026-12-12",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 559598,
+              "home": "Stade Brestois 29",
+              "away": "ES Troyes AC",
               "date": "2026-12-12",
               "covered": false,
               "status": "finished",
