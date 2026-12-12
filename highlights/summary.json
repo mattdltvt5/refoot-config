@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:11:29Z",
+  "generated_at": "2026-12-12T19:16:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4157,7 +4157,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 3,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 558491,
@@ -4186,9 +4186,26 @@
               "home": "US Lecce",
               "away": "US Sassuolo Calcio",
               "date": "2026-12-12",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }

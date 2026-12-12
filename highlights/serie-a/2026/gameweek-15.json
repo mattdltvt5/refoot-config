@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-12T19:06:17Z",
+  "generated_at": "2026-12-12T19:16:16Z",
   "matches": [
     {
       "match_id": 558491,
@@ -121,7 +121,40 @@
       "home_team": "US Lecce",
       "away_team": "US Sassuolo Calcio",
       "date": "2026-12-12",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "7z2Ah275D-M",
+          "title": "Lecce vs. Sassuolo: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-12",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-12T19:16:23Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCok6j2Pw2VsM-QYP_bmwU6g",
+          "UCzc84VvVxLbeCQ2wYXV0VOg"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

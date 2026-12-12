@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T19:11:22Z",
+  "generated_at": "2026-12-12T19:16:46Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -4970,7 +4970,7 @@
               "crest": "https://crests.football-data.org/61.png"
             },
             "homeScore": 2,
-            "awayScore": 1,
+            "awayScore": 2,
             "status": "IN_PLAY",
             "utcDate": "2026-12-12T17:30:00Z",
             "status_normalized": "live"
@@ -5146,7 +5146,7 @@
               "crest": "https://crests.football-data.org/81.png"
             },
             "homeScore": 0,
-            "awayScore": 3,
+            "awayScore": 4,
             "status": "IN_PLAY",
             "utcDate": "2026-12-12T17:30:00Z",
             "status_normalized": "live"
@@ -5240,7 +5240,18 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-12T17:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "7z2Ah275D-M",
+            "videoOptions": [
+              {
+                "videoId": "7z2Ah275D-M",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558490,
@@ -5390,7 +5401,7 @@
               "crest": "https://crests.football-data.org/19.png"
             },
             "homeScore": 2,
-            "awayScore": 1,
+            "awayScore": 2,
             "status": "IN_PLAY",
             "utcDate": "2026-12-12T17:30:00Z",
             "status_normalized": "live"
