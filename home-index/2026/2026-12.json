@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:31:31Z",
+  "generated_at": "2026-12-13T16:37:09Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -6078,7 +6078,18 @@
             "awayScore": 3,
             "status": "FINISHED",
             "utcDate": "2026-12-13T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "RNF4hcMGwJo",
+            "videoOptions": [
+              {
+                "videoId": "RNF4hcMGwJo",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558493,
@@ -6150,7 +6161,22 @@
             "awayScore": 4,
             "status": "FINISHED",
             "utcDate": "2026-12-13T14:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "k_jj6c9QYFY",
+            "videoOptions": [
+              {
+                "videoId": "k_jj6c9QYFY",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565891,

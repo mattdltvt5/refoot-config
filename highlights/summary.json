@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:31:39Z",
+  "generated_at": "2026-12-13T16:36:24Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4206,7 +4206,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 6,
-          "covered": 5,
+          "covered": 6,
           "matches": [
             {
               "match_id": 558491,
@@ -4268,9 +4268,26 @@
               "home": "FC Internazionale Milano",
               "away": "Torino FC",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
@@ -5764,7 +5781,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 7,
-          "covered": 3,
+          "covered": 4,
           "matches": [
             {
               "match_id": 565888,
@@ -5834,9 +5851,13 @@
               "home": "1. FSV Mainz 05",
               "away": "SC Freiburg",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }
