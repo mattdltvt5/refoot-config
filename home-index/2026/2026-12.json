@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:26:16Z",
+  "generated_at": "2026-12-13T14:41:33Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -5829,7 +5829,7 @@
               "crest": "https://crests.football-data.org/bournemouth.png"
             },
             "homeScore": 1,
-            "awayScore": 0,
+            "awayScore": 1,
             "status": "IN_PLAY",
             "utcDate": "2026-12-13T14:00:00Z",
             "status_normalized": "live"
@@ -5998,7 +5998,18 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-13T11:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "XDyV5243jlY",
+            "videoOptions": [
+              {
+                "videoId": "XDyV5243jlY",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558495,
@@ -6016,8 +6027,8 @@
               "tla": "TOR",
               "crest": "https://crests.football-data.org/586.png"
             },
-            "homeScore": 0,
-            "awayScore": 1,
+            "homeScore": 1,
+            "awayScore": 2,
             "status": "IN_PLAY",
             "utcDate": "2026-12-13T14:00:00Z",
             "status_normalized": "live"
