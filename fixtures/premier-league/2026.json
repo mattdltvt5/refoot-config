@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-13T15:56:12Z",
+  "generated_at": "2026-12-13T16:01:26Z",
   "fixtures": [
     {
       "match_id": 560542,
@@ -4495,7 +4495,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-13T14:00:00Z",
-      "lastUpdated": "2026-12-13T15:53:15Z"
+      "lastUpdated": "2026-12-13T15:59:38Z"
     },
     {
       "match_id": 560685,
@@ -4525,7 +4525,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-13T14:00:00Z",
-      "lastUpdated": "2026-12-13T15:53:15Z"
+      "lastUpdated": "2026-12-13T15:59:39Z"
     },
     {
       "match_id": 560688,
@@ -4550,12 +4550,13 @@
         "fullTime": {
           "home": 4,
           "away": 1
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-13T14:00:00Z",
-      "lastUpdated": "2026-12-13T15:54:19Z"
+      "lastUpdated": "2026-12-13T15:58:35Z"
     },
     {
       "match_id": 560687,
