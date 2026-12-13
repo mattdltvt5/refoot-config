@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T09:46:15Z",
+  "generated_at": "2026-12-13T09:51:21Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6843,7 +6843,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 6,
-          "covered": 4,
+          "covered": 6,
           "matches": [
             {
               "match_id": 559602,
@@ -6900,8 +6900,25 @@
               "home": "OGC Nice",
               "away": "Racing Club de Lens",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 559599,
@@ -6916,8 +6933,25 @@
               "home": "Angers SCO",
               "away": "RC Strasbourg Alsace",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 559598,
