@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:01:47Z",
+  "generated_at": "2026-12-13T19:06:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6967,7 +6967,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 8,
-          "covered": 7,
+          "covered": 8,
           "matches": [
             {
               "match_id": 559602,
@@ -7115,9 +7115,25 @@
               "home": "Stade Rennais FC 1901",
               "away": "AS Monaco FC",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }

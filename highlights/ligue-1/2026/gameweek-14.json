@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-13T18:21:19Z",
+  "generated_at": "2026-12-13T19:06:18Z",
   "matches": [
     {
       "match_id": 559602,
@@ -254,7 +254,43 @@
       "home_team": "Stade Rennais FC 1901",
       "away_team": "AS Monaco FC",
       "date": "2026-12-13",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "MMv5MwAqK80",
+          "title": "Rennes vs Monaco | HIGHLIGHTS  Ligue 1 | 12/13/2026 | beIN SPORTS USA",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-13T19:06:18Z",
+        "sources": "f26754db93",
+        "covered": [
+          "US",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC96bdUrtQVEqx_OmKwFAgXg",
+          "UCHy548EHHX9f-ETJlm18Jiw"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
