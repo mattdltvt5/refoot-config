@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:21:49.135246Z",
+  "generated_at": "2026-12-13T18:26:43.921879Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -51,15 +51,15 @@
         "tla": "FCB",
         "crest": "https://crests.football-data.org/5.png"
       },
-      "playedGames": 12,
-      "form": "W,D,D,W,D",
+      "playedGames": 13,
+      "form": "L,W,D,D,W",
       "won": 7,
       "draw": 5,
-      "lost": 0,
+      "lost": 1,
       "points": 26,
-      "goalsFor": 31,
-      "goalsAgainst": 10,
-      "goalDifference": 21
+      "goalsFor": 32,
+      "goalsAgainst": 13,
+      "goalDifference": 19
     },
     {
       "position": 4,
@@ -235,6 +235,25 @@
     {
       "position": 13,
       "team": {
+        "id": 2,
+        "name": "TSG 1899 Hoffenheim",
+        "shortName": "Hoffenheim",
+        "tla": "TSG",
+        "crest": "https://crests.football-data.org/2.png"
+      },
+      "playedGames": 13,
+      "form": "W,D,L,L,W",
+      "won": 5,
+      "draw": 1,
+      "lost": 7,
+      "points": 16,
+      "goalsFor": 20,
+      "goalsAgainst": 24,
+      "goalDifference": -4
+    },
+    {
+      "position": 14,
+      "team": {
         "id": 7,
         "name": "Hamburger SV",
         "shortName": "HSV",
@@ -252,7 +271,7 @@
       "goalDifference": -15
     },
     {
-      "position": 14,
+      "position": 15,
       "team": {
         "id": 29,
         "name": "SC Paderborn 07",
@@ -269,25 +288,6 @@
       "goalsFor": 17,
       "goalsAgainst": 21,
       "goalDifference": -4
-    },
-    {
-      "position": 15,
-      "team": {
-        "id": 2,
-        "name": "TSG 1899 Hoffenheim",
-        "shortName": "Hoffenheim",
-        "tla": "TSG",
-        "crest": "https://crests.football-data.org/2.png"
-      },
-      "playedGames": 12,
-      "form": "D,L,L,W,L",
-      "won": 4,
-      "draw": 1,
-      "lost": 7,
-      "points": 13,
-      "goalsFor": 17,
-      "goalsAgainst": 23,
-      "goalDifference": -6
     },
     {
       "position": 16,
