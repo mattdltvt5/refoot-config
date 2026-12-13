@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:41:21Z",
+  "generated_at": "2026-12-13T21:46:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2732,7 +2732,6 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "US",
                 "CA",
                 "ES",
                 "MX",
@@ -7000,7 +6999,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -7168,6 +7167,15 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 559594,
+              "home": "Olympique Lyonnais",
+              "away": "Olympique de Marseille",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

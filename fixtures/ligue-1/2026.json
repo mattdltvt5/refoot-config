@@ -1,7 +1,7 @@
 {
   "competition": "Ligue 1",
   "season": 2026,
-  "generated_at": "2026-12-13T21:41:17Z",
+  "generated_at": "2026-12-13T21:46:15Z",
   "fixtures": [
     {
       "match_id": 559715,
@@ -3901,12 +3901,13 @@
         "fullTime": {
           "home": 1,
           "away": 2
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-13T19:45:00Z",
-      "lastUpdated": "2026-12-13T21:34:34Z"
+      "lastUpdated": "2026-12-13T21:45:14Z"
     },
     {
       "match_id": 559587,

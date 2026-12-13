@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:41:17Z",
+  "generated_at": "2026-12-13T21:47:00Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -6108,6 +6108,16 @@
                     "VE"
                   ]
                 }
+              },
+              {
+                "videoId": "ZXSRobnR9Dc",
+                "region": {
+                  "allowed": [
+                    "UM",
+                    "US",
+                    "VI"
+                  ]
+                }
               }
             ]
           },
@@ -6127,7 +6137,7 @@
               "tla": "OSA",
               "crest": "https://crests.football-data.org/79.png"
             },
-            "homeScore": 3,
+            "homeScore": 4,
             "awayScore": 0,
             "status": "IN_PLAY",
             "utcDate": "2026-12-13T20:00:00Z",
@@ -6473,9 +6483,9 @@
             },
             "homeScore": 1,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-13T19:45:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           }
         ]
       }
