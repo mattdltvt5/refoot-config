@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:37:03Z",
+  "generated_at": "2026-12-13T17:41:17Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -6048,11 +6048,11 @@
               "tla": "GET",
               "crest": "https://crests.football-data.org/82.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-13T17:30:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 564780,
@@ -6253,7 +6253,7 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-13T16:30:00Z",
             "status_normalized": "live"
           },
