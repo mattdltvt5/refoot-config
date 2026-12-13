@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:16:29Z",
+  "generated_at": "2026-12-13T17:21:35Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2633,7 +2633,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 6,
+          "total": 7,
           "covered": 6,
           "matches": [
             {
@@ -2690,6 +2690,15 @@
                 "BR",
                 "AR"
               ]
+            },
+            {
+              "match_id": 564781,
+              "home": "RC Deportivo La Coruña",
+              "away": "Athletic Club",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
