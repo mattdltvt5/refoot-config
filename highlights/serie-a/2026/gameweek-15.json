@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-13T21:51:25Z",
+  "generated_at": "2026-12-13T22:11:16Z",
   "matches": [
     {
       "match_id": 558491,
@@ -364,7 +364,40 @@
       "home_team": "SSC Napoli",
       "away_team": "AC Milan",
       "date": "2026-12-13",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "ZG1jMW41BUk",
+          "title": "Napoli vs. Milan: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-13T22:11:20Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCKcx1uK38H4AOkmfv4ywlrg",
+          "UCTnCzHi0P6MH83er5OfZbzQ"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
