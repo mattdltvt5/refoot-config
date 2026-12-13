@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-13T22:26:12Z",
+  "generated_at": "2026-12-13T23:41:30Z",
   "matches": [
     {
       "match_id": 559602,
@@ -224,15 +224,41 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "yWOqE3S4pGc",
+          "title": "COUP DE CANON de Mbamba, Lorient VIENT À BOUT de Lille | 14ème journée - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "allowed": [
+              "FR"
+            ]
+          }
+        },
+        {
+          "video_id": "fnNtgDqFntI",
+          "title": "FC LORIENT - LOSC LILLE (2-0) | Week 14 - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "FR"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-13T19:36:26Z",
+        "checks": 3,
+        "last": "2026-12-13T23:41:29Z",
         "sources": "f26754db93",
         "covered": [
           "US",
-          "CA"
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
