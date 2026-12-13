@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:36:29Z",
+  "generated_at": "2026-12-13T19:41:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2643,7 +2643,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 8,
-          "covered": 7,
+          "covered": 8,
           "matches": [
             {
               "match_id": 564783,
@@ -2720,9 +2720,16 @@
               "home": "Real Sociedad de Fútbol",
               "away": "Getafe CF",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
