@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:31:30Z",
+  "generated_at": "2026-12-13T18:36:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1240,7 +1240,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 7,
+          "total": 8,
           "covered": 4,
           "matches": [
             {
@@ -1297,6 +1297,15 @@
               "match_id": 560685,
               "home": "Brighton & Hove Albion FC",
               "away": "Everton FC",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560687,
+              "home": "Coventry City FC",
+              "away": "Aston Villa FC",
               "date": "2026-12-13",
               "covered": false,
               "status": "finished",
@@ -4286,22 +4295,7 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "GB",
-                "IE",
-                "CA",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
+                "IT"
               ]
             }
           ]
@@ -5796,7 +5790,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 8,
-          "covered": 4,
+          "covered": 5,
           "matches": [
             {
               "match_id": 565888,
@@ -5879,9 +5873,13 @@
               "home": "TSG 1899 Hoffenheim",
               "away": "FC Bayern München",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }

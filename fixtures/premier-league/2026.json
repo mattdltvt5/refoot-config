@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-13T18:31:19Z",
+  "generated_at": "2026-12-13T18:36:12Z",
   "fixtures": [
     {
       "match_id": 560542,
@@ -4583,12 +4583,13 @@
         "fullTime": {
           "home": 0,
           "away": 6
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-13T16:30:00Z",
-      "lastUpdated": "2026-12-13T18:28:59Z"
+      "lastUpdated": "2026-12-13T18:32:11Z"
     },
     {
       "match_id": 560683,
