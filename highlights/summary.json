@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:31:28Z",
+  "generated_at": "2026-12-13T17:36:19Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6951,7 +6951,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 7,
-          "covered": 6,
+          "covered": 7,
           "matches": [
             {
               "match_id": 559602,
@@ -7074,9 +7074,25 @@
               "home": "FC Lorient",
               "away": "Lille OSC",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }

@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-13T16:06:22Z",
+  "generated_at": "2026-12-13T17:36:12Z",
   "matches": [
     {
       "match_id": 559602,
@@ -211,7 +211,43 @@
       "home_team": "FC Lorient",
       "away_team": "Lille OSC",
       "date": "2026-12-13",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "v102P40OmzY",
+          "title": "Lorient vs Lille | HIGHLIGHTS Ligue 1 | 12/13/2026 | beIN SPORTS USA",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "CA",
+              "PR",
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-13T17:36:18Z",
+        "sources": "f26754db93",
+        "covered": [
+          "US",
+          "CA"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC1LeTxFgKYwMeQjRjLyGRTQ",
+          "UCae9u1pNGzaklyZC8OKkeCQ"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
