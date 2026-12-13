@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:12:05Z",
+  "generated_at": "2026-12-13T22:27:02Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -6513,7 +6513,30 @@
             "awayScore": 2,
             "status": "FINISHED",
             "utcDate": "2026-12-13T19:45:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "3L7fEGHbGzk",
+            "videoOptions": [
+              {
+                "videoId": "3L7fEGHbGzk",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "W0JgicM2ujA",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              }
+            ]
           }
         ]
       }
