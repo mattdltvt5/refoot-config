@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-13T22:01:24Z",
+  "generated_at": "2026-12-13T22:06:18Z",
   "matches": [
     {
       "match_id": 564783,
@@ -788,7 +788,42 @@
       "home_team": "Real Madrid CF",
       "away_team": "CA Osasuna",
       "date": "2026-12-13",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "vkVEGFQZEmc",
+          "title": "DOMINATION AT THE BERNABEU 🔥 Real Madrid vs. Osasuna | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-13T22:06:30Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC2JTagDPIChbcEeiLjypuYA",
+          "UCWV3obpZVGgJ3j9FVhEjF2Q"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

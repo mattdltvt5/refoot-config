@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:01:30Z",
+  "generated_at": "2026-12-13T22:06:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1241,7 +1241,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 9,
-          "covered": 4,
+          "covered": 8,
           "matches": [
             {
               "match_id": 560686,
@@ -1280,36 +1280,32 @@
               "home": "Arsenal FC",
               "away": "AFC Bournemouth",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560682,
               "home": "Sunderland AFC",
               "away": "Nottingham Forest FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560685,
               "home": "Brighton & Hove Albion FC",
               "away": "Everton FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560687,
               "home": "Coventry City FC",
               "away": "Aston Villa FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560683,
@@ -2652,7 +2648,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 9,
-          "covered": 8,
+          "covered": 9,
           "matches": [
             {
               "match_id": 564783,
@@ -2744,9 +2740,26 @@
               "home": "Real Madrid CF",
               "away": "CA Osasuna",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         },
