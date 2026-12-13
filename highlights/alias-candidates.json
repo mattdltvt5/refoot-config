@@ -1,9 +1,36 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-12T01:45:43Z",
+  "generated_at": "2026-12-13T00:23:29Z",
   "season": 2026,
-  "estimated_youtube_units": 0,
-  "candidates": {},
+  "estimated_youtube_units": 44,
+  "candidates": {
+    "Bundesliga": {
+      "1. FC Köln": [
+        {
+          "alias": "1. fc",
+          "occurrences": 1,
+          "current_tokens": [
+            "1. fc koln",
+            "1. fc koln",
+            "fc koln",
+            "fc koln",
+            "koln",
+            "koln",
+            "cologne"
+          ],
+          "evidence": [
+            {
+              "video_id": "pq0q9ydfL5s",
+              "title": "VfB Stuttgart vs. 1. FC Union Berlin | Matchday 13 - Bundesliga 2026/27",
+              "published": "2026-12-12",
+              "channel": "Bundesliga",
+              "channel_id": "UC6UL29enLNe4mqwTfAyeNuw"
+            }
+          ]
+        }
+      ]
+    }
+  },
   "flags": [],
   "note": ""
 }
