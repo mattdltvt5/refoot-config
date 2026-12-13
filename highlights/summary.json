@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:46:31Z",
+  "generated_at": "2026-12-13T21:51:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4252,7 +4252,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 7,
+          "total": 8,
           "covered": 7,
           "matches": [
             {
@@ -4331,6 +4331,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558489,
+              "home": "SSC Napoli",
+              "away": "AC Milan",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
