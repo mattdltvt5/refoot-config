@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:57:04.173760Z",
+  "generated_at": "2026-12-13T18:21:56.705996Z",
   "competition": "Ligue 1",
   "slug": "ligue-1",
   "season": 2026,
@@ -89,18 +89,37 @@
         "tla": "ASM",
         "crest": "https://crests.football-data.org/548.png"
       },
-      "playedGames": 13,
-      "form": "W,W,D,D,L",
+      "playedGames": 14,
+      "form": "L,W,W,D,D",
       "won": 6,
       "draw": 5,
-      "lost": 2,
+      "lost": 3,
       "points": 23,
-      "goalsFor": 19,
-      "goalsAgainst": 14,
-      "goalDifference": 5
+      "goalsFor": 21,
+      "goalsAgainst": 18,
+      "goalDifference": 3
     },
     {
       "position": 6,
+      "team": {
+        "id": 529,
+        "name": "Stade Rennais FC 1901",
+        "shortName": "Stade Rennais",
+        "tla": "REN",
+        "crest": "https://crests.football-data.org/529.png"
+      },
+      "playedGames": 14,
+      "form": "W,W,L,D,L",
+      "won": 7,
+      "draw": 2,
+      "lost": 5,
+      "points": 23,
+      "goalsFor": 32,
+      "goalsAgainst": 30,
+      "goalDifference": 2
+    },
+    {
+      "position": 7,
       "team": {
         "id": 521,
         "name": "Lille OSC",
@@ -119,7 +138,7 @@
       "goalDifference": 3
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 525,
         "name": "FC Lorient",
@@ -138,7 +157,7 @@
       "goalDifference": 3
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 512,
         "name": "Stade Brestois 29",
@@ -157,7 +176,7 @@
       "goalDifference": 6
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 546,
         "name": "Racing Club de Lens",
@@ -176,7 +195,7 @@
       "goalDifference": 5
     },
     {
-      "position": 10,
+      "position": 11,
       "team": {
         "id": 522,
         "name": "OGC Nice",
@@ -193,25 +212,6 @@
       "goalsFor": 22,
       "goalsAgainst": 19,
       "goalDifference": 3
-    },
-    {
-      "position": 11,
-      "team": {
-        "id": 529,
-        "name": "Stade Rennais FC 1901",
-        "shortName": "Stade Rennais",
-        "tla": "REN",
-        "crest": "https://crests.football-data.org/529.png"
-      },
-      "playedGames": 13,
-      "form": "W,L,D,L,L",
-      "won": 6,
-      "draw": 2,
-      "lost": 5,
-      "points": 20,
-      "goalsFor": 28,
-      "goalsAgainst": 28,
-      "goalDifference": 0
     },
     {
       "position": 12,
