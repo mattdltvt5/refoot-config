@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-13T17:21:27Z",
+  "generated_at": "2026-12-13T17:26:16Z",
   "matches": [
     {
       "match_id": 564783,
@@ -604,7 +604,78 @@
       "home_team": "RC Deportivo La Coruña",
       "away_team": "Athletic Club",
       "date": "2026-12-13",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "K3Mgvzhjaqg",
+          "title": "RC DEPORTIVO 1 - 1 ATHLETIC CLUB | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-13T17:26:28Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "GB",
+          "IE",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCUiLE_NqFKarAXFhhmXiIFA",
+          "UCY2s1XaPzO60Hu6M_YZCTgA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
