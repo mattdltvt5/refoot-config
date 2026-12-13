@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:16:21Z",
+  "generated_at": "2026-12-13T19:21:26Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4230,7 +4230,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 7,
-          "covered": 6,
+          "covered": 7,
           "matches": [
             {
               "match_id": 558491,
@@ -4303,9 +4303,26 @@
               "home": "Parma Calcio 1913",
               "away": "ACF Fiorentina",
               "date": "2026-12-13",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
