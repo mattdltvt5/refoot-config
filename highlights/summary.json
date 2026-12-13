@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:26:28Z",
+  "generated_at": "2026-12-13T20:31:25Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5830,7 +5830,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 8,
+          "total": 9,
           "covered": 5,
           "matches": [
             {
@@ -5921,6 +5921,15 @@
                 "CH",
                 "AT"
               ]
+            },
+            {
+              "match_id": 565885,
+              "home": "SV Werder Bremen",
+              "away": "Bayer 04 Leverkusen",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
