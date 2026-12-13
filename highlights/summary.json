@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:36:27Z",
+  "generated_at": "2026-12-13T13:41:21Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4162,7 +4162,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 4,
+          "total": 5,
           "covered": 4,
           "matches": [
             {
@@ -4208,6 +4208,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558498,
+              "home": "SS Lazio",
+              "away": "AS Roma",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
