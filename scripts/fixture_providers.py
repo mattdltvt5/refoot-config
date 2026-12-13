@@ -115,10 +115,33 @@ FD_STATUSES = frozenset({
 })
 
 
+# Undocumented codes football-data.org serves for a documented status. During the
+# 2026 World Cup it sent "LIVE" on match objects between IN_PLAY copies of the
+# same game (WC final, 2026-07-19; last seen in the cache 2026-08-25). Without
+# this alias sanitize_status would publish such a copy as SCHEDULED with no
+# score, and the app would show a game in play as "Started". "LIVE" is mapped to
+# IN_PLAY only - never PAUSED: it says nothing about half-time.
+FD_STATUS_ALIASES = {"LIVE": "IN_PLAY"}
+
+
+def canonical_status(status, match_id=None):
+    """[status] with a football-data alias (FD_STATUS_ALIASES) replaced by the
+    documented status it stands for, logging one info line when it does; any
+    other value is returned unchanged."""
+    if isinstance(status, str) and status in FD_STATUS_ALIASES:
+        mapped = FD_STATUS_ALIASES[status]
+        log.info(f"match {match_id}: football-data status {status!r} published as {mapped}")
+        return mapped
+    return status
+
+
 def sanitize_status(status, full_time: dict, match_id=None) -> tuple[str, dict]:
-    """(status, score.fullTime) safe to publish: a status football-data.org
-    doesn't document becomes SCHEDULED with no score (an unreadable status
-    can't vouch for a result), with a warning. Known statuses pass unchanged."""
+    """(status, score.fullTime) safe to publish: a football-data alias ("LIVE")
+    becomes its documented status (IN_PLAY) with its score; a status
+    football-data.org doesn't document becomes SCHEDULED with no score (an
+    unreadable status can't vouch for a result), with a warning. Known statuses
+    pass unchanged."""
+    status = canonical_status(status, match_id)
     if status in FD_STATUSES:
         return status, full_time
     log.warning(
@@ -158,6 +181,7 @@ STATUS_NORMALIZED_VALUES = frozenset({
 _FD_NORMALIZED = {
     "SCHEDULED": "time_tbc", "TIMED": "not_started",
     "IN_PLAY": "live", "PAUSED": "live",
+    "LIVE": "live",          # FD_STATUS_ALIASES: published as IN_PLAY
     "EXTRA_TIME": None, "PENALTY_SHOOTOUT": None,
     "FINISHED": "finished", "SUSPENDED": "suspended", "POSTPONED": "postponed",
     "CANCELLED": "cancelled", "AWARDED": "awarded",

@@ -102,8 +102,9 @@ jobs:
       # tournament-groups/*.json (incl. copa-america) from the highlights just
       # written.  football-data.org only — NO API-Sports calls (Copa scores stay
       # owned by scripts/sync_copa_tournament.py's weekly job).  This is what
-      # keeps knockout SCORES/STATUS fresh on the ~4-hour cadence instead of the
-      # old weekly roster cron.
+      # keeps knockout SCORES/STATUS fresh on this workflow's cadence (dispatched
+      # about every 5 minutes by cron-job.org) instead of the old weekly roster
+      # cron.
       - name: Refresh tournament cache (scores, status, video IDs)
         run: python scripts/sync_tournaments.py
 

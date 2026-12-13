@@ -26,7 +26,9 @@ def _fd_match(status, home=0, away=0, mid=564698, **extra):
 
 
 def test_unknown_status_becomes_scheduled_without_a_score():
-    for bad in ("2026-10-10 12:00:00Z", "", None, "LIVE", "finished"):
+    # "LIVE" is a football-data alias for IN_PLAY (test_fd_live_alias.py), not
+    # unreadable; a lower-case or otherwise unknown code still is.
+    for bad in ("2026-10-10 12:00:00Z", "", None, "live", "Live", "finished"):
         assert sanitize_status(bad, {"home": 0, "away": 0}) == (
             "SCHEDULED", {"home": None, "away": None})
 
