@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:56:25Z",
+  "generated_at": "2026-12-13T22:01:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2651,7 +2651,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -2738,6 +2738,15 @@
                 "BR",
                 "AR"
               ]
+            },
+            {
+              "match_id": 564780,
+              "home": "Real Madrid CF",
+              "away": "CA Osasuna",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
