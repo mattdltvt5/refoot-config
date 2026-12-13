@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:26:22Z",
+  "generated_at": "2026-12-13T18:31:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5795,7 +5795,7 @@
         {
           "gameweek": "GW13",
           "stem": "gameweek-13",
-          "total": 7,
+          "total": 8,
           "covered": 4,
           "matches": [
             {
@@ -5873,6 +5873,15 @@
                 "CH",
                 "AT"
               ]
+            },
+            {
+              "match_id": 565891,
+              "home": "TSG 1899 Hoffenheim",
+              "away": "FC Bayern München",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
