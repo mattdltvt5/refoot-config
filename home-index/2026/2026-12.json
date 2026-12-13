@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:56:19Z",
+  "generated_at": "2026-12-13T15:11:55Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -5786,7 +5786,7 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "PAUSED",
             "utcDate": "2026-12-13T14:00:00Z",
             "status_normalized": "live"
           },
@@ -5808,7 +5808,7 @@
             },
             "homeScore": 1,
             "awayScore": 0,
-            "status": "IN_PLAY",
+            "status": "PAUSED",
             "utcDate": "2026-12-13T14:00:00Z",
             "status_normalized": "live"
           },
@@ -5902,9 +5902,56 @@
             },
             "homeScore": 2,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-13T13:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "_M0kCeGlO1w",
+            "videoOptions": [
+              {
+                "videoId": "_M0kCeGlO1w",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564781,

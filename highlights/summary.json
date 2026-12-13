@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:01:25Z",
+  "generated_at": "2026-12-13T15:11:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2606,8 +2606,8 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 5,
-          "covered": 5,
+          "total": 6,
+          "covered": 6,
           "matches": [
             {
               "match_id": 564783,
@@ -2648,6 +2648,22 @@
               "date": "2026-12-12",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 564787,
+              "home": "Club Atlético de Madrid",
+              "away": "Valencia CF",
+              "date": "2026-12-13",
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
