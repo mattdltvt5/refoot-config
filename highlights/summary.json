@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:01:29Z",
+  "generated_at": "2026-12-13T21:06:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1240,7 +1240,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 8,
+          "total": 9,
           "covered": 4,
           "matches": [
             {
@@ -1306,6 +1306,15 @@
               "match_id": 560687,
               "home": "Coventry City FC",
               "away": "Aston Villa FC",
+              "date": "2026-12-13",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560683,
+              "home": "Crystal Palace FC",
+              "away": "Manchester United FC",
               "date": "2026-12-13",
               "covered": false,
               "status": "finished",
