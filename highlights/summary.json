@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T08:06:18Z",
+  "generated_at": "2026-12-14T09:06:15Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5817,7 +5817,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 9,
-          "covered": 8,
+          "covered": 9,
           "matches": [
             {
               "match_id": 565888,
@@ -5863,8 +5863,13 @@
               "home": "VfB Stuttgart",
               "away": "1. FC Union Berlin",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565887,

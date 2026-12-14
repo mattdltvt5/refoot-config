@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T05:21:45Z",
+  "generated_at": "2026-12-14T09:06:30Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -5520,7 +5520,22 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-12T14:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "DdXBz6ev0Jo",
+            "videoOptions": [
+              {
+                "videoId": "DdXBz6ev0Jo",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565887,
