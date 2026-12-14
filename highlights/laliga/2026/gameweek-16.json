@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-13T19:41:17Z",
+  "generated_at": "2026-12-14T05:21:31Z",
   "matches": [
     {
       "match_id": 564783,
@@ -572,16 +572,25 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "maSaUo9JiEc",
+          "title": "Atlético de Madrid 2-2 Valencia | ⚽ Copete (OG) & Grimaldo | HIGHLIGHTS - 26/27 LaLiga, MD16",
+          "published_at": "2026-12-13",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 3,
-        "last": "2026-12-13T21:21:19Z",
+        "checks": 4,
+        "last": "2026-12-14T05:21:27Z",
         "sources": "ae039d450e",
         "covered": [
           "US",
           "GB",
           "IE",
+          "CA",
+          "ES",
           "FR"
         ],
         "countries": [
@@ -664,16 +673,25 @@
               "VI"
             ]
           }
+        },
+        {
+          "video_id": "SMFVsNt_24Q",
+          "title": "Resumen del RC Deportivo 1 - 1 Athletic Club",
+          "published_at": "2026-12-13",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-13T19:31:36Z",
+        "checks": 3,
+        "last": "2026-12-13T23:36:17Z",
         "sources": "ae039d450e",
         "covered": [
           "US",
           "GB",
           "IE",
+          "CA",
+          "ES",
           "FR"
         ],
         "countries": [
@@ -743,15 +761,38 @@
               "VE"
             ]
           }
+        },
+        {
+          "video_id": "ZXSRobnR9Dc",
+          "title": "Real Sociedad vs. Getafe | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        },
+        {
+          "video_id": "2MguxYv3zc0",
+          "title": "⚽ REAL SOCIEDAD 2-0 GETAFE CF | RESUMEN JORNADA 16 | LALIGA EA SPORTS",
+          "published_at": "2026-12-13",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-13T19:41:26Z",
+        "checks": 3,
+        "last": "2026-12-14T01:51:19Z",
         "sources": "ae039d450e",
         "covered": [
+          "US",
           "GB",
           "IE",
+          "CA",
+          "ES",
           "FR"
         ],
         "countries": [
@@ -765,6 +806,60 @@
         "clubs": [
           "UC34fUqq4rxJc0cj5Hart0zQ",
           "UCfeqewEKWQ8CXY8OiXoMxxw"
+        ],
+        "club_rules": 1
+      }
+    },
+    {
+      "match_id": 564780,
+      "home_team": "Real Madrid CF",
+      "away_team": "CA Osasuna",
+      "date": "2026-12-13",
+      "videos": [
+        {
+          "video_id": "vkVEGFQZEmc",
+          "title": "DOMINATION AT THE BERNABEU 🔥 Real Madrid vs. Osasuna | LALIGA Highlights | ESPN FC",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "UM",
+              "US",
+              "VI"
+            ]
+          }
+        },
+        {
+          "video_id": "an9PI50Rtns",
+          "title": "HIGHLIGHTS | Real Madrid 5-0 Osasuna | LaLiga",
+          "published_at": "2026-12-13",
+          "tier_used": 1,
+          "region": {}
+        }
+      ],
+      "alternatives": {
+        "checks": 2,
+        "last": "2026-12-14T00:11:21Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC2JTagDPIChbcEeiLjypuYA",
+          "UCWV3obpZVGgJ3j9FVhEjF2Q"
         ],
         "club_rules": 1
       }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:56:58.613630Z",
+  "generated_at": "2026-12-13T23:41:52.672706Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -45,6 +45,25 @@
     {
       "position": 3,
       "team": {
+        "id": 98,
+        "name": "AC Milan",
+        "shortName": "Milan",
+        "tla": "MIL",
+        "crest": "https://crests.football-data.org/98.png"
+      },
+      "playedGames": 15,
+      "form": "D,W,W,W,W",
+      "won": 10,
+      "draw": 4,
+      "lost": 1,
+      "points": 34,
+      "goalsFor": 31,
+      "goalsAgainst": 15,
+      "goalDifference": 16
+    },
+    {
+      "position": 4,
+      "team": {
         "id": 100,
         "name": "AS Roma",
         "shortName": "Roma",
@@ -60,25 +79,6 @@
       "goalsFor": 41,
       "goalsAgainst": 14,
       "goalDifference": 27
-    },
-    {
-      "position": 4,
-      "team": {
-        "id": 98,
-        "name": "AC Milan",
-        "shortName": "Milan",
-        "tla": "MIL",
-        "crest": "https://crests.football-data.org/98.png"
-      },
-      "playedGames": 14,
-      "form": "W,W,W,W,W",
-      "won": 10,
-      "draw": 3,
-      "lost": 1,
-      "points": 33,
-      "goalsFor": 30,
-      "goalsAgainst": 14,
-      "goalDifference": 16
     },
     {
       "position": 5,
@@ -165,14 +165,14 @@
         "tla": "NAP",
         "crest": "https://crests.football-data.org/113.png"
       },
-      "playedGames": 14,
-      "form": "L,D,W,D,L",
+      "playedGames": 15,
+      "form": "D,L,D,W,D",
       "won": 5,
-      "draw": 4,
+      "draw": 5,
       "lost": 5,
-      "points": 19,
-      "goalsFor": 19,
-      "goalsAgainst": 15,
+      "points": 20,
+      "goalsFor": 20,
+      "goalsAgainst": 16,
       "goalDifference": 4
     },
     {

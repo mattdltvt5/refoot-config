@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:31:34Z",
+  "generated_at": "2026-12-14T11:51:17Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1241,7 +1241,7 @@
           "gameweek": "GW15",
           "stem": "gameweek-15",
           "total": 9,
-          "covered": 4,
+          "covered": 9,
           "matches": [
             {
               "match_id": 560686,
@@ -1280,45 +1280,40 @@
               "home": "Arsenal FC",
               "away": "AFC Bournemouth",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560682,
               "home": "Sunderland AFC",
               "away": "Nottingham Forest FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560685,
               "home": "Brighton & Hove Albion FC",
               "away": "Everton FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560687,
               "home": "Coventry City FC",
               "away": "Aston Villa FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560683,
               "home": "Crystal Palace FC",
               "away": "Manchester United FC",
               "date": "2026-12-13",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
@@ -2651,8 +2646,8 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 8,
-          "covered": 8,
+          "total": 9,
+          "covered": 9,
           "matches": [
             {
               "match_id": 564783,
@@ -2700,14 +2695,7 @@
               "away": "Valencia CF",
               "date": "2026-12-13",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "CA",
-                "ES",
-                "MX",
-                "BR",
-                "AR"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 564781,
@@ -2715,14 +2703,7 @@
               "away": "Athletic Club",
               "date": "2026-12-13",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "CA",
-                "ES",
-                "MX",
-                "BR",
-                "AR"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 564786,
@@ -2730,15 +2711,15 @@
               "away": "Getafe CF",
               "date": "2026-12-13",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "US",
-                "CA",
-                "ES",
-                "MX",
-                "BR",
-                "AR"
-              ]
+              "status": "finished"
+            },
+            {
+              "match_id": 564780,
+              "home": "Real Madrid CF",
+              "away": "CA Osasuna",
+              "date": "2026-12-13",
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
@@ -4253,8 +4234,8 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 7,
-          "covered": 7,
+          "total": 8,
+          "covered": 8,
           "matches": [
             {
               "match_id": 558491,
@@ -4326,6 +4307,17 @@
               "match_id": 558493,
               "home": "Parma Calcio 1913",
               "away": "ACF Fiorentina",
+              "date": "2026-12-13",
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "IT"
+              ]
+            },
+            {
+              "match_id": 558489,
+              "home": "SSC Napoli",
+              "away": "AC Milan",
               "date": "2026-12-13",
               "covered": true,
               "status": "finished",
@@ -5825,7 +5817,7 @@
           "gameweek": "GW13",
           "stem": "gameweek-13",
           "total": 9,
-          "covered": 6,
+          "covered": 9,
           "matches": [
             {
               "match_id": 565888,
@@ -5845,24 +5837,39 @@
               "home": "1. FC Köln",
               "away": "RB Leipzig",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565884,
               "home": "SC Paderborn 07",
               "away": "SV 07 Elversberg",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565886,
               "home": "VfB Stuttgart",
               "away": "1. FC Union Berlin",
               "date": "2026-12-12",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565887,
@@ -7000,8 +7007,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 8,
-          "covered": 8,
+          "total": 9,
+          "covered": 9,
           "matches": [
             {
               "match_id": 559602,
@@ -7034,24 +7041,7 @@
               "away": "Paris FC",
               "date": "2026-12-12",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 559595,
@@ -7059,24 +7049,7 @@
               "away": "Racing Club de Lens",
               "date": "2026-12-12",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 559599,
@@ -7092,24 +7065,7 @@
               "away": "RC Strasbourg Alsace",
               "date": "2026-12-12",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 559598,
@@ -7125,24 +7081,7 @@
               "away": "Lille OSC",
               "date": "2026-12-13",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
             },
             {
               "match_id": 559600,
@@ -7150,24 +7089,15 @@
               "away": "AS Monaco FC",
               "date": "2026-12-13",
               "covered": true,
-              "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "status": "finished"
+            },
+            {
+              "match_id": 559594,
+              "home": "Olympique Lyonnais",
+              "away": "Olympique de Marseille",
+              "date": "2026-12-13",
+              "covered": true,
+              "status": "finished"
             }
           ]
         }

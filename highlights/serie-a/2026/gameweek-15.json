@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-13T21:26:24Z",
+  "generated_at": "2026-12-14T00:11:22Z",
   "matches": [
     {
       "match_id": 558491,
@@ -355,6 +355,62 @@
         "clubs": [
           "UC9nwpWq73kl4e2a51d1aCog",
           "UCXKXzx4PG8dcqExNJ5npUkg"
+        ],
+        "club_rules": 1
+      }
+    },
+    {
+      "match_id": 558489,
+      "home_team": "SSC Napoli",
+      "away_team": "AC Milan",
+      "date": "2026-12-13",
+      "videos": [
+        {
+          "video_id": "ZG1jMW41BUk",
+          "title": "Napoli vs. Milan: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-13",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "mXslB7tABoE",
+          "title": "Pulisic and McTominay Share the Glory | NAPOLI-MILAN | HIGHLIGHTS | Serie A 2026/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "IT"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 2,
+        "last": "2026-12-14T00:11:21Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCKcx1uK38H4AOkmfv4ywlrg",
+          "UCTnCzHi0P6MH83er5OfZbzQ"
         ],
         "club_rules": 1
       }

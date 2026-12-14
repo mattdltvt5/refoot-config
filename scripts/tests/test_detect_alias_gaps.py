@@ -115,12 +115,40 @@ def test_load_rejections_missing_or_broken_is_empty(tmp_path):
     assert dag.load_rejections(bad) == {}
 
 
+def test_loaders_skip_the_changed_map(tmp_path):
+    import json
+    import gap_finder
+    f = tmp_path / "alias-rejections.json"
+    f.write_text(json.dumps({
+        "_comment": "x",
+        "1. FC K\u00f6ln": ["1. fc"],
+        "_changed": {"1. FC K\u00f6ln": "2026-12-13T15:01:45Z"},
+    }), encoding="utf-8")
+    want = {"1. FC K\u00f6ln": {"1. fc"}}
+    assert dag.load_rejections(f) == want
+    assert gap_finder.load_alias_rejections(f) == want
+
+
 def test_repo_rejections_file_is_valid_and_main_uses_it():
     import json
     from pathlib import Path
+    from datetime import datetime
     raw = json.loads((Path(dag.__file__).resolve().parents[1] / "alias-rejections.json").read_text(encoding="utf-8"))
     assert "_comment" in raw
-    assert all(isinstance(v, list) for k, v in raw.items() if k != "_comment")
+    # Every team key holds its rejected short forms; the underscore keys are
+    # metadata the loaders skip (they read list values only).
+    assert all(isinstance(v, list) for k, v in raw.items() if not k.startswith("_"))
+    assert set(k for k in raw if k.startswith("_")) <= {"_comment", "_changed"}
+    # _changed: team -> when the admin last rejected one of its aliases (ISO UTC),
+    # written by admin.html rejectAlias for the Completed view (2026-12-13).
+    changed = raw.get("_changed", {})
+    assert isinstance(changed, dict)
+    for team, when in changed.items():
+        assert isinstance(team, str) and not team.startswith("_")
+        assert isinstance(when, str)
+        datetime.fromisoformat(when.replace("Z", "+00:00"))
+    # The loader never takes metadata for a team.
+    assert not any(k.startswith("_") for k in dag.load_rejections())
     src = Path(dag.__file__).read_text(encoding="utf-8")
     assert "rejections = load_rejections()" in src
     assert "is_rejected(rejections, fd_name, alias)" in src

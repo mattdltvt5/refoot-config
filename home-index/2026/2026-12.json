@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:26:54Z",
+  "generated_at": "2026-12-14T09:06:30Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -5483,7 +5483,22 @@
             "awayScore": 4,
             "status": "FINISHED",
             "utcDate": "2026-12-12T14:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "nbFpyigAoxY",
+            "videoOptions": [
+              {
+                "videoId": "nbFpyigAoxY",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565886,
@@ -5505,7 +5520,22 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-12T14:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "DdXBz6ev0Jo",
+            "videoOptions": [
+              {
+                "videoId": "DdXBz6ev0Jo",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565887,
@@ -5564,7 +5594,22 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-12T14:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "jgGjM1gYg5I",
+            "videoOptions": [
+              {
+                "videoId": "jgGjM1gYg5I",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565892,
@@ -5641,6 +5686,10 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "UQ7WczVqbkg",
+                "region": {}
               }
             ]
           },
@@ -5676,6 +5725,22 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "XEkx6B1ZedM",
+                "region": {
+                  "allowed": [
+                    "FR"
+                  ]
+                }
+              },
+              {
+                "videoId": "k9_O4_qjrq4",
+                "region": {
+                  "blocked": [
+                    "FR"
+                  ]
+                }
               }
             ]
           },
@@ -5709,6 +5774,22 @@
                     "CA",
                     "PR",
                     "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "tMPuRRkE640",
+                "region": {
+                  "allowed": [
+                    "FR"
+                  ]
+                }
+              },
+              {
+                "videoId": "2iF31E0cN1w",
+                "region": {
+                  "blocked": [
+                    "FR"
                   ]
                 }
               }
@@ -5788,7 +5869,8 @@
             "awayScore": 2,
             "status": "FINISHED",
             "utcDate": "2026-12-13T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "P_h-9-l0O-A"
           },
           {
             "match_id": 560685,
@@ -5810,7 +5892,8 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-13T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "CGUsehvNLtI"
           },
           {
             "match_id": 560688,
@@ -5832,7 +5915,8 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-13T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "uwP_SngAgT4"
           },
           {
             "match_id": 560687,
@@ -5854,7 +5938,8 @@
             "awayScore": 6,
             "status": "FINISHED",
             "utcDate": "2026-12-13T16:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "iuUZclR2xGM"
           },
           {
             "match_id": 560683,
@@ -5876,7 +5961,8 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-13T19:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "tGEOYB4YY2s"
           }
         ]
       },
@@ -5960,6 +6046,10 @@
                     "VI"
                   ]
                 }
+              },
+              {
+                "videoId": "maSaUo9JiEc",
+                "region": {}
               }
             ]
           },
@@ -6039,6 +6129,10 @@
                     "VI"
                   ]
                 }
+              },
+              {
+                "videoId": "SMFVsNt_24Q",
+                "region": {}
               }
             ]
           },
@@ -6108,6 +6202,20 @@
                     "VE"
                   ]
                 }
+              },
+              {
+                "videoId": "ZXSRobnR9Dc",
+                "region": {
+                  "allowed": [
+                    "UM",
+                    "US",
+                    "VI"
+                  ]
+                }
+              },
+              {
+                "videoId": "2MguxYv3zc0",
+                "region": {}
               }
             ]
           },
@@ -6127,11 +6235,28 @@
               "tla": "OSA",
               "crest": "https://crests.football-data.org/79.png"
             },
-            "homeScore": 2,
+            "homeScore": 5,
             "awayScore": 0,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-13T20:00:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "vkVEGFQZEmc",
+            "videoOptions": [
+              {
+                "videoId": "vkVEGFQZEmc",
+                "region": {
+                  "allowed": [
+                    "UM",
+                    "US",
+                    "VI"
+                  ]
+                }
+              },
+              {
+                "videoId": "an9PI50Rtns",
+                "region": {}
+              }
+            ]
           }
         ]
       },
@@ -6272,9 +6397,28 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-13T19:45:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "ZG1jMW41BUk",
+            "videoOptions": [
+              {
+                "videoId": "ZG1jMW41BUk",
+                "region": {
+                  "allowed": [
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "mXslB7tABoE",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
+              }
+            ]
           }
         ]
       },
@@ -6417,6 +6561,22 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "yWOqE3S4pGc",
+                "region": {
+                  "allowed": [
+                    "FR"
+                  ]
+                }
+              },
+              {
+                "videoId": "fnNtgDqFntI",
+                "region": {
+                  "blocked": [
+                    "FR"
+                  ]
+                }
               }
             ]
           },
@@ -6452,6 +6612,22 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "FY_NLBeR1s4",
+                "region": {
+                  "allowed": [
+                    "FR"
+                  ]
+                }
+              },
+              {
+                "videoId": "RZbTgOo7Lpo",
+                "region": {
+                  "blocked": [
+                    "FR"
+                  ]
+                }
               }
             ]
           },
@@ -6473,9 +6649,36 @@
             },
             "homeScore": 1,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-13T19:45:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "3L7fEGHbGzk",
+            "videoOptions": [
+              {
+                "videoId": "3L7fEGHbGzk",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "W0JgicM2ujA",
+                "region": {
+                  "allowed": [
+                    "CA",
+                    "PR",
+                    "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "7nKPRr-zbxA",
+                "region": {}
+              }
+            ]
           }
         ]
       }
