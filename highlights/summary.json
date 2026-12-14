@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:26:23Z",
+  "generated_at": "2026-12-14T19:31:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4234,7 +4234,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -4324,6 +4324,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558497,
+              "home": "Atalanta BC",
+              "away": "Genoa CFC",
+              "date": "2026-12-14",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
