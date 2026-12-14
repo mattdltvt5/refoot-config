@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:46:19Z",
+  "generated_at": "2026-12-14T21:51:23Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4234,7 +4234,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -4331,25 +4331,16 @@
               "away": "Genoa CFC",
               "date": "2026-12-14",
               "covered": true,
+              "status": "finished"
+            },
+            {
+              "match_id": 558496,
+              "home": "Juventus FC",
+              "away": "AC Monza",
+              "date": "2026-12-14",
+              "covered": false,
               "status": "finished",
-              "not_in": [
-                "GB",
-                "IE",
-                "CA",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
-              ]
+              "pending": true
             }
           ]
         }

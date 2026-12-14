@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-14T19:51:16Z",
+  "generated_at": "2026-12-14T21:51:23Z",
   "matches": [
     {
       "match_id": 558491,
@@ -431,14 +431,33 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "lAhA-yCNPF4",
+          "title": "Maurizio Sarri: \"Partita di qualità\" | Atalanta-Genoa 3-0 | 15ª Serie A 26/27-EN SUB",
+          "published_at": "2026-12-14",
+          "tier_used": 1,
+          "region": {}
+        },
+        {
+          "video_id": "RsQvuMmJU64",
+          "title": "Thomas Kristensen: \"Grande prestazione di squadra\" | Atalanta-Genoa 3-0 | 15ª Serie A 26/27-EN SUB",
+          "published_at": "2026-12-14",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-14T19:51:16Z",
+        "checks": 2,
+        "last": "2026-12-14T21:51:22Z",
         "sources": "cd34a0f674",
         "covered": [
-          "US"
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
@@ -454,6 +473,13 @@
         ],
         "club_rules": 1
       }
+    },
+    {
+      "match_id": 558496,
+      "home_team": "Juventus FC",
+      "away_team": "AC Monza",
+      "date": "2026-12-14",
+      "videos": []
     }
   ]
 }
