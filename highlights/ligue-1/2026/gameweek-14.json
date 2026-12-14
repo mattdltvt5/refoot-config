@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-14T00:51:30Z",
+  "generated_at": "2026-12-14T01:11:20Z",
   "matches": [
     {
       "match_id": 559602,
@@ -356,15 +356,41 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "FY_NLBeR1s4",
+          "title": "Nagida DISTRIBUE, JOLI COUP de Rennes qui SURCLASSE l'ASM | 14ème journée - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "allowed": [
+              "FR"
+            ]
+          }
+        },
+        {
+          "video_id": "RZbTgOo7Lpo",
+          "title": "STADE RENNAIS - AS MONACO (4-2) | Week 14 - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "FR"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 2,
-        "last": "2026-12-13T21:06:23Z",
+        "checks": 3,
+        "last": "2026-12-14T01:11:18Z",
         "sources": "f26754db93",
         "covered": [
           "US",
-          "CA"
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
