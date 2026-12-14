@@ -4,6 +4,24 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### football-data's raw `LIVE` status is published as `IN_PLAY` (2026-12-13)
+
+- During the 2026 World Cup football-data.org sometimes sent a raw **`"LIVE"`** status on match objects, between
+  `IN_PLAY` copies of the same game (last seen in the cache on 2026-08-25). Since the 2026-11-05 change below, an
+  undocumented status is published as `SCHEDULED` with no score, so such a copy would have shown a game in play
+  as "Started".
+- Status normalization in `sanitize_status` (`fixture_providers.py`) is now: **`LIVE` → `IN_PLAY`** with its
+  score (`status_normalized` `live`; `FD_STATUS_ALIASES`, one info log line with the match id each time), the
+  documented statuses unchanged, **anything else unknown → `SCHEDULED`** with no score, as before. `LIVE` never
+  becomes `PAUSED`: it says nothing about half-time.
+- Applies to every cache shape: `fixtures/{slug}/{season}.json` (`_normalize_artifact`),
+  `tournament-groups/` `groupMatches` and the verbatim knockout `matches` (only `status` changes; the rest of the
+  football-data object stays verbatim), and `home-index/` (`build_home_index.normalize_match` maps an older cache
+  copy still holding `LIVE` the same way).
+- The app's live gate stays `{IN_PLAY, PAUSED}`; nothing changes in refoot_flutter. A scan of the cache on
+  2026-12-13 found no `"status": "LIVE"` left, so no data file was rewritten.
+- Tests: `scripts/tests/test_fd_live_alias.py`.
+
 ### Flat cache paths retired: per-season files only (2026-12-08)
 
 - **The pipeline no longer writes or reads the four flat caches.** Only the per-season files remain:
@@ -2582,7 +2600,7 @@ to `status` through the same table when it is missing.
 |---|---|---|---|---|
 | `time_tbc` | `SCHEDULED` | `TBD`, `Time to be defined` | `TBD` | date only, "Time TBC", dashes |
 | `not_started` | `TIMED` | `NS`, `Not Started`, empty | `NS` | kickoff time |
-| `live` | `IN_PLAY`, `PAUSED` | `1H` `HT` `2H` `ET` `BT` `P` `LIVE` | same | live |
+| `live` | `IN_PLAY`, `PAUSED`, `LIVE` (published as `IN_PLAY`) | `1H` `HT` `2H` `ET` `BT` `P` `LIVE` | same | live |
 | `interrupted` | - | `INT` | `INT` | "Interrupted", current score, live style |
 | `finished` | `FINISHED` | `FT` `AET` `PEN` `AP`, `Match Finished` | `FT` `AET` `PEN` | result |
 | `suspended` | `SUSPENDED` | `SUSP` | `SUSP` | "Suspended", score so far, warning tone |

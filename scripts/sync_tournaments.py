@@ -11,11 +11,12 @@ Owns the FULL tournament cache for the FD-sourced tournaments (Euro Cup, World
 Cup, Champions League): standings, knockout `matches`, and group-stage /
 UCL-UEL league-phase `groupMatches` — plus the matched YouTube `video_id` graft.
 
-Cadence: runs every ~4 hours inside fetch-highlights.yml (the single tournament
--cache refresher), immediately after fetch_highlights.py writes highlights/.
-This keeps knockout SCORES and STATUS fresh on the ~4-hour cadence instead of
-the old weekly roster cron — a game that finishes now populates its score
-within one highlights cycle rather than up to a week later.
+Cadence: runs inside fetch-highlights.yml (the single tournament-cache
+refresher), immediately after fetch_highlights.py writes highlights/. That
+workflow is dispatched about every 5 minutes by cron-job.org, which keeps
+knockout SCORES and STATUS fresh on that cadence instead of the old weekly
+roster cron — a game that finishes now populates its score within one
+highlights cycle rather than up to a week later.
 
 Verbatim FD passthrough: knockout match objects are written unchanged
 (`{**m, "video_id": ...}`) so the exact score.fullTime / status / stage shape

@@ -26,7 +26,7 @@ from sync_tournaments import build_group_matches, build_tournament_data
 
 FD_TABLE = {
     "SCHEDULED": "time_tbc", "TIMED": "not_started",
-    "IN_PLAY": "live", "PAUSED": "live",
+    "IN_PLAY": "live", "PAUSED": "live", "LIVE": "live",
     "FINISHED": "finished", "SUSPENDED": "suspended", "POSTPONED": "postponed",
     "CANCELLED": "cancelled", "AWARDED": "awarded",
 }

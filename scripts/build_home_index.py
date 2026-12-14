@@ -29,8 +29,11 @@ Design notes
   every match and lets the client label Today/Tomorrow in local time. A match near
   the local/UTC midnight boundary can therefore appear under an adjacent local date
   from a given user's perspective — a documented phase-1 limitation, NOT a bug.
-* Raw status. The raw status token (TIMED/IN_PLAY/PAUSED/FINISHED/...) is carried
-  verbatim. NO server-side "live" computation — the client owns the strict
+* Raw status. The status token (TIMED/IN_PLAY/PAUSED/FINISHED/...) is carried
+  as the source file has it - already sanitized by the job that wrote it - except
+  that a football-data alias still on disk ("LIVE", fixture_providers.
+  FD_STATUS_ALIASES) is published as its documented status (IN_PLAY / live).
+  NO server-side "live" computation — the client owns the strict
   {IN_PLAY, PAUSED} gate.
 * Season boundary. We load ALL present season files per league, so any date near
   the UTC August boundary is covered from whichever season file contains it. The
@@ -68,6 +71,7 @@ from highlights_common import (
     video_options,
     write_json_atomic,
 )
+from fixture_providers import canonical_status
 from season_paths import current_tournament_file, league_season_of_month
 from season_utils import current_season
 
@@ -133,7 +137,8 @@ def normalize_match(raw: dict, video_id: str | None,
     """Map a raw fixture (domestic or tournament) to the Home match schema.
 
     Returns None when the match lacks a stable id or a utcDate (cannot be placed on
-    a date without fabricating one). Carries the raw status token unchanged.
+    a date without fabricating one). Carries the source's status token unchanged,
+    except a football-data alias (canonical_status: "LIVE" -> IN_PLAY / live).
     """
     match_id = raw.get("match_id", raw.get("id"))
     utc_date = raw.get("utcDate")
@@ -147,12 +152,17 @@ def normalize_match(raw: dict, video_id: str | None,
         "awayTeam": _team(raw.get("awayTeam")),
         "homeScore": score.get("home"),
         "awayScore": score.get("away"),
-        "status": raw.get("status", ""),  # RAW token — client owns the live gate
+        # The source's token (client owns the live gate); only a football-data
+        # alias left in an older cache copy ("LIVE") becomes IN_PLAY.
+        "status": canonical_status(raw.get("status", ""), match_id),
         "utcDate": utc_date,
     }
     # The app-facing state (fixture_providers.normalize_status), when the
-    # source file carries one; the app falls back to `status` without it.
-    if "status_normalized" in raw:
+    # source file carries one; the app falls back to `status` without it. An
+    # aliased status is in play, so its state is "live" whatever the file said.
+    if out["status"] != raw.get("status", ""):
+        out["status_normalized"] = "live"
+    elif "status_normalized" in raw:
         out["status_normalized"] = raw["status_normalized"]
     vid = video_id if video_id is not None else raw.get("video_id")
     if vid:
