@@ -2,7 +2,7 @@
   "competition": "Ligue 1",
   "gameweek": "GW14",
   "stem": "gameweek-14",
-  "generated_at": "2026-12-14T01:11:20Z",
+  "generated_at": "2026-12-14T12:11:30Z",
   "matches": [
     {
       "match_id": 559602,
@@ -22,15 +22,41 @@
               "US"
             ]
           }
+        },
+        {
+          "video_id": "GJccD2UOhF4",
+          "title": "Nardi S'ENVOLE, Auxerre FRUSTRE Toulouse | 14ème journée - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "allowed": [
+              "FR"
+            ]
+          }
+        },
+        {
+          "video_id": "hFdi1ZO1oUM",
+          "title": "AJ AUXERRE - TOULOUSE FC (1-1) | Week 14 - Ligue 1 McDonald's 26/27",
+          "published_at": "2026-12-13",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "FR"
+            ]
+          }
         }
       ],
       "alternatives": {
-        "checks": 5,
-        "last": "2026-12-13T04:11:26Z",
+        "checks": 6,
+        "last": "2026-12-14T12:11:30Z",
         "sources": "f26754db93",
         "covered": [
           "US",
-          "CA"
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
         ],
         "countries": [
           "US",
