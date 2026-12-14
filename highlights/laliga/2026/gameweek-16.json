@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-14T22:06:21Z",
+  "generated_at": "2026-12-14T22:21:26Z",
   "matches": [
     {
       "match_id": 564783,
@@ -869,7 +869,78 @@
       "home_team": "RCD Espanyol de Barcelona",
       "away_team": "RC Celta de Vigo",
       "date": "2026-12-14",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "juKx5iKW-Hg",
+          "title": "RCD ESPANYOL 1 - 1 CELTA | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-14",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-14T22:21:27Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "GB",
+          "IE",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCCJLVZYqRb_85b2Flpg04cg",
+          "UClywhnD01yUU5kO6OgAeHUQ"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }

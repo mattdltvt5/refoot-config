@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:16:23Z",
+  "generated_at": "2026-12-14T22:21:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2656,7 +2656,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 10,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 564783,
@@ -2735,9 +2735,15 @@
               "home": "RCD Espanyol de Barcelona",
               "away": "RC Celta de Vigo",
               "date": "2026-12-14",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
