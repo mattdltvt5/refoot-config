@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW15",
   "stem": "gameweek-15",
-  "generated_at": "2026-12-14T19:31:33Z",
+  "generated_at": "2026-12-14T19:51:16Z",
   "matches": [
     {
       "match_id": 558491,
@@ -420,7 +420,40 @@
       "home_team": "Atalanta BC",
       "away_team": "Genoa CFC",
       "date": "2026-12-14",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "xKKGvauXFj4",
+          "title": "Atalanta vs. Genoa: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-14",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-14T19:51:16Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC0R-isVeRhMDe3vFTWP5Spg",
+          "UCcFYiZvNtDbvVak3wEj3usA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
