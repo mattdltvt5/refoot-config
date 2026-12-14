@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:01:29Z",
+  "generated_at": "2026-12-14T22:06:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1240,7 +1240,7 @@
         {
           "gameweek": "GW15",
           "stem": "gameweek-15",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -1314,6 +1314,15 @@
               "date": "2026-12-13",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 560684,
+              "home": "Hull City AFC",
+              "away": "Tottenham Hotspur FC",
+              "date": "2026-12-14",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
@@ -2646,7 +2655,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -2720,6 +2729,15 @@
               "date": "2026-12-13",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 564778,
+              "home": "RCD Espanyol de Barcelona",
+              "away": "RC Celta de Vigo",
+              "date": "2026-12-14",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
