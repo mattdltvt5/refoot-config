@@ -2,9 +2,15 @@
   "schema_version": 2,
   "date": "2026-12-14",
   "day_basis": "America/Los_Angeles",
-  "units_used": 522,
-  "last_updated": "2026-12-15T06:25:13Z",
+  "units_used": 754,
+  "last_updated": "2026-12-15T06:58:16Z",
   "jobs": {
+    "discover-season-playlists": {
+      "units": 232,
+      "methods": {
+        "playlists.list": 232
+      }
+    },
     "fetch-highlights": {
       "units": 377,
       "methods": {
