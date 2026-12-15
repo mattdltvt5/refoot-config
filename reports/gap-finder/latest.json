@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T00:42:08Z",
+  "generated_at": "2026-12-15T06:24:40Z",
   "countries": [
     "US",
     "GB",
@@ -13,7 +13,7 @@
   "units_used": 145,
   "partial": true,
   "stop_reason": "scan_budget",
-  "targets": 82,
+  "targets": 76,
   "proposals": [
     {
       "id": "channel:ŠK Slovan Bratislava:UC7ldMqVVX6CD6NMZaqsihTw",
@@ -462,30 +462,6 @@
           }
         },
         {
-          "video_id": "NI6YNO-ibBI",
-          "title": "CARLOS SECURES OUR FIRST EUROPEAN WIN 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
-          "published": "2026-10-22",
-          "key": "ucl/2026/575371",
-          "source": "FC Internazionale Milano",
-          "source_kind": "team_channel",
-          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-          "region": {
-            "blocked": [
-              "AT",
-              "BE",
-              "CH",
-              "CZ",
-              "DE",
-              "ES",
-              "FR",
-              "IT",
-              "NL",
-              "PL",
-              "SK"
-            ]
-          }
-        },
-        {
           "video_id": "JnJPxvUkaKc",
           "title": "CARLOS CI REGALA LA PRIMA VITTORIA EUROPEA 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
           "published": "2026-10-21",
@@ -524,6 +500,30 @@
               "SK",
               "SM",
               "VA"
+            ]
+          }
+        },
+        {
+          "video_id": "NI6YNO-ibBI",
+          "title": "CARLOS SECURES OUR FIRST EUROPEAN WIN 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
+          "published": "2026-10-22",
+          "key": "ucl/2026/575371",
+          "source": "FC Internazionale Milano",
+          "source_kind": "team_channel",
+          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
+          "region": {
+            "blocked": [
+              "AT",
+              "BE",
+              "CH",
+              "CZ",
+              "DE",
+              "ES",
+              "FR",
+              "IT",
+              "NL",
+              "PL",
+              "SK"
             ]
           }
         },
@@ -1388,13 +1388,13 @@
       ],
       "evidence": [
         {
-          "video_id": "Rz9nXPIUjlI",
-          "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
-          "published": "2026-11-26",
-          "key": "uel/2026/1002594822",
+          "video_id": "aG1CIUX_gxc",
+          "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594825",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
           "region": {
             "allowed": [
               "PR",
@@ -1403,13 +1403,43 @@
           }
         },
         {
-          "video_id": "aG1CIUX_gxc",
-          "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594825",
+          "video_id": "qBrtLrCpWWc",
+          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594855",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "QWTn3XDIXvs",
+          "title": "MINI RESUMEN IHapoel Be'er Sheva vs. Dinamo Zagreb#shorts",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594898",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "Rz9nXPIUjlI",
+          "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594822",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
           "region": {
             "allowed": [
               "PR",
@@ -1440,36 +1470,6 @@
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "JF57x3sbuQE",
-          "title": "MINI RESUMEN I Bayer 04 Leverkusen vs. Celje #shorts",
-          "published": "2026-09-16",
-          "key": "uel/2026/1002594839",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "qBrtLrCpWWc",
-          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594855",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
           "region": {
             "allowed": [
               "PR",
@@ -1606,36 +1606,6 @@
       ],
       "evidence": [
         {
-          "video_id": "1x7Tx_BEtig",
-          "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594820",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "xpr2XDNZ1EM",
-          "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
-          "published": "2026-11-04",
-          "key": "uel/2026/1002594828",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
           "video_id": "QO_gqq8PkX0",
           "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
           "published": "2026-10-15",
@@ -1658,6 +1628,36 @@
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "1x7Tx_BEtig",
+          "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594820",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "xpr2XDNZ1EM",
+          "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
+          "published": "2026-11-04",
+          "key": "uel/2026/1002594828",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
           "region": {
             "allowed": [
               "PR",
@@ -1831,66 +1831,6 @@
   ],
   "gaps": [
     {
-      "competition": "Bundesliga",
-      "country": "US",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "GB",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "IE",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "CA",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "ES",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
-      "competition": "Bundesliga",
-      "country": "FR",
-      "uncovered": 1,
-      "recoverable": 0,
-      "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 1,
-      "not_scanned": 0
-    },
-    {
       "competition": "Champions League",
       "country": "CA",
       "uncovered": 7,
@@ -1991,63 +1931,43 @@
       "not_scanned": 0
     },
     {
-      "competition": "LaLiga",
-      "country": "CA",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 2,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 0
-    },
-    {
-      "competition": "LaLiga",
-      "country": "ES",
-      "uncovered": 2,
-      "recoverable": 0,
-      "pending": 2,
-      "region_blocked": 0,
-      "no_candidate": 0,
-      "not_scanned": 0
-    },
-    {
       "competition": "Ligue 1",
       "country": "GB",
-      "uncovered": 4,
+      "uncovered": 1,
       "recoverable": 1,
       "pending": 0,
-      "region_blocked": 1,
-      "no_candidate": 2,
+      "region_blocked": 0,
+      "no_candidate": 0,
       "not_scanned": 0
     },
     {
       "competition": "Ligue 1",
       "country": "IE",
-      "uncovered": 4,
+      "uncovered": 1,
       "recoverable": 1,
       "pending": 0,
-      "region_blocked": 1,
-      "no_candidate": 2,
+      "region_blocked": 0,
+      "no_candidate": 0,
       "not_scanned": 0
     },
     {
       "competition": "Ligue 1",
       "country": "ES",
-      "uncovered": 4,
+      "uncovered": 1,
       "recoverable": 1,
       "pending": 0,
-      "region_blocked": 1,
-      "no_candidate": 2,
+      "region_blocked": 0,
+      "no_candidate": 0,
       "not_scanned": 0
     },
     {
       "competition": "Ligue 1",
       "country": "FR",
-      "uncovered": 6,
+      "uncovered": 3,
       "recoverable": 0,
       "pending": 0,
-      "region_blocked": 2,
-      "no_candidate": 4,
+      "region_blocked": 1,
+      "no_candidate": 2,
       "not_scanned": 0
     },
     {
@@ -2102,43 +2022,43 @@
     }
   ],
   "channels_found": [],
-  "sources_planned": 91,
+  "sources_planned": 71,
   "sources_scanned": {
-    "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-13",
-    "PLRlbVVd4wIDU": "2026-12-13",
-    "PLXhdA6kkbl90": "2026-12-13",
-    "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK": "2026-12-13",
-    "PLbjpW6CPW-cY": "2026-12-13",
-    "PLcE9NeEBOTA8": "2026-12-13",
-    "PLkwBiY2Dq-oYudAQQWU3ene4op723wpxg": "2026-12-13",
-    "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki": "2026-12-13",
-    "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3": "2026-12-13",
-    "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b": "2026-12-13",
-    "PLRhC9EroPISkPzs7cPRoBxKxJ-wvMA3eU": "2026-12-13",
-    "PLKl0099ohpvHQl9lVNt8L9ZRgiDWZZ48J": "2026-12-13",
-    "PLRnudrgaT-tc": "2026-12-13",
-    "PLWvDauQBKnvI": "2026-12-13",
-    "UU4i_9WvfPRTuRWEaWyfKuFw": "2026-12-13",
+    "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-15",
+    "PLRlbVVd4wIDU": "2026-12-15",
+    "PLXhdA6kkbl90": "2026-12-15",
+    "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK": "2026-12-15",
+    "PLbjpW6CPW-cY": "2026-12-15",
+    "PLcE9NeEBOTA8": "2026-12-15",
+    "PLkwBiY2Dq-oYudAQQWU3ene4op723wpxg": "2026-12-15",
+    "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki": "2026-12-15",
+    "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3": "2026-12-15",
+    "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b": "2026-12-15",
+    "PLRhC9EroPISkPzs7cPRoBxKxJ-wvMA3eU": "2026-12-15",
+    "PLKl0099ohpvHQl9lVNt8L9ZRgiDWZZ48J": "2026-12-15",
+    "PLRnudrgaT-tc": "2026-12-15",
+    "PLWvDauQBKnvI": "2026-12-15",
+    "UU4i_9WvfPRTuRWEaWyfKuFw": "2026-12-15",
     "UUKvm1WdGoJF3gohzzdJdabw": "2026-12-14",
     "UUmo2IxIA_aPfSJDPrTHyhKw": "2026-12-14",
     "UUeJlXGyEl7kBgQJKADAHM3A": "2026-12-14",
     "UUoKweTwEeA-D9vuSVw_Z_DQ": "2026-12-14",
-    "PLTh8XJqdpxU4": "2026-12-13",
+    "PLTh8XJqdpxU4": "2026-12-15",
     "UUQsH5XtIc9hONE1BQjucM0g": "2026-12-13",
-    "UUpnmJcBhJqKIHFkKvgdkdMQ": "2026-12-12",
-    "UU7am34-1rGU_ky1vWYnoOJQ": "2026-12-12",
+    "UUpnmJcBhJqKIHFkKvgdkdMQ": "2026-12-15",
+    "UU7am34-1rGU_ky1vWYnoOJQ": "2026-12-15",
     "UU8zrah5cNf2c3jKKeD_Z3fw": "2026-12-14",
     "UUE-f1Taamum6q2S-Ve4koSw": "2026-12-14",
     "UUSMZmPVql528Cph9WPvt0GA": "2026-12-14",
-    "UUVoNfzLtczc_TV8-xKjcmKg": "2026-12-12",
+    "UUVoNfzLtczc_TV8-xKjcmKg": "2026-12-15",
     "UUsIoK3XP-cVcpoCC_SdjZdg": "2026-12-14",
     "UUzHCZXmqIdjqRnpdp0l_T6g": "2026-12-14",
     "UU7ClCWq8jqGOtDUWQyPZidg": "2026-12-14",
-    "UUDSlSv56fTTet6CJvwKFCPg": "2026-12-12",
-    "UUdzz38PI9PKi2JVOPoij0AA": "2026-12-12",
+    "UUDSlSv56fTTet6CJvwKFCPg": "2026-12-15",
+    "UUdzz38PI9PKi2JVOPoij0AA": "2026-12-15",
     "UUtH7VXC4kowqhH2-RMq0F-Q": "2026-12-14",
-    "UUthNI7cE3k5nTodcga2yBZg": "2026-12-12",
-    "UU2lzyKjfyh3FN_f_iYmXlCA": "2026-12-12",
+    "UUthNI7cE3k5nTodcga2yBZg": "2026-12-15",
+    "UU2lzyKjfyh3FN_f_iYmXlCA": "2026-12-15",
     "UUBN-bb-hE7jYlcp4exwXRsQ": "2026-12-14",
     "UUNjHTx_URHNiZvjW-uzIf4Q": "2026-12-14",
     "UUNxt1bkoAGqGjf0G7YwO-_w": "2026-12-14",
@@ -2156,7 +2076,7 @@
     "PLSoN6Th-EepMUaxmTobuR_SBwVkdkxdfO": "2026-12-14",
     "PLXHZm5xDlEdQ": "2026-12-14",
     "UU6vpARgHA0oSqtBgYcVWdHg": "2026-12-14",
-    "UUKBLVSb8YM_15-L0I2CcofA": "2026-12-12",
+    "UUKBLVSb8YM_15-L0I2CcofA": "2026-12-15",
     "UUKcx1uK38H4AOkmfv4ywlrg": "2026-12-13",
     "UUPi3_GbTljPZ6b2Laiw-Z5g": "2026-12-13",
     "UUWB9N0012fG6bGyj486Qxmg": "2026-12-14",
@@ -2174,36 +2094,9 @@
     "UU_tAu9uLd6s4zHYHg4UY07g": "2026-12-13",
     "UUfeqewEKWQ8CXY8OiXoMxxw": "2026-12-13",
     "UUgIeUSV91-FfmCayG4lSBcw": "2026-12-13",
-    "UUgcFZxGk-zLhkT5a_qPz3PA": "2026-12-13",
-    "PL1jRGSJYMC97sX-zhEYoo0eDbLXDgsd8u": "2026-12-12",
-    "UUSbKMu2GkvGa5-_K90SciAw": "2026-12-12",
-    "UUYXs6c0q6Fdlltd5SyrQnjw": "2026-12-12",
-    "PLSGSg3FPIe4A": "2026-12-13",
-    "UU6UL29enLNe4mqwTfAyeNuw": "2026-12-13",
-    "PL2tHus66xD808OMaF2LqYAe4UgsnFFvNK": "2026-12-13",
-    "PLhfmS0vX1jNxvr0J6-IKE41C3bRe816sx": "2026-12-13",
-    "UUYh5fX_dsAbmpoh5Ihee45A": "2026-12-13",
-    "UUexHeD0RsxZFZoKLhhR_IUQ": "2026-12-13",
-    "PLNMKibI54hWU": "2026-12-14",
-    "UUTv-XvfzLX3i4IGWAm4sbmA": "2026-12-14",
-    "PLHVmPzdSM8UM4fCb4HRuyqYCjpgax_9dN": "2026-12-14",
-    "PLP0W41ENQfsINJYuFYxJFryqYkluIBvyJ": "2026-12-14",
-    "PLRLStvPEzrUM": "2026-12-14",
-    "PLZAduiL3Fz7acbVYqMg8R-96k_j5yxi67": "2026-12-14",
-    "PLem6BBedbLfKM0e7sGS-iBisJor-t9smo": "2026-12-14",
-    "UU34fUqq4rxJc0cj5Hart0zQ": "2026-12-14",
-    "UUHy548EHHX9f-ETJlm18Jiw": "2026-12-14",
-    "UUgvyo5x49J8ht5H9imKfxMQ": "2026-12-14",
-    "UUuzKFwdh7z2GHcIOX_tXgxA": "2026-12-14"
+    "UUgcFZxGk-zLhkT5a_qPz3PA": "2026-12-13"
   },
-  "unreachable": [
-    {
-      "playlist_id": "UUmo2IxIA_aPfSJDPrTHyhKw",
-      "label": "Spain",
-      "status": "not_found",
-      "http": 404
-    }
-  ],
+  "unreachable": [],
   "probes": {
     "Anderlecht": {
       "checked": "2026-12-05T17:17:07Z",
@@ -2452,7 +2345,7 @@
       },
       "class": "title_rule",
       "reason": "allowlist",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "IE"
@@ -2472,7 +2365,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "blocked": [
           "AD",
@@ -2729,97 +2622,6 @@
       "quality": "ok"
     },
     {
-      "key": "laliga/2026/564786",
-      "video_id": "2MguxYv3zc0",
-      "title": "⚽ REAL SOCIEDAD 2-0 GETAFE CF | RESUMEN JORNADA 16 | LALIGA EA SPORTS",
-      "published": "2026-12-13T22:30:11Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Getafe CF",
-        "playlist_id": "UU34fUqq4rxJc0cj5Hart0zQ",
-        "window": 3
-      },
-      "class": "matchable",
-      "seen": "2026-12-14",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "laliga/2026/564787",
-      "video_id": "5RGA1BpHG5E",
-      "title": "ATLÉTICO DE MADRID 2 - 2 VALENCIA CF | RESUMEN DEL PARTIDO - JORNADA 16 DE LALIGA EA SPORTS 2026-27",
-      "published": "2026-12-13T22:00:38Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Valencia CF",
-        "playlist_id": "UUgvyo5x49J8ht5H9imKfxMQ",
-        "window": 3
-      },
-      "class": "matchable",
-      "seen": "2026-12-14",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "laliga/2026/564787",
-      "video_id": "dDQkhQlK_Ug",
-      "title": "ATLÉTICO DE MADRID 2 - 2 VALENCIA CF | RESUMEN LALIGA EA SPORTS",
-      "published": "2026-12-13T23:00:38Z",
-      "source": {
-        "kind": "competition_channel",
-        "label": "LaLiga",
-        "playlist_id": "UUTv-XvfzLX3i4IGWAm4sbmA",
-        "window": 3
-      },
-      "class": "matchable",
-      "seen": "2026-12-14",
-      "region": {
-        "blocked": [
-          "JP",
-          "KR"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "laliga/2026/564787",
-      "video_id": "maSaUo9JiEc",
-      "title": "Atlético de Madrid 2-2 Valencia | ⚽ Copete (OG) & Grimaldo | HIGHLIGHTS - 26/27 LaLiga, MD16",
-      "published": "2026-12-13T22:05:02Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Club Atlético de Madrid",
-        "playlist_id": "UUuzKFwdh7z2GHcIOX_tXgxA",
-        "window": 3
-      },
-      "class": "matchable",
-      "seen": "2026-12-14",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "ligue-1/2026/559596",
-      "video_id": "4PriN7AocXk",
-      "title": "Paris Saint-Germain vs Paris FC | EXTENDED HIGHLIGHTS | Ligue 1 | 12/12/2026 | beIN SPORTS USA",
-      "published": "2026-12-12T18:44:14Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "Bein Sport US",
-        "playlist_id": "PLTh8XJqdpxU4",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-13",
-      "region": {
-        "allowed": [
-          "CA",
-          "PR",
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
       "key": "ligue-1/2026/559675",
       "video_id": "BJ8RVDCsZJU",
       "title": "Olympique Marseille vs PSG | EXTENDED HIGHLIGHTS Ligue 1 | 09/20/2026 | beIN SPORTS USA",
@@ -2831,7 +2633,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "CA",
@@ -2853,7 +2655,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "CA",
@@ -3531,7 +3333,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3589,7 +3391,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3611,7 +3413,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3653,7 +3455,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3715,7 +3517,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3737,7 +3539,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3787,7 +3589,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3809,7 +3611,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3830,7 +3632,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3852,7 +3654,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3911,7 +3713,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3933,7 +3735,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3975,7 +3777,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -3996,7 +3798,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594837",
+      "video_id": "P2S0N-MGOvo",
+      "title": "HIGHLIGHTS - Bayer Leverkusen vs Beşiktaş | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 |",
+      "published": "2026-12-10T22:24:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4038,7 +3861,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4083,7 +3906,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594847",
+      "video_id": "gXQ6EHCQzBA",
+      "title": "HIGHLIGHTS - Benfica vs OFI Crete | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-10T23:04:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4105,7 +3949,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4184,7 +4028,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4205,7 +4049,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594861",
+      "video_id": "PZsh-3M-2yk",
+      "title": "HIGHLIGHTS - Lech Poznań vs Ferencváros | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-10T22:57:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4227,7 +4092,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4357,7 +4222,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4399,7 +4264,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4441,7 +4306,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4463,7 +4328,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4485,7 +4350,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4523,7 +4388,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4545,7 +4410,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4607,7 +4472,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4628,7 +4493,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594920",
+      "video_id": "JIAtQxR3fKQ",
+      "title": "HIGHLIGHTS - Levski Sofia vs Lillestrøm | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-11T00:40:54Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4687,7 +4573,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4749,7 +4635,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4770,7 +4656,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-13",
+      "seen": "2026-12-15",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594932",
+      "video_id": "w0J8Va-I6GA",
+      "title": "SUPER EXTENDED HIGHLIGHTS - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
+      "published": "2026-09-17T19:22:52Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-15",
       "region": {
         "allowed": [
           "PR",
@@ -4792,7 +4699,7 @@
       },
       "class": "date_window",
       "days_late": 4,
-      "seen": "2026-12-12",
+      "seen": "2026-12-15",
       "region": {},
       "quality": "ok"
     }
