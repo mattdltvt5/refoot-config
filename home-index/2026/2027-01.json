@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:51:51Z",
+  "generated_at": "2026-12-16T14:31:21Z",
   "month": "2027-01",
   "dates": {
     "2027-01-01": [
@@ -2322,6 +2322,56 @@
     ],
     "2027-01-15": [
       {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558440,
+            "homeTeam": {
+              "id": 112,
+              "name": "Parma Calcio 1913",
+              "shortName": "Parma",
+              "tla": "PAR",
+              "crest": "https://crests.football-data.org/112.png"
+            },
+            "awayTeam": {
+              "id": 108,
+              "name": "FC Internazionale Milano",
+              "shortName": "Inter",
+              "tla": "INT",
+              "crest": "https://crests.football-data.org/108.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-15T17:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558448,
+            "homeTeam": {
+              "id": 102,
+              "name": "Atalanta BC",
+              "shortName": "Atalanta",
+              "tla": "ATA",
+              "crest": "https://crests.football-data.org/102.png"
+            },
+            "awayTeam": {
+              "id": 100,
+              "name": "AS Roma",
+              "shortName": "Roma",
+              "tla": "ROM",
+              "crest": "https://crests.football-data.org/100.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-15T19:45:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
         "competition": "bundesliga",
         "name": "Bundesliga",
         "matches": [
@@ -2535,6 +2585,78 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-01-16T17:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558443,
+            "homeTeam": {
+              "id": 104,
+              "name": "Cagliari Calcio",
+              "shortName": "Cagliari",
+              "tla": "CAG",
+              "crest": "https://crests.football-data.org/104.png"
+            },
+            "awayTeam": {
+              "id": 7397,
+              "name": "Como 1907",
+              "shortName": "Como 1907",
+              "tla": "COM",
+              "crest": "https://crests.football-data.org/7397.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-16T14:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558446,
+            "homeTeam": {
+              "id": 110,
+              "name": "SS Lazio",
+              "shortName": "Lazio",
+              "tla": "LAZ",
+              "crest": "https://crests.football-data.org/110.png"
+            },
+            "awayTeam": {
+              "id": 103,
+              "name": "Bologna FC 1909",
+              "shortName": "Bologna",
+              "tla": "BOL",
+              "crest": "https://crests.football-data.org/103.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-16T17:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558445,
+            "homeTeam": {
+              "id": 113,
+              "name": "SSC Napoli",
+              "shortName": "Napoli",
+              "tla": "NAP",
+              "crest": "https://crests.football-data.org/113.png"
+            },
+            "awayTeam": {
+              "id": 99,
+              "name": "ACF Fiorentina",
+              "shortName": "Fiorentina",
+              "tla": "FIO",
+              "crest": "https://crests.football-data.org/99.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-16T19:45:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -3076,72 +3198,6 @@
         "name": "Serie A",
         "matches": [
           {
-            "match_id": 558439,
-            "homeTeam": {
-              "id": 98,
-              "name": "AC Milan",
-              "shortName": "Milan",
-              "tla": "MIL",
-              "crest": "https://crests.football-data.org/98.png"
-            },
-            "awayTeam": {
-              "id": 586,
-              "name": "Torino FC",
-              "shortName": "Torino",
-              "tla": "TOR",
-              "crest": "https://crests.football-data.org/586.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558440,
-            "homeTeam": {
-              "id": 112,
-              "name": "Parma Calcio 1913",
-              "shortName": "Parma",
-              "tla": "PAR",
-              "crest": "https://crests.football-data.org/112.png"
-            },
-            "awayTeam": {
-              "id": 108,
-              "name": "FC Internazionale Milano",
-              "shortName": "Inter",
-              "tla": "INT",
-              "crest": "https://crests.football-data.org/108.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558441,
-            "homeTeam": {
-              "id": 109,
-              "name": "Juventus FC",
-              "shortName": "Juventus",
-              "tla": "JUV",
-              "crest": "https://crests.football-data.org/109.png"
-            },
-            "awayTeam": {
-              "id": 107,
-              "name": "Genoa CFC",
-              "shortName": "Genoa",
-              "tla": "GEN",
-              "crest": "https://crests.football-data.org/107.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
             "match_id": 558442,
             "homeTeam": {
               "id": 5890,
@@ -3159,31 +3215,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558443,
-            "homeTeam": {
-              "id": 104,
-              "name": "Cagliari Calcio",
-              "shortName": "Cagliari",
-              "tla": "CAG",
-              "crest": "https://crests.football-data.org/104.png"
-            },
-            "awayTeam": {
-              "id": 7397,
-              "name": "Como 1907",
-              "shortName": "Como 1907",
-              "tla": "COM",
-              "crest": "https://crests.football-data.org/7397.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-17T11:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 558444,
@@ -3203,97 +3237,53 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-17T14:00:00Z",
+            "status_normalized": "not_started"
           },
           {
-            "match_id": 558445,
+            "match_id": 558439,
             "homeTeam": {
-              "id": 113,
-              "name": "SSC Napoli",
-              "shortName": "Napoli",
-              "tla": "NAP",
-              "crest": "https://crests.football-data.org/113.png"
+              "id": 98,
+              "name": "AC Milan",
+              "shortName": "Milan",
+              "tla": "MIL",
+              "crest": "https://crests.football-data.org/98.png"
             },
             "awayTeam": {
-              "id": 99,
-              "name": "ACF Fiorentina",
-              "shortName": "Fiorentina",
-              "tla": "FIO",
-              "crest": "https://crests.football-data.org/99.png"
+              "id": 586,
+              "name": "Torino FC",
+              "shortName": "Torino",
+              "tla": "TOR",
+              "crest": "https://crests.football-data.org/586.png"
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-17T17:00:00Z",
+            "status_normalized": "not_started"
           },
           {
-            "match_id": 558446,
+            "match_id": 558441,
             "homeTeam": {
-              "id": 110,
-              "name": "SS Lazio",
-              "shortName": "Lazio",
-              "tla": "LAZ",
-              "crest": "https://crests.football-data.org/110.png"
+              "id": 109,
+              "name": "Juventus FC",
+              "shortName": "Juventus",
+              "tla": "JUV",
+              "crest": "https://crests.football-data.org/109.png"
             },
             "awayTeam": {
-              "id": 103,
-              "name": "Bologna FC 1909",
-              "shortName": "Bologna",
-              "tla": "BOL",
-              "crest": "https://crests.football-data.org/103.png"
+              "id": 107,
+              "name": "Genoa CFC",
+              "shortName": "Genoa",
+              "tla": "GEN",
+              "crest": "https://crests.football-data.org/107.png"
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558447,
-            "homeTeam": {
-              "id": 454,
-              "name": "Venezia FC",
-              "shortName": "Venezia FC",
-              "tla": "VEN",
-              "crest": "https://crests.football-data.org/454.png"
-            },
-            "awayTeam": {
-              "id": 470,
-              "name": "Frosinone Calcio",
-              "shortName": "Frosinone",
-              "tla": "FRO",
-              "crest": "https://crests.football-data.org/470.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558448,
-            "homeTeam": {
-              "id": 102,
-              "name": "Atalanta BC",
-              "shortName": "Atalanta",
-              "tla": "ATA",
-              "crest": "https://crests.football-data.org/102.png"
-            },
-            "awayTeam": {
-              "id": 100,
-              "name": "AS Roma",
-              "shortName": "Roma",
-              "tla": "ROM",
-              "crest": "https://crests.football-data.org/100.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-17T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-17T19:45:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -3445,6 +3435,34 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-01-18T20:00:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558447,
+            "homeTeam": {
+              "id": 454,
+              "name": "Venezia FC",
+              "shortName": "Venezia FC",
+              "tla": "VEN",
+              "crest": "https://crests.football-data.org/454.png"
+            },
+            "awayTeam": {
+              "id": 470,
+              "name": "Frosinone Calcio",
+              "shortName": "Frosinone",
+              "tla": "FRO",
+              "crest": "https://crests.football-data.org/470.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-18T19:45:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -4268,6 +4286,34 @@
     ],
     "2027-01-22": [
       {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558435,
+            "homeTeam": {
+              "id": 103,
+              "name": "Bologna FC 1909",
+              "shortName": "Bologna",
+              "tla": "BOL",
+              "crest": "https://crests.football-data.org/103.png"
+            },
+            "awayTeam": {
+              "id": 102,
+              "name": "Atalanta BC",
+              "shortName": "Atalanta",
+              "tla": "ATA",
+              "crest": "https://crests.football-data.org/102.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-22T19:45:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
         "competition": "bundesliga",
         "name": "Bundesliga",
         "matches": [
@@ -4415,6 +4461,100 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-01-23T20:00:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558429,
+            "homeTeam": {
+              "id": 5890,
+              "name": "US Lecce",
+              "shortName": "Lecce",
+              "tla": "USL",
+              "crest": "https://crests.football-data.org/5890.png"
+            },
+            "awayTeam": {
+              "id": 586,
+              "name": "Torino FC",
+              "shortName": "Torino",
+              "tla": "TOR",
+              "crest": "https://crests.football-data.org/586.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-23T14:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558436,
+            "homeTeam": {
+              "id": 107,
+              "name": "Genoa CFC",
+              "shortName": "Genoa",
+              "tla": "GEN",
+              "crest": "https://crests.football-data.org/107.png"
+            },
+            "awayTeam": {
+              "id": 112,
+              "name": "Parma Calcio 1913",
+              "shortName": "Parma",
+              "tla": "PAR",
+              "crest": "https://crests.football-data.org/112.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-23T14:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558431,
+            "homeTeam": {
+              "id": 108,
+              "name": "FC Internazionale Milano",
+              "shortName": "Inter",
+              "tla": "INT",
+              "crest": "https://crests.football-data.org/108.png"
+            },
+            "awayTeam": {
+              "id": 454,
+              "name": "Venezia FC",
+              "shortName": "Venezia FC",
+              "tla": "VEN",
+              "crest": "https://crests.football-data.org/454.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-23T17:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558434,
+            "homeTeam": {
+              "id": 100,
+              "name": "AS Roma",
+              "shortName": "Roma",
+              "tla": "ROM",
+              "crest": "https://crests.football-data.org/100.png"
+            },
+            "awayTeam": {
+              "id": 115,
+              "name": "Udinese Calcio",
+              "shortName": "Udinese",
+              "tla": "UDI",
+              "crest": "https://crests.football-data.org/115.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-23T19:45:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -5000,72 +5140,6 @@
         "name": "Serie A",
         "matches": [
           {
-            "match_id": 558429,
-            "homeTeam": {
-              "id": 5890,
-              "name": "US Lecce",
-              "shortName": "Lecce",
-              "tla": "USL",
-              "crest": "https://crests.football-data.org/5890.png"
-            },
-            "awayTeam": {
-              "id": 586,
-              "name": "Torino FC",
-              "shortName": "Torino",
-              "tla": "TOR",
-              "crest": "https://crests.football-data.org/586.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558430,
-            "homeTeam": {
-              "id": 109,
-              "name": "Juventus FC",
-              "shortName": "Juventus",
-              "tla": "JUV",
-              "crest": "https://crests.football-data.org/109.png"
-            },
-            "awayTeam": {
-              "id": 104,
-              "name": "Cagliari Calcio",
-              "shortName": "Cagliari",
-              "tla": "CAG",
-              "crest": "https://crests.football-data.org/104.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558431,
-            "homeTeam": {
-              "id": 108,
-              "name": "FC Internazionale Milano",
-              "shortName": "Inter",
-              "tla": "INT",
-              "crest": "https://crests.football-data.org/108.png"
-            },
-            "awayTeam": {
-              "id": 454,
-              "name": "Venezia FC",
-              "shortName": "Venezia FC",
-              "tla": "VEN",
-              "crest": "https://crests.football-data.org/454.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
             "match_id": 558432,
             "homeTeam": {
               "id": 99,
@@ -5083,97 +5157,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558433,
-            "homeTeam": {
-              "id": 470,
-              "name": "Frosinone Calcio",
-              "shortName": "Frosinone",
-              "tla": "FRO",
-              "crest": "https://crests.football-data.org/470.png"
-            },
-            "awayTeam": {
-              "id": 98,
-              "name": "AC Milan",
-              "shortName": "Milan",
-              "tla": "MIL",
-              "crest": "https://crests.football-data.org/98.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558434,
-            "homeTeam": {
-              "id": 100,
-              "name": "AS Roma",
-              "shortName": "Roma",
-              "tla": "ROM",
-              "crest": "https://crests.football-data.org/100.png"
-            },
-            "awayTeam": {
-              "id": 115,
-              "name": "Udinese Calcio",
-              "shortName": "Udinese",
-              "tla": "UDI",
-              "crest": "https://crests.football-data.org/115.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558435,
-            "homeTeam": {
-              "id": 103,
-              "name": "Bologna FC 1909",
-              "shortName": "Bologna",
-              "tla": "BOL",
-              "crest": "https://crests.football-data.org/103.png"
-            },
-            "awayTeam": {
-              "id": 102,
-              "name": "Atalanta BC",
-              "shortName": "Atalanta",
-              "tla": "ATA",
-              "crest": "https://crests.football-data.org/102.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 558436,
-            "homeTeam": {
-              "id": 107,
-              "name": "Genoa CFC",
-              "shortName": "Genoa",
-              "tla": "GEN",
-              "crest": "https://crests.football-data.org/107.png"
-            },
-            "awayTeam": {
-              "id": 112,
-              "name": "Parma Calcio 1913",
-              "shortName": "Parma",
-              "tla": "PAR",
-              "crest": "https://crests.football-data.org/112.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-24T11:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 558437,
@@ -5193,31 +5179,53 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-24T14:00:00Z",
+            "status_normalized": "not_started"
           },
           {
-            "match_id": 558438,
+            "match_id": 558433,
             "homeTeam": {
-              "id": 5911,
-              "name": "AC Monza",
-              "shortName": "Monza",
-              "tla": "MON",
-              "crest": "https://crests.football-data.org/5911.png"
+              "id": 470,
+              "name": "Frosinone Calcio",
+              "shortName": "Frosinone",
+              "tla": "FRO",
+              "crest": "https://crests.football-data.org/470.png"
             },
             "awayTeam": {
-              "id": 110,
-              "name": "SS Lazio",
-              "shortName": "Lazio",
-              "tla": "LAZ",
-              "crest": "https://crests.football-data.org/110.png"
+              "id": 98,
+              "name": "AC Milan",
+              "shortName": "Milan",
+              "tla": "MIL",
+              "crest": "https://crests.football-data.org/98.png"
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-24T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-24T17:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 558430,
+            "homeTeam": {
+              "id": 109,
+              "name": "Juventus FC",
+              "shortName": "Juventus",
+              "tla": "JUV",
+              "crest": "https://crests.football-data.org/109.png"
+            },
+            "awayTeam": {
+              "id": 104,
+              "name": "Cagliari Calcio",
+              "shortName": "Cagliari",
+              "tla": "CAG",
+              "crest": "https://crests.football-data.org/104.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-24T19:45:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -5391,6 +5399,34 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-01-25T20:00:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
+        "competition": "serie-a",
+        "name": "Serie A",
+        "matches": [
+          {
+            "match_id": 558438,
+            "homeTeam": {
+              "id": 5911,
+              "name": "AC Monza",
+              "shortName": "Monza",
+              "tla": "MON",
+              "crest": "https://crests.football-data.org/5911.png"
+            },
+            "awayTeam": {
+              "id": 110,
+              "name": "SS Lazio",
+              "shortName": "Lazio",
+              "tla": "LAZ",
+              "crest": "https://crests.football-data.org/110.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-25T19:45:00Z",
             "status_normalized": "not_started"
           }
         ]
