@@ -1,7 +1,7 @@
 {
   "competition": "Bundesliga",
   "season": 2026,
-  "generated_at": "2026-12-18T11:26:25Z",
+  "generated_at": "2026-12-18T11:31:52Z",
   "fixtures": [
     {
       "match_id": 565776,
@@ -4981,36 +4981,6 @@
       "lastUpdated": "2026-12-18T00:20:28Z"
     },
     {
-      "match_id": 565938,
-      "group": "",
-      "matchday": 19,
-      "sourceRound": "Gameweek 19",
-      "homeTeam": {
-        "id": 719,
-        "name": "SV 07 Elversberg",
-        "shortName": "Elversberg",
-        "tla": "ELV",
-        "crest": "https://crests.football-data.org/719.png"
-      },
-      "awayTeam": {
-        "id": 18,
-        "name": "Borussia Mönchengladbach",
-        "shortName": "M'gladbach",
-        "tla": "BMG",
-        "crest": "https://crests.football-data.org/18.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-01-30T14:30:00Z",
-      "lastUpdated": "2026-12-18T09:25:02Z"
-    },
-    {
       "match_id": 565939,
       "group": "",
       "matchday": 19,
@@ -5038,6 +5008,36 @@
       "status": "TIMED",
       "status_normalized": "not_started",
       "utcDate": "2027-01-29T19:30:00Z",
+      "lastUpdated": "2026-12-18T09:25:02Z"
+    },
+    {
+      "match_id": 565938,
+      "group": "",
+      "matchday": 19,
+      "sourceRound": "Gameweek 19",
+      "homeTeam": {
+        "id": 719,
+        "name": "SV 07 Elversberg",
+        "shortName": "Elversberg",
+        "tla": "ELV",
+        "crest": "https://crests.football-data.org/719.png"
+      },
+      "awayTeam": {
+        "id": 18,
+        "name": "Borussia Mönchengladbach",
+        "shortName": "M'gladbach",
+        "tla": "BMG",
+        "crest": "https://crests.football-data.org/18.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-01-30T14:30:00Z",
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
@@ -5101,23 +5101,23 @@
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
-      "match_id": 565942,
+      "match_id": 565944,
       "group": "",
       "matchday": 19,
       "sourceRound": "Gameweek 19",
       "homeTeam": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
+        "id": 17,
+        "name": "SC Freiburg",
+        "shortName": "Freiburg",
+        "tla": "SCF",
+        "crest": "https://crests.football-data.org/17.png"
       },
       "awayTeam": {
-        "id": 10,
-        "name": "VfB Stuttgart",
-        "shortName": "Stuttgart",
-        "tla": "VFB",
-        "crest": "https://crests.football-data.org/10.png"
+        "id": 29,
+        "name": "SC Paderborn 07",
+        "shortName": "SC Paderborn",
+        "tla": "SCP",
+        "crest": "https://crests.football-data.org/29.png"
       },
       "score": {
         "fullTime": {
@@ -5127,7 +5127,37 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-01-31T18:30:00Z",
+      "utcDate": "2027-01-30T14:30:00Z",
+      "lastUpdated": "2026-12-18T09:25:02Z"
+    },
+    {
+      "match_id": 565946,
+      "group": "",
+      "matchday": 19,
+      "sourceRound": "Gameweek 19",
+      "homeTeam": {
+        "id": 5,
+        "name": "FC Bayern München",
+        "shortName": "Bayern",
+        "tla": "FCB",
+        "crest": "https://crests.football-data.org/5.png"
+      },
+      "awayTeam": {
+        "id": 6,
+        "name": "FC Schalke 04",
+        "shortName": "Schalke",
+        "tla": "S04",
+        "crest": "https://crests.football-data.org/6.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-01-30T17:30:00Z",
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
@@ -5161,36 +5191,6 @@
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
-      "match_id": 565944,
-      "group": "",
-      "matchday": 19,
-      "sourceRound": "Gameweek 19",
-      "homeTeam": {
-        "id": 17,
-        "name": "SC Freiburg",
-        "shortName": "Freiburg",
-        "tla": "SCF",
-        "crest": "https://crests.football-data.org/17.png"
-      },
-      "awayTeam": {
-        "id": 29,
-        "name": "SC Paderborn 07",
-        "shortName": "SC Paderborn",
-        "tla": "SCP",
-        "crest": "https://crests.football-data.org/29.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-01-30T14:30:00Z",
-      "lastUpdated": "2026-12-18T09:25:02Z"
-    },
-    {
       "match_id": 565945,
       "group": "",
       "matchday": 19,
@@ -5221,23 +5221,23 @@
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
-      "match_id": 565946,
+      "match_id": 565942,
       "group": "",
       "matchday": 19,
       "sourceRound": "Gameweek 19",
       "homeTeam": {
-        "id": 5,
-        "name": "FC Bayern München",
-        "shortName": "Bayern",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/5.png"
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
       },
       "awayTeam": {
-        "id": 6,
-        "name": "FC Schalke 04",
-        "shortName": "Schalke",
-        "tla": "S04",
-        "crest": "https://crests.football-data.org/6.png"
+        "id": 10,
+        "name": "VfB Stuttgart",
+        "shortName": "Stuttgart",
+        "tla": "VFB",
+        "crest": "https://crests.football-data.org/10.png"
       },
       "score": {
         "fullTime": {
@@ -5247,7 +5247,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-01-30T17:30:00Z",
+      "utcDate": "2027-01-31T18:30:00Z",
       "lastUpdated": "2026-12-18T09:25:02Z"
     },
     {
