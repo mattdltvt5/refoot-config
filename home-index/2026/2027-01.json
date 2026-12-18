@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:36:18Z",
+  "generated_at": "2026-12-18T09:31:32Z",
   "month": "2027-01",
   "dates": {
     "2027-01-01": [
@@ -6260,6 +6260,34 @@
     ],
     "2027-01-29": [
       {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565939,
+            "homeTeam": {
+              "id": 16,
+              "name": "FC Augsburg",
+              "shortName": "Augsburg",
+              "tla": "FCA",
+              "crest": "https://crests.football-data.org/16.png"
+            },
+            "awayTeam": {
+              "id": 19,
+              "name": "Eintracht Frankfurt",
+              "shortName": "Frankfurt",
+              "tla": "SGE",
+              "crest": "https://crests.football-data.org/19.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-29T19:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
         "competition": "ligue-1",
         "name": "Ligue 1",
         "matches": [
@@ -6405,31 +6433,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565939,
-            "homeTeam": {
-              "id": 16,
-              "name": "FC Augsburg",
-              "shortName": "Augsburg",
-              "tla": "FCA",
-              "crest": "https://crests.football-data.org/16.png"
-            },
-            "awayTeam": {
-              "id": 19,
-              "name": "Eintracht Frankfurt",
-              "shortName": "Frankfurt",
-              "tla": "SGE",
-              "crest": "https://crests.football-data.org/19.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-30T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565940,
@@ -6449,9 +6455,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-30T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565941,
@@ -6471,53 +6477,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565942,
-            "homeTeam": {
-              "id": 1,
-              "name": "1. FC Köln",
-              "shortName": "1. FC Köln",
-              "tla": "KOE",
-              "crest": "https://crests.football-data.org/1.png"
-            },
-            "awayTeam": {
-              "id": 10,
-              "name": "VfB Stuttgart",
-              "shortName": "Stuttgart",
-              "tla": "VFB",
-              "crest": "https://crests.football-data.org/10.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565943,
-            "homeTeam": {
-              "id": 28,
-              "name": "1. FC Union Berlin",
-              "shortName": "Union Berlin",
-              "tla": "UNB",
-              "crest": "https://crests.football-data.org/28.png"
-            },
-            "awayTeam": {
-              "id": 3,
-              "name": "Bayer 04 Leverkusen",
-              "shortName": "Leverkusen",
-              "tla": "B04",
-              "crest": "https://crests.football-data.org/3.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-30T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565944,
@@ -6537,31 +6499,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565945,
-            "homeTeam": {
-              "id": 4,
-              "name": "Borussia Dortmund",
-              "shortName": "Dortmund",
-              "tla": "BVB",
-              "crest": "https://crests.football-data.org/4.png"
-            },
-            "awayTeam": {
-              "id": 2,
-              "name": "TSG 1899 Hoffenheim",
-              "shortName": "Hoffenheim",
-              "tla": "TSG",
-              "crest": "https://crests.football-data.org/2.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-30T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565946,
@@ -6581,9 +6521,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-01-30T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-01-30T17:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -7270,6 +7210,78 @@
             "status": "SCHEDULED",
             "utcDate": "2027-01-31T00:00:00Z",
             "status_normalized": "time_tbc"
+          }
+        ]
+      },
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565943,
+            "homeTeam": {
+              "id": 28,
+              "name": "1. FC Union Berlin",
+              "shortName": "Union Berlin",
+              "tla": "UNB",
+              "crest": "https://crests.football-data.org/28.png"
+            },
+            "awayTeam": {
+              "id": 3,
+              "name": "Bayer 04 Leverkusen",
+              "shortName": "Leverkusen",
+              "tla": "B04",
+              "crest": "https://crests.football-data.org/3.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-31T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565945,
+            "homeTeam": {
+              "id": 4,
+              "name": "Borussia Dortmund",
+              "shortName": "Dortmund",
+              "tla": "BVB",
+              "crest": "https://crests.football-data.org/4.png"
+            },
+            "awayTeam": {
+              "id": 2,
+              "name": "TSG 1899 Hoffenheim",
+              "shortName": "Hoffenheim",
+              "tla": "TSG",
+              "crest": "https://crests.football-data.org/2.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-31T16:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565942,
+            "homeTeam": {
+              "id": 1,
+              "name": "1. FC Köln",
+              "shortName": "1. FC Köln",
+              "tla": "KOE",
+              "crest": "https://crests.football-data.org/1.png"
+            },
+            "awayTeam": {
+              "id": 10,
+              "name": "VfB Stuttgart",
+              "shortName": "Stuttgart",
+              "tla": "VFB",
+              "crest": "https://crests.football-data.org/10.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-01-31T18:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
