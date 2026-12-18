@@ -2,14 +2,47 @@
   "competition": "Serie A",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-18T19:31:45Z",
+  "generated_at": "2026-12-18T19:51:24Z",
   "matches": [
     {
       "match_id": 558482,
       "home_team": "Frosinone Calcio",
       "away_team": "SS Lazio",
       "date": "2026-12-18",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "RyH0hdqB7s8",
+          "title": "Frosinone vs. Lazio: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-18",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-18T19:51:24Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC-lahCu_0mqWm8ZlUzhK4Wg",
+          "UCVtDCsB0UlIkDn2kjsva3WA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
