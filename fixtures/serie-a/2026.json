@@ -1,7 +1,7 @@
 {
   "competition": "Serie A",
   "season": 2026,
-  "generated_at": "2026-12-18T21:41:27Z",
+  "generated_at": "2026-12-18T21:46:29Z",
   "fixtures": [
     {
       "match_id": 558629,
@@ -4707,12 +4707,13 @@
         "fullTime": {
           "home": 1,
           "away": 5
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-18T19:45:00Z",
-      "lastUpdated": "2026-12-18T21:39:32Z"
+      "lastUpdated": "2026-12-18T21:43:48Z"
     },
     {
       "match_id": 558480,

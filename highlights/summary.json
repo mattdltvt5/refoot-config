@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:41:29Z",
+  "generated_at": "2026-12-18T21:46:33Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4365,7 +4365,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 1,
+          "total": 2,
           "covered": 1,
           "matches": [
             {
@@ -4393,6 +4393,15 @@
                 "AR",
                 "AU"
               ]
+            },
+            {
+              "match_id": 558486,
+              "home": "US Lecce",
+              "away": "FC Internazionale Milano",
+              "date": "2026-12-18",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
