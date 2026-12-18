@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:51:28Z",
+  "generated_at": "2026-12-18T14:31:43Z",
   "month": "2027-02",
   "dates": {
     "2027-02-01": [
@@ -27,6 +27,36 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-02-01T20:00:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      }
+    ],
+    "2027-02-05": [
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565952,
+            "homeTeam": {
+              "id": 12,
+              "name": "SV Werder Bremen",
+              "shortName": "Bremen",
+              "tla": "SVW",
+              "crest": "https://crests.football-data.org/12.png"
+            },
+            "awayTeam": {
+              "id": 1,
+              "name": "1. FC Köln",
+              "shortName": "1. FC Köln",
+              "tla": "KOE",
+              "crest": "https://crests.football-data.org/1.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-05T19:30:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -281,9 +311,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565948,
@@ -303,9 +333,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565949,
@@ -325,31 +355,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565950,
-            "homeTeam": {
-              "id": 7,
-              "name": "Hamburger SV",
-              "shortName": "HSV",
-              "tla": "HSV",
-              "crest": "https://crests.football-data.org/7.png"
-            },
-            "awayTeam": {
-              "id": 721,
-              "name": "RB Leipzig",
-              "shortName": "RB Leipzig",
-              "tla": "RBL",
-              "crest": "https://crests.football-data.org/721.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565951,
@@ -369,31 +377,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565952,
-            "homeTeam": {
-              "id": 12,
-              "name": "SV Werder Bremen",
-              "shortName": "Bremen",
-              "tla": "SVW",
-              "crest": "https://crests.football-data.org/12.png"
-            },
-            "awayTeam": {
-              "id": 1,
-              "name": "1. FC Köln",
-              "shortName": "1. FC Köln",
-              "tla": "KOE",
-              "crest": "https://crests.football-data.org/1.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565953,
@@ -413,53 +399,31 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
-            "match_id": 565954,
+            "match_id": 565950,
             "homeTeam": {
-              "id": 5,
-              "name": "FC Bayern München",
-              "shortName": "Bayern",
-              "tla": "FCB",
-              "crest": "https://crests.football-data.org/5.png"
+              "id": 7,
+              "name": "Hamburger SV",
+              "shortName": "HSV",
+              "tla": "HSV",
+              "crest": "https://crests.football-data.org/7.png"
             },
             "awayTeam": {
-              "id": 719,
-              "name": "SV 07 Elversberg",
-              "shortName": "Elversberg",
-              "tla": "ELV",
-              "crest": "https://crests.football-data.org/719.png"
+              "id": 721,
+              "name": "RB Leipzig",
+              "shortName": "RB Leipzig",
+              "tla": "RBL",
+              "crest": "https://crests.football-data.org/721.png"
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565955,
-            "homeTeam": {
-              "id": 29,
-              "name": "SC Paderborn 07",
-              "shortName": "SC Paderborn",
-              "tla": "SCP",
-              "crest": "https://crests.football-data.org/29.png"
-            },
-            "awayTeam": {
-              "id": 4,
-              "name": "Borussia Dortmund",
-              "shortName": "Dortmund",
-              "tla": "BVB",
-              "crest": "https://crests.football-data.org/4.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-06T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-06T17:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -1056,6 +1020,56 @@
         ]
       },
       {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565954,
+            "homeTeam": {
+              "id": 5,
+              "name": "FC Bayern München",
+              "shortName": "Bayern",
+              "tla": "FCB",
+              "crest": "https://crests.football-data.org/5.png"
+            },
+            "awayTeam": {
+              "id": 719,
+              "name": "SV 07 Elversberg",
+              "shortName": "Elversberg",
+              "tla": "ELV",
+              "crest": "https://crests.football-data.org/719.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-07T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565955,
+            "homeTeam": {
+              "id": 29,
+              "name": "SC Paderborn 07",
+              "shortName": "SC Paderborn",
+              "tla": "SCP",
+              "crest": "https://crests.football-data.org/29.png"
+            },
+            "awayTeam": {
+              "id": 4,
+              "name": "Borussia Dortmund",
+              "shortName": "Dortmund",
+              "tla": "BVB",
+              "crest": "https://crests.football-data.org/4.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-07T16:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
         "competition": "ligue-1",
         "name": "Ligue 1",
         "matches": [
@@ -1312,33 +1326,41 @@
         ]
       }
     ],
-    "2027-02-13": [
+    "2027-02-12": [
       {
         "competition": "bundesliga",
         "name": "Bundesliga",
         "matches": [
           {
-            "match_id": 565956,
+            "match_id": 565959,
             "homeTeam": {
-              "id": 1,
-              "name": "1. FC Köln",
-              "shortName": "1. FC Köln",
-              "tla": "KOE",
-              "crest": "https://crests.football-data.org/1.png"
+              "id": 719,
+              "name": "SV 07 Elversberg",
+              "shortName": "Elversberg",
+              "tla": "ELV",
+              "crest": "https://crests.football-data.org/719.png"
             },
             "awayTeam": {
-              "id": 7,
-              "name": "Hamburger SV",
-              "shortName": "HSV",
-              "tla": "HSV",
-              "crest": "https://crests.football-data.org/7.png"
+              "id": 6,
+              "name": "FC Schalke 04",
+              "shortName": "Schalke",
+              "tla": "S04",
+              "crest": "https://crests.football-data.org/6.png"
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
+            "status": "TIMED",
+            "utcDate": "2027-02-12T19:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      }
+    ],
+    "2027-02-13": [
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
           {
             "match_id": 565957,
             "homeTeam": {
@@ -1357,9 +1379,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-13T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565958,
@@ -1379,31 +1401,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565959,
-            "homeTeam": {
-              "id": 719,
-              "name": "SV 07 Elversberg",
-              "shortName": "Elversberg",
-              "tla": "ELV",
-              "crest": "https://crests.football-data.org/719.png"
-            },
-            "awayTeam": {
-              "id": 6,
-              "name": "FC Schalke 04",
-              "shortName": "Schalke",
-              "tla": "S04",
-              "crest": "https://crests.football-data.org/6.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-13T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565960,
@@ -1423,9 +1423,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-13T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565961,
@@ -1445,53 +1445,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565962,
-            "homeTeam": {
-              "id": 17,
-              "name": "SC Freiburg",
-              "shortName": "Freiburg",
-              "tla": "SCF",
-              "crest": "https://crests.football-data.org/17.png"
-            },
-            "awayTeam": {
-              "id": 19,
-              "name": "Eintracht Frankfurt",
-              "shortName": "Frankfurt",
-              "tla": "SGE",
-              "crest": "https://crests.football-data.org/19.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565963,
-            "homeTeam": {
-              "id": 16,
-              "name": "FC Augsburg",
-              "shortName": "Augsburg",
-              "tla": "FCA",
-              "crest": "https://crests.football-data.org/16.png"
-            },
-            "awayTeam": {
-              "id": 12,
-              "name": "SV Werder Bremen",
-              "shortName": "Bremen",
-              "tla": "SVW",
-              "crest": "https://crests.football-data.org/12.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-13T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565964,
@@ -1511,9 +1467,31 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-13T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565956,
+            "homeTeam": {
+              "id": 1,
+              "name": "1. FC Köln",
+              "shortName": "1. FC Köln",
+              "tla": "KOE",
+              "crest": "https://crests.football-data.org/1.png"
+            },
+            "awayTeam": {
+              "id": 7,
+              "name": "Hamburger SV",
+              "shortName": "HSV",
+              "tla": "HSV",
+              "crest": "https://crests.football-data.org/7.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-13T17:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -2174,6 +2152,86 @@
             "status_normalized": "time_tbc"
           }
         ]
+      },
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565963,
+            "homeTeam": {
+              "id": 16,
+              "name": "FC Augsburg",
+              "shortName": "Augsburg",
+              "tla": "FCA",
+              "crest": "https://crests.football-data.org/16.png"
+            },
+            "awayTeam": {
+              "id": 12,
+              "name": "SV Werder Bremen",
+              "shortName": "Bremen",
+              "tla": "SVW",
+              "crest": "https://crests.football-data.org/12.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-14T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565962,
+            "homeTeam": {
+              "id": 17,
+              "name": "SC Freiburg",
+              "shortName": "Freiburg",
+              "tla": "SCF",
+              "crest": "https://crests.football-data.org/17.png"
+            },
+            "awayTeam": {
+              "id": 19,
+              "name": "Eintracht Frankfurt",
+              "shortName": "Frankfurt",
+              "tla": "SGE",
+              "crest": "https://crests.football-data.org/19.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-14T16:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      }
+    ],
+    "2027-02-19": [
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565965,
+            "homeTeam": {
+              "id": 6,
+              "name": "FC Schalke 04",
+              "shortName": "Schalke",
+              "tla": "S04",
+              "crest": "https://crests.football-data.org/6.png"
+            },
+            "awayTeam": {
+              "id": 17,
+              "name": "SC Freiburg",
+              "shortName": "Freiburg",
+              "tla": "SCF",
+              "crest": "https://crests.football-data.org/17.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-19T19:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
       }
     ],
     "2027-02-20": [
@@ -2408,28 +2466,6 @@
         "name": "Bundesliga",
         "matches": [
           {
-            "match_id": 565965,
-            "homeTeam": {
-              "id": 6,
-              "name": "FC Schalke 04",
-              "shortName": "Schalke",
-              "tla": "S04",
-              "crest": "https://crests.football-data.org/6.png"
-            },
-            "awayTeam": {
-              "id": 17,
-              "name": "SC Freiburg",
-              "shortName": "Freiburg",
-              "tla": "SCF",
-              "crest": "https://crests.football-data.org/17.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
             "match_id": 565966,
             "homeTeam": {
               "id": 10,
@@ -2447,31 +2483,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565967,
-            "homeTeam": {
-              "id": 18,
-              "name": "Borussia Mönchengladbach",
-              "shortName": "M'gladbach",
-              "tla": "BMG",
-              "crest": "https://crests.football-data.org/18.png"
-            },
-            "awayTeam": {
-              "id": 1,
-              "name": "1. FC Köln",
-              "shortName": "1. FC Köln",
-              "tla": "KOE",
-              "crest": "https://crests.football-data.org/1.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-20T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565968,
@@ -2491,75 +2505,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565969,
-            "homeTeam": {
-              "id": 7,
-              "name": "Hamburger SV",
-              "shortName": "HSV",
-              "tla": "HSV",
-              "crest": "https://crests.football-data.org/7.png"
-            },
-            "awayTeam": {
-              "id": 2,
-              "name": "TSG 1899 Hoffenheim",
-              "shortName": "Hoffenheim",
-              "tla": "TSG",
-              "crest": "https://crests.football-data.org/2.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565970,
-            "homeTeam": {
-              "id": 3,
-              "name": "Bayer 04 Leverkusen",
-              "shortName": "Leverkusen",
-              "tla": "B04",
-              "crest": "https://crests.football-data.org/3.png"
-            },
-            "awayTeam": {
-              "id": 15,
-              "name": "1. FSV Mainz 05",
-              "shortName": "Mainz",
-              "tla": "M05",
-              "crest": "https://crests.football-data.org/15.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 565971,
-            "homeTeam": {
-              "id": 19,
-              "name": "Eintracht Frankfurt",
-              "shortName": "Frankfurt",
-              "tla": "SGE",
-              "crest": "https://crests.football-data.org/19.png"
-            },
-            "awayTeam": {
-              "id": 721,
-              "name": "RB Leipzig",
-              "shortName": "RB Leipzig",
-              "tla": "RBL",
-              "crest": "https://crests.football-data.org/721.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-20T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565972,
@@ -2579,9 +2527,9 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-20T14:30:00Z",
+            "status_normalized": "not_started"
           },
           {
             "match_id": 565973,
@@ -2601,9 +2549,31 @@
             },
             "homeScore": null,
             "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-20T00:00:00Z",
-            "status_normalized": "time_tbc"
+            "status": "TIMED",
+            "utcDate": "2027-02-20T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565971,
+            "homeTeam": {
+              "id": 19,
+              "name": "Eintracht Frankfurt",
+              "shortName": "Frankfurt",
+              "tla": "SGE",
+              "crest": "https://crests.football-data.org/19.png"
+            },
+            "awayTeam": {
+              "id": 721,
+              "name": "RB Leipzig",
+              "shortName": "RB Leipzig",
+              "tla": "RBL",
+              "crest": "https://crests.football-data.org/721.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-20T17:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       },
@@ -3262,6 +3232,78 @@
             "status": "SCHEDULED",
             "utcDate": "2027-02-21T00:00:00Z",
             "status_normalized": "time_tbc"
+          }
+        ]
+      },
+      {
+        "competition": "bundesliga",
+        "name": "Bundesliga",
+        "matches": [
+          {
+            "match_id": 565967,
+            "homeTeam": {
+              "id": 18,
+              "name": "Borussia Mönchengladbach",
+              "shortName": "M'gladbach",
+              "tla": "BMG",
+              "crest": "https://crests.football-data.org/18.png"
+            },
+            "awayTeam": {
+              "id": 1,
+              "name": "1. FC Köln",
+              "shortName": "1. FC Köln",
+              "tla": "KOE",
+              "crest": "https://crests.football-data.org/1.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-21T14:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565969,
+            "homeTeam": {
+              "id": 7,
+              "name": "Hamburger SV",
+              "shortName": "HSV",
+              "tla": "HSV",
+              "crest": "https://crests.football-data.org/7.png"
+            },
+            "awayTeam": {
+              "id": 2,
+              "name": "TSG 1899 Hoffenheim",
+              "shortName": "Hoffenheim",
+              "tla": "TSG",
+              "crest": "https://crests.football-data.org/2.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-21T16:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 565970,
+            "homeTeam": {
+              "id": 3,
+              "name": "Bayer 04 Leverkusen",
+              "shortName": "Leverkusen",
+              "tla": "B04",
+              "crest": "https://crests.football-data.org/3.png"
+            },
+            "awayTeam": {
+              "id": 15,
+              "name": "1. FSV Mainz 05",
+              "shortName": "Mainz",
+              "tla": "M05",
+              "crest": "https://crests.football-data.org/15.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-21T18:30:00Z",
+            "status_normalized": "not_started"
           }
         ]
       }
