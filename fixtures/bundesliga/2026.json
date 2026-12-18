@@ -1,7 +1,7 @@
 {
   "competition": "Bundesliga",
   "season": 2026,
-  "generated_at": "2026-12-18T21:26:27Z",
+  "generated_at": "2026-12-18T21:31:28Z",
   "fixtures": [
     {
       "match_id": 565776,
@@ -3653,12 +3653,13 @@
         "fullTime": {
           "home": 2,
           "away": 0
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-18T19:30:00Z",
-      "lastUpdated": "2026-12-18T21:24:36Z"
+      "lastUpdated": "2026-12-18T21:27:48Z"
     },
     {
       "match_id": 565895,

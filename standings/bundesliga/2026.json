@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:41:59.742999Z",
+  "generated_at": "2026-12-18T21:31:44.806374Z",
   "competition": "Bundesliga",
   "slug": "bundesliga",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 5,
+        "name": "FC Bayern München",
+        "shortName": "Bayern",
+        "tla": "FCB",
+        "crest": "https://crests.football-data.org/5.png"
+      },
+      "playedGames": 14,
+      "form": "W,L,W,D,D",
+      "won": 8,
+      "draw": 5,
+      "lost": 1,
+      "points": 29,
+      "goalsFor": 34,
+      "goalsAgainst": 13,
+      "goalDifference": 21
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 3,
         "name": "Bayer 04 Leverkusen",
         "shortName": "Leverkusen",
@@ -43,7 +62,7 @@
       "goalDifference": 13
     },
     {
-      "position": 3,
+      "position": 4,
       "team": {
         "id": 17,
         "name": "SC Freiburg",
@@ -60,25 +79,6 @@
       "goalsFor": 28,
       "goalsAgainst": 14,
       "goalDifference": 14
-    },
-    {
-      "position": 4,
-      "team": {
-        "id": 5,
-        "name": "FC Bayern München",
-        "shortName": "Bayern",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/5.png"
-      },
-      "playedGames": 13,
-      "form": "L,W,D,D,W",
-      "won": 7,
-      "draw": 5,
-      "lost": 1,
-      "points": 26,
-      "goalsFor": 32,
-      "goalsAgainst": 13,
-      "goalDifference": 19
     },
     {
       "position": 5,
@@ -127,15 +127,15 @@
         "tla": "SVW",
         "crest": "https://crests.football-data.org/12.png"
       },
-      "playedGames": 13,
-      "form": "L,L,D,W,L",
+      "playedGames": 14,
+      "form": "L,L,L,D,W",
       "won": 5,
       "draw": 4,
-      "lost": 4,
+      "lost": 5,
       "points": 19,
       "goalsFor": 25,
-      "goalsAgainst": 23,
-      "goalDifference": 2
+      "goalsAgainst": 25,
+      "goalDifference": 0
     },
     {
       "position": 8,

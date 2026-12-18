@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:26:27Z",
+  "generated_at": "2026-12-18T21:31:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -5999,6 +5999,23 @@
               "date": "2026-12-13",
               "covered": true,
               "status": "finished"
+            }
+          ]
+        },
+        {
+          "gameweek": "GW14",
+          "stem": "gameweek-14",
+          "total": 1,
+          "covered": 0,
+          "matches": [
+            {
+              "match_id": 565894,
+              "home": "FC Bayern München",
+              "away": "SV Werder Bremen",
+              "date": "2026-12-18",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
