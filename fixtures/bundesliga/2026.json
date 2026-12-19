@@ -1,7 +1,7 @@
 {
   "competition": "Bundesliga",
   "season": 2026,
-  "generated_at": "2026-12-19T03:41:26Z",
+  "generated_at": "2026-12-19T04:56:39Z",
   "fixtures": [
     {
       "match_id": 565776,
@@ -4982,36 +4982,6 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565939,
-      "group": "",
-      "matchday": 19,
-      "sourceRound": "Gameweek 19",
-      "homeTeam": {
-        "id": 16,
-        "name": "FC Augsburg",
-        "shortName": "Augsburg",
-        "tla": "FCA",
-        "crest": "https://crests.football-data.org/16.png"
-      },
-      "awayTeam": {
-        "id": 19,
-        "name": "Eintracht Frankfurt",
-        "shortName": "Frankfurt",
-        "tla": "SGE",
-        "crest": "https://crests.football-data.org/19.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-01-29T19:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
       "match_id": 565938,
       "group": "",
       "matchday": 19,
@@ -5039,6 +5009,36 @@
       "status": "TIMED",
       "status_normalized": "not_started",
       "utcDate": "2027-01-30T14:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
+      "match_id": 565939,
+      "group": "",
+      "matchday": 19,
+      "sourceRound": "Gameweek 19",
+      "homeTeam": {
+        "id": 16,
+        "name": "FC Augsburg",
+        "shortName": "Augsburg",
+        "tla": "FCA",
+        "crest": "https://crests.football-data.org/16.png"
+      },
+      "awayTeam": {
+        "id": 19,
+        "name": "Eintracht Frankfurt",
+        "shortName": "Frankfurt",
+        "tla": "SGE",
+        "crest": "https://crests.football-data.org/19.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-01-29T19:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5102,23 +5102,23 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565944,
+      "match_id": 565942,
       "group": "",
       "matchday": 19,
       "sourceRound": "Gameweek 19",
       "homeTeam": {
-        "id": 17,
-        "name": "SC Freiburg",
-        "shortName": "Freiburg",
-        "tla": "SCF",
-        "crest": "https://crests.football-data.org/17.png"
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
       },
       "awayTeam": {
-        "id": 29,
-        "name": "SC Paderborn 07",
-        "shortName": "SC Paderborn",
-        "tla": "SCP",
-        "crest": "https://crests.football-data.org/29.png"
+        "id": 10,
+        "name": "VfB Stuttgart",
+        "shortName": "Stuttgart",
+        "tla": "VFB",
+        "crest": "https://crests.football-data.org/10.png"
       },
       "score": {
         "fullTime": {
@@ -5128,37 +5128,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-01-30T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565946,
-      "group": "",
-      "matchday": 19,
-      "sourceRound": "Gameweek 19",
-      "homeTeam": {
-        "id": 5,
-        "name": "FC Bayern München",
-        "shortName": "Bayern",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/5.png"
-      },
-      "awayTeam": {
-        "id": 6,
-        "name": "FC Schalke 04",
-        "shortName": "Schalke",
-        "tla": "S04",
-        "crest": "https://crests.football-data.org/6.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-01-30T17:30:00Z",
+      "utcDate": "2027-01-31T18:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5192,6 +5162,36 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
+      "match_id": 565944,
+      "group": "",
+      "matchday": 19,
+      "sourceRound": "Gameweek 19",
+      "homeTeam": {
+        "id": 17,
+        "name": "SC Freiburg",
+        "shortName": "Freiburg",
+        "tla": "SCF",
+        "crest": "https://crests.football-data.org/17.png"
+      },
+      "awayTeam": {
+        "id": 29,
+        "name": "SC Paderborn 07",
+        "shortName": "SC Paderborn",
+        "tla": "SCP",
+        "crest": "https://crests.football-data.org/29.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-01-30T14:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
       "match_id": 565945,
       "group": "",
       "matchday": 19,
@@ -5222,23 +5222,23 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565942,
+      "match_id": 565946,
       "group": "",
       "matchday": 19,
       "sourceRound": "Gameweek 19",
       "homeTeam": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
+        "id": 5,
+        "name": "FC Bayern München",
+        "shortName": "Bayern",
+        "tla": "FCB",
+        "crest": "https://crests.football-data.org/5.png"
       },
       "awayTeam": {
-        "id": 10,
-        "name": "VfB Stuttgart",
-        "shortName": "Stuttgart",
-        "tla": "VFB",
-        "crest": "https://crests.football-data.org/10.png"
+        "id": 6,
+        "name": "FC Schalke 04",
+        "shortName": "Schalke",
+        "tla": "S04",
+        "crest": "https://crests.football-data.org/6.png"
       },
       "score": {
         "fullTime": {
@@ -5248,37 +5248,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-01-31T18:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565952,
-      "group": "",
-      "matchday": 20,
-      "sourceRound": "Gameweek 20",
-      "homeTeam": {
-        "id": 12,
-        "name": "SV Werder Bremen",
-        "shortName": "Bremen",
-        "tla": "SVW",
-        "crest": "https://crests.football-data.org/12.png"
-      },
-      "awayTeam": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-05T19:30:00Z",
+      "utcDate": "2027-01-30T17:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5372,6 +5342,36 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
+      "match_id": 565950,
+      "group": "",
+      "matchday": 20,
+      "sourceRound": "Gameweek 20",
+      "homeTeam": {
+        "id": 7,
+        "name": "Hamburger SV",
+        "shortName": "HSV",
+        "tla": "HSV",
+        "crest": "https://crests.football-data.org/7.png"
+      },
+      "awayTeam": {
+        "id": 721,
+        "name": "RB Leipzig",
+        "shortName": "RB Leipzig",
+        "tla": "RBL",
+        "crest": "https://crests.football-data.org/721.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-06T17:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
       "match_id": 565951,
       "group": "",
       "matchday": 20,
@@ -5402,6 +5402,36 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
+      "match_id": 565952,
+      "group": "",
+      "matchday": 20,
+      "sourceRound": "Gameweek 20",
+      "homeTeam": {
+        "id": 12,
+        "name": "SV Werder Bremen",
+        "shortName": "Bremen",
+        "tla": "SVW",
+        "crest": "https://crests.football-data.org/12.png"
+      },
+      "awayTeam": {
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-05T19:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
       "match_id": 565953,
       "group": "",
       "matchday": 20,
@@ -5429,36 +5459,6 @@
       "status": "TIMED",
       "status_normalized": "not_started",
       "utcDate": "2027-02-06T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565950,
-      "group": "",
-      "matchday": 20,
-      "sourceRound": "Gameweek 20",
-      "homeTeam": {
-        "id": 7,
-        "name": "Hamburger SV",
-        "shortName": "HSV",
-        "tla": "HSV",
-        "crest": "https://crests.football-data.org/7.png"
-      },
-      "awayTeam": {
-        "id": 721,
-        "name": "RB Leipzig",
-        "shortName": "RB Leipzig",
-        "tla": "RBL",
-        "crest": "https://crests.football-data.org/721.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-06T17:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5522,23 +5522,23 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565959,
+      "match_id": 565956,
       "group": "",
       "matchday": 21,
       "sourceRound": "Gameweek 21",
       "homeTeam": {
-        "id": 719,
-        "name": "SV 07 Elversberg",
-        "shortName": "Elversberg",
-        "tla": "ELV",
-        "crest": "https://crests.football-data.org/719.png"
+        "id": 1,
+        "name": "1. FC Köln",
+        "shortName": "1. FC Köln",
+        "tla": "KOE",
+        "crest": "https://crests.football-data.org/1.png"
       },
       "awayTeam": {
-        "id": 6,
-        "name": "FC Schalke 04",
-        "shortName": "Schalke",
-        "tla": "S04",
-        "crest": "https://crests.football-data.org/6.png"
+        "id": 7,
+        "name": "Hamburger SV",
+        "shortName": "HSV",
+        "tla": "HSV",
+        "crest": "https://crests.football-data.org/7.png"
       },
       "score": {
         "fullTime": {
@@ -5548,7 +5548,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-02-12T19:30:00Z",
+      "utcDate": "2027-02-13T17:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5612,6 +5612,36 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
+      "match_id": 565959,
+      "group": "",
+      "matchday": 21,
+      "sourceRound": "Gameweek 21",
+      "homeTeam": {
+        "id": 719,
+        "name": "SV 07 Elversberg",
+        "shortName": "Elversberg",
+        "tla": "ELV",
+        "crest": "https://crests.football-data.org/719.png"
+      },
+      "awayTeam": {
+        "id": 6,
+        "name": "FC Schalke 04",
+        "shortName": "Schalke",
+        "tla": "S04",
+        "crest": "https://crests.football-data.org/6.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-12T19:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
       "match_id": 565960,
       "group": "",
       "matchday": 21,
@@ -5672,23 +5702,23 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565964,
+      "match_id": 565962,
       "group": "",
       "matchday": 21,
       "sourceRound": "Gameweek 21",
       "homeTeam": {
-        "id": 721,
-        "name": "RB Leipzig",
-        "shortName": "RB Leipzig",
-        "tla": "RBL",
-        "crest": "https://crests.football-data.org/721.png"
+        "id": 17,
+        "name": "SC Freiburg",
+        "shortName": "Freiburg",
+        "tla": "SCF",
+        "crest": "https://crests.football-data.org/17.png"
       },
       "awayTeam": {
-        "id": 3,
-        "name": "Bayer 04 Leverkusen",
-        "shortName": "Leverkusen",
-        "tla": "B04",
-        "crest": "https://crests.football-data.org/3.png"
+        "id": 19,
+        "name": "Eintracht Frankfurt",
+        "shortName": "Frankfurt",
+        "tla": "SGE",
+        "crest": "https://crests.football-data.org/19.png"
       },
       "score": {
         "fullTime": {
@@ -5698,37 +5728,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-02-13T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565956,
-      "group": "",
-      "matchday": 21,
-      "sourceRound": "Gameweek 21",
-      "homeTeam": {
-        "id": 1,
-        "name": "1. FC Köln",
-        "shortName": "1. FC Köln",
-        "tla": "KOE",
-        "crest": "https://crests.football-data.org/1.png"
-      },
-      "awayTeam": {
-        "id": 7,
-        "name": "Hamburger SV",
-        "shortName": "HSV",
-        "tla": "HSV",
-        "crest": "https://crests.football-data.org/7.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-13T17:30:00Z",
+      "utcDate": "2027-02-14T16:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5762,23 +5762,23 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565962,
+      "match_id": 565964,
       "group": "",
       "matchday": 21,
       "sourceRound": "Gameweek 21",
       "homeTeam": {
-        "id": 17,
-        "name": "SC Freiburg",
-        "shortName": "Freiburg",
-        "tla": "SCF",
-        "crest": "https://crests.football-data.org/17.png"
+        "id": 721,
+        "name": "RB Leipzig",
+        "shortName": "RB Leipzig",
+        "tla": "RBL",
+        "crest": "https://crests.football-data.org/721.png"
       },
       "awayTeam": {
-        "id": 19,
-        "name": "Eintracht Frankfurt",
-        "shortName": "Frankfurt",
-        "tla": "SGE",
-        "crest": "https://crests.football-data.org/19.png"
+        "id": 3,
+        "name": "Bayer 04 Leverkusen",
+        "shortName": "Leverkusen",
+        "tla": "B04",
+        "crest": "https://crests.football-data.org/3.png"
       },
       "score": {
         "fullTime": {
@@ -5788,7 +5788,7 @@
       },
       "status": "TIMED",
       "status_normalized": "not_started",
-      "utcDate": "2027-02-14T16:30:00Z",
+      "utcDate": "2027-02-13T14:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -5852,126 +5852,6 @@
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
-      "match_id": 565968,
-      "group": "",
-      "matchday": 22,
-      "sourceRound": "Gameweek 22",
-      "homeTeam": {
-        "id": 12,
-        "name": "SV Werder Bremen",
-        "shortName": "Bremen",
-        "tla": "SVW",
-        "crest": "https://crests.football-data.org/12.png"
-      },
-      "awayTeam": {
-        "id": 4,
-        "name": "Borussia Dortmund",
-        "shortName": "Dortmund",
-        "tla": "BVB",
-        "crest": "https://crests.football-data.org/4.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-20T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565972,
-      "group": "",
-      "matchday": 22,
-      "sourceRound": "Gameweek 22",
-      "homeTeam": {
-        "id": 5,
-        "name": "FC Bayern München",
-        "shortName": "Bayern",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/5.png"
-      },
-      "awayTeam": {
-        "id": 16,
-        "name": "FC Augsburg",
-        "shortName": "Augsburg",
-        "tla": "FCA",
-        "crest": "https://crests.football-data.org/16.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-20T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565973,
-      "group": "",
-      "matchday": 22,
-      "sourceRound": "Gameweek 22",
-      "homeTeam": {
-        "id": 719,
-        "name": "SV 07 Elversberg",
-        "shortName": "Elversberg",
-        "tla": "ELV",
-        "crest": "https://crests.football-data.org/719.png"
-      },
-      "awayTeam": {
-        "id": 28,
-        "name": "1. FC Union Berlin",
-        "shortName": "Union Berlin",
-        "tla": "UNB",
-        "crest": "https://crests.football-data.org/28.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-20T14:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
-      "match_id": 565971,
-      "group": "",
-      "matchday": 22,
-      "sourceRound": "Gameweek 22",
-      "homeTeam": {
-        "id": 19,
-        "name": "Eintracht Frankfurt",
-        "shortName": "Frankfurt",
-        "tla": "SGE",
-        "crest": "https://crests.football-data.org/19.png"
-      },
-      "awayTeam": {
-        "id": 721,
-        "name": "RB Leipzig",
-        "shortName": "RB Leipzig",
-        "tla": "RBL",
-        "crest": "https://crests.football-data.org/721.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-02-20T17:30:00Z",
-      "lastUpdated": "2026-12-19T00:20:31Z"
-    },
-    {
       "match_id": 565967,
       "group": "",
       "matchday": 22,
@@ -5999,6 +5879,36 @@
       "status": "TIMED",
       "status_normalized": "not_started",
       "utcDate": "2027-02-21T14:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
+      "match_id": 565968,
+      "group": "",
+      "matchday": 22,
+      "sourceRound": "Gameweek 22",
+      "homeTeam": {
+        "id": 12,
+        "name": "SV Werder Bremen",
+        "shortName": "Bremen",
+        "tla": "SVW",
+        "crest": "https://crests.football-data.org/12.png"
+      },
+      "awayTeam": {
+        "id": 4,
+        "name": "Borussia Dortmund",
+        "shortName": "Dortmund",
+        "tla": "BVB",
+        "crest": "https://crests.football-data.org/4.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-20T14:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
@@ -6059,6 +5969,96 @@
       "status": "TIMED",
       "status_normalized": "not_started",
       "utcDate": "2027-02-21T18:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
+      "match_id": 565971,
+      "group": "",
+      "matchday": 22,
+      "sourceRound": "Gameweek 22",
+      "homeTeam": {
+        "id": 19,
+        "name": "Eintracht Frankfurt",
+        "shortName": "Frankfurt",
+        "tla": "SGE",
+        "crest": "https://crests.football-data.org/19.png"
+      },
+      "awayTeam": {
+        "id": 721,
+        "name": "RB Leipzig",
+        "shortName": "RB Leipzig",
+        "tla": "RBL",
+        "crest": "https://crests.football-data.org/721.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-20T17:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
+      "match_id": 565972,
+      "group": "",
+      "matchday": 22,
+      "sourceRound": "Gameweek 22",
+      "homeTeam": {
+        "id": 5,
+        "name": "FC Bayern München",
+        "shortName": "Bayern",
+        "tla": "FCB",
+        "crest": "https://crests.football-data.org/5.png"
+      },
+      "awayTeam": {
+        "id": 16,
+        "name": "FC Augsburg",
+        "shortName": "Augsburg",
+        "tla": "FCA",
+        "crest": "https://crests.football-data.org/16.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-20T14:30:00Z",
+      "lastUpdated": "2026-12-19T00:20:31Z"
+    },
+    {
+      "match_id": 565973,
+      "group": "",
+      "matchday": 22,
+      "sourceRound": "Gameweek 22",
+      "homeTeam": {
+        "id": 719,
+        "name": "SV 07 Elversberg",
+        "shortName": "Elversberg",
+        "tla": "ELV",
+        "crest": "https://crests.football-data.org/719.png"
+      },
+      "awayTeam": {
+        "id": 28,
+        "name": "1. FC Union Berlin",
+        "shortName": "Union Berlin",
+        "tla": "UNB",
+        "crest": "https://crests.football-data.org/28.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-02-20T14:30:00Z",
       "lastUpdated": "2026-12-19T00:20:31Z"
     },
     {
