@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:56:44.697626Z",
+  "generated_at": "2026-12-19T19:37:05.497891Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -45,6 +45,25 @@
     {
       "position": 3,
       "team": {
+        "id": 64,
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "tla": "LIV",
+        "crest": "https://crests.football-data.org/64.png"
+      },
+      "playedGames": 16,
+      "form": "W,D,L,W,D",
+      "won": 8,
+      "draw": 5,
+      "lost": 3,
+      "points": 29,
+      "goalsFor": 23,
+      "goalsAgainst": 16,
+      "goalDifference": 7
+    },
+    {
+      "position": 4,
+      "team": {
         "id": 397,
         "name": "Brighton & Hove Albion FC",
         "shortName": "Brighton Hove",
@@ -62,7 +81,7 @@
       "goalDifference": 17
     },
     {
-      "position": 4,
+      "position": 5,
       "team": {
         "id": 341,
         "name": "Leeds United FC",
@@ -79,25 +98,6 @@
       "goalsFor": 22,
       "goalsAgainst": 12,
       "goalDifference": 10
-    },
-    {
-      "position": 5,
-      "team": {
-        "id": 64,
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "tla": "LIV",
-        "crest": "https://crests.football-data.org/64.png"
-      },
-      "playedGames": 15,
-      "form": "D,L,W,D,W",
-      "won": 7,
-      "draw": 5,
-      "lost": 3,
-      "points": 26,
-      "goalsFor": 21,
-      "goalsAgainst": 15,
-      "goalDifference": 6
     },
     {
       "position": 6,
@@ -222,15 +222,15 @@
         "tla": "TOT",
         "crest": "https://crests.football-data.org/73.png"
       },
-      "playedGames": 15,
-      "form": "L,D,D,W,W",
+      "playedGames": 16,
+      "form": "L,L,D,D,W",
       "won": 5,
       "draw": 5,
-      "lost": 5,
+      "lost": 6,
       "points": 20,
-      "goalsFor": 16,
-      "goalsAgainst": 15,
-      "goalDifference": 1
+      "goalsFor": 17,
+      "goalsAgainst": 17,
+      "goalDifference": 0
     },
     {
       "position": 13,
