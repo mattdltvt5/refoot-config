@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:06:26Z",
+  "generated_at": "2026-12-19T17:11:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1328,7 +1328,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 2,
+          "total": 4,
           "covered": 0,
           "matches": [
             {
@@ -1344,6 +1344,24 @@
               "match_id": 560698,
               "home": "AFC Bournemouth",
               "away": "Coventry City FC",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560692,
+              "home": "Leeds United FC",
+              "away": "Fulham FC",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560696,
+              "home": "Manchester City FC",
+              "away": "Hull City AFC",
               "date": "2026-12-19",
               "covered": false,
               "status": "finished",
