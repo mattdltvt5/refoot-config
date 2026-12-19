@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:46:33Z",
+  "generated_at": "2026-12-19T21:51:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4470,7 +4470,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 4,
+          "total": 5,
           "covered": 4,
           "matches": [
             {
@@ -4513,6 +4513,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558481,
+              "home": "AS Roma",
+              "away": "Juventus FC",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

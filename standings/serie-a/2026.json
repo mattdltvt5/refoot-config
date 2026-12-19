@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T20:57:06.316567Z",
+  "generated_at": "2026-12-19T21:51:45.137222Z",
   "competition": "Serie A",
   "slug": "serie-a",
   "season": 2026,
@@ -70,15 +70,15 @@
         "tla": "ROM",
         "crest": "https://crests.football-data.org/100.png"
       },
-      "playedGames": 15,
-      "form": "L,L,W,W,W",
+      "playedGames": 16,
+      "form": "L,L,L,W,W",
       "won": 10,
       "draw": 3,
-      "lost": 2,
+      "lost": 3,
       "points": 33,
       "goalsFor": 41,
-      "goalsAgainst": 14,
-      "goalDifference": 27
+      "goalsAgainst": 17,
+      "goalDifference": 24
     },
     {
       "position": 5,
@@ -102,6 +102,25 @@
     {
       "position": 6,
       "team": {
+        "id": 109,
+        "name": "Juventus FC",
+        "shortName": "Juventus",
+        "tla": "JUV",
+        "crest": "https://crests.football-data.org/109.png"
+      },
+      "playedGames": 16,
+      "form": "W,L,W,L,W",
+      "won": 8,
+      "draw": 3,
+      "lost": 5,
+      "points": 27,
+      "goalsFor": 27,
+      "goalsAgainst": 17,
+      "goalDifference": 10
+    },
+    {
+      "position": 7,
+      "team": {
         "id": 470,
         "name": "Frosinone Calcio",
         "shortName": "Frosinone",
@@ -117,25 +136,6 @@
       "goalsFor": 37,
       "goalsAgainst": 32,
       "goalDifference": 5
-    },
-    {
-      "position": 7,
-      "team": {
-        "id": 109,
-        "name": "Juventus FC",
-        "shortName": "Juventus",
-        "tla": "JUV",
-        "crest": "https://crests.football-data.org/109.png"
-      },
-      "playedGames": 15,
-      "form": "L,W,L,W,D",
-      "won": 7,
-      "draw": 3,
-      "lost": 5,
-      "points": 24,
-      "goalsFor": 24,
-      "goalsAgainst": 17,
-      "goalDifference": 7
     },
     {
       "position": 8,
