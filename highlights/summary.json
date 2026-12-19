@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:16:26Z",
+  "generated_at": "2026-12-19T16:21:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4407,7 +4407,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 3,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 558482,
@@ -4436,9 +4436,26 @@
               "home": "US Sassuolo Calcio",
               "away": "Parma Calcio 1913",
               "date": "2026-12-19",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
