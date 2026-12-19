@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:41:51Z",
+  "generated_at": "2026-12-19T16:46:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6069,7 +6069,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 5,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 565894,
@@ -6116,9 +6116,13 @@
               "home": "Bayer 04 Leverkusen",
               "away": "Eintracht Frankfurt",
               "date": "2026-12-19",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }
