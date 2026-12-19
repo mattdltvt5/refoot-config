@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:01:56.926730Z",
+  "generated_at": "2026-12-19T17:06:41.185352Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -64,6 +64,25 @@
     {
       "position": 4,
       "team": {
+        "id": 341,
+        "name": "Leeds United FC",
+        "shortName": "Leeds United",
+        "tla": "LEE",
+        "crest": "https://crests.football-data.org/341.png"
+      },
+      "playedGames": 16,
+      "form": "W,D,W,L,W",
+      "won": 7,
+      "draw": 6,
+      "lost": 3,
+      "points": 27,
+      "goalsFor": 22,
+      "goalsAgainst": 12,
+      "goalDifference": 10
+    },
+    {
+      "position": 5,
+      "team": {
         "id": 64,
         "name": "Liverpool FC",
         "shortName": "Liverpool",
@@ -81,7 +100,7 @@
       "goalDifference": 6
     },
     {
-      "position": 5,
+      "position": 6,
       "team": {
         "id": 402,
         "name": "Brentford FC",
@@ -100,7 +119,7 @@
       "goalDifference": 12
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 67,
         "name": "Newcastle United FC",
@@ -117,25 +136,6 @@
       "goalsFor": 25,
       "goalsAgainst": 21,
       "goalDifference": 4
-    },
-    {
-      "position": 7,
-      "team": {
-        "id": 341,
-        "name": "Leeds United FC",
-        "shortName": "Leeds United",
-        "tla": "LEE",
-        "crest": "https://crests.football-data.org/341.png"
-      },
-      "playedGames": 15,
-      "form": "D,W,L,W,W",
-      "won": 6,
-      "draw": 6,
-      "lost": 3,
-      "points": 24,
-      "goalsFor": 19,
-      "goalsAgainst": 12,
-      "goalDifference": 7
     },
     {
       "position": 8,
@@ -298,15 +298,15 @@
         "tla": "FUL",
         "crest": "https://crests.football-data.org/63.png"
       },
-      "playedGames": 15,
-      "form": "L,D,D,L,D",
+      "playedGames": 16,
+      "form": "L,L,D,D,L",
       "won": 2,
       "draw": 7,
-      "lost": 6,
+      "lost": 7,
       "points": 13,
       "goalsFor": 15,
-      "goalsAgainst": 20,
-      "goalDifference": -5
+      "goalsAgainst": 23,
+      "goalDifference": -8
     },
     {
       "position": 17,
