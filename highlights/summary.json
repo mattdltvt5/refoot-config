@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T18:56:30Z",
+  "generated_at": "2026-12-19T19:01:38Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1329,16 +1329,15 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 4,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 560695,
               "home": "Brentford FC",
               "away": "Newcastle United FC",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560698,
