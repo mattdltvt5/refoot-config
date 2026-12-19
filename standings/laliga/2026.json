@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:11:46.833406Z",
+  "generated_at": "2026-12-19T19:42:12.747159Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -102,6 +102,25 @@
     {
       "position": 6,
       "team": {
+        "id": 94,
+        "name": "Villarreal CF",
+        "shortName": "Villarreal",
+        "tla": "VIL",
+        "crest": "https://crests.football-data.org/94.png"
+      },
+      "playedGames": 17,
+      "form": "W,W,W,W,L",
+      "won": 8,
+      "draw": 3,
+      "lost": 6,
+      "points": 27,
+      "goalsFor": 29,
+      "goalsAgainst": 21,
+      "goalDifference": 8
+    },
+    {
+      "position": 7,
+      "team": {
         "id": 92,
         "name": "Real Sociedad de Fútbol",
         "shortName": "Real Sociedad",
@@ -119,7 +138,7 @@
       "goalDifference": -6
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 77,
         "name": "Athletic Club",
@@ -136,25 +155,6 @@
       "goalsFor": 26,
       "goalsAgainst": 17,
       "goalDifference": 9
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 94,
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "playedGames": 16,
-      "form": "W,W,W,L,W",
-      "won": 7,
-      "draw": 3,
-      "lost": 6,
-      "points": 24,
-      "goalsFor": 26,
-      "goalsAgainst": 20,
-      "goalDifference": 6
     },
     {
       "position": 9,
@@ -241,15 +241,15 @@
         "tla": "OSA",
         "crest": "https://crests.football-data.org/79.png"
       },
-      "playedGames": 16,
-      "form": "L,W,D,W,D",
+      "playedGames": 17,
+      "form": "L,L,W,D,W",
       "won": 5,
       "draw": 4,
-      "lost": 7,
+      "lost": 8,
       "points": 19,
-      "goalsFor": 16,
-      "goalsAgainst": 29,
-      "goalDifference": -13
+      "goalsFor": 17,
+      "goalsAgainst": 32,
+      "goalDifference": -15
     },
     {
       "position": 14,

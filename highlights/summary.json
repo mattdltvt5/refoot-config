@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:36:50Z",
+  "generated_at": "2026-12-19T19:41:51Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2794,8 +2794,8 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 2,
-          "covered": 2,
+          "total": 3,
+          "covered": 3,
           "matches": [
             {
               "match_id": 564797,
@@ -2820,6 +2820,22 @@
               "covered": true,
               "status": "finished",
               "not_in": [
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
+            },
+            {
+              "match_id": 564792,
+              "home": "CA Osasuna",
+              "away": "Villarreal CF",
+              "date": "2026-12-19",
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "US",
                 "CA",
                 "ES",
                 "MX",
@@ -6126,7 +6142,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 6,
-          "covered": 2,
+          "covered": 3,
           "matches": [
             {
               "match_id": 565894,
@@ -6186,9 +6202,13 @@
               "home": "RB Leipzig",
               "away": "Borussia Dortmund",
               "date": "2026-12-19",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             }
           ]
         }

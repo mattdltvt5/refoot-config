@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:36:40Z",
+  "generated_at": "2026-12-19T19:42:27Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -7331,9 +7331,56 @@
             },
             "homeScore": 1,
             "awayScore": 3,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-19T17:30:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "1cfSjBqnm5o",
+            "videoOptions": [
+              {
+                "videoId": "1cfSjBqnm5o",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564793,
@@ -7584,7 +7631,22 @@
             "awayScore": 0,
             "status": "FINISHED",
             "utcDate": "2026-12-19T17:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "x-60PtVXA_U",
+            "videoOptions": [
+              {
+                "videoId": "x-60PtVXA_U",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           }
         ]
       }
