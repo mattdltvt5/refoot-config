@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T22:11:33Z",
+  "generated_at": "2026-12-19T22:16:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2791,7 +2791,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 4,
-          "covered": 3,
+          "covered": 4,
           "matches": [
             {
               "match_id": 564797,
@@ -2843,9 +2843,15 @@
               "home": "FC Barcelona",
               "away": "Real Sociedad de Fútbol",
               "date": "2026-12-19",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
