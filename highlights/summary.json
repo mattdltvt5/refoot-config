@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:56:30Z",
+  "generated_at": "2026-12-19T17:01:41Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1328,13 +1328,22 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 1,
+          "total": 2,
           "covered": 0,
           "matches": [
             {
               "match_id": 560695,
               "home": "Brentford FC",
               "away": "Newcastle United FC",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560698,
+              "home": "AFC Bournemouth",
+              "away": "Coventry City FC",
               "date": "2026-12-19",
               "covered": false,
               "status": "finished",
