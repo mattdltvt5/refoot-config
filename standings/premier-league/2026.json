@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:59:21.263427Z",
+  "generated_at": "2026-12-19T14:46:38.858340Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -89,18 +89,37 @@
         "tla": "BRE",
         "crest": "https://crests.football-data.org/402.png"
       },
-      "playedGames": 15,
-      "form": "W,D,D,W,W",
+      "playedGames": 16,
+      "form": "L,W,D,D,W",
       "won": 6,
       "draw": 7,
-      "lost": 2,
+      "lost": 3,
       "points": 25,
-      "goalsFor": 28,
-      "goalsAgainst": 13,
-      "goalDifference": 15
+      "goalsFor": 29,
+      "goalsAgainst": 17,
+      "goalDifference": 12
     },
     {
       "position": 6,
+      "team": {
+        "id": 67,
+        "name": "Newcastle United FC",
+        "shortName": "Newcastle",
+        "tla": "NEW",
+        "crest": "https://crests.football-data.org/67.png"
+      },
+      "playedGames": 16,
+      "form": "W,W,L,W,W",
+      "won": 7,
+      "draw": 4,
+      "lost": 5,
+      "points": 25,
+      "goalsFor": 25,
+      "goalsAgainst": 21,
+      "goalDifference": 4
+    },
+    {
+      "position": 7,
       "team": {
         "id": 322,
         "name": "Hull City AFC",
@@ -119,7 +138,7 @@
       "goalDifference": 7
     },
     {
-      "position": 7,
+      "position": 8,
       "team": {
         "id": 341,
         "name": "Leeds United FC",
@@ -138,7 +157,7 @@
       "goalDifference": 7
     },
     {
-      "position": 8,
+      "position": 9,
       "team": {
         "id": 61,
         "name": "Chelsea FC",
@@ -157,7 +176,7 @@
       "goalDifference": 3
     },
     {
-      "position": 9,
+      "position": 10,
       "team": {
         "id": 58,
         "name": "Aston Villa FC",
@@ -174,25 +193,6 @@
       "goalsFor": 27,
       "goalsAgainst": 23,
       "goalDifference": 4
-    },
-    {
-      "position": 10,
-      "team": {
-        "id": 67,
-        "name": "Newcastle United FC",
-        "shortName": "Newcastle",
-        "tla": "NEW",
-        "crest": "https://crests.football-data.org/67.png"
-      },
-      "playedGames": 15,
-      "form": "W,L,W,W,D",
-      "won": 6,
-      "draw": 4,
-      "lost": 5,
-      "points": 22,
-      "goalsFor": 21,
-      "goalsAgainst": 20,
-      "goalDifference": 1
     },
     {
       "position": 11,
