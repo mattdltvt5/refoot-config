@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T15:01:31Z",
+  "generated_at": "2026-12-19T15:06:41Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2753,6 +2753,23 @@
               "date": "2026-12-14",
               "covered": true,
               "status": "finished"
+            }
+          ]
+        },
+        {
+          "gameweek": "GW17",
+          "stem": "gameweek-17",
+          "total": 1,
+          "covered": 0,
+          "matches": [
+            {
+              "match_id": 564797,
+              "home": "Sevilla FC",
+              "away": "Real Racing Club de Santander",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
