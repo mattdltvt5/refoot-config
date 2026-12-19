@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T16:31:50Z",
+  "generated_at": "2026-12-19T16:36:35Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6068,7 +6068,7 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 4,
+          "total": 5,
           "covered": 1,
           "matches": [
             {
@@ -6106,6 +6106,15 @@
               "match_id": 565901,
               "home": "FC Augsburg",
               "away": "SC Paderborn 07",
+              "date": "2026-12-19",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 565896,
+              "home": "Bayer 04 Leverkusen",
+              "away": "Eintracht Frankfurt",
               "date": "2026-12-19",
               "covered": false,
               "status": "finished",
