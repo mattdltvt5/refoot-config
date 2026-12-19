@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T21:56:26Z",
+  "generated_at": "2026-12-19T22:01:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1329,7 +1329,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 5,
-          "covered": 1,
+          "covered": 5,
           "matches": [
             {
               "match_id": 560695,
@@ -1344,36 +1344,32 @@
               "home": "AFC Bournemouth",
               "away": "Coventry City FC",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560692,
               "home": "Leeds United FC",
               "away": "Fulham FC",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560696,
               "home": "Manchester City FC",
               "away": "Hull City AFC",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560700,
               "home": "Liverpool FC",
               "away": "Tottenham Hotspur FC",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
@@ -4471,7 +4467,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 5,
-          "covered": 4,
+          "covered": 5,
           "matches": [
             {
               "match_id": 558482,
@@ -4519,9 +4515,26 @@
               "home": "AS Roma",
               "away": "Juventus FC",
               "date": "2026-12-19",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             }
           ]
         }
