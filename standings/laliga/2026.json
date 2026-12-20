@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:06:15.685894Z",
+  "generated_at": "2026-12-20T15:06:54.618358Z",
   "competition": "LaLiga",
   "slug": "laliga",
   "season": 2026,
@@ -197,6 +197,25 @@
     {
       "position": 11,
       "team": {
+        "id": 87,
+        "name": "Rayo Vallecano de Madrid",
+        "shortName": "Rayo Vallecano",
+        "tla": "RAY",
+        "crest": "https://crests.football-data.org/87.png"
+      },
+      "playedGames": 17,
+      "form": "W,L,L,W,W",
+      "won": 6,
+      "draw": 3,
+      "lost": 8,
+      "points": 21,
+      "goalsFor": 21,
+      "goalsAgainst": 32,
+      "goalDifference": -11
+    },
+    {
+      "position": 12,
+      "team": {
         "id": 5335,
         "name": "Real Racing Club de Santander",
         "shortName": "Santander",
@@ -214,7 +233,7 @@
       "goalDifference": -15
     },
     {
-      "position": 12,
+      "position": 13,
       "team": {
         "id": 560,
         "name": "RC Deportivo La Coruña",
@@ -233,7 +252,7 @@
       "goalDifference": -4
     },
     {
-      "position": 13,
+      "position": 14,
       "team": {
         "id": 79,
         "name": "CA Osasuna",
@@ -250,25 +269,6 @@
       "goalsFor": 17,
       "goalsAgainst": 32,
       "goalDifference": -15
-    },
-    {
-      "position": 14,
-      "team": {
-        "id": 87,
-        "name": "Rayo Vallecano de Madrid",
-        "shortName": "Rayo Vallecano",
-        "tla": "RAY",
-        "crest": "https://crests.football-data.org/87.png"
-      },
-      "playedGames": 16,
-      "form": "L,L,W,W,L",
-      "won": 5,
-      "draw": 3,
-      "lost": 8,
-      "points": 18,
-      "goalsFor": 18,
-      "goalsAgainst": 30,
-      "goalDifference": -12
     },
     {
       "position": 15,
@@ -374,15 +374,15 @@
         "tla": "MAL",
         "crest": "https://crests.football-data.org/84.png"
       },
-      "playedGames": 16,
+      "playedGames": 17,
       "form": "L,L,L,L,L",
       "won": 0,
       "draw": 5,
-      "lost": 11,
+      "lost": 12,
       "points": 5,
-      "goalsFor": 13,
-      "goalsAgainst": 40,
-      "goalDifference": -27
+      "goalsFor": 15,
+      "goalsAgainst": 43,
+      "goalDifference": -28
     }
   ]
 }
