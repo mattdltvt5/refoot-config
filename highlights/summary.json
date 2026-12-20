@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:06:26Z",
+  "generated_at": "2026-12-20T22:16:36Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2823,7 +2823,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 9,
-          "covered": 8,
+          "covered": 9,
           "matches": [
             {
               "match_id": 564797,
@@ -2902,9 +2902,15 @@
               "home": "RC Deportivo La Coruña",
               "away": "Real Madrid CF",
               "date": "2026-12-20",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },

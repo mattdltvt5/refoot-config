@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW17",
   "stem": "gameweek-17",
-  "generated_at": "2026-12-20T22:01:36Z",
+  "generated_at": "2026-12-20T22:16:23Z",
   "matches": [
     {
       "match_id": 564797,
@@ -653,8 +653,8 @@
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-20T20:10:46Z",
+        "checks": 2,
+        "last": "2026-12-20T22:16:28Z",
         "sources": "ae039d450e",
         "covered": [
           "GB",
@@ -681,7 +681,78 @@
       "home_team": "RC Deportivo La Coruña",
       "away_team": "Real Madrid CF",
       "date": "2026-12-20",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "Y4707hCQ3as",
+          "title": "RC DEPORTIVO 0 - 3 REAL MADRID | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-20",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-20T22:16:28Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "GB",
+          "IE",
+          "ES",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCWV3obpZVGgJ3j9FVhEjF2Q",
+          "UCY2s1XaPzO60Hu6M_YZCTgA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
