@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T14:11:21Z",
+  "generated_at": "2026-12-20T14:16:56Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8251,7 +8251,18 @@
             "awayScore": 3,
             "status": "FINISHED",
             "utcDate": "2026-12-20T11:30:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "ApETvtHeOkw",
+            "videoOptions": [
+              {
+                "videoId": "ApETvtHeOkw",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 558487,
@@ -8269,11 +8280,11 @@
               "tla": "CAG",
               "crest": "https://crests.football-data.org/104.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 558488,
@@ -8291,11 +8302,11 @@
               "tla": "MON",
               "crest": "https://crests.football-data.org/5911.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 558485,
