@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:37:06Z",
+  "generated_at": "2026-12-20T16:42:11Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8063,7 +8063,8 @@
             "awayScore": 1,
             "status": "FINISHED",
             "utcDate": "2026-12-20T14:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "BXD5sF19W1M"
           },
           {
             "match_id": 560697,
@@ -8103,11 +8104,11 @@
               "tla": "MUN",
               "crest": "https://crests.football-data.org/66.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T16:30:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           }
         ]
       },
@@ -8480,11 +8481,11 @@
               "tla": "TSG",
               "crest": "https://crests.football-data.org/2.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T16:30:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 565893,

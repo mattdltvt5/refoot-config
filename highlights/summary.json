@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:36:29Z",
+  "generated_at": "2026-12-20T16:41:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1329,7 +1329,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 8,
-          "covered": 5,
+          "covered": 6,
           "matches": [
             {
               "match_id": 560695,
@@ -1385,9 +1385,8 @@
               "home": "Nottingham Forest FC",
               "away": "Everton FC",
               "date": "2026-12-20",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560697,
