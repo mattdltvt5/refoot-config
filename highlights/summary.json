@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:26:33Z",
+  "generated_at": "2026-12-20T18:31:46Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1328,7 +1328,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 8,
+          "total": 9,
           "covered": 6,
           "matches": [
             {
@@ -1392,6 +1392,15 @@
               "match_id": 560697,
               "home": "Sunderland AFC",
               "away": "Crystal Palace FC",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560699,
+              "home": "Arsenal FC",
+              "away": "Manchester United FC",
               "date": "2026-12-20",
               "covered": false,
               "status": "finished",
@@ -4569,22 +4578,7 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "GB",
-                "IE",
-                "CA",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
+                "IT"
               ]
             },
             {
@@ -4595,22 +4589,7 @@
               "covered": true,
               "status": "finished",
               "not_in": [
-                "GB",
-                "IE",
-                "CA",
-                "ES",
-                "FR",
-                "DE",
-                "IT",
-                "PT",
-                "NL",
-                "BE",
-                "CH",
-                "AT",
-                "MX",
-                "BR",
-                "AR",
-                "AU"
+                "IT"
               ]
             }
           ]
@@ -6224,8 +6203,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 7,
-          "covered": 4,
+          "total": 8,
+          "covered": 5,
           "matches": [
             {
               "match_id": 565894,
@@ -6294,6 +6273,19 @@
               "match_id": 565897,
               "home": "SC Freiburg",
               "away": "VfB Stuttgart",
+              "date": "2026-12-20",
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
+            },
+            {
+              "match_id": 565900,
+              "home": "1. FC Union Berlin",
+              "away": "TSG 1899 Hoffenheim",
               "date": "2026-12-20",
               "covered": true,
               "status": "finished",

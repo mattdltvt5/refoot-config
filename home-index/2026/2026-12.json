@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T18:26:25Z",
+  "generated_at": "2026-12-20T18:32:17Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8106,9 +8106,9 @@
             },
             "homeScore": 3,
             "awayScore": 2,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-20T16:30:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished"
           }
         ]
       },
@@ -8347,6 +8347,14 @@
                     "US"
                   ]
                 }
+              },
+              {
+                "videoId": "jNS4rwrJ3MQ",
+                "region": {
+                  "blocked": [
+                    "IT"
+                  ]
+                }
               }
             ]
           },
@@ -8378,6 +8386,14 @@
                 "region": {
                   "allowed": [
                     "US"
+                  ]
+                }
+              },
+              {
+                "videoId": "Fr-ErhDB2Cw",
+                "region": {
+                  "blocked": [
+                    "IT"
                   ]
                 }
               }
@@ -8488,9 +8504,24 @@
             },
             "homeScore": 1,
             "awayScore": 5,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-20T16:30:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "X64A8mBMd3M",
+            "videoOptions": [
+              {
+                "videoId": "X64A8mBMd3M",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565893,
