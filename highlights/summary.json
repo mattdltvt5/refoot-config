@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:26:26Z",
+  "generated_at": "2026-12-20T17:31:50Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2817,7 +2817,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 6,
-          "covered": 5,
+          "covered": 6,
           "matches": [
             {
               "match_id": 564797,
@@ -2864,9 +2864,8 @@
               "home": "RC Celta de Vigo",
               "away": "Club Atlético de Madrid",
               "date": "2026-12-20",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         },
