@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW17",
   "stem": "gameweek-17",
-  "generated_at": "2026-12-20T15:16:26Z",
+  "generated_at": "2026-12-20T17:16:37Z",
   "matches": [
     {
       "match_id": 564797,
@@ -446,15 +446,25 @@
               "VE"
             ]
           }
+        },
+        {
+          "video_id": "9eb6kXRv3Ww",
+          "title": "RESUMEN J17 | Rayo Vallecano 3-2 Málaga CF | Highlights LaLiga EA Sports",
+          "published_at": "2026-12-20",
+          "tier_used": 1,
+          "region": {}
         }
       ],
       "alternatives": {
-        "checks": 1,
-        "last": "2026-12-20T15:16:31Z",
+        "checks": 2,
+        "last": "2026-12-20T17:16:36Z",
         "sources": "ae039d450e",
         "covered": [
+          "US",
           "GB",
           "IE",
+          "CA",
+          "ES",
           "FR"
         ],
         "countries": [
@@ -471,6 +481,13 @@
         ],
         "club_rules": 1
       }
+    },
+    {
+      "match_id": 564794,
+      "home_team": "RC Celta de Vigo",
+      "away_team": "Club Atlético de Madrid",
+      "date": "2026-12-20",
+      "videos": []
     }
   ]
 }

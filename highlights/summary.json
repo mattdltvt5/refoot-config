@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:11:51Z",
+  "generated_at": "2026-12-20T17:16:37Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2816,7 +2816,7 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 5,
+          "total": 6,
           "covered": 5,
           "matches": [
             {
@@ -2857,15 +2857,16 @@
               "away": "Málaga CF",
               "date": "2026-12-20",
               "covered": true,
+              "status": "finished"
+            },
+            {
+              "match_id": 564794,
+              "home": "RC Celta de Vigo",
+              "away": "Club Atlético de Madrid",
+              "date": "2026-12-20",
+              "covered": false,
               "status": "finished",
-              "not_in": [
-                "US",
-                "CA",
-                "ES",
-                "MX",
-                "BR",
-                "AR"
-              ]
+              "pending": true
             }
           ]
         },
