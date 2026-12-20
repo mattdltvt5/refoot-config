@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:31:53Z",
+  "generated_at": "2026-12-20T13:36:46Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4453,7 +4453,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 5,
+          "total": 6,
           "covered": 5,
           "matches": [
             {
@@ -4507,6 +4507,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558484,
+              "home": "ACF Fiorentina",
+              "away": "Bologna FC 1909",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
