@@ -1,7 +1,7 @@
 {
   "competition": "Serie A",
   "season": 2026,
-  "generated_at": "2026-12-20T15:56:39Z",
+  "generated_at": "2026-12-20T16:01:36Z",
   "results": {
     "558629": {
       "status": "FINISHED",
@@ -1874,6 +1874,18 @@
       },
       "utcDate": "2026-12-20T11:30:00Z",
       "first_finished_at": "2026-12-20T13:36:40Z"
+    },
+    "558488": {
+      "status": "FINISHED",
+      "score": {
+        "fullTime": {
+          "home": 1,
+          "away": 2
+        },
+        "winner": "AWAY_TEAM"
+      },
+      "utcDate": "2026-12-20T14:00:00Z",
+      "first_finished_at": "2026-12-20T16:01:36Z"
     }
   }
 }

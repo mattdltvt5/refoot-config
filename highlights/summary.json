@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:56:43Z",
+  "generated_at": "2026-12-20T16:01:43Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1328,7 +1328,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 5,
+          "total": 6,
           "covered": 5,
           "matches": [
             {
@@ -1370,6 +1370,15 @@
               "date": "2026-12-19",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 560693,
+              "home": "Brighton & Hove Albion FC",
+              "away": "Ipswich Town FC",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
@@ -4469,7 +4478,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 6,
+          "total": 7,
           "covered": 6,
           "matches": [
             {
@@ -4534,6 +4543,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558488,
+              "home": "Venezia FC",
+              "away": "AC Monza",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
