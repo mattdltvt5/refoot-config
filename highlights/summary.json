@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:56:30Z",
+  "generated_at": "2026-12-20T22:01:42Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1329,7 +1329,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 9,
-          "covered": 6,
+          "covered": 9,
           "matches": [
             {
               "match_id": 560695,
@@ -1376,9 +1376,8 @@
               "home": "Brighton & Hove Albion FC",
               "away": "Ipswich Town FC",
               "date": "2026-12-20",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560694,
@@ -1393,18 +1392,16 @@
               "home": "Sunderland AFC",
               "away": "Crystal Palace FC",
               "date": "2026-12-20",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560699,
               "home": "Arsenal FC",
               "away": "Manchester United FC",
               "date": "2026-12-20",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
@@ -2825,7 +2822,7 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -2899,6 +2896,15 @@
                 "BR",
                 "AR"
               ]
+            },
+            {
+              "match_id": 564796,
+              "home": "RC Deportivo La Coruña",
+              "away": "Real Madrid CF",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         },
