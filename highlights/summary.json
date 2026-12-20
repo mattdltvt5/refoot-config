@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:11:32Z",
+  "generated_at": "2026-12-20T15:16:35Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2791,7 +2791,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 5,
-          "covered": 4,
+          "covered": 5,
           "matches": [
             {
               "match_id": 564797,
@@ -2830,9 +2830,16 @@
               "home": "Rayo Vallecano de Madrid",
               "away": "Málaga CF",
               "date": "2026-12-20",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "ES",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },

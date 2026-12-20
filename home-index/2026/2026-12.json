@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:11:24Z",
+  "generated_at": "2026-12-20T15:16:57Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8039,7 +8039,7 @@
             },
             "homeScore": 1,
             "awayScore": 0,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
           },
@@ -8061,7 +8061,7 @@
             },
             "homeScore": 1,
             "awayScore": 0,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
           },
@@ -8083,7 +8083,7 @@
             },
             "homeScore": 0,
             "awayScore": 2,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
           },
@@ -8135,7 +8135,54 @@
             "awayScore": 2,
             "status": "FINISHED",
             "utcDate": "2026-12-20T13:00:00Z",
-            "status_normalized": "finished"
+            "status_normalized": "finished",
+            "videoId": "L1D_s0Cr0Pw",
+            "videoOptions": [
+              {
+                "videoId": "L1D_s0Cr0Pw",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564794,
@@ -8282,7 +8329,7 @@
             },
             "homeScore": 1,
             "awayScore": 0,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
           },
@@ -8304,7 +8351,7 @@
             },
             "homeScore": 1,
             "awayScore": 1,
-            "status": "PAUSED",
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
           },
