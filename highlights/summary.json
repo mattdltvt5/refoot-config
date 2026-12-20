@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:01:57Z",
+  "generated_at": "2026-12-20T19:11:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4504,7 +4504,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 8,
+          "total": 9,
           "covered": 8,
           "matches": [
             {
@@ -4591,6 +4591,15 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558485,
+              "home": "Genoa CFC",
+              "away": "Udinese Calcio",
+              "date": "2026-12-20",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
