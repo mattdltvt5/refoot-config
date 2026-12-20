@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:21:45Z",
+  "generated_at": "2026-12-20T16:26:43Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4497,7 +4497,7 @@
           "gameweek": "GW16",
           "stem": "gameweek-16",
           "total": 8,
-          "covered": 6,
+          "covered": 7,
           "matches": [
             {
               "match_id": 558482,
@@ -4567,9 +4567,26 @@
               "home": "Venezia FC",
               "away": "AC Monza",
               "date": "2026-12-20",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "GB",
+                "IE",
+                "CA",
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 558487,
