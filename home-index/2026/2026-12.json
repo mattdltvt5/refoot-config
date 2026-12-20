@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T19:34:51Z",
+  "generated_at": "2026-12-20T19:52:37Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8230,9 +8230,56 @@
             },
             "homeScore": 1,
             "awayScore": 0,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-20T17:30:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "kqgtiQ4Fnpk",
+            "videoOptions": [
+              {
+                "videoId": "kqgtiQ4Fnpk",
+                "region": {
+                  "blocked": [
+                    "AG",
+                    "AR",
+                    "BB",
+                    "BO",
+                    "BR",
+                    "BZ",
+                    "CA",
+                    "CL",
+                    "CO",
+                    "CR",
+                    "CU",
+                    "DM",
+                    "DO",
+                    "EC",
+                    "ES",
+                    "GD",
+                    "GF",
+                    "GT",
+                    "GY",
+                    "HN",
+                    "HT",
+                    "JM",
+                    "JP",
+                    "KN",
+                    "KR",
+                    "LC",
+                    "MX",
+                    "PA",
+                    "PE",
+                    "PY",
+                    "SR",
+                    "SV",
+                    "TT",
+                    "US",
+                    "UY",
+                    "VC",
+                    "VE"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 564790,
@@ -8598,7 +8645,7 @@
               "crest": "https://crests.football-data.org/18.png"
             },
             "homeScore": 1,
-            "awayScore": 0,
+            "awayScore": 1,
             "status": "IN_PLAY",
             "utcDate": "2026-12-20T18:30:00Z",
             "status_normalized": "live"
