@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:26:21Z",
+  "generated_at": "2026-12-20T15:31:40Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8200,11 +8200,11 @@
               "tla": "ATL",
               "crest": "https://crests.football-data.org/78.png"
             },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
+            "homeScore": 0,
+            "awayScore": 0,
+            "status": "IN_PLAY",
             "utcDate": "2026-12-20T15:15:00Z",
-            "status_normalized": "not_started"
+            "status_normalized": "live"
           },
           {
             "match_id": 564789,
@@ -8350,7 +8350,7 @@
               "crest": "https://crests.football-data.org/5911.png"
             },
             "homeScore": 1,
-            "awayScore": 1,
+            "awayScore": 2,
             "status": "IN_PLAY",
             "utcDate": "2026-12-20T14:00:00Z",
             "status_normalized": "live"
