@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-20T16:06:29Z",
+  "generated_at": "2026-12-20T16:11:24Z",
   "results": {
     "560542": {
       "status": "FINISHED",
@@ -1874,6 +1874,30 @@
       },
       "utcDate": "2026-12-20T14:00:00Z",
       "first_finished_at": "2026-12-20T16:01:36Z"
+    },
+    "560694": {
+      "status": "FINISHED",
+      "score": {
+        "fullTime": {
+          "home": 2,
+          "away": 1
+        },
+        "winner": "HOME_TEAM"
+      },
+      "utcDate": "2026-12-20T14:00:00Z",
+      "first_finished_at": "2026-12-20T16:11:24Z"
+    },
+    "560697": {
+      "status": "FINISHED",
+      "score": {
+        "fullTime": {
+          "home": 2,
+          "away": 2
+        },
+        "winner": "DRAW"
+      },
+      "utcDate": "2026-12-20T14:00:00Z",
+      "first_finished_at": "2026-12-20T16:11:24Z"
     }
   }
 }
