@@ -2,7 +2,7 @@
   "competition": "LaLiga",
   "gameweek": "GW17",
   "stem": "gameweek-17",
-  "generated_at": "2026-12-20T17:31:46Z",
+  "generated_at": "2026-12-20T19:33:55Z",
   "matches": [
     {
       "match_id": 564797,
@@ -496,6 +496,84 @@
           "region": {}
         }
       ]
+    },
+    {
+      "match_id": 564790,
+      "home_team": "Deportivo Alavés",
+      "away_team": "Elche CF",
+      "date": "2026-12-20",
+      "videos": [
+        {
+          "video_id": "0rOsyl858kw",
+          "title": "DEPORTIVO ALAVÉS 2 - 0 ELCHE CF | RESUMEN LALIGA EA SPORTS",
+          "published_at": "2026-12-20",
+          "tier_used": 2,
+          "region": {
+            "blocked": [
+              "AG",
+              "AR",
+              "BB",
+              "BO",
+              "BR",
+              "BZ",
+              "CA",
+              "CL",
+              "CO",
+              "CR",
+              "CU",
+              "DM",
+              "DO",
+              "EC",
+              "ES",
+              "GD",
+              "GF",
+              "GT",
+              "GY",
+              "HN",
+              "HT",
+              "JM",
+              "JP",
+              "KN",
+              "KR",
+              "LC",
+              "MX",
+              "PA",
+              "PE",
+              "PY",
+              "SR",
+              "SV",
+              "TT",
+              "US",
+              "UY",
+              "VC",
+              "VE"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-20T19:34:07Z",
+        "sources": "ae039d450e",
+        "covered": [
+          "GB",
+          "IE",
+          "FR"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UC5yHOZPDde9RWodH5bn4QgA",
+          "UCeY_BssoWHlT-juP90UcZZg"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
