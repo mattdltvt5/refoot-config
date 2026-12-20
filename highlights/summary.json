@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:46:33Z",
+  "generated_at": "2026-12-20T21:51:32Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -4528,8 +4528,8 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 9,
-          "covered": 9,
+          "total": 10,
+          "covered": 10,
           "matches": [
             {
               "match_id": 558482,
@@ -4626,6 +4626,14 @@
               "not_in": [
                 "IT"
               ]
+            },
+            {
+              "match_id": 558483,
+              "home": "Atalanta BC",
+              "away": "SSC Napoli",
+              "date": "2026-12-20",
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
