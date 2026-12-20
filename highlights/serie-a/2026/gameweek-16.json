@@ -2,7 +2,7 @@
   "competition": "Serie A",
   "gameweek": "GW16",
   "stem": "gameweek-16",
-  "generated_at": "2026-12-20T16:26:38Z",
+  "generated_at": "2026-12-20T16:31:34Z",
   "matches": [
     {
       "match_id": 558482,
@@ -344,7 +344,40 @@
       "home_team": "Torino FC",
       "away_team": "Cagliari Calcio",
       "date": "2026-12-20",
-      "videos": []
+      "videos": [
+        {
+          "video_id": "5ggr-Ugc3Ew",
+          "title": "Torino vs. Cagliari: Extended Highlights | Serie A | CBS Sports Golazo",
+          "published_at": "2026-12-20",
+          "tier_used": 4,
+          "region": {
+            "allowed": [
+              "US"
+            ]
+          }
+        }
+      ],
+      "alternatives": {
+        "checks": 1,
+        "last": "2026-12-20T16:31:38Z",
+        "sources": "cd34a0f674",
+        "covered": [
+          "US"
+        ],
+        "countries": [
+          "US",
+          "GB",
+          "IE",
+          "CA",
+          "ES",
+          "FR"
+        ],
+        "clubs": [
+          "UCD-Q9QNPEmhrxyZb2yn3juA",
+          "UCKPvGWyCL62gKy-i_Fz_CJA"
+        ],
+        "club_rules": 1
+      }
     }
   ]
 }
