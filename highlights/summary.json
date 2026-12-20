@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T20:26:45Z",
+  "generated_at": "2026-12-20T20:31:38Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6261,8 +6261,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 8,
-          "covered": 5,
+          "total": 9,
+          "covered": 6,
           "matches": [
             {
               "match_id": 565894,
@@ -6352,6 +6352,14 @@
                 "CH",
                 "AT"
               ]
+            },
+            {
+              "match_id": 565893,
+              "home": "FC Schalke 04",
+              "away": "Borussia Mönchengladbach",
+              "date": "2026-12-20",
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
