@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:32:09Z",
+  "generated_at": "2026-12-20T16:37:06Z",
   "month": "2026-12",
   "dates": {
     "2026-12-01": [
@@ -8445,9 +8445,24 @@
             },
             "homeScore": 2,
             "awayScore": 1,
-            "status": "IN_PLAY",
+            "status": "FINISHED",
             "utcDate": "2026-12-20T14:30:00Z",
-            "status_normalized": "live"
+            "status_normalized": "finished",
+            "videoId": "T-6DUjyVg3A",
+            "videoOptions": [
+              {
+                "videoId": "T-6DUjyVg3A",
+                "region": {
+                  "blocked": [
+                    "AT",
+                    "CH",
+                    "DE",
+                    "LI",
+                    "LU"
+                  ]
+                }
+              }
+            ]
           },
           {
             "match_id": 565900,

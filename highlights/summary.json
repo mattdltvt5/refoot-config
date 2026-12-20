@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T16:31:39Z",
+  "generated_at": "2026-12-20T16:36:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6225,8 +6225,8 @@
         {
           "gameweek": "GW14",
           "stem": "gameweek-14",
-          "total": 6,
-          "covered": 3,
+          "total": 7,
+          "covered": 4,
           "matches": [
             {
               "match_id": 565894,
@@ -6283,6 +6283,19 @@
               "home": "RB Leipzig",
               "away": "Borussia Dortmund",
               "date": "2026-12-19",
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
+            },
+            {
+              "match_id": 565897,
+              "home": "SC Freiburg",
+              "away": "VfB Stuttgart",
+              "date": "2026-12-20",
               "covered": true,
               "status": "finished",
               "not_in": [
