@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T22:57:46Z",
+  "generated_at": "2026-12-20T23:01:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -6252,7 +6252,7 @@
           "gameweek": "GW14",
           "stem": "gameweek-14",
           "total": 9,
-          "covered": 6,
+          "covered": 9,
           "matches": [
             {
               "match_id": 565894,
@@ -6272,24 +6272,39 @@
               "home": "SV 07 Elversberg",
               "away": "Hamburger SV",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565899,
               "home": "1. FSV Mainz 05",
               "away": "1. FC Köln",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565901,
               "home": "FC Augsburg",
               "away": "SC Paderborn 07",
               "date": "2026-12-19",
-              "covered": false,
-              "status": "finished"
+              "covered": true,
+              "status": "finished",
+              "not_in": [
+                "DE",
+                "CH",
+                "AT"
+              ]
             },
             {
               "match_id": 565896,
