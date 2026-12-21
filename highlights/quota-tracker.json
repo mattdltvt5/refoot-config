@@ -2,8 +2,8 @@
   "schema_version": 2,
   "date": "2026-12-21",
   "day_basis": "America/Los_Angeles",
-  "units_used": 710,
-  "last_updated": "2026-12-21T22:12:05Z",
+  "units_used": 737,
+  "last_updated": "2026-12-21T22:17:25Z",
   "jobs": {
     "discover-season-playlists": {
       "units": 233,
@@ -12,11 +12,11 @@
       }
     },
     "fetch-highlights": {
-      "units": 52,
+      "units": 79,
       "methods": {
-        "playlistItems.list": 47,
-        "playlists.list": 2,
-        "videos.list": 3
+        "playlistItems.list": 70,
+        "playlists.list": 3,
+        "videos.list": 6
       }
     },
     "gap-finder": {
