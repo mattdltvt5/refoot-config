@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:11:40Z",
+  "generated_at": "2026-12-21T22:16:56Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -2832,7 +2832,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 10,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 564797,
@@ -2911,9 +2911,15 @@
               "home": "Athletic Club",
               "away": "Real Betis Balompié",
               "date": "2026-12-21",
-              "covered": false,
+              "covered": true,
               "status": "finished",
-              "pending": true
+              "not_in": [
+                "US",
+                "CA",
+                "MX",
+                "BR",
+                "AR"
+              ]
             }
           ]
         },
