@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T22:01:57Z",
+  "generated_at": "2026-12-21T22:06:27Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1328,7 +1328,7 @@
         {
           "gameweek": "GW16",
           "stem": "gameweek-16",
-          "total": 9,
+          "total": 10,
           "covered": 9,
           "matches": [
             {
@@ -1402,6 +1402,15 @@
               "date": "2026-12-20",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 560701,
+              "home": "Chelsea FC",
+              "away": "Aston Villa FC",
+              "date": "2026-12-21",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }
