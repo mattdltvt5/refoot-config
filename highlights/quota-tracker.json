@@ -2,8 +2,8 @@
   "schema_version": 2,
   "date": "2026-12-21",
   "day_basis": "America/Los_Angeles",
-  "units_used": 682,
-  "last_updated": "2026-12-21T22:06:43Z",
+  "units_used": 710,
+  "last_updated": "2026-12-21T22:12:05Z",
   "jobs": {
     "discover-season-playlists": {
       "units": 233,
@@ -12,10 +12,10 @@
       }
     },
     "fetch-highlights": {
-      "units": 24,
+      "units": 52,
       "methods": {
-        "playlistItems.list": 20,
-        "playlists.list": 1,
+        "playlistItems.list": 47,
+        "playlists.list": 2,
         "videos.list": 3
       }
     },
