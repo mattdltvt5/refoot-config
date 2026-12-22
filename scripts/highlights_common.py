@@ -94,6 +94,13 @@ def override_crest(team_id, crest):
 VIDEO_WINDOW_DAYS = 3    # accept videos published up to N days after fixture date
                          # (was 5 — reduced to avoid catching the next fixture's
                          # highlights when two matches are played within 5 days)
+# Club channels (tier 1a / 1b) in the UEFA competitions: clubs add their highlights
+# up to 5 days late (Slavia, Crystal Palace, Plzeň, Omonia: day 4; Slovan: day 4-5;
+# Gap finder, 2026-12-22). Both teams must be named, and in every cached Champions /
+# Europa League season the same two clubs never meet again within 6 days, so 5 days
+# can't reach the return leg. Domestic leagues keep VIDEO_WINDOW_DAYS: a cup tie
+# between the same clubs can fall in the same week.
+UEFA_CLUB_UPLOADS_WINDOW_DAYS = 5
 MAX_YT_PAGES      = 10  # cap per playlist (50 items/page → max 500 items, 10 units)
 # Channel uploads playlists (UU…) list newest first, so once a page reaches
 # videos older than the fixture, later pages can't match. Stop there, with a
@@ -284,6 +291,11 @@ LAUNCH_COUNTRIES: list[str] = load_launch_countries()
 # UCL/UEL use "matchday-N.json"; domestic leagues use "gameweek-N.json"
 UCL_UEL: set[str] = {"Champions League", "Europa League"}
 
+
+def club_uploads_window(comp_name: str) -> int:
+    """Days after the match a club channel's upload still counts for it."""
+    return UEFA_CLUB_UPLOADS_WINDOW_DAYS if comp_name in UCL_UEL else VIDEO_WINDOW_DAYS
+
 # The five domestic leagues that get a dedicated fixtures/{slug}.json artifact.
 # Excludes UCL, UEL, and summer tournaments (those use tournament-groups/ files).
 DOMESTIC_LEAGUE_COMPS: set[str] = {
@@ -470,11 +482,22 @@ _YOUTH_RESERVE_KWS: tuple[str, ...] = (
     # Fiorentina-Cagliari 3-1 | PRIMAVERA 1" has the senior game's score), Spain's
     # juvenil sides.
     "primavera", "juvenil",
+    # Basketball / handball / volleyball sides of multi-sport clubs share the club
+    # names and post to the same channel (Fenerbahçe v Real Madrid is also a
+    # EuroLeague fixture, and "86-79" is no football score the score check reads).
+    "euroleague", "euroliga", "basketbol", "basketball", "baloncesto",
+    "handball", "hentbol", "voleybol", "volleyball",
     # Women's sides share the club names (Leeds "Thornaby Women 0-4 Leeds United
     # Women", Atlético "Atlético de Madrid Femenino 1-0 Tenerife", Paris FC's
     # Arkema Première Ligue); ReFoot covers men's competitions only.
     "women", "femenino", "femenina", "feminine", "femminile", "frauen", "arkema",
+    "kadın", "kadin",        # Turkish ("KADIN" lowercases to "kadin")
 )
+# Age-group labels in other spellings, whole words only: Dutch "O19" (PSV's
+# "HIGHLIGHTS | FC Porto O19 - PSV O19" was cached for the senior game), Greek
+# "K19", Spanish / Portuguese "Sub-19", and the ages the list above leaves out
+# ("U16", "U-15").
+_AGE_GROUP_RE = re.compile(r"(?<!\w)(?:u|o|k|κ|sub|onder|under)[ -]?(?:1[3-9]|2[0-3])(?!\w)")
 
 
 def is_youth_reserve_title(title: str) -> bool:
@@ -485,7 +508,7 @@ def is_youth_reserve_title(title: str) -> bool:
     fixture that shares both club names.
     """
     nt = _normalize(title)
-    return any(kw in nt for kw in _YOUTH_RESERVE_KWS)
+    return any(kw in nt for kw in _YOUTH_RESERVE_KWS) or _AGE_GROUP_RE.search(nt) is not None
 
 
 # ── Smart auto-alias derivation (fallback for teams not in TEAM_TITLE_ALIASES) ─
@@ -1321,6 +1344,9 @@ TITLE_ALLOWLIST: list[str] = [
     # ── Czech ──
     "sestřih",               # highlights (AC Sparta Praha: "Sparta 1:1 Lillestrøm | … | SESTŘIH")
 
+    # ── Slovak ──
+    "zostrih",               # highlights (Slovan: "ZOSTRIH | PSG – ŠK Slovan Bratislava 6:1")
+
     # ── Dutch ──
     "samenvatting",          # summary/highlights
     "doelpunten",            # goals
@@ -1517,8 +1543,8 @@ def is_highlight_title(
     is False.
 
     Both checks are case-insensitive (stylised Unicode folded, fold_title) and
-    cover 11 languages: English, Spanish, French, German, Italian, Portuguese,
-    Arabic, Dutch, Turkish, Japanese, Korean.
+    cover 13 languages: English, Spanish, French, German, Italian, Portuguese,
+    Arabic, Czech, Slovak, Dutch, Turkish, Japanese, Korean.
     """
     lower = fold_title(title)
 
@@ -3379,6 +3405,7 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
+                      date_window=club_uploads_window(comp_name),
                       score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
                       own_side="home")
         if result:
@@ -3389,6 +3416,7 @@ def resolve_videos_for_fixture(
     if ch:
         result = _try(channel_to_uploads(ch), tier=1, both_teams=True,
                       comp_exclusion_kws=_excl,
+                      date_window=club_uploads_window(comp_name),
                       score_recap=ch in CLUB_SCORE_RECAP_CHANNELS,
                       own_side="away")
         if result:
