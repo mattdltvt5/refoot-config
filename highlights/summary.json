@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:41:30Z",
+  "generated_at": "2026-12-22T18:46:49Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -8022,7 +8022,22 @@
               "away": "PSV",
               "date": "2026-10-20",
               "covered": true,
-              "status": "finished"
+              "status": "finished",
+              "not_in": [
+                "ES",
+                "FR",
+                "DE",
+                "IT",
+                "PT",
+                "NL",
+                "BE",
+                "CH",
+                "AT",
+                "MX",
+                "BR",
+                "AR",
+                "AU"
+              ]
             },
             {
               "match_id": 575366,
