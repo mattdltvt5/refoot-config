@@ -36,7 +36,7 @@
             --border:    #E0E0E0;
             --flag-size: 28px;          /* round country flags: rows, cards, tables (channel-avatar style) */
             --flag-inline: 20px;        /* flags inside a line of text (desktop; --flag-size on phones) */
-            --control-border: #8C8C8C;   /* text inputs / selects: 3.4:1 on white (WCAG 1.4.11 needs 3:1; --border is 1.3:1) */
+            --control-border: #8C8C8C;   /* text inputs / status pills: 3.4:1 on white (WCAG 1.4.11 needs 3:1; --border is 1.3:1) */
             --status-live-bg:    #E8F5E9;          /* country status pills (text: --green, 4.6:1) */
             --status-testing-bg: var(--blue-bg);   /* text: --blue-dark, 5.3:1 */
             --status-hidden-bg:  var(--bg);        /* text: --muted, 5.3:1 */
@@ -100,7 +100,7 @@
             --font-xs: 12px;         /* phone tab bar labels */
             --tab-font: 15px;
             --tap-min: 44px;          /* minimum touch target */
-            --control-h: 40px;        /* buttons, selects */
+            --control-h: 40px;        /* buttons */
             --icon-size: 22px;        /* header icons */
             --row-min-h: 48px;        /* tappable list rows (Material's 48dp list row) */
             --input-font: 16px;       /* phone text inputs: 16px+ stops iOS Safari zooming the page on focus */
@@ -160,7 +160,8 @@
             --on-dark-75: rgba(255,255,255,0.75);
             --on-dark-88: rgba(255,255,255,0.88);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        /* Scrollbars: slim, in the admin's greys, instead of the browser's own. */
+        * { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: thin; scrollbar-color: var(--control-border) transparent; }
         body {
             background: var(--bg);
             color: var(--text);
@@ -453,7 +454,7 @@
         /* Compact text-input role (channel / playlist / broadcaster inputs). */
         .input-compact, .ch-input, .bcast-name-input, .pl-input {
             background: var(--white); border: 1px solid var(--control-border); border-radius: var(--radius-sm);
-            color: var(--text); font-size: 12px; font-family: inherit;
+            color: var(--text); font-size: 12px; font-family: inherit; appearance: none; -webkit-appearance: none;
             padding: 6px var(--space-2); outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
             /* The set widths below are the preferred size; in a narrow row the input
@@ -583,8 +584,17 @@
             width: 100%; background: var(--white);
             border: 1px solid var(--control-border); border-bottom: 2px solid var(--control-border);
             border-radius: var(--radius-sm) var(--radius-sm) 0 0; color: var(--text);
-            font-size: 14px; padding: 10px var(--space-3); outline: none;
+            font-size: 14px; font-family: inherit; padding: 10px var(--space-3); outline: none;
+            appearance: none; -webkit-appearance: none;
             transition: border-bottom-color 0.15s;
+        }
+        /* The browser's own extras inside a field: the search box's clear cross (ours:
+           .search-clear), Edge's password eye and clear cross (ours: .btn-reveal), and
+           the coloured fill of an autofilled field. */
+        input::-webkit-search-cancel-button, input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+        input::-ms-reveal, input::-ms-clear { display: none; }
+        .form-input:-webkit-autofill, .input-compact:-webkit-autofill, .ch-input:-webkit-autofill {
+            -webkit-text-fill-color: var(--text); box-shadow: inset 0 0 0 var(--tap-min) var(--white);
         }
         .form-input:focus { border-bottom-color: var(--blue); }
         .form-hint { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
@@ -985,7 +995,10 @@
         .decision-foot { display: flex; justify-content: flex-end; padding: 0 var(--card-pad-x) var(--space-2); }
         .decision-undo.armed { border-color: var(--danger); color: var(--danger); }
         .decision-search { padding: 0 0 var(--space-2); }
-        .decision-search-input { width: 100%; box-sizing: border-box; }
+        .decision-search { position: relative; }
+        .decision-search-input { width: 100%; box-sizing: border-box; padding-right: var(--tap-min); }
+        .decision-search .search-clear { position: absolute; top: 0; right: 0; bottom: var(--space-2); width: var(--tap-min); min-height: 0; }
+        .search-clear[hidden] { display: none; }
         .decision-more { display: flex; margin: var(--space-2) auto 0; }
         .cand-rejected-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 10px;
             padding: 2px 8px; border-radius: var(--radius-sm); text-transform: uppercase; letter-spacing: .5px; }
@@ -1145,22 +1158,45 @@
         }
         .cov-country-btn .cov-dn { color: var(--muted); display: inline-flex; }
         .cov-country-btn:focus-visible, .cov-country-opt:focus-visible, .cov-grid-cell:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-        .cov-country-menu {
-            position: absolute; z-index: 30; top: calc(100% + var(--space-1)); left: 0;
-            min-width: calc(var(--tap-min) * 6); max-height: 60vh; overflow-y: auto; padding: var(--space-1) 0;
+        /* Pop-up list: one look for the Coverage country picker, the Countries status
+           menu (openMenu) and the Add team suggestions (wireSuggest). */
+        .menu-pop, .cov-country-menu {
+            max-height: 60vh; overflow-y: auto; padding: var(--space-1) 0;
             background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
         }
+        .cov-country-menu { position: absolute; z-index: 30; top: calc(100% + var(--space-1)); left: 0; min-width: calc(var(--tap-min) * 6); }
+        /* Placed by placeFloating(), outside any scroll box, above the full-window table (3000). */
+        .menu-pop { position: fixed; z-index: 3050; min-width: calc(var(--tap-min) * 3); max-width: calc(100vw - 2 * var(--space-2)); }
         .cov-country-menu[hidden] { display: none; }
-        .cov-country-opt {
+        .menu-opt, .cov-country-opt {
             display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--tap-min);
             padding: 0 var(--space-3); font: inherit; font-size: var(--font-small); color: var(--text);
             background: none; border: none; text-align: left; cursor: pointer;
         }
-        .cov-country-opt:hover { background: var(--bg-subtle); }
-        .cov-country-opt[aria-checked="true"] { color: var(--blue-dark); font-weight: 600; }
+        .menu-opt:hover, .menu-opt.active, .cov-country-opt:hover { background: var(--bg); }
+        .menu-opt[aria-checked="true"], .cov-country-opt[aria-checked="true"] { color: var(--blue-dark); font-weight: 600; }
+        .menu-opt:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+        .menu-opt .opt-check { margin-left: auto; }
         .cov-country-opt .opt-status { margin-left: auto; color: var(--muted); font-size: var(--font-xs); font-weight: 500; }
-        .cov-country-opt .opt-check { visibility: hidden; color: var(--blue-dark); display: inline-flex; }
-        .cov-country-opt[aria-checked="true"] .opt-check { visibility: visible; }
+        .menu-opt .opt-check, .cov-country-opt .opt-check { visibility: hidden; color: var(--blue-dark); display: inline-flex; }
+        .menu-opt[aria-checked="true"] .opt-check, .cov-country-opt[aria-checked="true"] .opt-check { visibility: visible; }
+        /* Hover / keyboard-focus hint (setTip, data-tip): replaces the browser's title tooltip. */
+        #tip {
+            position: fixed; z-index: 3200; max-width: min(calc(var(--tap-min) * 8), calc(100vw - 2 * var(--space-2)));
+            padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); pointer-events: none;
+            background: var(--toast-bg); color: var(--white); box-shadow: var(--shadow-float);
+            font-size: var(--font-small); font-weight: 400; line-height: 1.4; white-space: pre-line; overflow-wrap: anywhere;
+        }
+        #tip[hidden] { display: none; }
+        /* Question dialog (confirmDialog): the sign-in card's look, above everything but the hint. */
+        .confirm-overlay {
+            position: fixed; inset: 0; z-index: 3100; display: flex; align-items: center; justify-content: center;
+            padding: var(--space-4); background: var(--overlay);
+        }
+        .confirm-title { font-size: var(--input-font); font-weight: 700; color: var(--text); margin-bottom: var(--space-2); }
+        .confirm-text { font-size: var(--font-small); color: var(--muted); line-height: 1.6; }
+        .confirm-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-5); }
+        .confirm-actions > button { min-height: var(--btn-h); }
         .cov-all-icon { width: var(--flag-inline); height: var(--flag-inline); display: inline-flex; align-items: center; justify-content: center; color: var(--muted); flex-shrink: 0; }
         .cov-updated { color: var(--muted); font-size: var(--font-small); margin-left: auto; }
         .cov-ratio.cov-nodata { color: var(--muted); font-weight: 500; }
@@ -1201,23 +1237,18 @@
         .cov-grid-legend .na::before { content: none; }
         .cov-grid-cell.na, .cov-grid-legend .na { font-style: italic; }
 
-        /* Status: a pill in the status's colour with a visible border and chevron
-           (the browser's own arrow is hidden). Still a native <select>, so a phone
-           opens its own picker. An unsaved change gets the focus-ring halo. */
-        .ctry-status-wrap { position: relative; display: inline-flex; align-items: center; }
+        /* Status: a pill in the status's colour with a visible border and chevron; it
+           opens the status menu (openMenu). An unsaved change gets the focus-ring halo. */
         .ctry-status {
-            appearance: none; -webkit-appearance: none; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+            min-width: calc(var(--space-6) * 4); cursor: pointer;
             font: inherit; font-size: 12px; font-weight: 600; color: var(--text);
-            padding: 2px calc(var(--space-6) + var(--space-1)) 2px var(--space-3);
+            padding: 2px var(--space-3);
             border: 1px solid var(--control-border); border-radius: var(--radius-chip); background: var(--white);
         }
-        .ctry-status-wrap > i { position: absolute; right: var(--space-3); pointer-events: none; font-size: 12px; color: inherit; }
         .ctry-status.st-live    { background: var(--status-live-bg);    color: var(--green);     border-color: var(--green); }
         .ctry-status.st-testing { background: var(--status-testing-bg); color: var(--blue-dark); border-color: var(--blue-dark); }
         .ctry-status.st-hidden  { background: var(--status-hidden-bg);  color: var(--muted);     border-color: var(--control-border); }
-        .ctry-status-wrap:has(.st-live) > i { color: var(--green); }
-        .ctry-status-wrap:has(.st-testing) > i { color: var(--blue-dark); }
-        .ctry-status-wrap:has(.st-hidden) > i { color: var(--muted); }
         .ctry-status.changed { box-shadow: 0 0 0 3px var(--accent-ring); }
         .ctry-status:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
         .ctry-reg { color: var(--muted); }
@@ -1461,7 +1492,7 @@
            Bigger, easier-to-tap admin (tokens at :root). No rectangular tap or
            focus highlight: the browser's tap flash is off and the focus ring
            follows each control's own radius, so a pill stays a pill. */
-        button, a, select, input, [role="tab"] { -webkit-tap-highlight-color: transparent; }
+        button, a, input, [role="tab"] { -webkit-tap-highlight-color: transparent; }
         :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
         body { font-size: var(--font-base); }
 
@@ -1538,14 +1569,13 @@
         /* Buttons and form controls. */
         .btn-primary, .btn-blue, .btn-cred-save, .cand-approve-btn, .cand-reject-btn { min-height: var(--btn-h); font-size: var(--btn-font); }
         .btn-outline, .btn-cred-clear, .debug-clear-btn, .cand-skip-btn { min-height: 36px; font-size: var(--font-small); }
-        select, .form-input { font-size: 15px; }
+        .form-input { font-size: 15px; }
 
         /* Countries table: larger text and status selects. */
         .ctry-table { font-size: var(--font-small); }
         .ctry-table th { font-size: 12px; }
         .ctry-table th, .ctry-table td { padding-top: var(--space-2); padding-bottom: var(--space-2); }
         .ctry-status { font-size: 14px; min-height: 36px; padding-top: var(--space-1); padding-bottom: var(--space-1); }
-        .ctry-status-wrap > i { font-size: 14px; }
 
         /* Countries full screen (Fullscreen API, landscape where the browser lets us;
            otherwise a full-window overlay): the section alone, legend hidden, the
@@ -1579,7 +1609,7 @@
                 --chip-height: var(--tap-min);
             }
             /* Text inputs (channel / playlist / broadcaster names, credentials). */
-            .input-compact, .ch-input, .pl-input, .bcast-name-input, .form-input, select {
+            .input-compact, .ch-input, .pl-input, .bcast-name-input, .form-input {
                 min-height: var(--tap-min); font-size: var(--input-font);
             }
             /* Chips and the YouTube "Open" button. */
@@ -1776,9 +1806,15 @@
             <p class="gate-lede">Signed in as <strong id="gate-acc-name">admin</strong>. Add your credentials once -
                 they're saved to your account and synced to every device you sign in on.</p>
             <label class="gate-label" for="gate-acc-pat">GitHub token</label>
-            <input class="form-input" id="gate-acc-pat" name="github-token" type="password" autocomplete="off" placeholder="github_pat_xxxx or ghp_xxxx">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-acc-pat" name="github-token" type="password" autocomplete="off" placeholder="github_pat_xxxx or ghp_xxxx">
+                <button type="button" class="btn-reveal" data-reveal="gate-acc-pat" data-tip="Show / hide" aria-label="Show token" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <label class="gate-label" for="gate-acc-yt">YouTube API key <span class="gate-opt">(optional)</span></label>
-            <input class="form-input" id="gate-acc-yt" name="youtube-key" type="password" autocomplete="off" placeholder="AIzaSy…">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-acc-yt" name="youtube-key" type="password" autocomplete="off" placeholder="AIzaSy…">
+                <button type="button" class="btn-reveal" data-reveal="gate-acc-yt" data-tip="Show / hide" aria-label="Show key" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <button class="btn-blue gate-submit" id="gate-acc-save-btn">Save &amp; continue</button>
             <div class="gate-note">Tip: a non-expiring fine-grained GitHub token means you set it once, ever.</div>
             <div class="modal-error" id="gate-account-setup-error"></div>
@@ -1794,13 +1830,25 @@
             <p class="gate-lede">Set a passphrase to protect this device. It encrypts your GitHub token and
                 YouTube key so you only sign in once - they never leave this browser and are never stored in plain text.</p>
             <label class="gate-label" for="gate-set-pass">Passphrase</label>
-            <input class="form-input" id="gate-set-pass" name="passphrase" type="password" autocomplete="new-password" placeholder="Choose a passphrase">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-set-pass" name="passphrase" type="password" autocomplete="new-password" placeholder="Choose a passphrase">
+                <button type="button" class="btn-reveal" data-reveal="gate-set-pass" data-tip="Show / hide" aria-label="Show passphrase" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <label class="gate-label" for="gate-set-pass2">Confirm passphrase</label>
-            <input class="form-input" id="gate-set-pass2" name="passphrase-confirm" type="password" autocomplete="new-password" placeholder="Repeat it">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-set-pass2" name="passphrase-confirm" type="password" autocomplete="new-password" placeholder="Repeat it">
+                <button type="button" class="btn-reveal" data-reveal="gate-set-pass2" data-tip="Show / hide" aria-label="Show passphrase" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <label class="gate-label" for="gate-set-pat">GitHub token</label>
-            <input class="form-input" id="gate-set-pat" name="github-token" type="password" autocomplete="off" placeholder="github_pat_xxxx or ghp_xxxx">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-set-pat" name="github-token" type="password" autocomplete="off" placeholder="github_pat_xxxx or ghp_xxxx">
+                <button type="button" class="btn-reveal" data-reveal="gate-set-pat" data-tip="Show / hide" aria-label="Show token" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <label class="gate-label" for="gate-set-yt">YouTube API key <span class="gate-opt">(optional)</span></label>
-            <input class="form-input" id="gate-set-yt" name="youtube-key" type="password" autocomplete="off" placeholder="AIzaSy…">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-set-yt" name="youtube-key" type="password" autocomplete="off" placeholder="AIzaSy…">
+                <button type="button" class="btn-reveal" data-reveal="gate-set-yt" data-tip="Show / hide" aria-label="Show key" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <button class="btn-blue gate-submit" id="gate-setup-btn">Create &amp; unlock</button>
             <div class="gate-note">If you forget the passphrase there's no recovery - you'll re-enter your
                 token &amp; key. Tip: a non-expiring fine-grained GitHub token means you set it once.</div>
@@ -1814,7 +1862,10 @@
                    value="ReFoot Admin" readonly tabindex="-1" aria-hidden="true">
             <p class="gate-lede">Enter your passphrase to unlock your saved GitHub &amp; YouTube credentials.</p>
             <label class="gate-label" for="gate-pass">Passphrase</label>
-            <input class="form-input" id="gate-pass" name="passphrase" type="password" autocomplete="current-password" placeholder="Passphrase">
+            <div class="input-with-reveal">
+                <input class="form-input" id="gate-pass" name="passphrase" type="password" autocomplete="current-password" placeholder="Passphrase">
+                <button type="button" class="btn-reveal" data-reveal="gate-pass" data-tip="Show / hide" aria-label="Show passphrase" tabindex="-1"><i class="fi-br-eye"></i></button>
+            </div>
             <button class="btn-blue gate-submit" id="gate-unlock-btn">Unlock</button>
             <div class="modal-error" id="gate-unlock-error"></div>
             <button class="gate-link icon-inline" id="gate-unlock-use-account-btn"><i class="fi-br-arrow-left"></i> Sign in with Google instead</button>
@@ -1854,7 +1905,7 @@
                 <label class="form-label" for="in-pat">GitHub Personal Access Token</label>
                 <div class="input-with-reveal">
                     <input class="form-input" id="in-pat" name="github-token" type="password" placeholder="github_pat_xxxx or ghp_xxxx" autocomplete="off">
-                    <button class="btn-reveal" id="reveal-pat" title="Show / hide" aria-label="Show token" tabindex="-1"><i class="fi-br-eye"></i></button>
+                    <button class="btn-reveal" id="reveal-pat" data-reveal="in-pat" data-tip="Show / hide" aria-label="Show token" tabindex="-1"><i class="fi-br-eye"></i></button>
                 </div>
                 <div class="cred-key-actions">
                     <button class="btn-cred-save" id="save-pat-btn">Save token</button>
@@ -1869,7 +1920,7 @@
                 <label class="form-label" for="in-yt-key">YouTube API Key <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
                 <div class="input-with-reveal">
                     <input class="form-input" id="in-yt-key" name="youtube-key" type="password" placeholder="AIzaSy…" autocomplete="off">
-                    <button class="btn-reveal" id="reveal-yt" title="Show / hide" aria-label="Show key" tabindex="-1"><i class="fi-br-eye"></i></button>
+                    <button class="btn-reveal" id="reveal-yt" data-reveal="in-yt-key" data-tip="Show / hide" aria-label="Show key" tabindex="-1"><i class="fi-br-eye"></i></button>
                 </div>
                 <div class="cred-key-actions">
                     <button class="btn-cred-save" id="save-yt-btn">Save key</button>
@@ -1900,11 +1951,11 @@
     </div>
     <span class="header-title" id="header-title" aria-hidden="true"></span>
     <div class="header-right">
-        <button class="btn-ghost" id="save-btn" disabled aria-label="Save to GitHub" aria-keyshortcuts="Control+S Meta+S" title="Save changes to GitHub (sources.json) - Ctrl+S"><i class="fi-br-disk"></i> <span class="btn-txt">Save</span></button>
-        <button class="btn-ghost" id="reload-btn" aria-label="Reload data" title="Reload data from GitHub"><i class="fi-br-refresh"></i> <span class="btn-txt">Reload</span></button>
-        <button class="btn-icon" id="lock-btn" title="Lock (sign out)" style="display:none"><i class="fi-br-lock"></i></button>
+        <button class="btn-ghost" id="save-btn" disabled aria-label="Save to GitHub" aria-keyshortcuts="Control+S Meta+S" data-tip="Save changes to GitHub (sources.json) - Ctrl+S"><i class="fi-br-disk"></i> <span class="btn-txt">Save</span></button>
+        <button class="btn-ghost" id="reload-btn" aria-label="Reload data" data-tip="Reload data from GitHub"><i class="fi-br-refresh"></i> <span class="btn-txt">Reload</span></button>
+        <button class="btn-icon" id="lock-btn" data-tip="Lock (sign out)" aria-label="Lock (sign out)" style="display:none"><i class="fi-br-lock"></i></button>
         <div class="settings-btn-wrap">
-            <button class="btn-icon" id="settings-btn" title="Settings"><i class="fi-br-home-settings"></i><span class="side-label">Settings</span></button>
+            <button class="btn-icon" id="settings-btn" data-tip="Settings" aria-label="Settings"><i class="fi-br-home-settings"></i><span class="side-label">Settings</span></button>
             <span class="settings-badge" id="settings-badge"></span>
         </div>
     </div>
@@ -1966,7 +2017,7 @@
         <div id="workflow-status">
             <div class="wf-head">
                 <span class="wf-head-label"><i class="fi-br-list"></i> Pipeline runs</span>
-                <button class="wf-refresh" id="wf-refresh-btn" title="Refresh run status"><i class="fi-br-refresh"></i></button>
+                <button class="wf-refresh" id="wf-refresh-btn" data-tip="Refresh run status" aria-label="Refresh run status"><i class="fi-br-refresh"></i></button>
             </div>
             <div id="wf-rows"></div>
         </div>
@@ -1985,7 +2036,7 @@
                 <button class="cand-tab" id="cand-tab-approved" data-tab="approved" role="tab">Approved</button>
             </div>
             <span class="cand-head-meta" id="cand-meta"></span>
-            <button class="cand-refresh" id="cand-refresh-btn" title="Reload candidates"><i class="fi-br-refresh"></i></button>
+            <button class="cand-refresh" id="cand-refresh-btn" data-tip="Reload candidates" aria-label="Reload candidates"><i class="fi-br-refresh"></i></button>
         </div>
         <div class="cand-body" id="cand-body">
         </div>
@@ -2003,7 +2054,7 @@
                 <button class="cand-tab" data-view="completed" role="tab" aria-selected="false">Completed</button>
             </div>
             <span class="cand-head-meta" id="aliasgaps-meta"></span>
-            <button class="cand-refresh" id="aliasgaps-refresh-btn" title="Reload alias proposals"><i class="fi-br-refresh"></i></button>
+            <button class="cand-refresh" id="aliasgaps-refresh-btn" data-tip="Reload alias proposals" aria-label="Reload alias proposals"><i class="fi-br-refresh"></i></button>
         </div>
         <details class="cand-flag-note explain" data-explain="aliasgaps">
             <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
@@ -2026,8 +2077,8 @@
             <span class="cand-head-label"><i class="fi-br-globe"></i> Countries</span>
             <span class="cand-head-meta" id="countries-meta"></span>
             <span class="cand-head-actions">
-                <button class="cand-refresh" id="countries-fullscreen-btn" title="Full screen (landscape)" aria-label="Open the table full screen" aria-pressed="false"><i class="fi-br-expand"></i></button>
-                <button class="cand-refresh" id="countries-refresh-btn" title="Reload country coverage"><i class="fi-br-refresh"></i></button>
+                <button class="cand-refresh" id="countries-fullscreen-btn" data-tip="Full screen (landscape)" aria-label="Open the table full screen" aria-pressed="false"><i class="fi-br-expand"></i></button>
+                <button class="cand-refresh" id="countries-refresh-btn" data-tip="Reload country coverage" aria-label="Reload country coverage"><i class="fi-br-refresh"></i></button>
             </span>
         </div>
         <details class="ctry-legend explain" data-explain="countries">
@@ -2063,7 +2114,7 @@
                 <button class="cand-tab" data-view="completed" role="tab" aria-selected="false">Completed</button>
             </div>
             <span class="cand-head-meta" id="gapfinder-meta"></span>
-            <button class="cand-refresh" id="gapfinder-refresh-btn" title="Reload gap finder proposals"><i class="fi-br-refresh"></i></button>
+            <button class="cand-refresh" id="gapfinder-refresh-btn" data-tip="Reload gap finder proposals" aria-label="Reload gap finder proposals"><i class="fi-br-refresh"></i></button>
         </div>
         <details class="cand-flag-note explain" data-explain="gapfinder">
             <summary><span class="chev"><i class="fi-br-angle-right"></i></span>How this works</summary>
@@ -2091,7 +2142,7 @@
     <span id="action-bar-text"></span>
     <button class="cand-approve-btn" id="action-bar-btn" type="button"></button>
 </div>
-<button id="to-top" type="button" aria-label="Back to top" title="Back to top" hidden><i class="fi-br-arrow-small-up" aria-hidden="true"></i></button>
+<button id="to-top" type="button" aria-label="Back to top" data-tip="Back to top" hidden><i class="fi-br-arrow-small-up" aria-hidden="true"></i></button>
 
 <!-- Firebase (compat SDK) - Google account sign-in + per-account token sync.
      The web config below is public by design; access is gated by Firebase Auth,
@@ -2296,6 +2347,250 @@ function toast(msg, type = '', action) {
         el.onpointerleave = () => { clearTimeout(toastTimer); toastTimer = setTimeout(hide, 2500); };
     }
     toastTimer = setTimeout(hide, action ? 6000 : 3500);
+}
+
+// ── Own controls: hint, pop-up menu, suggestions, question dialog ──
+// The admin never shows the browser's own version of these (CLAUDE.md, "UI
+// components"; enforced by scripts/tests/test_admin_no_native_controls.py).
+
+// Floating parts go inside the full-screen element when there is one: anything
+// outside it isn't drawn.
+function floatingHost() { return document.fullscreenElement || document.body; }
+
+// Puts [el] (position: fixed) under [anchor], or above it when there's no room
+// below, always inside the visible window (above a phone's keyboard).
+function placeFloating(el, anchor, center) {
+    const a = anchor.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const vh = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    const vw = document.documentElement.clientWidth;
+    const gap = 4, edge = 8;
+    el.style.maxHeight = '';
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const below = vh - a.bottom - gap - edge, above = a.top - gap - edge;
+    const up = h > below && above > below;
+    if (h > (up ? above : below)) el.style.maxHeight = Math.max(0, up ? above : below) + 'px';
+    const left = center ? a.left + (a.width - w) / 2 : a.left;
+    el.style.left = Math.max(edge, Math.min(left, vw - w - edge)) + 'px';
+    el.style.top = (up ? a.top - gap - el.offsetHeight : a.bottom + gap) + 'px';
+}
+
+// A hint on hover (mouse), keyboard focus or long press (touch). [asName]: the element shows no text
+// of its own (icon button, status dot), so the hint is also its accessible name.
+function setTip(el, text, asName) {
+    ['data-tip', 'aria-description'].forEach(a => el.removeAttribute(a));
+    if (!text) return;
+    el.dataset.tip = text;
+    if (asName) {
+        el.setAttribute('aria-label', text);
+        if (!el.matches('a, button')) el.setAttribute('role', 'img');
+    } else el.setAttribute('aria-description', text);
+}
+(function initTips() {
+    const DELAY_MS = 400, LONG_PRESS_MS = 500;
+    const tip = document.createElement('div');
+    tip.id = 'tip'; tip.hidden = true;
+    tip.setAttribute('aria-hidden', 'true');   // the element itself carries the text for screen readers
+    let timer, on = null;
+    const hide = () => { clearTimeout(timer); on = null; tip.hidden = true; };
+    const show = el => {
+        const text = el.dataset.tip;
+        if (!el.isConnected || !text) return;
+        // A name that only repeats the visible text helps only when it's cut off.
+        if (text === el.innerText.trim() && el.scrollWidth <= el.clientWidth) return;
+        tip.textContent = text;
+        floatingHost().appendChild(tip);
+        tip.hidden = false;
+        placeFloating(tip, el, true);
+    };
+    document.addEventListener('pointerover', e => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.target.closest && e.target.closest('[data-tip]');
+        if (el === on) return;
+        hide();
+        if (el) { on = el; timer = setTimeout(() => show(el), DELAY_MS); }
+    });
+    document.documentElement.addEventListener('pointerleave', hide);
+    document.addEventListener('focusin', e => {
+        const el = e.target.closest('[data-tip]');
+        hide();
+        if (el && el === e.target && el.matches(':focus-visible')) { on = el; show(el); }
+    });
+    document.addEventListener('focusout', hide);
+    document.addEventListener('pointerdown', e => {
+        clearTimeout(timer); tip.hidden = true;
+        const el = e.pointerType !== 'mouse' && e.target.closest('[data-tip]');
+        if (el) timer = setTimeout(() => show(el), LONG_PRESS_MS);
+    }, true);
+    ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') clearTimeout(timer); }, true));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+    window.addEventListener('scroll', hide, true);
+})();
+
+// Pop-up menu for a button that holds one value (Countries status).
+// options: [{ value, label }]. Enter / Space / arrows open it, arrows + Home / End
+// move, Enter picks, Escape / Tab / a tap outside / scrolling closes it.
+let openMenuState = null;
+function closeMenu(refocus) {
+    if (!openMenuState) return;
+    const { btn, menu } = openMenuState;
+    openMenuState = null;
+    menu.remove();
+    btn.setAttribute('aria-expanded', 'false');
+    if (refocus) btn.focus();
+}
+function openMenu(btn, label, options, value, onPick) {
+    closeMenu(false);
+    const menu = document.createElement('div');
+    menu.className = 'menu-pop';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', label);
+    options.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'menu-opt';
+        b.setAttribute('role', 'menuitemradio');
+        b.setAttribute('aria-checked', o.value === value ? 'true' : 'false');
+        b.dataset.value = o.value;
+        b.textContent = o.label;
+        b.insertAdjacentHTML('beforeend', '<span class="opt-check"><i class="fi-br-check" aria-hidden="true"></i></span>');
+        b.addEventListener('click', () => { closeMenu(true); if (o.value !== value) onPick(o.value); });
+        menu.appendChild(b);
+    });
+    menu.addEventListener('keydown', e => {
+        const opts = [...menu.children];
+        const i = opts.indexOf(document.activeElement);
+        const to = { ArrowDown: opts[i + 1] || opts[0], ArrowUp: opts[i - 1] || opts[opts.length - 1],
+                     Home: opts[0], End: opts[opts.length - 1] }[e.key];
+        if (to) { e.preventDefault(); to.focus(); }
+        // Not passed on: Escape would also leave the full-window table.
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+        else if (e.key === 'Tab') closeMenu(true);
+    });
+    floatingHost().appendChild(menu);
+    openMenuState = { btn, menu };
+    btn.setAttribute('aria-expanded', 'true');
+    placeFloating(menu, btn);
+    (menu.querySelector('[aria-checked="true"]') || menu.firstChild).focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', e => {
+    if (openMenuState && !openMenuState.menu.contains(e.target) && !openMenuState.btn.contains(e.target)) closeMenu(false);
+});
+window.addEventListener('scroll', e => { if (openMenuState && !openMenuState.menu.contains(e.target)) closeMenu(false); }, true);
+window.addEventListener('resize', () => closeMenu(false));
+document.addEventListener('fullscreenchange', () => closeMenu(false));
+
+// Suggestions under a text field (Add team). [names]: every suggestion. Typing
+// filters (accents ignored, names starting with the text first), arrows move,
+// Enter or a tap fills the field. Returns { close, pick }: pick() takes the
+// highlighted one, close() hides the list; both say whether they did anything.
+function wireSuggest(input, names, onPick) {
+    const MAX = 50;
+    const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const list = document.createElement('div');
+    list.className = 'menu-pop';
+    list.id = input.id + '-list';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', 'Suggestions');
+    let active = -1;
+    input.setAttribute('role', 'combobox');
+    input.setAttribute('aria-autocomplete', 'list');
+    input.setAttribute('aria-expanded', 'false');
+    input.setAttribute('aria-controls', list.id);
+    const place = () => {
+        if (!list.isConnected) return;
+        if (!input.isConnected) { close(); return; }
+        list.style.width = input.offsetWidth + 'px';
+        placeFloating(list, input);
+    };
+    function close() {
+        const was = list.isConnected;
+        list.remove(); active = -1;
+        input.setAttribute('aria-expanded', 'false');
+        input.removeAttribute('aria-activedescendant');
+        window.removeEventListener('scroll', place, true);
+        window.removeEventListener('resize', place);
+        return was;
+    }
+    const highlight = i => {
+        active = i;
+        [...list.children].forEach((o, k) => {
+            o.classList.toggle('active', k === i);
+            o.setAttribute('aria-selected', k === i ? 'true' : 'false');
+        });
+        input.setAttribute('aria-activedescendant', list.children[i].id);
+        list.children[i].scrollIntoView({ block: 'nearest' });
+    };
+    const take = name => { input.value = name; close(); onPick(name); };
+    const open = () => {
+        const q = fold(input.value.trim());
+        const hits = names.filter(n => fold(n).includes(q))
+            .sort((a, b) => fold(b).startsWith(q) - fold(a).startsWith(q)).slice(0, MAX);
+        close();
+        if (!hits.length || (hits.length === 1 && hits[0] === input.value.trim())) return;
+        list.textContent = '';
+        hits.forEach((n, i) => {
+            const o = document.createElement('div');
+            o.className = 'menu-opt'; o.id = list.id + '-' + i; o.textContent = n;
+            o.setAttribute('role', 'option');
+            o.setAttribute('aria-selected', 'false');
+            o.addEventListener('click', () => take(n));
+            list.appendChild(o);
+        });
+        floatingHost().appendChild(list);
+        input.setAttribute('aria-expanded', 'true');
+        window.addEventListener('scroll', place, true);
+        window.addEventListener('resize', place);
+        place();
+    };
+    list.addEventListener('mousedown', e => e.preventDefault());   // the field keeps its focus
+    input.addEventListener('input', () => { if (input.value.trim()) open(); else close(); });
+    input.addEventListener('blur', close);
+    input.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        if (!list.isConnected) open();
+        const n = list.isConnected ? list.children.length : 0;
+        if (n) highlight(e.key === 'ArrowDown' ? (active + 1) % n : (active <= 0 ? n : active) - 1);
+    });
+    return { close, pick: () => { if (active < 0) return false; take(list.children[active].textContent); return true; } };
+}
+
+// A question before something that can't be undone. Resolves true only on the
+// confirm button; Cancel (focused first), Escape and a tap outside mean no.
+function confirmDialog(title, text, okLabel) {
+    return new Promise(resolve => {
+        const back = document.activeElement;
+        const overlay = document.createElement('div');
+        overlay.className = 'confirm-overlay';
+        const card = document.createElement('div');
+        card.className = 'gate-card';
+        card.setAttribute('role', 'alertdialog');
+        card.setAttribute('aria-modal', 'true');
+        card.setAttribute('aria-labelledby', 'confirm-title');
+        card.setAttribute('aria-describedby', 'confirm-text');
+        const part = (tag, cls, txt) => { const n = document.createElement(tag); n.className = cls; n.textContent = txt; return n; };
+        const h = part('div', 'confirm-title', title); h.id = 'confirm-title';
+        const p = part('p', 'confirm-text', text); p.id = 'confirm-text';
+        const actions = part('div', 'confirm-actions', '');
+        const no = part('button', 'cand-skip-btn', 'Cancel');
+        const yes = part('button', 'cand-reject-btn', okLabel);
+        no.type = yes.type = 'button';
+        actions.append(no, yes);
+        card.append(h, p, actions);
+        overlay.appendChild(card);
+        const done = v => { overlay.remove(); if (back && back.isConnected) back.focus(); resolve(v); };
+        no.addEventListener('click', () => done(false));
+        yes.addEventListener('click', () => done(true));
+        overlay.addEventListener('click', e => { if (e.target === overlay) done(false); });
+        overlay.addEventListener('keydown', e => {
+            e.stopPropagation();
+            if (e.key === 'Escape') { e.preventDefault(); done(false); }
+            else if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === no ? yes : no).focus(); }
+        });
+        floatingHost().appendChild(overlay);
+        no.focus();
+    });
 }
 
 // The Undo a just-made alias / gap decision offers in its toast: the same
@@ -2700,7 +2995,7 @@ function makeCandCard(comp, team, list) {
     } else {
         const skip = document.createElement('button');
         skip.className = 'cand-skip-btn'; skip.textContent = 'None of these / skip';
-        skip.title = 'Dismiss for this session - writes nothing';
+        setTip(skip, 'Dismiss for this session - writes nothing');
         skip.addEventListener('click', () => { candSkipped.add(comp + '::' + team); renderCandidates(candidatesData); });
         actions.appendChild(skip);
     }
@@ -2751,7 +3046,7 @@ function makeCandRow(comp, team, cand, index, card, assigned) {
         // Own line, truncated with an ellipsis if it can't fit; the full id is the
         // tooltip and is still copied whole when selected.
         const id = document.createElement('div');
-        id.className = 'cand-ch-id'; id.textContent = cand.channelId; id.title = cand.channelId;
+        id.className = 'cand-ch-id'; id.textContent = cand.channelId; setTip(id, cand.channelId);
         info.appendChild(id);
     }
 
@@ -3091,7 +3386,7 @@ function makeAliasCard(comp, team, row) {
         const rej = document.createElement('button');
         rej.className = 'cand-reject-btn';
         rej.textContent = 'Reject';
-        rej.title = 'Wrong or too broad - never propose this again';
+        setTip(rej, 'Wrong or too broad - never propose this again');
         rej.addEventListener('click', () => rejectAlias(team, row.alias, card, rej));
         actions.appendChild(rej);
     }
@@ -3347,7 +3642,7 @@ function makeDecisionCard(d) {
         const foot = gapEl('div', 'decision-foot');
         const undo = gapEl('button', 'cand-skip-btn decision-undo');
         setIconLabel(undo, ' Undo in Channels', 'fi-br-undo', true);
-        undo.title = 'Open ' + d.team + '’s channel in the Channels editor, cleared - Save removes it from sources.json';
+        setTip(undo, 'Open ' + d.team + '’s channel in the Channels editor, cleared - Save removes it from sources.json');
         undo.addEventListener('click', () => prefillTeamChannel(d.comp, d.team, '',
             'Cleared ' + d.team + '’s channel (was ' + d.channel + ') - review, then Save'));
         foot.appendChild(undo);
@@ -3358,7 +3653,7 @@ function makeDecisionCard(d) {
         const idle = () => { undo.classList.remove('armed'); setIconLabel(undo, ' Undo', 'fi-br-undo', true); };
         idle();
         const file = d.kind === 'gap' ? GAP_REJECT_FILE : d.state === 'approved' ? ALIAS_OVERRIDE_FILE : ALIAS_REJECT_FILE;
-        undo.title = 'Move this back to Pending (removes it from ' + file + ')';
+        setTip(undo, 'Move this back to Pending (removes it from ' + file + ')');
         // Two taps: a stray tap on a phone never commits on its own.
         undo.addEventListener('click', () => {
             if (!undo.classList.contains('armed')) {
@@ -3471,8 +3766,15 @@ function renderDecisions(body, list, which) {
         input.placeholder = 'Search ' + list.length + ' decisions';
         input.setAttribute('aria-label', 'Search completed decisions');
         input.value = decisionFilter[which] || '';
-        input.addEventListener('input', () => { decisionFilter[which] = input.value; decisionShown[which] = DECISION_PAGE; draw(); });
+        const clear = gapEl('button', 'icon-btn search-clear');
+        clear.type = 'button';
+        clear.innerHTML = '<i class="fi-br-cross-small" aria-hidden="true"></i>';
+        setTip(clear, 'Clear search', true);
+        clear.hidden = !input.value;
+        input.addEventListener('input', () => { clear.hidden = !input.value; decisionFilter[which] = input.value; decisionShown[which] = DECISION_PAGE; draw(); });
+        clear.addEventListener('click', () => { input.value = ''; input.dispatchEvent(new Event('input')); input.focus(); });
         box.appendChild(input);
+        box.appendChild(clear);
         body.appendChild(box);
     }
     body.appendChild(results);
@@ -3626,12 +3928,12 @@ function makeGapCard(p, state) {
             actions.appendChild(btn);
         } else if (p.kind === 'channel') {
             const btn = gapEl('button', 'cand-approve-btn', 'Open in Channels');
-            btn.title = 'Prefill ' + p.team + '’s channel in the Channels editor, then Save';
+            setTip(btn, 'Prefill ' + p.team + '’s channel in the Channels editor, then Save');
             btn.addEventListener('click', () => prefillTeamChannel(p.competition, p.team, p.channel_id));
             actions.appendChild(btn);
         }
         const rej = gapEl('button', 'cand-reject-btn', p.kind === 'alias' || p.kind === 'channel' ? 'Reject' : 'Dismiss');
-        rej.title = 'Wrong or not wanted - never propose this again';
+        setTip(rej, 'Wrong or not wanted - never propose this again');
         rej.addEventListener('click', () => p.kind === 'alias'
             ? rejectAlias(p.team, p.alias, card, rej)
             : rejectGapProposal(p, card, rej));
@@ -3660,7 +3962,7 @@ function videoBlock(ev, meta) {
     const box = gapEl('div', 'video-block');
     const thumb = gapEl('a', 'video-thumb');
     thumb.href = url; thumb.target = '_blank'; thumb.rel = 'noopener';
-    thumb.title = 'Watch on YouTube';
+    setTip(thumb, 'Watch on YouTube', true);
     const img = document.createElement('img');
     img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(ev.video_id) + '/mqdefault.jpg';
     img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 180;
@@ -3915,7 +4217,7 @@ function covAllDenominator(rep, cc) {
     const by = rep.finished_by_country;
     return by && cc in by ? by[cc] : (rep.finished || rep.matches || 0);
 }
-function naSpan() { const s = document.createElement('span'); s.className = 'ctry-pct ctry-na'; s.textContent = 'n/a'; s.title = 'No highlight source in this country (rights registry no_source); left out of All'; return s; }
+function naSpan() { const s = document.createElement('span'); s.className = 'ctry-pct ctry-na'; s.textContent = 'n/a'; setTip(s, 'No highlight source in this country (rights registry no_source); left out of All'); return s; }
 
 async function loadCountries() {
     const body = document.getElementById('countries-body');
@@ -3953,6 +4255,7 @@ async function loadCountries() {
 function renderCountries() {
     const body = document.getElementById('countries-body');
     const meta = document.getElementById('countries-meta');
+    closeMenu(false);   // its pill is about to be redrawn
     body.innerHTML = '';
     const list = (countriesDoc && countriesDoc.countries) || [];
     if (!list.length) { body.appendChild(candEmpty('No countries.json yet.')); return; }
@@ -3975,7 +4278,7 @@ function renderCountries() {
 
     const order = { live: 0, testing: 1, hidden: 2 };
     const shownList = list.filter(c => countryShown(c.code));
-    const pct = (n, d) => { const s = document.createElement('span'); if (!d) { s.textContent = '-'; return s; } const p = Math.round(100 * n / d); s.className = 'ctry-pct ' + pctClass(p); s.textContent = p + '%'; s.title = n + ' / ' + d + ' matches'; return s; };
+    const pct = (n, d) => { const s = document.createElement('span'); if (!d) { s.textContent = '-'; return s; } const p = Math.round(100 * n / d); s.className = 'ctry-pct ' + pctClass(p); s.textContent = p + '%'; setTip(s, n + ' / ' + d + ' matches'); return s; };
 
     // Total over the countries shown (named after the filter: "Live + Testing (6)").
     if (shownList.length > 1) {
@@ -4009,19 +4312,27 @@ function renderCountries() {
         nameIn.appendChild(document.createTextNode(c.name + ' (' + c.code + ')'));
         td(nameIn, 'ctry-name');
 
-        const sel = document.createElement('select');
-        sel.className = 'ctry-status st-' + status + (countryEdits[c.code] ? ' changed' : '');
-        sel.setAttribute('aria-label', 'Status for ' + c.name);
-        COUNTRY_STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s[0].toUpperCase() + s.slice(1); if (s === status) o.selected = true; sel.appendChild(o); });
-        sel.addEventListener('change', () => {
-            if (sel.value === c.status) delete countryEdits[c.code]; else countryEdits[c.code] = sel.value;
-            renderCountries();
-        });
-        const selWrap = document.createElement('span');
-        selWrap.className = 'ctry-status-wrap';
-        selWrap.appendChild(sel);
-        selWrap.insertAdjacentHTML('beforeend', '<i class="fi-br-angle-small-down" aria-hidden="true"></i>');
-        td(selWrap, 'ctry-stat');
+        const word = v => v[0].toUpperCase() + v.slice(1);
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'ctry-status st-' + status + (countryEdits[c.code] ? ' changed' : '');
+        pill.dataset.code = c.code;
+        pill.setAttribute('aria-label', 'Status for ' + c.name + ': ' + word(status));
+        pill.setAttribute('aria-haspopup', 'menu');
+        pill.setAttribute('aria-expanded', 'false');
+        pill.textContent = word(status);
+        pill.insertAdjacentHTML('beforeend', '<i class="fi-br-angle-small-down" aria-hidden="true"></i>');
+        const openStatusMenu = () => openMenu(pill, 'Status for ' + c.name,
+            COUNTRY_STATUSES.map(v => ({ value: v, label: word(v) })), status, v => {
+                if (v === c.status) delete countryEdits[c.code]; else countryEdits[c.code] = v;
+                renderCountries();
+                // The table was redrawn: focus goes to the same country's new pill.
+                const again = [...body.querySelectorAll('.ctry-status')].find(b => b.dataset.code === c.code);
+                if (again) again.focus({ preventScroll: true });
+            });
+        pill.addEventListener('click', () => { if (openMenuState && openMenuState.btn === pill) closeMenu(true); else openStatusMenu(); });
+        pill.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openStatusMenu(); } });
+        td(pill, 'ctry-stat');
 
         // Out of the matches played (finished), so a match with no clip at all
         // counts as a gap; older reports only had matches with a clip.
@@ -4035,7 +4346,7 @@ function renderCountries() {
         r.className = 'ctry-reg';
         if (!reg.length) r.textContent = 'none';
         else setIconLabel(r, ok + ' / ' + reg.length, ok ? 'fi-br-check' : null);
-        r.title = reg.map(e => e.competition + ' ' + e.season + ': ' + (e.holder || 'to confirm') + ' (' + e.status + ')').join('\n');
+        setTip(r, reg.map(e => e.competition + ' ' + e.season + ': ' + (e.holder || 'to confirm') + ' (' + e.status + ')').join('\n'));
         td(r, 'ctry-reg');
         table.appendChild(tr);
     });
@@ -4099,7 +4410,7 @@ function syncCountriesFullscreenButton() {
     const on = countriesFullscreen();
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btn.setAttribute('aria-label', on ? 'Exit full screen' : 'Open the table full screen');
-    btn.title = on ? 'Exit full screen' : 'Full screen (landscape)';
+    setTip(btn, on ? 'Exit full screen' : 'Full screen (landscape)');
     btn.querySelector('i').className = on ? 'fi-br-compress' : 'fi-br-expand';
     sizeCountryTable();
 }
@@ -4367,7 +4678,7 @@ function wfRunLink(run, html, cls) {
     const url = run && typeof run.html_url === 'string' && /^https:\/\/github\.com\//.test(run.html_url) ? run.html_url : '';
     if (!url) return cls ? '<span class="' + cls + '">' + html + '</span>' : html;
     return '<a class="wf-run-link' + (cls ? ' ' + cls : '') + '" href="' + wfEsc(url) + '" target="_blank" rel="noopener"'
-         + ' title="Open this run\'s log on GitHub">' + html + ' <i class="fi-br-arrow-up-right-from-square" aria-hidden="true"></i></a>';
+         + ' data-tip="Open this run\'s log on GitHub">' + html + ' <i class="fi-br-arrow-up-right-from-square" aria-hidden="true"></i></a>';
 }
 
 function wfFmtAgo(ms) {
@@ -4547,7 +4858,7 @@ function renderCovCountryBar() {
     if (upd) {
         const t = countryReport && countryReport.generated_at;
         upd.textContent = t ? 'Country report updated ' + fmtUtcLocal(t, true) : (countriesDoc ? 'No country report yet' : '');
-        upd.title = covSummary && covSummary.generated_at ? 'Match list updated ' + fmtUtcLocal(covSummary.generated_at, true) : '';
+        setTip(upd, covSummary && covSummary.generated_at ? 'Match list updated ' + fmtUtcLocal(covSummary.generated_at, true) : '');
     }
 }
 
@@ -4630,7 +4941,7 @@ function renderCoverageGrid(panel) {
     cols.forEach(cc => {
         const th = document.createElement('th');
         th.scope = 'col';
-        th.title = covCountryName(cc);
+        setTip(th, covCountryName(cc));
         th.appendChild(countryChip(cc));
         hr.appendChild(th);
     });
@@ -4650,13 +4961,13 @@ function renderCoverageGrid(panel) {
         } else if (num.na) {
             b.className = 'cov-grid-cell none na';
             b.textContent = 'n/a';
-            b.title = 'No highlight source in this country (rights registry no_source): ' + num.n + ' / ' + num.d + ' matches, left out of All';
+            setTip(b, 'No highlight source in this country (rights registry no_source): ' + num.n + ' / ' + num.d + ' matches, left out of All');
             b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': no highlight source, left out of All');
         } else {
             const p = Math.round(100 * num.n / num.d);
             b.className = 'cov-grid-cell ' + pctClass(p);
             b.textContent = p + '%';
-            b.title = num.n + ' / ' + num.d + ' matches';
+            setTip(b, num.n + ' / ' + num.d + ' matches');
             b.setAttribute('aria-label', label + ', ' + covCountryName(cc) + ': ' + p + '%, ' + num.n + ' of ' + num.d + ' matches');
         }
         b.addEventListener('click', () => setCovCountry(cc, compName || null));
@@ -4814,9 +5125,9 @@ function renderCoverage(data) {
             const ratio = document.createElement('span');
             ratio.className   = 'cov-ratio' + (noData || na ? ' cov-nodata' : '');
             ratio.textContent = noData ? 'no data' : na ? 'n/a' : covered + '/' + total;
-            if (na) ratio.title = 'No highlight source in ' + covCountryName(cc) + ' (rights registry no_source): '
-                                + covered + ' / ' + total + ' matches, left out of All';
-            else if (!noData && total > 0) ratio.title = pct + '% of ' + total + ' matches have a clip that plays in ' + covCountryName(cc);
+            if (na) setTip(ratio, 'No highlight source in ' + covCountryName(cc) + ' (rights registry no_source): '
+                                + covered + ' / ' + total + ' matches, left out of All');
+            else if (!noData && total > 0) setTip(ratio, pct + '% of ' + total + ' matches have a clip that plays in ' + covCountryName(cc));
             // Text, not a fill: the bar's orange (--yellow) is too light to read, so a
             // partial count uses the orange text shade.
             ratio.style.color = total === 0 || noData || na ? 'var(--muted)' : barColor === 'var(--yellow)' ? 'var(--warning-strong)' : barColor;
@@ -4844,7 +5155,7 @@ function renderCoverage(data) {
                 awaitingEl = document.createElement('span');
                 awaitingEl.className = 'cov-awaiting-chip';
                 awaitingEl.textContent = pendingCount + ' awaiting';
-                awaitingEl.title = 'Finished recently - within the highlight grace window, not counted as missing';
+                setTip(awaitingEl, 'Finished recently - within the highlight grace window, not counted as missing');
             }
 
             compRow.appendChild(chev);
@@ -4908,7 +5219,7 @@ function renderCoverage(data) {
                         const lbl = document.createElement('span');
                         lbl.className   = 'cov-awaiting-label';
                         lbl.textContent = 'awaiting';
-                        lbl.title       = 'Finished recently - waiting for highlights to publish';
+                        setTip(lbl, 'Finished recently - waiting for highlights to publish');
                         mRow.appendChild(lbl);
                     } else if (state === 'missing') {
                         const btn = document.createElement('button');
@@ -5104,14 +5415,14 @@ function makeTeamRow(teamName, ch, pl, hasComp, compName) {
     const statusDot = document.createElement('div');
     statusDot.className = 'dot ' + dotC;
     statusDot.dataset.team = teamName;   // not an id: a team can appear under several competitions
-    statusDot.title = (hasCh0 && hasPl0) ? 'Channel and playlist set'
+    setTip(statusDot, (hasCh0 && hasPl0) ? 'Channel and playlist set'
                     : (hasCh0 || hasPl0) ? 'Partial - channel or playlist missing'
-                    : 'No channel or playlist';
+                    : 'No channel or playlist', true);
 
     const nameEl = document.createElement('div');
     nameEl.className = 'team-name';
     nameEl.textContent = teamName;
-    nameEl.title = teamName;
+    setTip(nameEl, teamName);
 
     const indsEl = document.createElement('div');
     indsEl.className = 'team-indicators';
@@ -5160,14 +5471,14 @@ function makeTeamRow(teamName, ch, pl, hasComp, compName) {
     chPlayA.className = 'yt-btn';
     chPlayA.target = '_blank';
     chPlayA.setAttribute('aria-label', 'Open ' + teamName + '’s channel on YouTube');
-    chPlayA.title = 'Open the channel on YouTube';
+    setTip(chPlayA, 'Open the channel on YouTube');
     chPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
 
     const plPlayA = document.createElement('a');
     plPlayA.className = 'yt-btn';
     plPlayA.target = '_blank';
     plPlayA.setAttribute('aria-label', 'Open ' + teamName + '’s playlist on YouTube');
-    plPlayA.title = 'Open the playlist on YouTube';
+    setTip(plPlayA, 'Open the playlist on YouTube');
     plPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
 
     function updateTeamYtBtns() {
@@ -5248,7 +5559,7 @@ function buildUI() {
             hdrTop.dataset.slug = comp.slug;
             hdrTop.innerHTML = '<span class="chev" id="chev-' + comp.slug + '"><i class="fi-br-angle-right"></i></span>'
                 + '<img class="comp-flag' + (COV_WHITE_ICONS.has(comp.name) ? ' coverage-icon' : '') + '" src="' + FLAGS[comp.name] + '" alt="">'
-                + '<span class="comp-name" title="' + comp.name + '">' + comp.name + '</span>'
+                + '<span class="comp-name" data-tip="' + comp.name + '">' + comp.name + '</span>'
                 + '<span class="comp-badge">' + allTeams.length + ' teams</span>';
 
             // ── Official channel chip - inline on the right ──
@@ -5449,7 +5760,7 @@ function appendBcastRow(section, compName, bcastName, plValues) {
     bPlayA.href = lastValid ? 'https://www.youtube.com/playlist?list=' + lastValid : '#';
     bPlayA.target = '_blank';
     bPlayA.setAttribute('aria-label', 'Open this broadcaster’s playlist on YouTube');
-    bPlayA.title = 'Open the playlist on YouTube';
+    setTip(bPlayA, 'Open the playlist on YouTube');
     bPlayA.innerHTML = '<i class="fi-br-play" aria-hidden="true"></i>';
     viewEl.appendChild(bPlayA);
 
@@ -5479,14 +5790,14 @@ function appendBcastRow(section, compName, bcastName, plValues) {
 
     const delBtn = document.createElement('button');
     delBtn.className = 'bcast-del-btn';
-    delBtn.title = 'Remove broadcaster';
+    setTip(delBtn, 'Remove broadcaster', true);
     delBtn.innerHTML = '<i class="fi-br-cross"></i>';
 
     // Grip handle - drag only starts from here, never from inputs
     const gripEl = document.createElement('span');
     gripEl.className = 'bcast-grip';
     gripEl.innerHTML = '<i class="fi-br-grip-dots-vertical"></i>';
-    gripEl.title = 'Drag to reorder (or focus it and use the arrow keys)';
+    setTip(gripEl, 'Drag to reorder (or focus it and use the arrow keys)');
     gripEl.tabIndex = 0;
     gripEl.setAttribute('role', 'button');
     gripEl.setAttribute('aria-label', 'Reorder ' + (bcastName || 'broadcaster') + ': drag, or press the up and down arrow keys');
@@ -5607,7 +5918,7 @@ function appendBcastRow(section, compName, bcastName, plValues) {
         const delPlBtn = document.createElement('button');
         delPlBtn.type = 'button';
         delPlBtn.className = 'bcast-pl-del';
-        delPlBtn.title = 'Remove playlist';
+        setTip(delPlBtn, 'Remove playlist', true);
         delPlBtn.innerHTML = '<i class="fi-br-cross"></i>';
         delPlBtn.addEventListener('click', () => { entry.remove(); markUnsaved(); });
 
@@ -5672,7 +5983,8 @@ function knownTeamNames() {
 
 // Add team: an inline form in place of the button (a browser prompt / alert is
 // clumsy on a phone). Enter adds, Escape cancels; an empty name or one already
-// in this list is refused with a message under the field. A name no roster
+// in this list is refused with a message under the field. Known team names are
+// suggested while typing (wireSuggest). A name no roster
 // knows is allowed, with a spelling hint (it must match football-data.org).
 function addTeam(slug, compName, list, addBtn) {
     if (list.querySelector('.add-team-form')) { list.querySelector('.add-team-form input').focus(); return; }
@@ -5685,11 +5997,9 @@ function addTeam(slug, compName, list, addBtn) {
     input.placeholder = 'Exact team name (football-data.org)';
     input.setAttribute('aria-label', 'Team name to add to ' + compName);
     input.autocomplete = 'off';
-    const dl = document.createElement('datalist');
-    dl.id = 'add-team-names-' + slug;
+    input.id = 'add-team-' + slug;
     const taken = inList();
-    knownTeamNames().filter(n => !taken.has(n)).forEach(n => { const o = document.createElement('option'); o.value = n; dl.appendChild(o); });
-    input.setAttribute('list', dl.id);
+    const names = knownTeamNames().filter(n => !taken.has(n));
     const add = document.createElement('button');
     add.type = 'button';
     add.className = 'cand-approve-btn';
@@ -5701,9 +6011,9 @@ function addTeam(slug, compName, list, addBtn) {
     const msg = document.createElement('div');
     msg.className = 'add-team-msg';
     msg.setAttribute('aria-live', 'polite');
-    form.append(input, dl, add, cancel, msg);
+    form.append(input, add, cancel, msg);
 
-    const close = () => { form.remove(); addBtn.style.display = ''; addBtn.focus(); };
+    const close = () => { suggest.close(); form.remove(); addBtn.style.display = ''; addBtn.focus(); };
     const check = () => {
         const name = input.value.trim();
         msg.classList.remove('bad');
@@ -5730,9 +6040,10 @@ function addTeam(slug, compName, list, addBtn) {
         close();
     };
     input.addEventListener('input', check);
+    const suggest = wireSuggest(input, names, check);
     input.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); submit(); }
-        else if (e.key === 'Escape') { e.preventDefault(); close(); }
+        if (e.key === 'Enter') { e.preventDefault(); if (!suggest.pick()) submit(); }
+        else if (e.key === 'Escape') { e.preventDefault(); if (!suggest.close()) close(); }
     });
     add.addEventListener('click', submit);
     cancel.addEventListener('click', close);
@@ -5980,8 +6291,7 @@ function toggleReveal(inputId, btn) {
     const icon = btn && btn.querySelector('i');
     if (icon) icon.className = inp.type === 'password' ? 'fi-br-eye' : 'fi-br-eye-crossed';
 }
-document.getElementById('reveal-pat').addEventListener('click', e => toggleReveal('in-pat', e.currentTarget));
-document.getElementById('reveal-yt').addEventListener('click',  e => toggleReveal('in-yt-key', e.currentTarget));
+document.querySelectorAll('.btn-reveal').forEach(b => b.addEventListener('click', () => toggleReveal(b.dataset.reveal, b)));
 document.getElementById('settings-btn').addEventListener('click', () => openDrawer('credentials'));
 document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
 document.getElementById('settings-overlay').addEventListener('click', closeDrawer);
@@ -6057,6 +6367,7 @@ document.getElementById('competitions-container').addEventListener('click', e =>
     }
 });
 // Unsaved Channels edits or country statuses: the browser asks before leaving / reloading.
+// The one browser dialog left: only the browser may ask at that moment, in its own words.
 window.addEventListener('beforeunload', e => {
     if (unsaved || Object.keys(countryEdits).length) { e.preventDefault(); e.returnValue = ''; }
 });
@@ -6289,8 +6600,9 @@ document.getElementById('gate-setup-btn').addEventListener('click', async () => 
         afterUnlock();
     } catch (e) { fail('Could not create vault: ' + e); }
 });
-document.getElementById('gate-reset-btn').addEventListener('click', () => {
-    if (!confirm('Forget stored credentials on this device? You will re-enter your GitHub token and YouTube key.')) return;
+document.getElementById('gate-reset-btn').addEventListener('click', async () => {
+    if (!await confirmDialog('Forget stored credentials?',
+        'This removes them from this device. You will re-enter your GitHub token and YouTube key.', 'Forget and start over')) return;
     [VAULT_KEY, LEGACY_PAT, LEGACY_YT].forEach(k => localStorage.removeItem(k));
     ghPat = ''; ytApiKey = ''; vaultKey = null; vaultSalt = null;
     document.getElementById('gate-set-pass').value = '';
