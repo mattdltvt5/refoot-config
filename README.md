@@ -4,6 +4,22 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: no browser-default components left (2026-12-22)
+
+- **Countries status** opens the admin's own menu (`openMenu`, same look as the Coverage country picker) instead of the
+  browser's dropdown list. Mouse, touch and keyboard (arrows, Home / End, Enter, Escape); works in full screen.
+- **Add team** suggestions are the admin's own list (`wireSuggest`) instead of a `<datalist>`: accents are ignored
+  ("munch" finds FC Bayern München), arrows + Enter or a tap fill the field.
+- **Hints** (`setTip` / `data-tip`, one `#tip` element) replace every `title` tooltip: hover, keyboard focus or long
+  press. Icon buttons that relied on `title` for their name now have an `aria-label`.
+- **"Forget stored credentials"** asks in the admin's own dialog (`confirmDialog`) instead of the browser's confirm box.
+- **Fields**: the Completed search box has its own clear button; every sign-in field has the show / hide eye that
+  Settings had; the browser's versions of both, its autofill colour and its field font are off.
+- **Scrollbars** are slim and grey, page included.
+- Left to the browser: the question when you leave with unsaved changes. No page is allowed to restyle it.
+- `scripts/tests/test_admin_no_native_controls.py` fails on a new native control in any page here. The new parts are in
+  `gallery.html`; the rule is in CLAUDE.md ("UI components").
+
 ### football-data's raw `LIVE` status is published as `IN_PLAY` (2026-12-13)
 
 - During the 2026 World Cup football-data.org sometimes sent a raw **`"LIVE"`** status on match objects, between
@@ -4028,4 +4044,4 @@ On narrow screens (≤ ~380 px):
 - **Team row chips** swap "Channel" / "Playlist" text labels for compact icons (`fi-br-channel` / `fi-br-list`) on mobile to free up horizontal space
 - **Team semaphore dot**: 🟢 green = channel *and* playlist filled; 🟡 orange = exactly one filled; 🔴 red = neither filled. Updates live on every keystroke
 - **Accordion competition list**: only one competition can be expanded at a time — opening a new one automatically collapses the previously open one
-- Hovering (desktop) or long-pressing (mobile) a truncated name shows the full text via the native browser tooltip (`title` attribute)
+- Hovering (desktop) or long-pressing (mobile) a truncated name shows the full text in the admin's own hint (`setTip`)
