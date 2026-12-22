@@ -63,3 +63,11 @@ def test_icon_buttons_keep_a_name():
 def test_floating_parts_show_in_full_screen():
     assert "function floatingHost() { return document.fullscreenElement || document.body; }" in ADMIN
     assert ADMIN.count("floatingHost().appendChild(") == 4  # hint, menu, suggestions, dialog
+
+
+def test_focus_ring_is_not_covered_by_the_reveal_button():
+    assert ".input-with-reveal .form-input:focus { position: relative; z-index: 1; }" in ADMIN
+
+
+def test_approved_badge_is_not_stretched_into_a_button():
+    assert ".cand-row-actions > .cand-approved-badge { align-self: center; flex: 0 0 auto; min-height: 0; }" in ADMIN

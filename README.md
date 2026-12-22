@@ -4,6 +4,14 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Web Admin: second pass over every page after the component swap (2026-12-22)
+
+- **Password fields**: the focus ring is whole again. The show / hide button beside the field covered its right edge.
+- **Candidates**: "Open on YouTube" is a pill like the button under it; the "Approved" badge keeps its own size (it
+  stretched into a green block that looked like a button) and sits at the right of the card's head on desktop.
+- **Coverage country picker**: the "N countries not shown" note lines up with the countries above it.
+- No browser-default control was found on any page or state.
+
 ### Lille, Napoli and Inter score recaps count as highlights (2026-12-22)
 
 - **`CLUB_SCORE_RECAP_CHANNELS`** (`highlights_common.py`) adds Lille OSC, SSC Napoli and Inter. Their Champions League
