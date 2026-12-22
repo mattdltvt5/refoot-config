@@ -41,6 +41,7 @@
         .gx-label { flex-basis: 100%; font-size: 10px; font-weight: 600; text-transform: uppercase;
                     letter-spacing: .5px; color: var(--muted, #757575); margin-bottom: -4px; }
         .gx-row.gx-onblue .gx-label, .gx-row.gx-ondark .gx-label { color: rgba(255,255,255,0.7); }
+        .gx-row .gx-static, #tip.gx-static { position: static; }
         .gx-toast-host { position: relative; }
         .gx-toast-host #toast { position: static; transform: none; opacity: 1; }
     </style>
@@ -118,8 +119,23 @@ function render() {
                      <input class="ch-input sm" placeholder="ch-input.sm">
                      <input class="pl-input" placeholder="Playlist (PLxxxx)">
                      <input class="bcast-name-input" placeholder="Name">`) +
-            row('form-input (credentials)', `<div style="width:100%"><input class="form-input" placeholder="github_pat_xxxx"></div>`) +
+            row('form-input (credentials), with show / hide', `<div class="input-with-reveal" style="width:100%"><input class="form-input" placeholder="github_pat_xxxx"><button class="btn-reveal" aria-label="Show token"><i class="fi-br-eye"></i></button></div>`) +
+            row('Search, with its own clear button', `<div class="decision-search" style="width:100%"><input class="ch-input decision-search-input" type="search" value="plzen"><button class="icon-btn search-clear" aria-label="Clear search"><i class="fi-br-cross-small"></i></button></div>`) +
             row('Dark (.surface-dark)', `<input class="ch-input" placeholder="Official channel (UCxxxx)" value="UC123">`, 'surface-dark gx-ondark')),
+
+        sec('Status pill + pop-up menu (.ctry-status, .menu-pop)',
+            'Countries status: a pill that opens the menu (openMenu). The same list serves the Add team suggestions (wireSuggest, second one: .active = highlighted with the arrow keys) and the Coverage country picker. Never a native select or datalist. Shown in place here; in the admin placeFloating() positions it.',
+            row('Pills (last: unsaved change)', ['live', 'testing', 'hidden', 'testing changed'].map(st => `<button class="ctry-status st-${st}">${st[0].toUpperCase() + st.slice(1).split(' ')[0]}<i class="fi-br-angle-small-down"></i></button>`).join('')) +
+            row('Menu / suggestions', `<div class="menu-pop gx-static">${['Live', 'Testing', 'Hidden'].map(l => `<button class="menu-opt" role="menuitemradio" aria-checked="${l === 'Testing'}">${l}<span class="opt-check"><i class="fi-br-check"></i></span></button>`).join('')}</div>
+                     <div class="menu-pop gx-static"><div class="menu-opt active">Real Betis Balompié</div><div class="menu-opt">Real Madrid CF</div></div>`)),
+
+        sec('Hint (#tip, setTip / data-tip)', 'On hover, keyboard focus or long press. Never a title attribute.',
+            row('', `<div id="tip" class="gx-static">Reload country coverage</div>`)),
+
+        sec('Question dialog (confirmDialog)', 'Before something that can\'t be undone. Never the browser\'s confirm / alert / prompt.',
+            row('', `<div class="gate-card"><div class="confirm-title">Forget stored credentials?</div>
+                <p class="confirm-text">This removes them from this device. You will re-enter your GitHub token and YouTube key.</p>
+                <div class="confirm-actions"><button class="cand-skip-btn">Cancel</button><button class="cand-reject-btn">Forget and start over</button></div></div>`)),
 
         sec('Field chips', 'Same .field-chip in light and dark surfaces (the retired twin).',
             row('Light', `${chip('Channel', true)} ${chip('Playlist', false)}`) +

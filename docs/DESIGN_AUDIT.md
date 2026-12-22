@@ -101,7 +101,7 @@ translucent-on-blue (`.btn-ghost`, `.btn-icon`, `.drawer-close-btn`), outline/gh
 - Validation states: `.valid` (green border) / `.bad` (red border) on `.ch-input`, `.ch-input-dark`, `.pl-input`. **C**.
 - Reveal toggle: `.btn-reveal` (`👁`, joined to `.form-input`). **C** 391–403.
 - Labels/hints: `.form-label`, `.form-hint`, `.form-group`. **C** 350–365.
-- **No `<select>`, radio, or checkbox controls exist** — all toggling is via buttons/tabs/chips.
+- **No `<select>`, radio, or checkbox controls exist** — all toggling is via buttons/tabs/chips. (Still the rule: CLAUDE.md, "UI components".)
 
 ### 5.6 Badges / status pills / chips
 - `.comp-badge` (`border-radius:10px`, on-black), `.wf-overdue-badge` (red, `radius:3px`),

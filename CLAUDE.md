@@ -46,6 +46,21 @@ Common icons already in use in this project:
 | Playlist | `fi-br-list` |
 | Play button | `fi-br-play` |
 
+## UI components (ENFORCED)
+
+**The Web Admin never shows a browser-default control.** Use its own components (previewed in `gallery.html`):
+
+| Instead of | Use |
+|---|---|
+| `<select>` | a button that calls `openMenu(btn, label, options, value, onPick)` |
+| `<datalist>` | `wireSuggest(input, names, onPick)` |
+| `title` tooltip | `setTip(el, text)` (`setTip(el, text, true)` for an icon with no text), or `data-tip` + `aria-label` in HTML |
+| `confirm()` / `alert()` / `prompt()` | `await confirmDialog(title, text, okLabel)` / `toast()` / an inline form |
+
+Checkbox, radio, date, number, range, colour and file inputs need an own-styled component first. Only exception: the
+leave-page question (`beforeunload`), which browsers don't let a page restyle.
+`scripts/tests/test_admin_no_native_controls.py` checks every root page.
+
 ## Repository overview
 
 - `sources.json` — YouTube channel/playlist IDs, team lists and team colours (`teamPalettes`); read by the pipeline scripts, and by the ReFoot Flutter web app at runtime (teams + palettes). The old Android app is retired.
