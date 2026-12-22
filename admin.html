@@ -629,6 +629,8 @@
         .input-with-reveal .form-input {
             flex: 1; border-radius: var(--radius-sm) 0 0 0; border-right: none;
         }
+        /* The focus ring goes over the show / hide button beside the field, not under it. */
+        .input-with-reveal .form-input:focus { position: relative; z-index: 1; }
         .btn-reveal {
             background: var(--white); border: 1px solid var(--border);
             border-bottom: 2px solid var(--border); border-radius: 0 var(--radius-sm) 0 0;
@@ -1011,7 +1013,7 @@
         .cand-card-head { flex-wrap: wrap; row-gap: var(--space-2); }
         .cand-card-head > div:not(.cand-team-actions) { flex: 1 1 160px; min-width: 0; }
         .cand-team-name, .cand-team-comp, .cand-ch-title, .cand-evidence { overflow-wrap: anywhere; }
-        .cand-team-actions { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+        .cand-team-actions { flex-wrap: wrap; min-width: 0; max-width: 100%; justify-content: flex-end; }
         .cand-team-map { flex: 1 1 100%; text-align: right; }
         .cand-ch-id { display: block; max-width: 100%; margin-top: 2px; color: var(--muted); font-size: 12px;
                       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1020,8 +1022,12 @@
         .cand-info { flex: 1 1 180px; }
         .cand-row-actions { align-items: stretch; }
         .cand-row-actions > * { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; }
+        /* "Open on YouTube": a pill like the button under it. "Approved" is a status, not a
+           button: it keeps its badge size instead of stretching to the row's height. */
+        .cand-row-actions .cand-yt-link { border: var(--chip-border) solid var(--blue); border-radius: var(--radius-chip); padding: 0 var(--space-3); }
+        .cand-row-actions > .cand-approved-badge { align-self: center; flex: 0 0 auto; min-height: 0; }
         @media (max-width: 520px) {
-            .cand-team-actions { flex-basis: 100%; margin-left: 0; }
+            .cand-team-actions { flex-basis: 100%; margin-left: 0; justify-content: flex-start; }
             .cand-team-map { text-align: left; }
             .cand-row-actions { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-end;
                                 padding-left: calc(44px + var(--space-3)); }
@@ -1201,6 +1207,7 @@
         .cov-updated { color: var(--muted); font-size: var(--font-small); margin-left: auto; }
         .cov-ratio.cov-nodata { color: var(--muted); font-weight: 500; }
         .cov-note { color: var(--muted); font-size: var(--font-small); padding: var(--space-2) var(--space-1); }
+        .cov-country-menu .cov-note { padding: var(--space-1) var(--space-3) 0; row-gap: 0; }   /* in line with the countries above it */
         /* All countries: competitions (rows) x countries (columns); the competition
            column stays put while the countries scroll sideways. */
         .cov-grid-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); }
