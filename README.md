@@ -4,6 +4,17 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Lille, Napoli and Inter score recaps count as highlights (2026-12-22)
+
+- **`CLUB_SCORE_RECAP_CHANNELS`** (`highlights_common.py`) adds Lille OSC, SSC Napoli and Inter. Their Champions League
+  recaps carry no highlights word but state the final score ("#UCL | #NapoliBodøGlimt 4-3 | ..."), and they play in
+  France. One of each was watched and confirmed. Slavia Praha's recap was watched too and isn't a match package, so
+  Slavia stays out.
+- **Still a list, not a rule for every club**: on the 283 real titles of `club_channel_titles_2026_12.json` the general
+  rule would wrongly take 44 (press conferences, interviews, single goals, full-match replays).
+- **`TITLE_RULES_VERSION`** Champions League 3 re-opens its uncovered matches once. The Gap finder reads the same list.
+- Tests: `scripts/tests/test_club_score_recap.py`.
+
 ### Champions / Europa League: four more club channels, late uploads (2026-12-22)
 
 Started from France (Champions League 84 of 108 matches, Europa League 79 of 108). No broadcaster posts UEFA highlights
