@@ -4,6 +4,36 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Champions / Europa League: four more club channels, late uploads (2026-12-22)
+
+Started from France (Champions League 84 of 108 matches, Europa League 79 of 108). No broadcaster posts UEFA highlights
+that play in France, so coverage there comes from club channels; the rules below hold for every club and country.
+
+- **`sources.json` `teams`**: official channels for FK Shakhtar Donetsk ("Shakhtar vs Fenerbahçe. Highlights of the
+  Champions League match"), ŠK Slovan Bratislava ("ZOSTRIH | PSG – ŠK Slovan Bratislava 6:1"), Fenerbahçe SK
+  ("Maç Özeti: ...") and LASK Linz ("Highlights | LASK - Slovan Bratislava | MD4 | UCL").
+- **`scripts/highlights_common.py`**:
+  - Club uploads count up to 5 days after a Champions / Europa League match (`UEFA_CLUB_UPLOADS_WINDOW_DAYS`, was 3):
+    Slavia, Crystal Palace, Plzeň and Omonia posted theirs on day 4. In every cached season the same two clubs never
+    meet again within 6 days. Domestic leagues keep 3 days (a cup tie can fall in the same week).
+  - "zostrih" (Slovak for highlights) joins the title allowlist.
+  - Age groups are spotted in other spellings, whole words only: "O19", "K19", "Sub-19", "U-16". PSV's
+    "HIGHLIGHTS | FC Porto O19 - PSV O19" was cached for the senior game: the only hit in 5,043 cached clips, now removed
+    with `strip_youth_reserve.py`. Basketball, handball, volleyball and Turkish women's titles are refused too
+    (Fenerbahçe's channel covers every sport).
+- **`scripts/highlight_alternatives.py`**: `TITLE_RULES_VERSION` re-opens the uncovered Champions League and Europa
+  League matches once.
+- **`scripts/gap_finder.py`**: uses the same window.
+- **Checked from a French connection:** 119 cached clips France should get (all 84 Champions League, 35 Europa League)
+  all play; 99 cached clips marked as blocked in France are all blocked.
+- **Not covered:**
+  - No highlights on the official channels of AEK, Viking, Bodø/Glimt, Lens, Ferencváros, OFI, Sabah, FC Porto,
+    Beşiktaş, Lillestrøm or Celje (recent uploads read 2026-12-22). Levski's titles are Cyrillic only.
+  - Club recaps with a score and no highlights word (Lille, Napoli, Inter, Slavia) need someone to watch one first:
+    the title alone can't tell a match package from a feature.
+- Tests: `scripts/tests/test_uefa_club_uploads.py`. `test_club_opponent_only.py` no longer reads the live
+  `team-aliases.json` (it failed since the "de zagreb" alias was approved on 2026-12-17).
+
 ### football-data's raw `LIVE` status is published as `IN_PLAY` (2026-12-13)
 
 - During the 2026 World Cup football-data.org sometimes sent a raw **`"LIVE"`** status on match objects, between
@@ -3164,7 +3194,7 @@ The script tries sources in this order and stops at the **first tier that yields
 | 6th | 1b | `teams[away_team]` channel → uploads playlist (requires competition keyword in title) |
 
 A video is accepted when **all** of the following are true:
-- `publishedAt` is within 3 days of the fixture date
+- `publishedAt` is within 3 days of the fixture date (club channels in the Champions and Europa League: 5 days; curated playlists: 7)
 - If the source is a club channel uploads playlist (Tiers 1a/1b): the title contains a competition keyword
 - The title matches **at least one candidate token** for the home team **or** (for tier 2/4) **both** the home and away team.  Candidates are derived from the FD `{name, shortName, tla}` triplet with NFKD diacritic normalisation (e.g. `"Barça"` → `"barca"`) and the title is normalised the same way before comparison.  TLAs shorter than 4 characters are excluded from the auto-derived set.  `TEAM_TITLE_ALIASES` provides explicit override tokens for teams whose YouTube title form cannot be derived from the FD fields (e.g. `"LOSC"` for Lille OSC, `"Stade Rennais"` for Stade Rennais FC 1901).
 - The title passes the multilingual highlight title filter (see [Title filter](#title-filter) below)
@@ -3180,7 +3210,7 @@ All tiers pass through `is_highlight_title()` in `highlights_common.py`. The fun
 
 #### Languages covered
 
-English, Spanish, French, German, Italian, Portuguese, Arabic, Dutch, Turkish, Japanese, Korean.
+English, Spanish, French, German, Italian, Portuguese, Arabic, Czech, Slovak, Dutch, Turkish, Japanese, Korean.
 
 #### Blocklist (reject if any term matches)
 
@@ -3209,6 +3239,8 @@ English, Spanish, French, German, Italian, Portuguese, Arabic, Dutch, Turkish, J
 | Italian | `sintesi`, `gol` |
 | Portuguese | `melhores momentos`, `gols`, `resumo` |
 | Arabic | `ملخص`, `أهداف` |
+| Czech | `sestřih` |
+| Slovak | `zostrih` |
 | Dutch | `samenvatting`, `doelpunten` |
 | Turkish | `özet`, `goller`, `maç özeti` |
 | Japanese | `ハイライト`, `ゴール` |
@@ -3319,7 +3351,7 @@ python scripts/fetch_highlights.py --debug-matching
 
 | Code | Meaning |
 |---|---|
-| `outside-date-window (YYYY-MM-DD)` | Video published outside the ±3-day window |
+| `outside-date-window (YYYY-MM-DD)` | Video published outside the source's window (3, 5 or 7 days) |
 | `no-comp-keyword` | Tier 1c/1d competition filter: no competition keyword in title |
 | `cross-match-guard:home-missing` | `requires_both_teams=True` but home team tokens absent |
 | `cross-match-guard:away-missing` | `requires_both_teams=True` but away team tokens absent |

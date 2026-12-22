@@ -96,6 +96,7 @@ from highlights_common import (  # noqa: E402
     _normalize,
     _team_word_index,
     channel_to_uploads,
+    club_uploads_window,
     compact_region,
     extract_title_scorelines,
     fetch_video_details,
@@ -425,7 +426,7 @@ def sources_for(target: dict, config: dict) -> list[dict]:
     for team in (fx["home_team"], fx["away_team"]):
         if tc.get(team):
             out.append({"kind": "team_channel", "label": team,
-                        "playlist_id": channel_to_uploads(tc[team]), "window": VIDEO_WINDOW_DAYS})
+                        "playlist_id": channel_to_uploads(tc[team]), "window": club_uploads_window(comp)})
     seen, uniq = set(), []
     for s in out:
         if s["playlist_id"] not in seen:
@@ -754,7 +755,8 @@ def run(*, client, quota: ScanQuota, now: "datetime | None" = None,
                 if not hit:
                     continue
                 src = {"kind": "team_channel", "label": team,
-                       "playlist_id": channel_to_uploads(hit["channel_id"]), "window": VIDEO_WINDOW_DAYS}
+                       "playlist_id": channel_to_uploads(hit["channel_id"]),
+                       "window": max(club_uploads_window(t["comp"]) for t in need[team])}
                 before = len(near)
                 scan(src["playlist_id"], src, need[team], DETAILS_RESERVE, PROBE_PAGES)
                 for rec in near[before:]:

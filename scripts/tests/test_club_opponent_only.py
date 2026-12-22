@@ -144,7 +144,9 @@ def test_club_rules_reopen_recent_club_matches_once():
     assert not A.club_rules_changed(recent, [], NOW)          # no club channel: nothing to redo
 
 
-def test_due_uses_the_club_rules_version():
+def test_due_uses_the_club_rules_version(monkeypatch):
+    # An alias approved in the Web Admin for one of the teams re-opens the match too.
+    monkeypatch.setattr(A, "_admin_alias_changes", lambda path: {})
     clubs = ["UCSMZmPVql528Cph9WPvt0GA"]
     m = _match((NOW - timedelta(days=13)).date().isoformat(), clubs=clubs)
     assert A.due(m, NOW, clubs=clubs)
