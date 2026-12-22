@@ -4,6 +4,15 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Every bot push is retried (2026-12-22)
+
+- The weekly season-playlists job lost its results on 2026-12-21: the ~5-minute highlights run moved `main` between its
+  pull and its push, and it tried only once. Eight workflows had that single try; they now re-pull and retry up to 5
+  times, like the standings sync: both backfills, alias gaps, season playlists, channel candidates, gap finder, source
+  health scan and playlist owners.
+- `archive-gaps.yml` already retried, but ended green when all 5 tries failed. It now fails.
+- `scripts/tests/test_workflow_push_race.py` fails on any `git push` outside a retry loop.
+
 ### football-data's raw `LIVE` status is published as `IN_PLAY` (2026-12-13)
 
 - During the 2026 World Cup football-data.org sometimes sent a raw **`"LIVE"`** status on match objects, between

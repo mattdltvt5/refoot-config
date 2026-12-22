@@ -40,6 +40,33 @@ def test_every_workflow_push_is_preceded_by_a_rebase_pull():
     assert not offenders, f"bare git push (add a pull --rebase retry loop): {offenders}"
 
 
+def pushes_outside_a_retry_loop(text: str) -> list:
+    """`git push` lines not inside a `for ... in 1 2 3 ...; do` loop of the same step."""
+    found, in_loop = [], False
+    for raw in text.splitlines():
+        if re.match(r"^\s*- (name|uses):", raw):
+            in_loop = False
+        code = re.sub(r"(^|\s)#.*$", "", raw).strip()
+        if re.match(r"for \w+ in 1 2 3\b.*; do$", code):
+            in_loop = True
+        elif code == "done":
+            in_loop = False
+        elif re.search(r"\bgit push\b", code) and not in_loop:
+            found.append(code)
+    return found
+
+
+def test_every_workflow_push_is_retried():
+    """One pull + push can still lose the race: main moved between the two on
+    2026-12-21 and the season-playlists job lost its results."""
+    offenders = {}
+    for wf in sorted(WORKFLOWS.glob("*.yml")):
+        once = pushes_outside_a_retry_loop(wf.read_text(encoding="utf-8"))
+        if once:
+            offenders[wf.name] = once
+    assert not offenders, f"git push without a retry loop: {offenders}"
+
+
 def test_standings_and_teams_use_the_retry_loop():
     for name in ("sync-standings.yml", "sync-teams.yml", "sync-copa-tournament.yml"):
         text = (WORKFLOWS / name).read_text(encoding="utf-8")
@@ -59,3 +86,12 @@ def test_checker():
     assert bare_pushes(safe) == []
     assert bare_pushes(other_step) == ["run: git push"]  # a pull in another step doesn't count
     assert bare_pushes(commented) == []
+
+
+def test_retry_checker():
+    once = "      - name: Commit\n        run: |\n          git pull --rebase origin main && git push\n"
+    loop = ("      - name: Commit\n        run: |\n          for attempt in 1 2 3 4 5; do\n"
+            "            if git pull --rebase origin main && git push; then exit 0; fi\n          done\n")
+    assert pushes_outside_a_retry_loop(once) == ["git pull --rebase origin main && git push"]
+    assert pushes_outside_a_retry_loop(loop) == []
+    assert pushes_outside_a_retry_loop(loop + "          git push\n") == ["git push"]
