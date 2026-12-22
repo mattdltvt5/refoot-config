@@ -1450,11 +1450,20 @@ def looks_like_social_post(title: str) -> bool:
 # 2026-12-09: Stade Rennais ("UEL - J3 | Rennes tient tête à la Juventus ! (2-2)",
 # Ligue 1 "J12 | Le SRFC s'incline à Toulouse (3-2)") and FC Ararat-Armenia
 # ("UEFA Europa League | FC Salzburg vs FC Ararat-Armenia [2:0]").
+# 2026-12-22: Lille, Napoli and Inter, whose Champions League recaps play in France.
+# Matthieu watched one of each and confirmed it shows the match; Slavia Praha's
+# ("NIKDO SE NETRAPTE | Slavia - RC Lens 2:3 | Liga mistrů") does not, so it stays
+# out. Why this is a list: taking score recaps from every club channel would wrongly
+# take 44 of the 283 titles in club_channel_titles_2026_12.json (press conferences,
+# interviews, single goals, full-match replays).
 CLUB_SCORE_RECAP_CHANNELS: frozenset[str] = frozenset({
     "UCzHCZXmqIdjqRnpdp0l_T6g",   # Olympique Lyonnais
     "UCoKweTwEeA-D9vuSVw_Z_DQ",   # Olympique de Marseille
     "UC96bdUrtQVEqx_OmKwFAgXg",   # Stade Rennais F.C.
     "UCFzwA2WTexgusRXuBLTGPgw",   # FC Ararat-Armenia
+    "UCae9u1pNGzaklyZC8OKkeCQ",   # Lille OSC
+    "UCTnCzHi0P6MH83er5OfZbzQ",   # SSC Napoli
+    "UCvXzEblUa0cfny4HAJ_ZOWw",   # FC Internazionale Milano
 })
 # Recap-shaped titles that aren't the match package (only checked by the recap
 # rule; the main blocklist still applies first).

@@ -17,6 +17,7 @@ from highlights_common import (
     CLUB_SCORE_RECAP_CHANNELS,
     channel_to_uploads,
     is_score_recap_title,
+    is_youth_reserve_title,
     search_playlist,
 )
 
@@ -128,3 +129,59 @@ def test_gap_finder_classifies_the_recap_as_matchable():
     rec = G.classify(t, src, {"video_id": "VID", "title": OL_RECAP,
                               "published": "2026-10-15T22:30:00Z"})
     assert rec and rec["class"] == "matchable"
+
+
+# ── Lille, Napoli, Inter (2026-12-22): real titles from their channels ────────
+
+LILLE, NAPOLI, INTER = (
+    "UCae9u1pNGzaklyZC8OKkeCQ", "UCTnCzHi0P6MH83er5OfZbzQ", "UCvXzEblUa0cfny4HAJ_ZOWw")
+SLAVIA = "UCPi3_GbTljPZ6b2Laiw-Z5g"
+
+
+_SHORT = {"Lille OSC": "Lille", "FK Bodø/Glimt": "Bodø/Glimt", "SSC Napoli": "Napoli",
+          "FC Internazionale Milano": "Inter", "FK Shakhtar Donetsk": "Shakhtar", "Arsenal FC": "Arsenal",
+          "AJ Auxerre": "Auxerre", "SK Slavia Praha": "Slavia Praha", "Racing Club de Lens": "Lens"}
+
+
+def _ucl(day, home, away, hs, as_):
+    return {"match_id": 1, "date": day, "kickoff": day + "T19:00:00Z",
+            "home_team": home, "home_short": _SHORT[home], "home_tla": "",
+            "away_team": away, "away_short": _SHORT[away], "away_tla": "", "status": "FINISHED", "score": {"fullTime": {"home": hs, "away": as_}}}
+
+
+_LILLE_BODO = _ucl("2026-11-03", "Lille OSC", "FK Bodø/Glimt", 0, 0)
+_NAPOLI_BODO = _ucl("2026-10-21", "SSC Napoli", "FK Bodø/Glimt", 4, 3)
+_INTER_SHAKHTAR = _ucl("2026-10-20", "FC Internazionale Milano", "FK Shakhtar Donetsk", 1, 0)
+_INTER_ARSENAL = _ucl("2026-12-16", "FC Internazionale Milano", "Arsenal FC", 1, 6)
+_LILLE_AUXERRE = _ucl("2026-11-22", "Lille OSC", "AJ Auxerre", 1, 1)
+_SLAVIA_LENS = _ucl("2026-09-09", "SK Slavia Praha", "Racing Club de Lens", 2, 3)
+
+
+def _club_takes(channel, title, fixture):
+    item = {"snippet": {"title": title, "publishedAt": fixture["date"] + "T22:30:00Z",
+                        "resourceId": {"videoId": "VID"}}}
+    resp = MagicMock(status_code=200, ok=True)
+    resp.json.return_value = {"items": [item], "nextPageToken": None}
+    with patch("highlights_common.requests.get", return_value=resp):
+        got = search_playlist("UUx", "key", fixture, "Champions League", _Quota(), 10**6,
+                              requires_both_teams=True, own_side="home",
+                              score_recap=channel in CLUB_SCORE_RECAP_CHANNELS)
+    return bool(got) and not is_youth_reserve_title(title)
+
+
+@pytest.mark.parametrize("channel,title,fixture,expect", [
+    (LILLE, "Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0) malgré un domination globale 🤝",
+     _LILLE_BODO, True),
+    (NAPOLI, "#UCL | #NapoliBodøGlimt 4-3 | Gli azzurri centrano la prima vittoria europea", _NAPOLI_BODO, True),
+    (INTER, "CARLOS CI REGALA LA PRIMA VITTORIA EUROPEA 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
+     _INTER_SHAKHTAR, True),
+    # Watched: not a match package.
+    (SLAVIA, "NIKDO SE NETRAPTE | Slavia - RC Lens 2:3 | Liga mistrů", _SLAVIA_LENS, False),
+    # The same channels' other uploads.
+    (INTER, "THE EUROPEAN JOURNEY COMES TO AN END | INTER 1-6 ARSENAL | UEFA WOMEN'S CHAMPIONS LEAGUE",
+     _INTER_ARSENAL, False),
+    (LILLE, "2026-2027, J13, LOSC - AJ Auxerre I Partage des points face à Auxerre 🤝", _LILLE_AUXERRE, False),
+    (NAPOLI, "INSIDE TRAINING | The Azzurri prepare on the eve of #NapoliBodøGlimt", _NAPOLI_BODO, False),
+])
+def test_lille_napoli_inter_recaps(channel, title, fixture, expect):
+    assert _club_takes(channel, title, fixture) is expect
