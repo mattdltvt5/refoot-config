@@ -3128,7 +3128,7 @@ highlights/
 `countries.json` (repo root) lists the countries for country-aware highlights with a status:
 **live** = offered in the app's Highlights country list; **testing** = worked on (sources, the alternatives
 pass) but not offered yet; **hidden** = measured only. Live + testing must equal `LAUNCH_COUNTRIES`
-(`test_country_coverage.py`). Initially live: US, GB, IE; testing: CA, ES; hidden: the rest.
+(`test_country_coverage.py`). Live since 2026-12-22: US, GB, IE, CA, ES, FR; the rest are hidden.
 
 `scripts/country_coverage.py` runs at the end of every fetch run (local files only, no API calls) and writes
 `reports/country-coverage/{season}.json`: for each competition's latest season, how many matches with highlights have
