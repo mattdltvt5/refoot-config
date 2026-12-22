@@ -27,13 +27,11 @@ def test_control_border_meets_non_text_contrast():
         assert "var(--control-border)" in block
 
 
-def test_status_select_is_a_coloured_pill_with_chevron():
-    assert "sel.className = 'ctry-status st-' + status" in ADMIN
-    assert "selWrap.className = 'ctry-status-wrap'" in ADMIN
+def test_status_is_a_coloured_pill_with_chevron():
+    assert "pill.className = 'ctry-status st-' + status" in ADMIN
     assert '<i class="fi-br-angle-small-down" aria-hidden="true"></i>' in ADMIN
     for st in ("live", "testing", "hidden"):
         assert f".ctry-status.st-{st}" in ADMIN
-    assert "appearance: none" in ADMIN[ADMIN.index(".ctry-status {"):]
     assert ".ctry-status.changed { box-shadow: 0 0 0 3px var(--accent-ring); }" in ADMIN
 
 

@@ -46,11 +46,11 @@ def test_no_prompt_or_alert_left():
 def test_add_team_is_an_inline_form():
     body = ADMIN.split("function addTeam(slug, compName, list, addBtn) {", 1)[1].split("\nfunction ", 1)[0]
     assert "form.className = 'add-team-form';" in body
-    assert "input.setAttribute('list', dl.id);" in body
+    assert "wireSuggest(input, names, check)" in body
     assert "is already in this list." in body
     assert "msg.textContent = 'Enter a team name.';" in body
     assert "Not in any synced roster" in body
-    assert "if (e.key === 'Enter') { e.preventDefault(); submit(); }" in body
-    assert "else if (e.key === 'Escape') { e.preventDefault(); close(); }" in body
+    assert "if (e.key === 'Enter') { e.preventDefault(); if (!suggest.pick()) submit(); }" in body
+    assert "else if (e.key === 'Escape') { e.preventDefault(); if (!suggest.close()) close(); }" in body
     assert "markUnsaved();" in body
     assert "function knownTeamNames() {" in ADMIN
