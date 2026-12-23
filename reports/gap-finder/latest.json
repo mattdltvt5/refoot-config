@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T16:34:28Z",
+  "generated_at": "2026-12-23T16:26:08Z",
   "countries": [
     "US",
     "GB",
@@ -10,286 +10,11 @@
     "FR"
   ],
   "budget": 150,
-  "units_used": 145,
+  "units_used": 146,
   "partial": true,
   "stop_reason": "scan_budget",
-  "targets": 75,
+  "targets": 63,
   "proposals": [
-    {
-      "id": "channel:ŠK Slovan Bratislava:UC7ldMqVVX6CD6NMZaqsihTw",
-      "kind": "channel",
-      "team": "ŠK Slovan Bratislava",
-      "competition": "Champions League",
-      "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-      "channel_title": "ŠK Slovan Bratislava",
-      "handle": "@skslovanbratislava",
-      "subscribers": 34900,
-      "summary": "Add ŠK Slovan Bratislava's channel ŠK Slovan Bratislava (@skslovanbratislava)",
-      "matches": [
-        {
-          "key": "ucl/2026/575385",
-          "competition": "Champions League",
-          "date": "2026-11-03",
-          "home": "LASK Linz",
-          "away": "ŠK Slovan Bratislava",
-          "uncovered": [
-            "CA",
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "CA",
-            "ES",
-            "FR"
-          ]
-        },
-        {
-          "key": "ucl/2026/575358",
-          "competition": "Champions League",
-          "date": "2026-10-14",
-          "home": "ŠK Slovan Bratislava",
-          "away": "VfB Stuttgart",
-          "uncovered": [
-            "CA",
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "CA",
-            "ES",
-            "FR"
-          ]
-        },
-        {
-          "key": "ucl/2026/575332",
-          "competition": "Champions League",
-          "date": "2026-09-09",
-          "home": "Paris Saint-Germain FC",
-          "away": "ŠK Slovan Bratislava",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "F8tC-AAOWgU",
-          "title": "ZOSTRIH | PSG – ŠK Slovan Bratislava 6:1",
-          "published": "2026-09-11",
-          "key": "ucl/2026/575332",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        },
-        {
-          "video_id": "Haw5AhKL4Mo",
-          "title": "REVIEW | PSG - ŠK Slovan | 6:1 | Suleiman Camara",
-          "published": "2026-09-10",
-          "key": "ucl/2026/575332",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        },
-        {
-          "video_id": "YP89nTLVv34",
-          "title": "REVIEW | PSG - ŠK Slovan | 6:1 | Pokorný",
-          "published": "2026-09-09",
-          "key": "ucl/2026/575332",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        },
-        {
-          "video_id": "qH2niTGB1R0",
-          "title": "REVIEW | ŠK Slovan - VfB Stuttgart | 0:3 | Mustafić",
-          "published": "2026-10-14",
-          "key": "ucl/2026/575358",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        },
-        {
-          "video_id": "t4KBTZ_IRCo",
-          "title": "ZOSTRIH | ŠK Slovan Bratislava – VfB Stuttgart 0:3",
-          "published": "2026-10-17",
-          "key": "ucl/2026/575358",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        },
-        {
-          "video_id": "wr5loeZ0BV4",
-          "title": "REVIEW | ŠK Slovan - VfB Stuttgart | 0:3 | Suleiman",
-          "published": "2026-10-15",
-          "key": "ucl/2026/575358",
-          "source": "ŠK Slovan Bratislava",
-          "source_kind": "team_channel",
-          "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-          "region": {}
-        }
-      ],
-      "recovers": {
-        "CA": 2,
-        "ES": 3,
-        "FR": 3
-      },
-      "recovers_total": 3
-    },
-    {
-      "id": "channel:Fenerbahçe SK:UCgqlho3-8a6FmDqQm7Q6gJw",
-      "kind": "channel",
-      "team": "Fenerbahçe SK",
-      "competition": "Champions League",
-      "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-      "channel_title": "Fenerbahçe SK",
-      "handle": "@fenerbahce",
-      "subscribers": 3190000,
-      "summary": "Add Fenerbahçe SK's channel Fenerbahçe SK (@fenerbahce)",
-      "matches": [
-        {
-          "key": "ucl/2026/575317",
-          "competition": "Champions League",
-          "date": "2026-12-09",
-          "home": "LASK Linz",
-          "away": "Fenerbahçe SK",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        },
-        {
-          "key": "ucl/2026/575412",
-          "competition": "Champions League",
-          "date": "2026-11-25",
-          "home": "FK Shakhtar Donetsk",
-          "away": "Fenerbahçe SK",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "4NRx81qPv2Q",
-          "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | LASK Linz 2-2 Fenerbahçe",
-          "published": "2026-12-09",
-          "key": "ucl/2026/575317",
-          "source": "Fenerbahçe SK",
-          "source_kind": "team_channel",
-          "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-          "region": {}
-        },
-        {
-          "video_id": "MYTcWRdtr6k",
-          "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | Shakhtar Donetsk 0-1 Fenerbahçe",
-          "published": "2026-11-25",
-          "key": "ucl/2026/575412",
-          "source": "Fenerbahçe SK",
-          "source_kind": "team_channel",
-          "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-          "region": {}
-        },
-        {
-          "video_id": "gOTWmB4rpaQ",
-          "title": "Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta",
-          "published": "2026-11-27",
-          "key": "ucl/2026/575412",
-          "source": "Fenerbahçe SK",
-          "source_kind": "team_channel",
-          "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-          "region": {}
-        }
-      ],
-      "recovers": {
-        "ES": 2,
-        "FR": 2
-      },
-      "recovers_total": 2
-    },
-    {
-      "id": "title:allowlist:UUWB9N0012fG6bGyj486Qxmg",
-      "kind": "title_rule",
-      "rule": "allowlist",
-      "competition": "Europa League",
-      "summary": "Crystal Palace FC titles carry no allowlist word",
-      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
-      "matches": [
-        {
-          "key": "uel/2026/1002594820",
-          "competition": "Europa League",
-          "date": "2026-10-15",
-          "home": "Olympique Lyonnais",
-          "away": "Crystal Palace FC",
-          "uncovered": [
-            "ES"
-          ],
-          "recovers": [
-            "ES"
-          ]
-        },
-        {
-          "key": "uel/2026/1002594817",
-          "competition": "Europa League",
-          "date": "2026-09-17",
-          "home": "Crystal Palace FC",
-          "away": "Lech Poznań",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "vZ6XDZoZWcg",
-          "title": "EAGLES BIGGEST EUROPEAN WIN | Crystal Palace 4-0 Lech Poznań | UEFA Europa League",
-          "published": "2026-09-18",
-          "key": "uel/2026/1002594817",
-          "source": "Crystal Palace FC",
-          "source_kind": "team_channel",
-          "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
-          "region": {}
-        },
-        {
-          "video_id": "5JPDrsXwPzA",
-          "title": "Defeat in Lyon | Olympique Lyonnais 3-2 Crystal Palace | UEFA Europa League",
-          "published": "2026-10-16",
-          "key": "uel/2026/1002594820",
-          "source": "Crystal Palace FC",
-          "source_kind": "team_channel",
-          "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
-          "region": {}
-        }
-      ],
-      "recovers": {
-        "ES": 2,
-        "FR": 1
-      },
-      "recovers_total": 2
-    },
     {
       "id": "title:allowlist:UUfeqewEKWQ8CXY8OiXoMxxw",
       "kind": "title_rule",
@@ -339,9 +64,9 @@
       ],
       "evidence": [
         {
-          "video_id": "v7lRf9yKQSQ",
-          "title": "INSIDE | La exigencia europea | Real Sociedad 1 - 1 Olympique Lyonnais",
-          "published": "2026-11-06",
+          "video_id": "iGic5LuZHzM",
+          "title": "POSPARTIDO | Zubeldia - Óskarsson: \"Queríamos los tres, pero sumamos\" | Real Sociedad 1-1 O.Lyonnais",
+          "published": "2026-11-05",
           "key": "uel/2026/1002594881",
           "source": "Real Sociedad de Fútbol",
           "source_kind": "team_channel",
@@ -349,9 +74,9 @@
           "region": {}
         },
         {
-          "video_id": "iGic5LuZHzM",
-          "title": "POSPARTIDO | Zubeldia - Óskarsson: \"Queríamos los tres, pero sumamos\" | Real Sociedad 1-1 O.Lyonnais",
-          "published": "2026-11-05",
+          "video_id": "v7lRf9yKQSQ",
+          "title": "INSIDE | La exigencia europea | Real Sociedad 1 - 1 Olympique Lyonnais",
+          "published": "2026-11-06",
           "key": "uel/2026/1002594881",
           "source": "Real Sociedad de Fútbol",
           "source_kind": "team_channel",
@@ -387,176 +112,6 @@
         "FR": 1
       },
       "recovers_total": 2
-    },
-    {
-      "id": "title:allowlist:UUvXzEblUa0cfny4HAJ_ZOWw",
-      "kind": "title_rule",
-      "rule": "allowlist",
-      "competition": "Champions League",
-      "summary": "FC Internazionale Milano titles carry no allowlist word",
-      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
-      "matches": [
-        {
-          "key": "ucl/2026/575286",
-          "competition": "Champions League",
-          "date": "2026-12-09",
-          "home": "Borussia Dortmund",
-          "away": "FC Internazionale Milano",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": []
-        },
-        {
-          "key": "ucl/2026/575406",
-          "competition": "Champions League",
-          "date": "2026-11-25",
-          "home": "FC Internazionale Milano",
-          "away": "VfB Stuttgart",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": []
-        },
-        {
-          "key": "ucl/2026/575371",
-          "competition": "Champions League",
-          "date": "2026-10-21",
-          "home": "FC Internazionale Milano",
-          "away": "FK Shakhtar Donetsk",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "KOY_RYyadUA",
-          "title": "INTER SUFFER A 95TH-MINUTE DEFEAT IN DORTMUND | BORUSSIA DORTMUND 2-1 INTER | UEFA CHAMPIONS LEAGUE",
-          "published": "2026-12-10",
-          "key": "ucl/2026/575286",
-          "source": "FC Internazionale Milano",
-          "source_kind": "team_channel",
-          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-          "region": {
-            "blocked": [
-              "AT",
-              "BE",
-              "CH",
-              "CZ",
-              "DE",
-              "ES",
-              "FR",
-              "IT",
-              "NL",
-              "PL",
-              "SK"
-            ]
-          }
-        },
-        {
-          "video_id": "NI6YNO-ibBI",
-          "title": "CARLOS SECURES OUR FIRST EUROPEAN WIN 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
-          "published": "2026-10-22",
-          "key": "ucl/2026/575371",
-          "source": "FC Internazionale Milano",
-          "source_kind": "team_channel",
-          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-          "region": {
-            "blocked": [
-              "AT",
-              "BE",
-              "CH",
-              "CZ",
-              "DE",
-              "ES",
-              "FR",
-              "IT",
-              "NL",
-              "PL",
-              "SK"
-            ]
-          }
-        },
-        {
-          "video_id": "JnJPxvUkaKc",
-          "title": "CARLOS CI REGALA LA PRIMA VITTORIA EUROPEA 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
-          "published": "2026-10-21",
-          "key": "ucl/2026/575371",
-          "source": "FC Internazionale Milano",
-          "source_kind": "team_channel",
-          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-          "region": {
-            "allowed": [
-              "AD",
-              "AL",
-              "AT",
-              "BA",
-              "BE",
-              "CH",
-              "CZ",
-              "DE",
-              "DK",
-              "ES",
-              "FR",
-              "HR",
-              "HU",
-              "IT",
-              "LI",
-              "LU",
-              "MC",
-              "ME",
-              "MK",
-              "MT",
-              "NL",
-              "NO",
-              "PL",
-              "RS",
-              "SE",
-              "SI",
-              "SK",
-              "SM",
-              "VA"
-            ]
-          }
-        },
-        {
-          "video_id": "6X3ErT1qxJI",
-          "title": "LAUTARO AND SUČIĆ TAKE DOWN STUTTGART 🖤💙 | INTER 2-0 STOCCARDA | UEFA CHAMPIONS LEAGUE",
-          "published": "2026-11-26",
-          "key": "ucl/2026/575406",
-          "source": "FC Internazionale Milano",
-          "source_kind": "team_channel",
-          "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-          "region": {
-            "blocked": [
-              "AT",
-              "BE",
-              "CH",
-              "CZ",
-              "DE",
-              "ES",
-              "FR",
-              "IT",
-              "NL",
-              "PL",
-              "SK"
-            ]
-          }
-        }
-      ],
-      "recovers": {
-        "ES": 1,
-        "FR": 1
-      },
-      "recovers_total": 1
     },
     {
       "id": "channel:Lech Poznań:UCEkMD0JOR9mFWp3n_H6olAQ",
@@ -694,6 +249,48 @@
         "GB": 1,
         "IE": 1,
         "ES": 1
+      },
+      "recovers_total": 1
+    },
+    {
+      "id": "title:allowlist:UU989Kq_d33oi_wwR5NsRZLw",
+      "kind": "title_rule",
+      "rule": "allowlist",
+      "competition": "Champions League",
+      "summary": "LASK Linz titles carry no allowlist word",
+      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
+      "matches": [
+        {
+          "key": "ucl/2026/575396",
+          "competition": "Champions League",
+          "date": "2026-11-24",
+          "home": "FK Bodø/Glimt",
+          "away": "LASK Linz",
+          "uncovered": [
+            "ES",
+            "FR"
+          ],
+          "recovers": [
+            "ES",
+            "FR"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "video_id": "quiU5nEFWmo",
+          "title": "Stimme zum 0:1 | Bodø/Glimt - LASK",
+          "published": "2026-11-25",
+          "key": "ucl/2026/575396",
+          "source": "LASK Linz",
+          "source_kind": "team_channel",
+          "playlist_id": "UU989Kq_d33oi_wwR5NsRZLw",
+          "region": {}
+        }
+      ],
+      "recovers": {
+        "ES": 1,
+        "FR": 1
       },
       "recovers_total": 1
     },
@@ -889,260 +486,63 @@
       "recovers_total": 1
     },
     {
-      "id": "title:allowlist:UUTnCzHi0P6MH83er5OfZbzQ",
+      "id": "title:allowlist:UUWB9N0012fG6bGyj486Qxmg",
       "kind": "title_rule",
       "rule": "allowlist",
-      "competition": "Champions League",
-      "summary": "SSC Napoli titles carry no allowlist word",
+      "competition": "Europa League",
+      "summary": "Crystal Palace FC titles carry no allowlist word",
       "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
       "matches": [
         {
-          "key": "ucl/2026/575366",
-          "competition": "Champions League",
-          "date": "2026-10-20",
-          "home": "SSC Napoli",
-          "away": "FK Bodø/Glimt",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "96g1XJfBI4w",
-          "title": "#UCL | #NapoliBodøGlimt 4-3 | Gli azzurri centrano la prima vittoria europea",
-          "published": "2026-10-23",
-          "key": "ucl/2026/575366",
-          "source": "SSC Napoli",
-          "source_kind": "team_channel",
-          "playlist_id": "UUTnCzHi0P6MH83er5OfZbzQ",
-          "region": {}
-        }
-      ],
-      "recovers": {
-        "ES": 1,
-        "FR": 1
-      },
-      "recovers_total": 1
-    },
-    {
-      "id": "title:allowlist:UUae9u1pNGzaklyZC8OKkeCQ",
-      "kind": "title_rule",
-      "rule": "allowlist",
-      "competition": "Champions League",
-      "summary": "Lille OSC titles carry no allowlist word",
-      "hint": "Review the titles: add a TITLE_ALLOWLIST term or a per-competition COMP_CHANNEL_TITLE_TERMS entry.",
-      "matches": [
-        {
-          "key": "ucl/2026/575384",
-          "competition": "Champions League",
-          "date": "2026-11-03",
-          "home": "FK Bodø/Glimt",
-          "away": "Lille OSC",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "9DGPftOXj54",
-          "title": "Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0) malgré un domination globale 🤝",
-          "published": "2026-11-04",
-          "key": "ucl/2026/575384",
-          "source": "Lille OSC",
-          "source_kind": "team_channel",
-          "playlist_id": "UUae9u1pNGzaklyZC8OKkeCQ",
-          "region": {}
-        }
-      ],
-      "recovers": {
-        "ES": 1,
-        "FR": 1
-      },
-      "recovers_total": 1
-    },
-    {
-      "id": "window:UUKBLVSb8YM_15-L0I2CcofA",
-      "kind": "date_window",
-      "competition": "Europa League",
-      "source": "Omonia Nicosia",
-      "playlist_id": "UUKBLVSb8YM_15-L0I2CcofA",
-      "window_days": 3,
-      "summary": "Omonia Nicosia adds highlights after its 3-day window",
-      "hint": "Clips are added late: consider a longer window for this source.",
-      "matches": [
-        {
-          "key": "uel/2026/1002594940",
+          "key": "uel/2026/1002594820",
           "competition": "Europa League",
-          "date": "2026-10-22",
-          "home": "Omonia Nicosia",
-          "away": "Sport Lisboa e Benfica",
+          "date": "2026-10-15",
+          "home": "Olympique Lyonnais",
+          "away": "Crystal Palace FC",
           "uncovered": [
-            "GB",
-            "IE",
-            "ES",
-            "FR"
+            "ES"
           ],
           "recovers": [
-            "GB",
-            "IE",
-            "ES",
-            "FR"
+            "ES"
           ]
         }
       ],
       "evidence": [
         {
-          "video_id": "MQ26PZylMLo",
-          "title": "Highlights | OMONOIA vs Benfica (UEL 2026-26 League Phase, MD3)",
-          "published": "2026-10-26",
-          "key": "uel/2026/1002594940",
-          "source": "Omonia Nicosia",
-          "source_kind": "team_channel",
-          "playlist_id": "UUKBLVSb8YM_15-L0I2CcofA",
-          "region": {}
-        }
-      ],
-      "max_days_late": 4,
-      "recovers": {
-        "GB": 1,
-        "IE": 1,
-        "ES": 1,
-        "FR": 1
-      },
-      "recovers_total": 1
-    },
-    {
-      "id": "window:UUPi3_GbTljPZ6b2Laiw-Z5g",
-      "kind": "date_window",
-      "competition": "Champions League",
-      "source": "SK Slavia Praha",
-      "playlist_id": "UUPi3_GbTljPZ6b2Laiw-Z5g",
-      "window_days": 3,
-      "summary": "SK Slavia Praha adds highlights after its 3-day window",
-      "hint": "Clips are added late: consider a longer window for this source.",
-      "matches": [
-        {
-          "key": "ucl/2026/575342",
-          "competition": "Champions League",
-          "date": "2026-10-13",
-          "home": "Sabah FK",
-          "away": "SK Slavia Praha",
-          "uncovered": [
-            "CA",
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "CA",
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "YLW8NywUrHE",
-          "title": "#UCL HIGHLIGHTS | Sabah - Slavia 2:0 | 2. kolo ligové fáze Ligy mistrů",
-          "published": "2026-10-17",
-          "key": "ucl/2026/575342",
-          "source": "SK Slavia Praha",
-          "source_kind": "team_channel",
-          "playlist_id": "UUPi3_GbTljPZ6b2Laiw-Z5g",
-          "region": {}
-        }
-      ],
-      "max_days_late": 4,
-      "recovers": {
-        "CA": 1,
-        "ES": 1,
-        "FR": 1
-      },
-      "recovers_total": 1
-    },
-    {
-      "id": "window:UUWB9N0012fG6bGyj486Qxmg",
-      "kind": "date_window",
-      "competition": "Europa League",
-      "source": "Crystal Palace FC",
-      "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
-      "window_days": 3,
-      "summary": "Crystal Palace FC adds highlights after its 3-day window",
-      "hint": "Clips are added late: consider a longer window for this source.",
-      "matches": [
-        {
-          "key": "uel/2026/1002594817",
-          "competition": "Europa League",
-          "date": "2026-09-17",
-          "home": "Crystal Palace FC",
-          "away": "Lech Poznań",
-          "uncovered": [
-            "ES",
-            "FR"
-          ],
-          "recovers": [
-            "ES",
-            "FR"
-          ]
-        }
-      ],
-      "evidence": [
-        {
-          "video_id": "D8N8wxkXpdw",
-          "title": "Palace 4-0 Lech Poznań | Europa League Highlights | Powered by Sun Express Airlines  #crystalpalace",
-          "published": "2026-09-21",
-          "key": "uel/2026/1002594817",
+          "video_id": "5JPDrsXwPzA",
+          "title": "Defeat in Lyon | Olympique Lyonnais 3-2 Crystal Palace | UEFA Europa League",
+          "published": "2026-10-16",
+          "key": "uel/2026/1002594820",
           "source": "Crystal Palace FC",
           "source_kind": "team_channel",
           "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
           "region": {}
         }
       ],
-      "max_days_late": 4,
       "recovers": {
-        "ES": 1,
-        "FR": 1
+        "ES": 1
       },
       "recovers_total": 1
     },
     {
-      "id": "window:UUemUcP3Rwmz6d9yrW1Vn3tw",
-      "kind": "date_window",
-      "competition": "Europa League",
-      "source": "Viktoria Plzeň",
-      "playlist_id": "UUemUcP3Rwmz6d9yrW1Vn3tw",
-      "window_days": 3,
-      "summary": "Viktoria Plzeň adds highlights after its 3-day window",
-      "hint": "Clips are added late: consider a longer window for this source.",
+      "id": "title:blocked:basın toplantısı",
+      "kind": "title_rule",
+      "rule": "blocked:basın toplantısı",
+      "competition": "Champions League",
+      "summary": "Blocklist term \"basın toplantısı\" refuses highlights",
+      "hint": "Narrow or drop this TITLE_BLOCKLIST entry (scripts/highlights_common.py), then bump TITLE_RULES_VERSION.",
       "matches": [
         {
-          "key": "uel/2026/1002594925",
-          "competition": "Europa League",
-          "date": "2026-10-15",
-          "home": "Ferencváros TC",
-          "away": "Viktoria Plzeň",
+          "key": "ucl/2026/575317",
+          "competition": "Champions League",
+          "date": "2026-12-09",
+          "home": "LASK Linz",
+          "away": "Fenerbahçe SK",
           "uncovered": [
-            "GB",
-            "IE",
-            "CA",
             "ES",
             "FR"
           ],
           "recovers": [
-            "GB",
-            "IE",
-            "CA",
             "ES",
             "FR"
           ]
@@ -1150,21 +550,17 @@
       ],
       "evidence": [
         {
-          "video_id": "w55ZJVLVz7c",
-          "title": "SESTŘIH: 2. kolo ligové fáze Evropské Ligy - Ferencvarosi TC vs. FC Viktoria Plzeň",
-          "published": "2026-10-19",
-          "key": "uel/2026/1002594925",
-          "source": "Viktoria Plzeň",
+          "video_id": "4NRx81qPv2Q",
+          "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | LASK Linz 2-2 Fenerbahçe",
+          "published": "2026-12-09",
+          "key": "ucl/2026/575317",
+          "source": "Fenerbahçe SK",
           "source_kind": "team_channel",
-          "playlist_id": "UUemUcP3Rwmz6d9yrW1Vn3tw",
+          "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
           "region": {}
         }
       ],
-      "max_days_late": 4,
       "recovers": {
-        "GB": 1,
-        "IE": 1,
-        "CA": 1,
         "ES": 1,
         "FR": 1
       },
@@ -1305,13 +701,13 @@
       ],
       "evidence": [
         {
-          "video_id": "Rz9nXPIUjlI",
-          "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
-          "published": "2026-11-26",
-          "key": "uel/2026/1002594822",
+          "video_id": "aG1CIUX_gxc",
+          "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594825",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
           "region": {
             "allowed": [
               "PR",
@@ -1320,13 +716,43 @@
           }
         },
         {
-          "video_id": "aG1CIUX_gxc",
-          "title": "MINI RESUMEN I Marseille vs. Olympiakos#shorts",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594825",
+          "video_id": "qBrtLrCpWWc",
+          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
+          "published": "2026-09-17",
+          "key": "uel/2026/1002594855",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "QWTn3XDIXvs",
+          "title": "MINI RESUMEN IHapoel Be'er Sheva vs. Dinamo Zagreb#shorts",
+          "published": "2026-09-16",
+          "key": "uel/2026/1002594898",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "Rz9nXPIUjlI",
+          "title": "MINI RESUMEN: Lyon vs. Lillestrøm #shorts",
+          "published": "2026-11-26",
+          "key": "uel/2026/1002594822",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
           "region": {
             "allowed": [
               "PR",
@@ -1354,36 +780,6 @@
           "title": "MINI RESUMEN I Bayer 04 Leverkusen vs. Celje #shorts",
           "published": "2026-09-16",
           "key": "uel/2026/1002594839",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "qBrtLrCpWWc",
-          "title": "MINI RESUMEN I Lillestrøm vs. Torreense#shorts",
-          "published": "2026-09-17",
-          "key": "uel/2026/1002594855",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "1943aFFPXcc",
-          "title": "MINI RESUMEN: - Real Sociedad vs Olympique de Lyon | UEFA Europa League #shorts",
-          "published": "2026-11-05",
-          "key": "uel/2026/1002594881",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLbjpW6CPW-cY",
@@ -1427,21 +823,6 @@
           "date": "2026-11-05",
           "home": "Hapoel Be'er Sheva",
           "away": "OFI",
-          "uncovered": [
-            "GB",
-            "IE",
-            "CA",
-            "ES",
-            "FR"
-          ],
-          "recovers": []
-        },
-        {
-          "key": "uel/2026/1002594828",
-          "competition": "Europa League",
-          "date": "2026-11-04",
-          "home": "Stade Rennais FC 1901",
-          "away": "PAE Olympiakos SFP",
           "uncovered": [
             "GB",
             "IE",
@@ -1523,36 +904,6 @@
       ],
       "evidence": [
         {
-          "video_id": "1x7Tx_BEtig",
-          "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
-          "published": "2026-10-15",
-          "key": "uel/2026/1002594820",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
-          "video_id": "xpr2XDNZ1EM",
-          "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
-          "published": "2026-11-04",
-          "key": "uel/2026/1002594828",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
-        {
           "video_id": "QO_gqq8PkX0",
           "title": "MINI RESUMEN: Rennes vs. OFI | UEFA Europa League",
           "published": "2026-10-15",
@@ -1583,6 +934,21 @@
           }
         },
         {
+          "video_id": "1x7Tx_BEtig",
+          "title": "MINI RESUMEN - Lyon vs Crystal Palace | UEFA Europa League - Jornada 2 2026-27 | TUDN",
+          "published": "2026-10-15",
+          "key": "uel/2026/1002594820",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
           "video_id": "oE64nzJ4cIw",
           "title": "MINI RESUMEN: Beşiktaş vs Hapoel Beer-Sheva | UEFA Europa League",
           "published": "2026-11-26",
@@ -1602,6 +968,21 @@
           "title": "MINI RESUMEN: Hapoel Be'er Sheva vs. OFI - UEFA Europa League",
           "published": "2026-11-05",
           "key": "uel/2026/1002594899",
+          "source": "TUDN USA",
+          "source_kind": "broadcaster_playlist",
+          "playlist_id": "PLbjpW6CPW-cY",
+          "region": {
+            "allowed": [
+              "PR",
+              "US"
+            ]
+          }
+        },
+        {
+          "video_id": "5FyTOR50wnA",
+          "title": "MINI RESUMEN: Ferencváros vs Torreense | UEFA Europa League",
+          "published": "2026-10-22",
+          "key": "uel/2026/1002594927",
           "source": "TUDN USA",
           "source_kind": "broadcaster_playlist",
           "playlist_id": "PLbjpW6CPW-cY",
@@ -1651,21 +1032,6 @@
           "recovers": []
         },
         {
-          "key": "uel/2026/1002594828",
-          "competition": "Europa League",
-          "date": "2026-11-04",
-          "home": "Stade Rennais FC 1901",
-          "away": "PAE Olympiakos SFP",
-          "uncovered": [
-            "GB",
-            "IE",
-            "CA",
-            "ES",
-            "FR"
-          ],
-          "recovers": []
-        },
-        {
           "key": "uel/2026/1002594889",
           "competition": "Europa League",
           "date": "2026-09-16",
@@ -1681,21 +1047,6 @@
         }
       ],
       "evidence": [
-        {
-          "video_id": "lpVh5pScMnM",
-          "title": "¡AUTOGOLAZO ANULADO! | Rennes vs Olympiacos | UEFA Europa League - Jornada 4 2026-27 | TUDN",
-          "published": "2026-11-04",
-          "key": "uel/2026/1002594828",
-          "source": "TUDN USA",
-          "source_kind": "broadcaster_playlist",
-          "playlist_id": "PLbjpW6CPW-cY",
-          "region": {
-            "allowed": [
-              "PR",
-              "US"
-            ]
-          }
-        },
         {
           "video_id": "wDmoyYRrujM",
           "title": "¡ULTRA GOLAZO! Gouiri al ángulo | Bayer Leverkusen vs Marsella | UEFA Europa League- Jornada 4 26-27",
@@ -1750,8 +1101,8 @@
     {
       "competition": "Champions League",
       "country": "CA",
-      "uncovered": 7,
-      "recoverable": 3,
+      "uncovered": 4,
+      "recoverable": 0,
       "pending": 0,
       "region_blocked": 0,
       "no_candidate": 4,
@@ -1760,21 +1111,21 @@
     {
       "competition": "Champions League",
       "country": "ES",
-      "uncovered": 24,
-      "recoverable": 11,
+      "uncovered": 16,
+      "recoverable": 4,
       "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 12,
+      "region_blocked": 1,
+      "no_candidate": 11,
       "not_scanned": 0
     },
     {
       "competition": "Champions League",
       "country": "FR",
-      "uncovered": 24,
-      "recoverable": 11,
+      "uncovered": 16,
+      "recoverable": 4,
       "pending": 0,
-      "region_blocked": 0,
-      "no_candidate": 12,
+      "region_blocked": 1,
+      "no_candidate": 11,
       "not_scanned": 0
     },
     {
@@ -1800,50 +1151,50 @@
     {
       "competition": "Europa League",
       "country": "GB",
-      "uncovered": 27,
-      "recoverable": 6,
+      "uncovered": 24,
+      "recoverable": 4,
       "pending": 0,
-      "region_blocked": 18,
+      "region_blocked": 17,
       "no_candidate": 2,
       "not_scanned": 0
     },
     {
       "competition": "Europa League",
       "country": "IE",
-      "uncovered": 27,
-      "recoverable": 6,
+      "uncovered": 24,
+      "recoverable": 4,
       "pending": 0,
-      "region_blocked": 18,
+      "region_blocked": 17,
       "no_candidate": 2,
       "not_scanned": 0
     },
     {
       "competition": "Europa League",
       "country": "CA",
-      "uncovered": 18,
-      "recoverable": 3,
+      "uncovered": 16,
+      "recoverable": 2,
       "pending": 0,
-      "region_blocked": 11,
+      "region_blocked": 10,
       "no_candidate": 3,
       "not_scanned": 0
     },
     {
       "competition": "Europa League",
       "country": "ES",
-      "uncovered": 32,
-      "recoverable": 8,
+      "uncovered": 28,
+      "recoverable": 5,
       "pending": 0,
-      "region_blocked": 18,
+      "region_blocked": 17,
       "no_candidate": 5,
       "not_scanned": 0
     },
     {
       "competition": "Europa League",
       "country": "FR",
-      "uncovered": 29,
-      "recoverable": 6,
+      "uncovered": 25,
+      "recoverable": 3,
       "pending": 0,
-      "region_blocked": 17,
+      "region_blocked": 16,
       "no_candidate": 5,
       "not_scanned": 0
     },
@@ -1939,71 +1290,69 @@
     }
   ],
   "channels_found": [],
-  "sources_planned": 71,
+  "sources_planned": 72,
   "sources_scanned": {
-    "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-21",
-    "PLRlbVVd4wIDU": "2026-12-21",
-    "PLXhdA6kkbl90": "2026-12-21",
-    "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK": "2026-12-21",
-    "PLbjpW6CPW-cY": "2026-12-21",
-    "PLcE9NeEBOTA8": "2026-12-21",
-    "PLkwBiY2Dq-oYudAQQWU3ene4op723wpxg": "2026-12-21",
-    "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki": "2026-12-21",
-    "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3": "2026-12-21",
-    "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b": "2026-12-21",
-    "PLRhC9EroPISkPzs7cPRoBxKxJ-wvMA3eU": "2026-12-21",
-    "PLKl0099ohpvHQl9lVNt8L9ZRgiDWZZ48J": "2026-12-21",
-    "PLRnudrgaT-tc": "2026-12-21",
-    "PLWvDauQBKnvI": "2026-12-21",
-    "UU4i_9WvfPRTuRWEaWyfKuFw": "2026-12-21",
+    "PLKl0099ohpvEo_T-iaq1lFbPDxVq2txdy": "2026-12-23",
+    "PLRlbVVd4wIDU": "2026-12-23",
+    "PLXhdA6kkbl90": "2026-12-23",
+    "PLY1Gs5nP686dk0Avx-LSiwZQPDgROldsK": "2026-12-23",
+    "PLbjpW6CPW-cY": "2026-12-23",
+    "PLcE9NeEBOTA8": "2026-12-23",
+    "PLkwBiY2Dq-oYudAQQWU3ene4op723wpxg": "2026-12-23",
+    "PL6ndzuHRRemAohdjmpboUr4oeo7UKGWki": "2026-12-23",
+    "PLJq_wJ4tVeXbqmPaDxlVrjpuM-hmiRSP3": "2026-12-23",
+    "PLKHdj0BT9oN7qBYlsW9zhH4PDRfLqPR6b": "2026-12-23",
+    "PLRhC9EroPISkPzs7cPRoBxKxJ-wvMA3eU": "2026-12-23",
+    "PLKl0099ohpvHQl9lVNt8L9ZRgiDWZZ48J": "2026-12-23",
+    "PLRnudrgaT-tc": "2026-12-23",
+    "PLWvDauQBKnvI": "2026-12-23",
+    "UU4i_9WvfPRTuRWEaWyfKuFw": "2026-12-23",
     "UUKvm1WdGoJF3gohzzdJdabw": "2026-12-22",
     "UUmo2IxIA_aPfSJDPrTHyhKw": "2026-12-22",
     "UUeJlXGyEl7kBgQJKADAHM3A": "2026-12-22",
     "UUoKweTwEeA-D9vuSVw_Z_DQ": "2026-12-22",
-    "PLTh8XJqdpxU4": "2026-12-21",
+    "PLTh8XJqdpxU4": "2026-12-23",
     "UUQsH5XtIc9hONE1BQjucM0g": "2026-12-22",
-    "UUpnmJcBhJqKIHFkKvgdkdMQ": "2026-12-20",
+    "UUpnmJcBhJqKIHFkKvgdkdMQ": "2026-12-23",
     "UU7am34-1rGU_ky1vWYnoOJQ": "2026-12-21",
-    "UU8zrah5cNf2c3jKKeD_Z3fw": "2026-12-21",
-    "UUE-f1Taamum6q2S-Ve4koSw": "2026-12-21",
+    "UU8zrah5cNf2c3jKKeD_Z3fw": "2026-12-23",
+    "UUE-f1Taamum6q2S-Ve4koSw": "2026-12-23",
     "UUSMZmPVql528Cph9WPvt0GA": "2026-12-22",
-    "UUVoNfzLtczc_TV8-xKjcmKg": "2026-12-20",
-    "UUsIoK3XP-cVcpoCC_SdjZdg": "2026-12-20",
+    "UUVoNfzLtczc_TV8-xKjcmKg": "2026-12-23",
+    "UUsIoK3XP-cVcpoCC_SdjZdg": "2026-12-23",
     "UUzHCZXmqIdjqRnpdp0l_T6g": "2026-12-22",
     "UU7ClCWq8jqGOtDUWQyPZidg": "2026-12-21",
     "UUDSlSv56fTTet6CJvwKFCPg": "2026-12-21",
     "UUdzz38PI9PKi2JVOPoij0AA": "2026-12-22",
     "UUtH7VXC4kowqhH2-RMq0F-Q": "2026-12-22",
-    "UUthNI7cE3k5nTodcga2yBZg": "2026-12-21",
+    "UUthNI7cE3k5nTodcga2yBZg": "2026-12-23",
     "UU2lzyKjfyh3FN_f_iYmXlCA": "2026-12-21",
     "UUBN-bb-hE7jYlcp4exwXRsQ": "2026-12-22",
     "UUNjHTx_URHNiZvjW-uzIf4Q": "2026-12-22",
     "UUNxt1bkoAGqGjf0G7YwO-_w": "2026-12-22",
-    "UUPrcVYq9ieF4rZ4UycQlzsQ": "2026-12-21",
+    "UUPrcVYq9ieF4rZ4UycQlzsQ": "2026-12-23",
     "UUYnzpk_ECf4E2QWc9DBWjBQ": "2026-12-22",
-    "PLF1A3xcj_XjauRnOMIAX0CQbMhJbbcDvN": "2026-12-21",
-    "PLJrSgXxwLS0s": "2026-12-21",
+    "PLF1A3xcj_XjauRnOMIAX0CQbMhJbbcDvN": "2026-12-23",
+    "PLJrSgXxwLS0s": "2026-12-23",
     "UU96bdUrtQVEqx_OmKwFAgXg": "2026-12-22",
     "UUCSgBfz78cc9JmIN7a7MCSg": "2026-12-22",
     "UUTnCzHi0P6MH83er5OfZbzQ": "2026-12-22",
     "UUae9u1pNGzaklyZC8OKkeCQ": "2026-12-22",
-    "UUt9a_qP9CqHCNwilf-iULag": "2026-12-20",
+    "UUt9a_qP9CqHCNwilf-iULag": "2026-12-23",
     "UUvXzEblUa0cfny4HAJ_ZOWw": "2026-12-22",
     "PLBRLtDhTHh5o": "2026-12-22",
     "PLSoN6Th-EepMUaxmTobuR_SBwVkdkxdfO": "2026-12-22",
     "PLXHZm5xDlEdQ": "2026-12-22",
     "UU6vpARgHA0oSqtBgYcVWdHg": "2026-12-21",
-    "UUKBLVSb8YM_15-L0I2CcofA": "2026-12-21",
     "UUKcx1uK38H4AOkmfv4ywlrg": "2026-12-22",
     "UUPi3_GbTljPZ6b2Laiw-Z5g": "2026-12-22",
     "UUWB9N0012fG6bGyj486Qxmg": "2026-12-22",
     "UU_2ynsXrRrKP8zYrU7Hc06A": "2026-12-22",
-    "UUemUcP3Rwmz6d9yrW1Vn3tw": "2026-12-22",
     "UUlDif_C8e6wNvQBz9Na5aGQ": "2026-12-22",
-    "PLGWJbSB9n2asl_KlkDyEwu4p4PUurHMgx": "2026-12-21",
-    "PLyiKqCdZAGdrOsm8JGFvbC-HkDTbepQVO": "2026-12-21",
-    "UU0IUjVIiL24hZx73DahzITA": "2026-12-21",
-    "UU1UmC2TO8fLtvUOj1iAAOIw": "2026-12-21",
+    "PLGWJbSB9n2asl_KlkDyEwu4p4PUurHMgx": "2026-12-23",
+    "PLyiKqCdZAGdrOsm8JGFvbC-HkDTbepQVO": "2026-12-23",
+    "UU0IUjVIiL24hZx73DahzITA": "2026-12-23",
+    "UU1UmC2TO8fLtvUOj1iAAOIw": "2026-12-23",
     "UU64IVXmk2P5a07Kk5LBBB-A": "2026-12-21",
     "UUK8rTVgp3-MebXkmeJcQb1Q": "2026-12-21",
     "UULzKhsxrExAC6yAdtZ-BOWw": "2026-12-22",
@@ -2011,16 +1360,12 @@
     "UU_tAu9uLd6s4zHYHg4UY07g": "2026-12-22",
     "UUfeqewEKWQ8CXY8OiXoMxxw": "2026-12-22",
     "UUgIeUSV91-FfmCayG4lSBcw": "2026-12-22",
-    "UUgcFZxGk-zLhkT5a_qPz3PA": "2026-12-22"
+    "UUgcFZxGk-zLhkT5a_qPz3PA": "2026-12-22",
+    "UU989Kq_d33oi_wwR5NsRZLw": "2026-12-23",
+    "UUmPCqUih--EyT2oxUn72MtA": "2026-12-23",
+    "UUgqlho3-8a6FmDqQm7Q6gJw": "2026-12-23"
   },
-  "unreachable": [
-    {
-      "playlist_id": "UUmo2IxIA_aPfSJDPrTHyhKw",
-      "label": "Spain",
-      "status": "not_found",
-      "http": 404
-    }
-  ],
+  "unreachable": [],
   "probes": {
     "Anderlecht": {
       "checked": "2026-12-05T17:17:07Z",
@@ -2269,7 +1614,7 @@
       },
       "class": "title_rule",
       "reason": "allowlist",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "IE"
@@ -2289,7 +1634,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "blocked": [
           "AD",
@@ -2557,7 +1902,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "CA",
@@ -2579,7 +1924,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "CA",
@@ -2601,7 +1946,7 @@
         "window": 3
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {},
       "quality": "ok"
     },
@@ -2618,7 +1963,7 @@
       },
       "class": "title_rule",
       "reason": "allowlist",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {},
       "quality": "ok"
     },
@@ -2634,7 +1979,7 @@
         "window": 3
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {},
       "quality": "ok"
     },
@@ -2666,8 +2011,7 @@
         "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
         "window": 3
       },
-      "class": "title_rule",
-      "reason": "allowlist",
+      "class": "matchable",
       "seen": "2026-12-22",
       "region": {
         "blocked": [
@@ -2729,92 +2073,13 @@
         "kind": "team_channel",
         "label": "Fenerbahçe SK",
         "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-        "window": 3
+        "window": 5
       },
       "class": "title_rule",
       "reason": "blocked:basın toplantısı",
-      "seen": "2026-12-11",
+      "seen": "2026-12-23",
       "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "Fenerbahçe SK",
-        "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-        "title": "Fenerbahçe SK",
-        "handle": "@fenerbahce",
-        "subscribers": 3190000
-      }
-    },
-    {
-      "key": "ucl/2026/575332",
-      "video_id": "F8tC-AAOWgU",
-      "title": "ZOSTRIH | PSG – ŠK Slovan Bratislava 6:1",
-      "published": "2026-09-11T18:51:26Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575332",
-      "video_id": "Haw5AhKL4Mo",
-      "title": "REVIEW | PSG - ŠK Slovan | 6:1 | Suleiman Camara",
-      "published": "2026-09-10T07:33:41Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575332",
-      "video_id": "YP89nTLVv34",
-      "title": "REVIEW | PSG - ŠK Slovan | 6:1 | Pokorný",
-      "published": "2026-09-09T23:24:23Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
+      "quality": "ok"
     },
     {
       "key": "ucl/2026/575340",
@@ -2834,255 +2099,21 @@
       "quality": "ok"
     },
     {
-      "key": "ucl/2026/575342",
-      "video_id": "YLW8NywUrHE",
-      "title": "#UCL HIGHLIGHTS | Sabah - Slavia 2:0 | 2. kolo ligové fáze Ligy mistrů",
-      "published": "2026-10-17T12:10:34Z",
+      "key": "ucl/2026/575396",
+      "video_id": "quiU5nEFWmo",
+      "title": "Stimme zum 0:1 | Bodø/Glimt - LASK",
+      "published": "2026-11-25T10:23:45Z",
       "source": {
         "kind": "team_channel",
-        "label": "SK Slavia Praha",
-        "playlist_id": "UUPi3_GbTljPZ6b2Laiw-Z5g",
-        "window": 3
+        "label": "LASK Linz",
+        "playlist_id": "UU989Kq_d33oi_wwR5NsRZLw",
+        "window": 5
       },
-      "class": "date_window",
-      "days_late": 4,
-      "seen": "2026-12-22",
+      "class": "title_rule",
+      "reason": "allowlist",
+      "seen": "2026-12-23",
       "region": {},
       "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575358",
-      "video_id": "qH2niTGB1R0",
-      "title": "REVIEW | ŠK Slovan - VfB Stuttgart | 0:3 | Mustafić",
-      "published": "2026-10-14T21:53:07Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575358",
-      "video_id": "t4KBTZ_IRCo",
-      "title": "ZOSTRIH | ŠK Slovan Bratislava – VfB Stuttgart 0:3",
-      "published": "2026-10-17T11:57:13Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575358",
-      "video_id": "wr5loeZ0BV4",
-      "title": "REVIEW | ŠK Slovan - VfB Stuttgart | 0:3 | Suleiman",
-      "published": "2026-10-15T11:31:09Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575366",
-      "video_id": "96g1XJfBI4w",
-      "title": "#UCL | #NapoliBodøGlimt 4-3 | Gli azzurri centrano la prima vittoria europea",
-      "published": "2026-10-23T12:54:37Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "SSC Napoli",
-        "playlist_id": "UUTnCzHi0P6MH83er5OfZbzQ",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-22",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575371",
-      "video_id": "JnJPxvUkaKc",
-      "title": "CARLOS CI REGALA LA PRIMA VITTORIA EUROPEA 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
-      "published": "2026-10-21T22:00:20Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "FC Internazionale Milano",
-        "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-22",
-      "region": {
-        "allowed": [
-          "AD",
-          "AL",
-          "AT",
-          "BA",
-          "BE",
-          "CH",
-          "CZ",
-          "DE",
-          "DK",
-          "ES",
-          "FR",
-          "HR",
-          "HU",
-          "IT",
-          "LI",
-          "LU",
-          "MC",
-          "ME",
-          "MK",
-          "MT",
-          "NL",
-          "NO",
-          "PL",
-          "RS",
-          "SE",
-          "SI",
-          "SK",
-          "SM",
-          "VA"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575371",
-      "video_id": "NI6YNO-ibBI",
-      "title": "CARLOS SECURES OUR FIRST EUROPEAN WIN 🖤💙 | INTER 1-0 SHAKHTAR DONETSK | UEFA CHAMPIONS LEAGUE",
-      "published": "2026-10-22T19:00:02Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "FC Internazionale Milano",
-        "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-22",
-      "region": {
-        "blocked": [
-          "AT",
-          "BE",
-          "CH",
-          "CZ",
-          "DE",
-          "ES",
-          "FR",
-          "IT",
-          "NL",
-          "PL",
-          "SK"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575384",
-      "video_id": "9DGPftOXj54",
-      "title": "Le LOSC tenu en échec par Bodø/Glimt en Champions League (0-0) malgré un domination globale 🤝",
-      "published": "2026-11-04T14:44:54Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Lille OSC",
-        "playlist_id": "UUae9u1pNGzaklyZC8OKkeCQ",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-22",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575385",
-      "video_id": "-_hYjbP-IuY",
-      "title": "REVIEW | LASK - ŠK Slovan Bratislava | 4:0 | Hofstädter",
-      "published": "2026-11-04T00:16:50Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
-    },
-    {
-      "key": "ucl/2026/575385",
-      "video_id": "FS9dxfkcgOo",
-      "title": "REVIEW | LASK - ŠK Slovan Bratislava | 4:0 | Šporar",
-      "published": "2026-11-03T23:56:39Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "ŠK Slovan Bratislava",
-        "playlist_id": "UU7ldMqVVX6CD6NMZaqsihTw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-09",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "ŠK Slovan Bratislava",
-        "channel_id": "UC7ldMqVVX6CD6NMZaqsihTw",
-        "title": "ŠK Slovan Bratislava",
-        "handle": "@skslovanbratislava",
-        "subscribers": 34900
-      }
     },
     {
       "key": "ucl/2026/575406",
@@ -3095,8 +2126,7 @@
         "playlist_id": "UUvXzEblUa0cfny4HAJ_ZOWw",
         "window": 3
       },
-      "class": "title_rule",
-      "reason": "allowlist",
+      "class": "matchable",
       "seen": "2026-12-22",
       "region": {
         "blocked": [
@@ -3113,135 +2143,6 @@
           "SK"
         ]
       },
-      "quality": "ok"
-    },
-    {
-      "key": "ucl/2026/575412",
-      "video_id": "MYTcWRdtr6k",
-      "title": "Teknik Direktörümüz Emre Belözoğlu'nun maç sonu basın toplantısı | Shakhtar Donetsk 0-1 Fenerbahçe",
-      "published": "2026-11-25T23:10:49Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Fenerbahçe SK",
-        "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "blocked:basın toplantısı",
-      "seen": "2026-12-11",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "Fenerbahçe SK",
-        "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-        "title": "Fenerbahçe SK",
-        "handle": "@fenerbahce",
-        "subscribers": 3190000
-      }
-    },
-    {
-      "key": "ucl/2026/575412",
-      "video_id": "Vby1fQCmCOU",
-      "title": "Bir Deplasmandan Çok Daha Fazlası! | inside: Shakhtar Donetsk 0-1 Fenerbahçe",
-      "published": "2026-11-27T15:05:27Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Fenerbahçe SK",
-        "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-11",
-      "region": {},
-      "quality": "short",
-      "probe": {
-        "team": "Fenerbahçe SK",
-        "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-        "title": "Fenerbahçe SK",
-        "handle": "@fenerbahce",
-        "subscribers": 3190000
-      }
-    },
-    {
-      "key": "ucl/2026/575412",
-      "video_id": "gOTWmB4rpaQ",
-      "title": "Maç Özeti: Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. hafta",
-      "published": "2026-11-27T10:30:03Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Fenerbahçe SK",
-        "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-        "window": 3
-      },
-      "class": "matchable",
-      "seen": "2026-12-11",
-      "region": {},
-      "quality": "ok",
-      "probe": {
-        "team": "Fenerbahçe SK",
-        "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-        "title": "Fenerbahçe SK",
-        "handle": "@fenerbahce",
-        "subscribers": 3190000
-      }
-    },
-    {
-      "key": "ucl/2026/575412",
-      "video_id": "tyN2FcSVbgI",
-      "title": "🔵 Shakhtar Donetsk 0-1 Fenerbahçe | UEFA Şampiyonlar Ligi 5. Hafta",
-      "published": "2026-11-25T23:14:38Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Fenerbahçe SK",
-        "playlist_id": "UUgqlho3-8a6FmDqQm7Q6gJw",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-11",
-      "region": {},
-      "quality": "long",
-      "probe": {
-        "team": "Fenerbahçe SK",
-        "channel_id": "UCgqlho3-8a6FmDqQm7Q6gJw",
-        "title": "Fenerbahçe SK",
-        "handle": "@fenerbahce",
-        "subscribers": 3190000
-      }
-    },
-    {
-      "key": "uel/2026/1002594817",
-      "video_id": "D8N8wxkXpdw",
-      "title": "Palace 4-0 Lech Poznań | Europa League Highlights | Powered by Sun Express Airlines  #crystalpalace",
-      "published": "2026-09-21T14:33:11Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Crystal Palace FC",
-        "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
-        "window": 3
-      },
-      "class": "date_window",
-      "days_late": 4,
-      "seen": "2026-12-22",
-      "region": {},
-      "quality": "ok"
-    },
-    {
-      "key": "uel/2026/1002594817",
-      "video_id": "vZ6XDZoZWcg",
-      "title": "EAGLES BIGGEST EUROPEAN WIN | Crystal Palace 4-0 Lech Poznań | UEFA Europa League",
-      "published": "2026-09-18T22:00:03Z",
-      "source": {
-        "kind": "team_channel",
-        "label": "Crystal Palace FC",
-        "playlist_id": "UUWB9N0012fG6bGyj486Qxmg",
-        "window": 3
-      },
-      "class": "title_rule",
-      "reason": "allowlist",
-      "seen": "2026-12-22",
-      "region": {},
       "quality": "ok"
     },
     {
@@ -3257,7 +2158,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3295,7 +2196,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3315,7 +2216,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3337,7 +2238,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3358,7 +2259,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3379,7 +2280,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3400,73 +2301,9 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "uel/2026/1002594828",
-      "video_id": "dBrEsqWz-gE",
-      "title": "Rennes vs. Olympiacos: Extended Highlights | UEL League Phase MD 4 | CBS Sports Golazo",
-      "published": "2026-11-04T17:38:13Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "CBS Sports Golazo Europe",
-        "playlist_id": "PLJrSgXxwLS0s",
-        "window": 7
-      },
-      "class": "matchable",
-      "seen": "2026-12-21",
-      "region": {
-        "allowed": [
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "uel/2026/1002594828",
-      "video_id": "lpVh5pScMnM",
-      "title": "¡AUTOGOLAZO ANULADO! | Rennes vs Olympiacos | UEFA Europa League - Jornada 4 2026-27 | TUDN",
-      "published": "2026-11-04T16:18:50Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TUDN USA",
-        "playlist_id": "PLbjpW6CPW-cY",
-        "window": 7
-      },
-      "class": "title_rule",
-      "reason": "required:highlights",
-      "seen": "2026-12-21",
-      "region": {
-        "allowed": [
-          "PR",
-          "US"
-        ]
-      },
-      "quality": "ok"
-    },
-    {
-      "key": "uel/2026/1002594828",
-      "video_id": "xpr2XDNZ1EM",
-      "title": "MINI RESUMEN: Olympiacos empata con Rennes en Francia",
-      "published": "2026-11-04T17:28:19Z",
-      "source": {
-        "kind": "broadcaster_playlist",
-        "label": "TUDN USA",
-        "playlist_id": "PLbjpW6CPW-cY",
-        "window": 7
-      },
-      "class": "title_rule",
-      "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
-      "region": {
-        "allowed": [
-          "PR",
           "US"
         ]
       },
@@ -3485,7 +2322,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3506,7 +2343,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3544,7 +2381,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3566,7 +2403,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3587,7 +2424,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3608,7 +2445,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3629,7 +2466,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594837",
+      "video_id": "P2S0N-MGOvo",
+      "title": "HIGHLIGHTS - Bayer Leverkusen vs Beşiktaş | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 |",
+      "published": "2026-12-10T22:24:58Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3650,7 +2508,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3671,7 +2529,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3716,7 +2574,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594847",
+      "video_id": "gXQ6EHCQzBA",
+      "title": "HIGHLIGHTS - Benfica vs OFI Crete | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-10T23:04:37Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3738,7 +2617,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3776,7 +2655,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3796,7 +2675,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3817,7 +2696,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3838,7 +2717,28 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
+      "quality": "ok"
+    },
+    {
+      "key": "uel/2026/1002594861",
+      "video_id": "PZsh-3M-2yk",
+      "title": "HIGHLIGHTS - Lech Poznań vs Ferencváros | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-10T22:57:40Z",
+      "source": {
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
+      },
+      "class": "matchable",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3860,7 +2760,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -3898,7 +2798,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3969,7 +2869,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -3990,7 +2890,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4011,7 +2911,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4032,7 +2932,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4053,7 +2953,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4074,7 +2974,7 @@
       },
       "class": "title_rule",
       "reason": "required:highlights",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4096,7 +2996,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4118,7 +3018,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4156,7 +3056,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4178,7 +3078,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:#shorts",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4199,7 +3099,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4219,7 +3119,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4240,7 +3140,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4261,7 +3161,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4271,20 +3171,24 @@
       "quality": "ok"
     },
     {
-      "key": "uel/2026/1002594925",
-      "video_id": "w55ZJVLVz7c",
-      "title": "SESTŘIH: 2. kolo ligové fáze Evropské Ligy - Ferencvarosi TC vs. FC Viktoria Plzeň",
-      "published": "2026-10-19T06:09:38Z",
+      "key": "uel/2026/1002594920",
+      "video_id": "JIAtQxR3fKQ",
+      "title": "HIGHLIGHTS - Levski Sofia vs Lillestrøm | UEFA Europa League - Jornada 6 Fase de Liga 2026-27 | TUDN",
+      "published": "2026-12-11T00:40:54Z",
       "source": {
-        "kind": "team_channel",
-        "label": "Viktoria Plzeň",
-        "playlist_id": "UUemUcP3Rwmz6d9yrW1Vn3tw",
-        "window": 3
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
       },
-      "class": "date_window",
-      "days_late": 4,
-      "seen": "2026-12-22",
-      "region": {},
+      "class": "matchable",
+      "seen": "2026-12-23",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
       "quality": "ok"
     },
     {
@@ -4299,7 +3203,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4320,7 +3224,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4341,7 +3245,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4361,7 +3265,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "US"
@@ -4382,7 +3286,7 @@
       },
       "class": "title_rule",
       "reason": "blocked:mini resumen",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4403,7 +3307,7 @@
         "window": 7
       },
       "class": "matchable",
-      "seen": "2026-12-21",
+      "seen": "2026-12-23",
       "region": {
         "allowed": [
           "PR",
@@ -4413,20 +3317,24 @@
       "quality": "ok"
     },
     {
-      "key": "uel/2026/1002594940",
-      "video_id": "MQ26PZylMLo",
-      "title": "Highlights | OMONOIA vs Benfica (UEL 2026-26 League Phase, MD3)",
-      "published": "2026-10-26T07:24:26Z",
+      "key": "uel/2026/1002594932",
+      "video_id": "w0J8Va-I6GA",
+      "title": "SUPER EXTENDED HIGHLIGHTS - OFI vs Hoffenheim | UEFA Europa League - Fase de Liga | TUDN",
+      "published": "2026-09-17T19:22:52Z",
       "source": {
-        "kind": "team_channel",
-        "label": "Omonia Nicosia",
-        "playlist_id": "UUKBLVSb8YM_15-L0I2CcofA",
-        "window": 3
+        "kind": "broadcaster_playlist",
+        "label": "TUDN USA",
+        "playlist_id": "PLcE9NeEBOTA8",
+        "window": 7
       },
-      "class": "date_window",
-      "days_late": 4,
-      "seen": "2026-12-21",
-      "region": {},
+      "class": "matchable",
+      "seen": "2026-12-23",
+      "region": {
+        "allowed": [
+          "PR",
+          "US"
+        ]
+      },
       "quality": "ok"
     }
   ]
