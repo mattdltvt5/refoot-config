@@ -1,7 +1,7 @@
 {
   "competition": "LaLiga",
   "season": 2026,
-  "generated_at": "2026-12-23T00:51:38Z",
+  "generated_at": "2026-12-23T01:01:35Z",
   "fixtures": [
     {
       "match_id": 564634,
@@ -5664,6 +5664,36 @@
       "lastUpdated": "2026-12-22T00:20:29Z"
     },
     {
+      "match_id": 564817,
+      "group": "",
+      "matchday": 19,
+      "sourceRound": "Gameweek 19",
+      "homeTeam": {
+        "id": 95,
+        "name": "Valencia CF",
+        "shortName": "Valencia",
+        "tla": "VAL",
+        "crest": "https://crests.football-data.org/95.png"
+      },
+      "awayTeam": {
+        "id": 84,
+        "name": "Málaga CF",
+        "shortName": "Málaga",
+        "tla": "MAL",
+        "crest": "https://crests.football-data.org/84.png"
+      },
+      "score": {
+        "fullTime": {
+          "home": null,
+          "away": null
+        }
+      },
+      "status": "TIMED",
+      "status_normalized": "not_started",
+      "utcDate": "2027-01-10T15:15:00Z",
+      "lastUpdated": "2026-12-22T14:25:12Z"
+    },
+    {
       "match_id": 564810,
       "group": "",
       "matchday": 19,
@@ -5752,36 +5782,6 @@
       "status_normalized": "not_started",
       "utcDate": "2027-01-10T15:15:00Z",
       "lastUpdated": "2026-12-22T00:20:29Z"
-    },
-    {
-      "match_id": 564817,
-      "group": "",
-      "matchday": 19,
-      "sourceRound": "Gameweek 19",
-      "homeTeam": {
-        "id": 95,
-        "name": "Valencia CF",
-        "shortName": "Valencia",
-        "tla": "VAL",
-        "crest": "https://crests.football-data.org/95.png"
-      },
-      "awayTeam": {
-        "id": 84,
-        "name": "Málaga CF",
-        "shortName": "Málaga",
-        "tla": "MAL",
-        "crest": "https://crests.football-data.org/84.png"
-      },
-      "score": {
-        "fullTime": {
-          "home": null,
-          "away": null
-        }
-      },
-      "status": "TIMED",
-      "status_normalized": "not_started",
-      "utcDate": "2027-01-10T15:15:00Z",
-      "lastUpdated": "2026-12-22T14:25:12Z"
     },
     {
       "match_id": 564808,
