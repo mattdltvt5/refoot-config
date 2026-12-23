@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:31:43Z",
+  "generated_at": "2026-12-23T14:26:23Z",
   "month": "2027-02",
   "dates": {
     "2027-02-01": [
@@ -33,6 +33,34 @@
       }
     ],
     "2027-02-05": [
+      {
+        "competition": "premier-league",
+        "name": "Premier League",
+        "matches": [
+          {
+            "match_id": 560779,
+            "homeTeam": {
+              "id": 341,
+              "name": "Leeds United FC",
+              "shortName": "Leeds United",
+              "tla": "LEE",
+              "crest": "https://crests.football-data.org/341.png"
+            },
+            "awayTeam": {
+              "id": 1044,
+              "name": "AFC Bournemouth",
+              "shortName": "Bournemouth",
+              "tla": "BOU",
+              "crest": "https://crests.football-data.org/bournemouth.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-05T20:00:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
       {
         "competition": "bundesliga",
         "name": "Bundesliga",
@@ -68,25 +96,25 @@
         "name": "Premier League",
         "matches": [
           {
-            "match_id": 560772,
+            "match_id": 560776,
             "homeTeam": {
-              "id": 57,
-              "name": "Arsenal FC",
-              "shortName": "Arsenal",
-              "tla": "ARS",
-              "crest": "https://crests.football-data.org/57.png"
+              "id": 349,
+              "name": "Ipswich Town FC",
+              "shortName": "Ipswich Town",
+              "tla": "IPS",
+              "crest": "https://crests.football-data.org/349.png"
             },
             "awayTeam": {
-              "id": 64,
-              "name": "Liverpool FC",
-              "shortName": "Liverpool",
-              "tla": "LIV",
-              "crest": "https://crests.football-data.org/64.png"
+              "id": 73,
+              "name": "Tottenham Hotspur FC",
+              "shortName": "Tottenham",
+              "tla": "TOT",
+              "crest": "https://crests.football-data.org/73.png"
             },
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
+            "utcDate": "2027-02-06T12:30:00Z",
             "status_normalized": "not_started"
           },
           {
@@ -156,86 +184,20 @@
             "status_normalized": "not_started"
           },
           {
-            "match_id": 560776,
+            "match_id": 560781,
             "homeTeam": {
-              "id": 349,
-              "name": "Ipswich Town FC",
-              "shortName": "Ipswich Town",
-              "tla": "IPS",
-              "crest": "https://crests.football-data.org/349.png"
+              "id": 351,
+              "name": "Nottingham Forest FC",
+              "shortName": "Nottingham",
+              "tla": "NOT",
+              "crest": "https://crests.football-data.org/351.png"
             },
             "awayTeam": {
-              "id": 73,
-              "name": "Tottenham Hotspur FC",
-              "shortName": "Tottenham",
-              "tla": "TOT",
-              "crest": "https://crests.football-data.org/73.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560777,
-            "homeTeam": {
-              "id": 62,
-              "name": "Everton FC",
-              "shortName": "Everton",
-              "tla": "EVE",
-              "crest": "https://crests.football-data.org/62.png"
-            },
-            "awayTeam": {
-              "id": 67,
-              "name": "Newcastle United FC",
-              "shortName": "Newcastle",
-              "tla": "NEW",
-              "crest": "https://crests.football-data.org/67.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560778,
-            "homeTeam": {
-              "id": 63,
-              "name": "Fulham FC",
-              "shortName": "Fulham",
-              "tla": "FUL",
-              "crest": "https://crests.football-data.org/63.png"
-            },
-            "awayTeam": {
-              "id": 65,
-              "name": "Manchester City FC",
-              "shortName": "Man City",
-              "tla": "MCI",
-              "crest": "https://crests.football-data.org/65.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560779,
-            "homeTeam": {
-              "id": 341,
-              "name": "Leeds United FC",
-              "shortName": "Leeds United",
-              "tla": "LEE",
-              "crest": "https://crests.football-data.org/341.png"
-            },
-            "awayTeam": {
-              "id": 1044,
-              "name": "AFC Bournemouth",
-              "shortName": "Bournemouth",
-              "tla": "BOU",
-              "crest": "https://crests.football-data.org/bournemouth.png"
+              "id": 402,
+              "name": "Brentford FC",
+              "shortName": "Brentford",
+              "tla": "BRE",
+              "crest": "https://crests.football-data.org/402.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -262,29 +224,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560781,
-            "homeTeam": {
-              "id": 351,
-              "name": "Nottingham Forest FC",
-              "shortName": "Nottingham",
-              "tla": "NOT",
-              "crest": "https://crests.football-data.org/351.png"
-            },
-            "awayTeam": {
-              "id": 402,
-              "name": "Brentford FC",
-              "shortName": "Brentford",
-              "tla": "BRE",
-              "crest": "https://crests.football-data.org/402.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-06T15:00:00Z",
+            "utcDate": "2027-02-06T17:30:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -611,6 +551,78 @@
       }
     ],
     "2027-02-07": [
+      {
+        "competition": "premier-league",
+        "name": "Premier League",
+        "matches": [
+          {
+            "match_id": 560777,
+            "homeTeam": {
+              "id": 62,
+              "name": "Everton FC",
+              "shortName": "Everton",
+              "tla": "EVE",
+              "crest": "https://crests.football-data.org/62.png"
+            },
+            "awayTeam": {
+              "id": 67,
+              "name": "Newcastle United FC",
+              "shortName": "Newcastle",
+              "tla": "NEW",
+              "crest": "https://crests.football-data.org/67.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-07T14:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 560778,
+            "homeTeam": {
+              "id": 63,
+              "name": "Fulham FC",
+              "shortName": "Fulham",
+              "tla": "FUL",
+              "crest": "https://crests.football-data.org/63.png"
+            },
+            "awayTeam": {
+              "id": 65,
+              "name": "Manchester City FC",
+              "shortName": "Man City",
+              "tla": "MCI",
+              "crest": "https://crests.football-data.org/65.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-07T14:00:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 560772,
+            "homeTeam": {
+              "id": 57,
+              "name": "Arsenal FC",
+              "shortName": "Arsenal",
+              "tla": "ARS",
+              "crest": "https://crests.football-data.org/57.png"
+            },
+            "awayTeam": {
+              "id": 64,
+              "name": "Liverpool FC",
+              "shortName": "Liverpool",
+              "tla": "LIV",
+              "crest": "https://crests.football-data.org/64.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-07T16:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
       {
         "competition": "laliga",
         "name": "LaLiga",
@@ -1098,6 +1110,102 @@
         ]
       }
     ],
+    "2027-02-09": [
+      {
+        "competition": "premier-league",
+        "name": "Premier League",
+        "matches": [
+          {
+            "match_id": 560784,
+            "homeTeam": {
+              "id": 322,
+              "name": "Hull City AFC",
+              "shortName": "Hull City",
+              "tla": "HUL",
+              "crest": "https://crests.football-data.org/322.png"
+            },
+            "awayTeam": {
+              "id": 71,
+              "name": "Sunderland AFC",
+              "shortName": "Sunderland",
+              "tla": "SUN",
+              "crest": "https://crests.football-data.org/71.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-09T19:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 560785,
+            "homeTeam": {
+              "id": 58,
+              "name": "Aston Villa FC",
+              "shortName": "Aston Villa",
+              "tla": "AVL",
+              "crest": "https://crests.football-data.org/58.png"
+            },
+            "awayTeam": {
+              "id": 1044,
+              "name": "AFC Bournemouth",
+              "shortName": "Bournemouth",
+              "tla": "BOU",
+              "crest": "https://crests.football-data.org/bournemouth.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-09T19:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 560786,
+            "homeTeam": {
+              "id": 354,
+              "name": "Crystal Palace FC",
+              "shortName": "Crystal Palace",
+              "tla": "CRY",
+              "crest": "https://crests.football-data.org/354.png"
+            },
+            "awayTeam": {
+              "id": 402,
+              "name": "Brentford FC",
+              "shortName": "Brentford",
+              "tla": "BRE",
+              "crest": "https://crests.football-data.org/402.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-09T19:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 560790,
+            "homeTeam": {
+              "id": 66,
+              "name": "Manchester United FC",
+              "shortName": "Man United",
+              "tla": "MUN",
+              "crest": "https://crests.football-data.org/66.png"
+            },
+            "awayTeam": {
+              "id": 397,
+              "name": "Brighton & Hove Albion FC",
+              "shortName": "Brighton Hove",
+              "tla": "BHA",
+              "crest": "https://crests.football-data.org/397.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-09T20:15:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      }
+    ],
     "2027-02-10": [
       {
         "competition": "premier-league",
@@ -1122,7 +1230,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-10T19:30:00Z",
             "status_normalized": "not_started"
           },
           {
@@ -1144,73 +1252,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560784,
-            "homeTeam": {
-              "id": 322,
-              "name": "Hull City AFC",
-              "shortName": "Hull City",
-              "tla": "HUL",
-              "crest": "https://crests.football-data.org/322.png"
-            },
-            "awayTeam": {
-              "id": 71,
-              "name": "Sunderland AFC",
-              "shortName": "Sunderland",
-              "tla": "SUN",
-              "crest": "https://crests.football-data.org/71.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560785,
-            "homeTeam": {
-              "id": 58,
-              "name": "Aston Villa FC",
-              "shortName": "Aston Villa",
-              "tla": "AVL",
-              "crest": "https://crests.football-data.org/58.png"
-            },
-            "awayTeam": {
-              "id": 1044,
-              "name": "AFC Bournemouth",
-              "shortName": "Bournemouth",
-              "tla": "BOU",
-              "crest": "https://crests.football-data.org/bournemouth.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560786,
-            "homeTeam": {
-              "id": 354,
-              "name": "Crystal Palace FC",
-              "shortName": "Crystal Palace",
-              "tla": "CRY",
-              "crest": "https://crests.football-data.org/354.png"
-            },
-            "awayTeam": {
-              "id": 402,
-              "name": "Brentford FC",
-              "shortName": "Brentford",
-              "tla": "BRE",
-              "crest": "https://crests.football-data.org/402.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-10T19:30:00Z",
             "status_normalized": "not_started"
           },
           {
@@ -1232,7 +1274,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-10T19:30:00Z",
             "status_normalized": "not_started"
           },
           {
@@ -1254,7 +1296,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-10T19:30:00Z",
             "status_normalized": "not_started"
           },
           {
@@ -1276,31 +1318,17 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-10T20:15:00Z",
             "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560790,
-            "homeTeam": {
-              "id": 66,
-              "name": "Manchester United FC",
-              "shortName": "Man United",
-              "tla": "MUN",
-              "crest": "https://crests.football-data.org/66.png"
-            },
-            "awayTeam": {
-              "id": 397,
-              "name": "Brighton & Hove Albion FC",
-              "shortName": "Brighton Hove",
-              "tla": "BHA",
-              "crest": "https://crests.football-data.org/397.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
-            "status_normalized": "not_started"
-          },
+          }
+        ]
+      }
+    ],
+    "2027-02-11": [
+      {
+        "competition": "premier-league",
+        "name": "Premier League",
+        "matches": [
           {
             "match_id": 560791,
             "homeTeam": {
@@ -1320,7 +1348,7 @@
             "homeScore": null,
             "awayScore": null,
             "status": "TIMED",
-            "utcDate": "2027-02-10T20:00:00Z",
+            "utcDate": "2027-02-11T20:00:00Z",
             "status_normalized": "not_started"
           }
         ]
@@ -2240,6 +2268,28 @@
         "name": "Premier League",
         "matches": [
           {
+            "match_id": 560797,
+            "homeTeam": {
+              "id": 57,
+              "name": "Arsenal FC",
+              "shortName": "Arsenal",
+              "tla": "ARS",
+              "crest": "https://crests.football-data.org/57.png"
+            },
+            "awayTeam": {
+              "id": 63,
+              "name": "Fulham FC",
+              "shortName": "Fulham",
+              "tla": "FUL",
+              "crest": "https://crests.football-data.org/63.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-20T12:30:00Z",
+            "status_normalized": "not_started"
+          },
+          {
             "match_id": 560792,
             "homeTeam": {
               "id": 65,
@@ -2342,28 +2392,6 @@
               "shortName": "Hull City",
               "tla": "HUL",
               "crest": "https://crests.football-data.org/322.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "TIMED",
-            "utcDate": "2027-02-20T15:00:00Z",
-            "status_normalized": "not_started"
-          },
-          {
-            "match_id": 560797,
-            "homeTeam": {
-              "id": 57,
-              "name": "Arsenal FC",
-              "shortName": "Arsenal",
-              "tla": "ARS",
-              "crest": "https://crests.football-data.org/57.png"
-            },
-            "awayTeam": {
-              "id": 63,
-              "name": "Fulham FC",
-              "shortName": "Fulham",
-              "tla": "FUL",
-              "crest": "https://crests.football-data.org/63.png"
             },
             "homeScore": null,
             "awayScore": null,
