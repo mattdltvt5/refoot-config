@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T14:26:21Z",
+  "generated_at": "2026-12-26T14:31:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1410,6 +1410,23 @@
               "date": "2026-12-21",
               "covered": true,
               "status": "finished"
+            }
+          ]
+        },
+        {
+          "gameweek": "GW17",
+          "stem": "gameweek-17",
+          "total": 1,
+          "covered": 0,
+          "matches": [
+            {
+              "match_id": 560702,
+              "home": "Aston Villa FC",
+              "away": "Leeds United FC",
+              "date": "2026-12-26",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

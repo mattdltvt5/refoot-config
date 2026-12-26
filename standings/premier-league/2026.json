@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:59:51.104834Z",
+  "generated_at": "2026-12-26T14:31:46.355092Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -83,24 +83,43 @@
     {
       "position": 5,
       "team": {
+        "id": 58,
+        "name": "Aston Villa FC",
+        "shortName": "Aston Villa",
+        "tla": "AVL",
+        "crest": "https://crests.football-data.org/58.png"
+      },
+      "playedGames": 17,
+      "form": "W,W,W,D,W",
+      "won": 7,
+      "draw": 7,
+      "lost": 3,
+      "points": 28,
+      "goalsFor": 31,
+      "goalsAgainst": 23,
+      "goalDifference": 8
+    },
+    {
+      "position": 6,
+      "team": {
         "id": 341,
         "name": "Leeds United FC",
         "shortName": "Leeds United",
         "tla": "LEE",
         "crest": "https://crests.football-data.org/341.png"
       },
-      "playedGames": 16,
-      "form": "W,D,W,L,W",
+      "playedGames": 17,
+      "form": "L,W,D,W,L",
       "won": 7,
       "draw": 6,
-      "lost": 3,
+      "lost": 4,
       "points": 27,
       "goalsFor": 22,
-      "goalsAgainst": 12,
-      "goalDifference": 10
+      "goalsAgainst": 14,
+      "goalDifference": 8
     },
     {
-      "position": 6,
+      "position": 7,
       "team": {
         "id": 402,
         "name": "Brentford FC",
@@ -117,25 +136,6 @@
       "goalsFor": 29,
       "goalsAgainst": 17,
       "goalDifference": 12
-    },
-    {
-      "position": 7,
-      "team": {
-        "id": 58,
-        "name": "Aston Villa FC",
-        "shortName": "Aston Villa",
-        "tla": "AVL",
-        "crest": "https://crests.football-data.org/58.png"
-      },
-      "playedGames": 16,
-      "form": "W,W,D,W,D",
-      "won": 6,
-      "draw": 7,
-      "lost": 3,
-      "points": 25,
-      "goalsFor": 29,
-      "goalsAgainst": 23,
-      "goalDifference": 6
     },
     {
       "position": 8,
