@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-26T17:06:36Z",
+  "generated_at": "2026-12-26T17:11:22Z",
   "fixtures": [
     {
       "match_id": 560542,
@@ -5048,12 +5048,13 @@
         "fullTime": {
           "home": 0,
           "away": 4
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-26T15:00:00Z",
-      "lastUpdated": "2026-12-26T16:59:00Z"
+      "lastUpdated": "2026-12-26T17:00:04Z"
     },
     {
       "match_id": 560709,
@@ -5078,12 +5079,13 @@
         "fullTime": {
           "home": 1,
           "away": 0
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-26T15:00:00Z",
-      "lastUpdated": "2026-12-26T16:59:00Z"
+      "lastUpdated": "2026-12-26T17:00:04Z"
     },
     {
       "match_id": 560711,
@@ -5108,12 +5110,13 @@
         "fullTime": {
           "home": 0,
           "away": 0
-        }
+        },
+        "winner": "DRAW"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-26T15:00:00Z",
-      "lastUpdated": "2026-12-26T16:59:00Z"
+      "lastUpdated": "2026-12-26T17:02:12Z"
     },
     {
       "match_id": 560710,
