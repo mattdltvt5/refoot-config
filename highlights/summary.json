@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T21:56:45Z",
+  "generated_at": "2026-12-26T22:01:35Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1417,43 +1417,39 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 6,
-          "covered": 0,
+          "covered": 5,
           "matches": [
             {
               "match_id": 560702,
               "home": "Aston Villa FC",
               "away": "Leeds United FC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560705,
               "home": "Everton FC",
               "away": "Sunderland AFC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560708,
               "home": "Fulham FC",
               "away": "Brighton & Hove Albion FC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560709,
               "home": "Tottenham Hotspur FC",
               "away": "AFC Bournemouth",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560711,
@@ -1469,9 +1465,8 @@
               "home": "Hull City AFC",
               "away": "Liverpool FC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
