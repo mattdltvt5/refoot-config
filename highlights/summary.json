@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:01:35Z",
+  "generated_at": "2026-12-26T22:06:22Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1417,7 +1417,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 6,
-          "covered": 5,
+          "covered": 6,
           "matches": [
             {
               "match_id": 560702,
@@ -1456,9 +1456,8 @@
               "home": "Ipswich Town FC",
               "away": "Brentford FC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560710,
