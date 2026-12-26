@@ -2,8 +2,8 @@
   "schema_version": 2,
   "date": "2026-12-26",
   "day_basis": "America/Los_Angeles",
-  "units_used": 349,
-  "last_updated": "2026-12-26T17:26:57Z",
+  "units_used": 375,
+  "last_updated": "2026-12-26T17:31:52Z",
   "jobs": {
     "detect-alias-gaps": {
       "units": 3,
@@ -12,9 +12,9 @@
       }
     },
     "fetch-highlights": {
-      "units": 201,
+      "units": 227,
       "methods": {
-        "playlistItems.list": 201
+        "playlistItems.list": 227
       }
     },
     "gap-finder": {
