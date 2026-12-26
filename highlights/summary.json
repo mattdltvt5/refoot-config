@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:56:23Z",
+  "generated_at": "2026-12-26T17:01:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1416,13 +1416,22 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 1,
+          "total": 2,
           "covered": 0,
           "matches": [
             {
               "match_id": 560702,
               "home": "Aston Villa FC",
               "away": "Leeds United FC",
+              "date": "2026-12-26",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560705,
+              "home": "Everton FC",
+              "away": "Sunderland AFC",
               "date": "2026-12-26",
               "covered": false,
               "status": "finished",

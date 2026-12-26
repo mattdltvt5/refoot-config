@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:26:41.538425Z",
+  "generated_at": "2026-12-26T17:01:48.523318Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 397,
+        "name": "Brighton & Hove Albion FC",
+        "shortName": "Brighton Hove",
+        "tla": "BHA",
+        "crest": "https://crests.football-data.org/397.png"
+      },
+      "playedGames": 17,
+      "form": "W,W,W,D,D",
+      "won": 10,
+      "draw": 3,
+      "lost": 4,
+      "points": 33,
+      "goalsFor": 36,
+      "goalsAgainst": 11,
+      "goalDifference": 25
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 65,
         "name": "Manchester City FC",
         "shortName": "Man City",
@@ -41,25 +60,6 @@
       "goalsFor": 32,
       "goalsAgainst": 21,
       "goalDifference": 11
-    },
-    {
-      "position": 3,
-      "team": {
-        "id": 397,
-        "name": "Brighton & Hove Albion FC",
-        "shortName": "Brighton Hove",
-        "tla": "BHA",
-        "crest": "https://crests.football-data.org/397.png"
-      },
-      "playedGames": 16,
-      "form": "W,W,D,D,L",
-      "won": 9,
-      "draw": 3,
-      "lost": 4,
-      "points": 30,
-      "goalsFor": 32,
-      "goalsAgainst": 11,
-      "goalDifference": 21
     },
     {
       "position": 4,
@@ -127,12 +127,12 @@
         "tla": "BRE",
         "crest": "https://crests.football-data.org/402.png"
       },
-      "playedGames": 16,
-      "form": "L,W,D,D,W",
+      "playedGames": 17,
+      "form": "D,L,W,D,D",
       "won": 6,
-      "draw": 7,
+      "draw": 8,
       "lost": 3,
-      "points": 25,
+      "points": 26,
       "goalsFor": 29,
       "goalsAgainst": 17,
       "goalDifference": 12
@@ -197,40 +197,40 @@
     {
       "position": 11,
       "team": {
-        "id": 1044,
-        "name": "AFC Bournemouth",
-        "shortName": "Bournemouth",
-        "tla": "BOU",
-        "crest": "https://crests.football-data.org/bournemouth.png"
-      },
-      "playedGames": 16,
-      "form": "D,L,L,D,W",
-      "won": 6,
-      "draw": 5,
-      "lost": 5,
-      "points": 23,
-      "goalsFor": 22,
-      "goalsAgainst": 22,
-      "goalDifference": 0
-    },
-    {
-      "position": 12,
-      "team": {
         "id": 73,
         "name": "Tottenham Hotspur FC",
         "shortName": "Tottenham",
         "tla": "TOT",
         "crest": "https://crests.football-data.org/73.png"
       },
-      "playedGames": 16,
-      "form": "L,L,D,D,W",
-      "won": 5,
+      "playedGames": 17,
+      "form": "W,L,L,D,D",
+      "won": 6,
       "draw": 5,
       "lost": 6,
-      "points": 20,
-      "goalsFor": 17,
+      "points": 23,
+      "goalsFor": 18,
       "goalsAgainst": 17,
-      "goalDifference": 0
+      "goalDifference": 1
+    },
+    {
+      "position": 12,
+      "team": {
+        "id": 1044,
+        "name": "AFC Bournemouth",
+        "shortName": "Bournemouth",
+        "tla": "BOU",
+        "crest": "https://crests.football-data.org/bournemouth.png"
+      },
+      "playedGames": 17,
+      "form": "L,D,L,L,D",
+      "won": 6,
+      "draw": 5,
+      "lost": 6,
+      "points": 23,
+      "goalsFor": 22,
+      "goalsAgainst": 23,
+      "goalDifference": -1
     },
     {
       "position": 13,
@@ -260,18 +260,37 @@
         "tla": "EVE",
         "crest": "https://crests.football-data.org/62.png"
       },
-      "playedGames": 16,
-      "form": "L,L,D,L,D",
+      "playedGames": 17,
+      "form": "L,L,L,D,L",
       "won": 4,
       "draw": 6,
-      "lost": 6,
+      "lost": 7,
       "points": 18,
       "goalsFor": 18,
-      "goalsAgainst": 23,
-      "goalDifference": -5
+      "goalsAgainst": 25,
+      "goalDifference": -7
     },
     {
       "position": 15,
+      "team": {
+        "id": 71,
+        "name": "Sunderland AFC",
+        "shortName": "Sunderland",
+        "tla": "SUN",
+        "crest": "https://crests.football-data.org/71.png"
+      },
+      "playedGames": 17,
+      "form": "W,D,D,W,L",
+      "won": 4,
+      "draw": 5,
+      "lost": 8,
+      "points": 17,
+      "goalsFor": 16,
+      "goalsAgainst": 25,
+      "goalDifference": -9
+    },
+    {
+      "position": 16,
       "team": {
         "id": 1076,
         "name": "Coventry City FC",
@@ -290,25 +309,6 @@
       "goalDifference": -17
     },
     {
-      "position": 16,
-      "team": {
-        "id": 71,
-        "name": "Sunderland AFC",
-        "shortName": "Sunderland",
-        "tla": "SUN",
-        "crest": "https://crests.football-data.org/71.png"
-      },
-      "playedGames": 16,
-      "form": "D,D,W,L,L",
-      "won": 3,
-      "draw": 5,
-      "lost": 8,
-      "points": 14,
-      "goalsFor": 14,
-      "goalsAgainst": 25,
-      "goalDifference": -11
-    },
-    {
       "position": 17,
       "team": {
         "id": 63,
@@ -317,18 +317,37 @@
         "tla": "FUL",
         "crest": "https://crests.football-data.org/63.png"
       },
-      "playedGames": 16,
-      "form": "L,L,D,D,L",
+      "playedGames": 17,
+      "form": "L,L,L,D,D",
       "won": 2,
       "draw": 7,
-      "lost": 7,
+      "lost": 8,
       "points": 13,
       "goalsFor": 15,
-      "goalsAgainst": 23,
-      "goalDifference": -8
+      "goalsAgainst": 27,
+      "goalDifference": -12
     },
     {
       "position": 18,
+      "team": {
+        "id": 349,
+        "name": "Ipswich Town FC",
+        "shortName": "Ipswich Town",
+        "tla": "IPS",
+        "crest": "https://crests.football-data.org/349.png"
+      },
+      "playedGames": 17,
+      "form": "D,L,L,L,L",
+      "won": 3,
+      "draw": 4,
+      "lost": 10,
+      "points": 13,
+      "goalsFor": 18,
+      "goalsAgainst": 35,
+      "goalDifference": -17
+    },
+    {
+      "position": 19,
       "team": {
         "id": 354,
         "name": "Crystal Palace FC",
@@ -345,25 +364,6 @@
       "goalsFor": 22,
       "goalsAgainst": 38,
       "goalDifference": -16
-    },
-    {
-      "position": 19,
-      "team": {
-        "id": 349,
-        "name": "Ipswich Town FC",
-        "shortName": "Ipswich Town",
-        "tla": "IPS",
-        "crest": "https://crests.football-data.org/349.png"
-      },
-      "playedGames": 16,
-      "form": "L,L,L,L,D",
-      "won": 3,
-      "draw": 3,
-      "lost": 10,
-      "points": 12,
-      "goalsFor": 18,
-      "goalsAgainst": 35,
-      "goalDifference": -17
     },
     {
       "position": 20,
