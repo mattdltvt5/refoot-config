@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:26:38.412003Z",
+  "generated_at": "2026-12-27T21:01:55.425423Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -13,14 +13,14 @@
         "tla": "ARS",
         "crest": "https://crests.football-data.org/57.png"
       },
-      "playedGames": 16,
-      "form": "W,W,D,D,D",
+      "playedGames": 17,
+      "form": "D,W,W,D,D",
       "won": 11,
-      "draw": 4,
+      "draw": 5,
       "lost": 1,
-      "points": 37,
-      "goalsFor": 28,
-      "goalsAgainst": 14,
+      "points": 38,
+      "goalsFor": 29,
+      "goalsAgainst": 15,
       "goalDifference": 14
     },
     {
@@ -349,6 +349,25 @@
     {
       "position": 19,
       "team": {
+        "id": 354,
+        "name": "Crystal Palace FC",
+        "shortName": "Crystal Palace",
+        "tla": "CRY",
+        "crest": "https://crests.football-data.org/354.png"
+      },
+      "playedGames": 17,
+      "form": "D,D,W,D,L",
+      "won": 3,
+      "draw": 4,
+      "lost": 10,
+      "points": 13,
+      "goalsFor": 23,
+      "goalsAgainst": 39,
+      "goalDifference": -16
+    },
+    {
+      "position": 20,
+      "team": {
         "id": 349,
         "name": "Ipswich Town FC",
         "shortName": "Ipswich Town",
@@ -364,25 +383,6 @@
       "goalsFor": 18,
       "goalsAgainst": 35,
       "goalDifference": -17
-    },
-    {
-      "position": 20,
-      "team": {
-        "id": 354,
-        "name": "Crystal Palace FC",
-        "shortName": "Crystal Palace",
-        "tla": "CRY",
-        "crest": "https://crests.football-data.org/354.png"
-      },
-      "playedGames": 16,
-      "form": "D,W,D,L,L",
-      "won": 3,
-      "draw": 3,
-      "lost": 10,
-      "points": 12,
-      "goalsFor": 22,
-      "goalsAgainst": 38,
-      "goalDifference": -16
     }
   ]
 }

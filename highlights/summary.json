@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T20:56:23Z",
+  "generated_at": "2026-12-27T21:01:40Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1416,7 +1416,7 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 9,
+          "total": 10,
           "covered": 7,
           "matches": [
             {
@@ -1488,6 +1488,15 @@
               "match_id": 560703,
               "home": "Manchester United FC",
               "away": "Nottingham Forest FC",
+              "date": "2026-12-27",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560704,
+              "home": "Crystal Palace FC",
+              "away": "Arsenal FC",
               "date": "2026-12-27",
               "covered": false,
               "status": "finished",
