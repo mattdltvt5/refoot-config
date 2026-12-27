@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T23:56:18Z",
+  "generated_at": "2026-12-27T00:01:51Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1417,7 +1417,7 @@
           "gameweek": "GW17",
           "stem": "gameweek-17",
           "total": 7,
-          "covered": 6,
+          "covered": 7,
           "matches": [
             {
               "match_id": 560702,
@@ -1472,9 +1472,8 @@
               "home": "Newcastle United FC",
               "away": "Manchester City FC",
               "date": "2026-12-26",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             }
           ]
         }
