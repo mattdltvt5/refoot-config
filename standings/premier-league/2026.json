@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T17:56:48.520059Z",
+  "generated_at": "2026-12-27T18:31:45.803216Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -241,15 +241,15 @@
         "tla": "NOT",
         "crest": "https://crests.football-data.org/351.png"
       },
-      "playedGames": 16,
-      "form": "W,D,D,D,W",
+      "playedGames": 17,
+      "form": "L,W,D,D,D",
       "won": 4,
       "draw": 6,
-      "lost": 6,
+      "lost": 7,
       "points": 18,
       "goalsFor": 17,
-      "goalsAgainst": 21,
-      "goalDifference": -4
+      "goalsAgainst": 23,
+      "goalDifference": -6
     },
     {
       "position": 14,
@@ -311,6 +311,25 @@
     {
       "position": 17,
       "team": {
+        "id": 66,
+        "name": "Manchester United FC",
+        "shortName": "Man United",
+        "tla": "MUN",
+        "crest": "https://crests.football-data.org/66.png"
+      },
+      "playedGames": 17,
+      "form": "W,L,L,W,L",
+      "won": 3,
+      "draw": 5,
+      "lost": 9,
+      "points": 14,
+      "goalsFor": 23,
+      "goalsAgainst": 35,
+      "goalDifference": -12
+    },
+    {
+      "position": 18,
+      "team": {
         "id": 63,
         "name": "Fulham FC",
         "shortName": "Fulham",
@@ -328,7 +347,7 @@
       "goalDifference": -12
     },
     {
-      "position": 18,
+      "position": 19,
       "team": {
         "id": 349,
         "name": "Ipswich Town FC",
@@ -347,7 +366,7 @@
       "goalDifference": -17
     },
     {
-      "position": 19,
+      "position": 20,
       "team": {
         "id": 354,
         "name": "Crystal Palace FC",
@@ -364,25 +383,6 @@
       "goalsFor": 22,
       "goalsAgainst": 38,
       "goalDifference": -16
-    },
-    {
-      "position": 20,
-      "team": {
-        "id": 66,
-        "name": "Manchester United FC",
-        "shortName": "Man United",
-        "tla": "MUN",
-        "crest": "https://crests.football-data.org/66.png"
-      },
-      "playedGames": 16,
-      "form": "L,L,W,L,L",
-      "won": 2,
-      "draw": 5,
-      "lost": 9,
-      "points": 11,
-      "goalsFor": 21,
-      "goalsAgainst": 35,
-      "goalDifference": -14
     }
   ]
 }

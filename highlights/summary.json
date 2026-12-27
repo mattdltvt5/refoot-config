@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:26:22Z",
+  "generated_at": "2026-12-27T18:31:31Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1416,7 +1416,7 @@
         {
           "gameweek": "GW17",
           "stem": "gameweek-17",
-          "total": 8,
+          "total": 9,
           "covered": 7,
           "matches": [
             {
@@ -1479,6 +1479,15 @@
               "match_id": 560706,
               "home": "Coventry City FC",
               "away": "Chelsea FC",
+              "date": "2026-12-27",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560703,
+              "home": "Manchester United FC",
+              "away": "Nottingham Forest FC",
               "date": "2026-12-27",
               "covered": false,
               "status": "finished",
