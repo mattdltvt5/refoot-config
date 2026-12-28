@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T06:58:14Z",
+  "generated_at": "2026-12-28T20:16:35Z",
   "current_season": 2026,
   "resolved": {
     "2026": {
@@ -156,7 +156,7 @@
         },
         "Brentford FC": {
           "format": "undetermined",
-          "playlist_id": "PLOgEJiz3jFuc"
+          "playlist_id": "PLIlzILtxAfuI"
         }
       },
       "LaLiga": {
@@ -320,6 +320,13 @@
   "team_matcher_version": 4,
   "flags": [
     {
+      "competition": "Ligue 1",
+      "source": "Bein Sport US",
+      "mapped_id": "PL5dXR9bHuKvnWwEHClY5GL3QDzKEn4av_",
+      "reason": "no_confident_match_kept_last_known_good",
+      "owner_channel": "beIN SPORTS USA"
+    },
+    {
       "competition": "Champions League",
       "source": "TUDN USA",
       "mapped_id": "PLKl0099ohpvEAjUxyNv3YT9aV3FBeJ2Xz",
@@ -417,21 +424,6 @@
     },
     {
       "competition": "Champions League",
-      "team": "FK Shakhtar Donetsk",
-      "covered_via_other_tier": true
-    },
-    {
-      "competition": "Champions League",
-      "team": "Fenerbahçe SK",
-      "covered_via_other_tier": true
-    },
-    {
-      "competition": "Champions League",
-      "team": "LASK Linz",
-      "covered_via_other_tier": true
-    },
-    {
-      "competition": "Champions League",
       "team": "PAE AEK",
       "covered_via_other_tier": true
     },
@@ -444,12 +436,7 @@
       "competition": "Champions League",
       "team": "Viking FK",
       "covered_via_other_tier": true
-    },
-    {
-      "competition": "Champions League",
-      "team": "ŠK Slovan Bratislava",
-      "covered_via_other_tier": true
     }
   ],
-  "estimated_units": 232
+  "estimated_units": 233
 }
