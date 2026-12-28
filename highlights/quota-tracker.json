@@ -1,26 +1,38 @@
 {
   "schema_version": 2,
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "day_basis": "America/Los_Angeles",
-  "units_used": 525,
-  "last_updated": "2026-12-27T22:56:48Z",
+  "units_used": 145,
+  "last_updated": "2026-12-28T19:55:28Z",
   "jobs": {
-    "fetch-highlights": {
-      "units": 379,
-      "methods": {
-        "playlistItems.list": 376,
-        "videos.list": 3
-      }
-    },
     "gap-finder": {
-      "units": 146,
+      "units": 145,
       "methods": {
         "playlistItems.list": 144,
-        "videos.list": 2
+        "videos.list": 1
       }
     }
   },
   "history": {
+    "2026-12-27": {
+      "units_used": 525,
+      "jobs": {
+        "fetch-highlights": {
+          "units": 379,
+          "methods": {
+            "playlistItems.list": 376,
+            "videos.list": 3
+          }
+        },
+        "gap-finder": {
+          "units": 146,
+          "methods": {
+            "playlistItems.list": 144,
+            "videos.list": 2
+          }
+        }
+      }
+    },
     "2026-12-26": {
       "units_used": 1742,
       "jobs": {
@@ -280,33 +292,6 @@
           "methods": {
             "playlistItems.list": 264,
             "videos.list": 16
-          }
-        }
-      }
-    },
-    "2026-12-13": {
-      "units_used": 6330,
-      "jobs": {
-        "detect-alias-gaps": {
-          "units": 11,
-          "methods": {
-            "playlistItems.list": 10,
-            "playlists.list": 1
-          }
-        },
-        "fetch-highlights": {
-          "units": 6174,
-          "methods": {
-            "playlistItems.list": 5695,
-            "playlists.list": 359,
-            "videos.list": 120
-          }
-        },
-        "gap-finder": {
-          "units": 145,
-          "methods": {
-            "playlistItems.list": 144,
-            "videos.list": 1
           }
         }
       }
