@@ -2,9 +2,15 @@
   "schema_version": 2,
   "date": "2026-12-28",
   "day_basis": "America/Los_Angeles",
-  "units_used": 145,
-  "last_updated": "2026-12-28T19:55:28Z",
+  "units_used": 378,
+  "last_updated": "2026-12-28T20:16:37Z",
   "jobs": {
+    "discover-season-playlists": {
+      "units": 233,
+      "methods": {
+        "playlists.list": 233
+      }
+    },
     "gap-finder": {
       "units": 145,
       "methods": {
