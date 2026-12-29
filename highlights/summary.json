@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:26:31Z",
+  "generated_at": "2026-12-29T23:31:34Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1505,16 +1505,15 @@
           "gameweek": "GW18",
           "stem": "gameweek-18",
           "total": 3,
-          "covered": 1,
+          "covered": 2,
           "matches": [
             {
               "match_id": 560716,
               "home": "Hull City AFC",
               "away": "Leeds United FC",
               "date": "2026-12-29",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560719,
