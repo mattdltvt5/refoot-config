@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T22:06:40.991021Z",
+  "generated_at": "2026-12-29T22:11:52.046538Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -26,6 +26,25 @@
     {
       "position": 2,
       "team": {
+        "id": 65,
+        "name": "Manchester City FC",
+        "shortName": "Man City",
+        "tla": "MCI",
+        "crest": "https://crests.football-data.org/65.png"
+      },
+      "playedGames": 18,
+      "form": "D,W,W,D,D",
+      "won": 10,
+      "draw": 5,
+      "lost": 3,
+      "points": 35,
+      "goalsFor": 34,
+      "goalsAgainst": 22,
+      "goalDifference": 12
+    },
+    {
+      "position": 3,
+      "team": {
         "id": 397,
         "name": "Brighton & Hove Albion FC",
         "shortName": "Brighton Hove",
@@ -41,25 +60,6 @@
       "goalsFor": 37,
       "goalsAgainst": 12,
       "goalDifference": 25
-    },
-    {
-      "position": 3,
-      "team": {
-        "id": 65,
-        "name": "Manchester City FC",
-        "shortName": "Man City",
-        "tla": "MCI",
-        "crest": "https://crests.football-data.org/65.png"
-      },
-      "playedGames": 17,
-      "form": "W,W,D,D,W",
-      "won": 10,
-      "draw": 4,
-      "lost": 3,
-      "points": 34,
-      "goalsFor": 34,
-      "goalsAgainst": 22,
-      "goalDifference": 12
     },
     {
       "position": 4,
@@ -235,6 +235,25 @@
     {
       "position": 13,
       "team": {
+        "id": 62,
+        "name": "Everton FC",
+        "shortName": "Everton",
+        "tla": "EVE",
+        "crest": "https://crests.football-data.org/62.png"
+      },
+      "playedGames": 18,
+      "form": "D,L,L,L,D",
+      "won": 4,
+      "draw": 7,
+      "lost": 7,
+      "points": 19,
+      "goalsFor": 18,
+      "goalsAgainst": 25,
+      "goalDifference": -7
+    },
+    {
+      "position": 14,
+      "team": {
         "id": 351,
         "name": "Nottingham Forest FC",
         "shortName": "Nottingham",
@@ -250,25 +269,6 @@
       "goalsFor": 17,
       "goalsAgainst": 23,
       "goalDifference": -6
-    },
-    {
-      "position": 14,
-      "team": {
-        "id": 62,
-        "name": "Everton FC",
-        "shortName": "Everton",
-        "tla": "EVE",
-        "crest": "https://crests.football-data.org/62.png"
-      },
-      "playedGames": 17,
-      "form": "L,L,L,D,L",
-      "won": 4,
-      "draw": 6,
-      "lost": 7,
-      "points": 18,
-      "goalsFor": 18,
-      "goalsAgainst": 25,
-      "goalDifference": -7
     },
     {
       "position": 15,
