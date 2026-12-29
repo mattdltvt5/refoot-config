@@ -1,32 +1,44 @@
 {
   "schema_version": 2,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "day_basis": "America/Los_Angeles",
-  "units_used": 658,
-  "last_updated": "2026-12-28T20:40:20Z",
+  "units_used": 145,
+  "last_updated": "2026-12-29T17:02:42Z",
   "jobs": {
-    "discover-season-playlists": {
-      "units": 233,
-      "methods": {
-        "playlists.list": 233
-      }
-    },
     "gap-finder": {
       "units": 145,
       "methods": {
         "playlistItems.list": 144,
         "videos.list": 1
       }
-    },
-    "source-health-scan": {
-      "units": 280,
-      "methods": {
-        "playlistItems.list": 268,
-        "videos.list": 12
-      }
     }
   },
   "history": {
+    "2026-12-28": {
+      "units_used": 658,
+      "jobs": {
+        "discover-season-playlists": {
+          "units": 233,
+          "methods": {
+            "playlists.list": 233
+          }
+        },
+        "gap-finder": {
+          "units": 145,
+          "methods": {
+            "playlistItems.list": 144,
+            "videos.list": 1
+          }
+        },
+        "source-health-scan": {
+          "units": 280,
+          "methods": {
+            "playlistItems.list": 268,
+            "videos.list": 12
+          }
+        }
+      }
+    },
     "2026-12-27": {
       "units_used": 525,
       "jobs": {
@@ -272,39 +284,6 @@
           "methods": {
             "playlistItems.list": 144,
             "videos.list": 1
-          }
-        }
-      }
-    },
-    "2026-12-14": {
-      "units_used": 1034,
-      "jobs": {
-        "discover-season-playlists": {
-          "units": 232,
-          "methods": {
-            "playlists.list": 232
-          }
-        },
-        "fetch-highlights": {
-          "units": 377,
-          "methods": {
-            "playlistItems.list": 337,
-            "playlists.list": 27,
-            "videos.list": 13
-          }
-        },
-        "gap-finder": {
-          "units": 145,
-          "methods": {
-            "playlistItems.list": 144,
-            "videos.list": 1
-          }
-        },
-        "source-health-scan": {
-          "units": 280,
-          "methods": {
-            "playlistItems.list": 264,
-            "videos.list": 16
           }
         }
       }
