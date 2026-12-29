@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:11:56Z",
+  "generated_at": "2026-12-29T23:21:30Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1505,7 +1505,7 @@
           "gameweek": "GW18",
           "stem": "gameweek-18",
           "total": 3,
-          "covered": 0,
+          "covered": 1,
           "matches": [
             {
               "match_id": 560716,
@@ -1521,9 +1521,8 @@
               "home": "Tottenham Hotspur FC",
               "away": "Brighton & Hove Albion FC",
               "date": "2026-12-29",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560720,
