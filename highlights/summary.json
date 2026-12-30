@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:21:44Z",
+  "generated_at": "2026-12-30T22:26:43Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1504,7 +1504,7 @@
         {
           "gameweek": "GW18",
           "stem": "gameweek-18",
-          "total": 9,
+          "total": 10,
           "covered": 3,
           "matches": [
             {
@@ -1580,6 +1580,15 @@
               "match_id": 560718,
               "home": "Ipswich Town FC",
               "away": "Chelsea FC",
+              "date": "2026-12-30",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560714,
+              "home": "Aston Villa FC",
+              "away": "Liverpool FC",
               "date": "2026-12-30",
               "covered": false,
               "status": "finished",
