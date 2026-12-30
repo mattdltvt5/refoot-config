@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:06:42.605274Z",
+  "generated_at": "2026-12-30T22:12:03.744729Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -121,6 +121,25 @@
     {
       "position": 7,
       "team": {
+        "id": 61,
+        "name": "Chelsea FC",
+        "shortName": "Chelsea",
+        "tla": "CHE",
+        "crest": "https://crests.football-data.org/61.png"
+      },
+      "playedGames": 18,
+      "form": "W,W,L,D,W",
+      "won": 9,
+      "draw": 2,
+      "lost": 7,
+      "points": 29,
+      "goalsFor": 37,
+      "goalsAgainst": 30,
+      "goalDifference": 7
+    },
+    {
+      "position": 8,
+      "team": {
         "id": 58,
         "name": "Aston Villa FC",
         "shortName": "Aston Villa",
@@ -136,25 +155,6 @@
       "goalsFor": 31,
       "goalsAgainst": 23,
       "goalDifference": 8
-    },
-    {
-      "position": 8,
-      "team": {
-        "id": 61,
-        "name": "Chelsea FC",
-        "shortName": "Chelsea",
-        "tla": "CHE",
-        "crest": "https://crests.football-data.org/61.png"
-      },
-      "playedGames": 17,
-      "form": "W,L,D,W,W",
-      "won": 8,
-      "draw": 2,
-      "lost": 7,
-      "points": 26,
-      "goalsFor": 33,
-      "goalsAgainst": 30,
-      "goalDifference": 3
     },
     {
       "position": 9,
@@ -349,25 +349,6 @@
     {
       "position": 19,
       "team": {
-        "id": 349,
-        "name": "Ipswich Town FC",
-        "shortName": "Ipswich Town",
-        "tla": "IPS",
-        "crest": "https://crests.football-data.org/349.png"
-      },
-      "playedGames": 17,
-      "form": "D,L,L,L,L",
-      "won": 3,
-      "draw": 4,
-      "lost": 10,
-      "points": 13,
-      "goalsFor": 18,
-      "goalsAgainst": 35,
-      "goalDifference": -17
-    },
-    {
-      "position": 20,
-      "team": {
         "id": 354,
         "name": "Crystal Palace FC",
         "shortName": "Crystal Palace",
@@ -383,6 +364,25 @@
       "goalsFor": 23,
       "goalsAgainst": 41,
       "goalDifference": -18
+    },
+    {
+      "position": 20,
+      "team": {
+        "id": 349,
+        "name": "Ipswich Town FC",
+        "shortName": "Ipswich Town",
+        "tla": "IPS",
+        "crest": "https://crests.football-data.org/349.png"
+      },
+      "playedGames": 18,
+      "form": "L,D,L,L,L",
+      "won": 3,
+      "draw": 4,
+      "lost": 11,
+      "points": 13,
+      "goalsFor": 18,
+      "goalsAgainst": 39,
+      "goalDifference": -21
     }
   ]
 }
