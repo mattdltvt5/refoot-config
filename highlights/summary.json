@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:11:49Z",
+  "generated_at": "2026-12-30T22:16:38Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1504,7 +1504,7 @@
         {
           "gameweek": "GW18",
           "stem": "gameweek-18",
-          "total": 8,
+          "total": 9,
           "covered": 3,
           "matches": [
             {
@@ -1571,6 +1571,15 @@
               "match_id": 560721,
               "home": "Crystal Palace FC",
               "away": "AFC Bournemouth",
+              "date": "2026-12-30",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560718,
+              "home": "Ipswich Town FC",
+              "away": "Chelsea FC",
               "date": "2026-12-30",
               "covered": false,
               "status": "finished",
