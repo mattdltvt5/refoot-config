@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:36:28Z",
+  "generated_at": "2026-12-30T21:41:29Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1504,7 +1504,7 @@
         {
           "gameweek": "GW18",
           "stem": "gameweek-18",
-          "total": 7,
+          "total": 8,
           "covered": 3,
           "matches": [
             {
@@ -1562,6 +1562,15 @@
               "match_id": 560715,
               "home": "Newcastle United FC",
               "away": "Nottingham Forest FC",
+              "date": "2026-12-30",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560721,
+              "home": "Crystal Palace FC",
+              "away": "AFC Bournemouth",
               "date": "2026-12-30",
               "covered": false,
               "status": "finished",
