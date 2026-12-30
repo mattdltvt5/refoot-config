@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T21:26:20Z",
+  "generated_at": "2026-12-30T21:31:38Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1504,7 +1504,7 @@
         {
           "gameweek": "GW18",
           "stem": "gameweek-18",
-          "total": 3,
+          "total": 5,
           "covered": 3,
           "matches": [
             {
@@ -1530,6 +1530,24 @@
               "date": "2026-12-29",
               "covered": true,
               "status": "finished"
+            },
+            {
+              "match_id": 560712,
+              "home": "Fulham FC",
+              "away": "Arsenal FC",
+              "date": "2026-12-30",
+              "covered": false,
+              "status": "finished",
+              "pending": true
+            },
+            {
+              "match_id": 560717,
+              "home": "Manchester United FC",
+              "away": "Sunderland AFC",
+              "date": "2026-12-30",
+              "covered": false,
+              "status": "finished",
+              "pending": true
             }
           ]
         }

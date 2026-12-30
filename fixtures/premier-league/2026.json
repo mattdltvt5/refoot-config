@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2026-12-30T21:26:19Z",
+  "generated_at": "2026-12-30T21:31:34Z",
   "fixtures": [
     {
       "match_id": 560542,
@@ -5389,12 +5389,13 @@
         "fullTime": {
           "home": 1,
           "away": 2
-        }
+        },
+        "winner": "AWAY_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-30T19:30:00Z",
-      "lastUpdated": "2026-12-30T21:24:00Z"
+      "lastUpdated": "2026-12-30T21:27:44Z"
     },
     {
       "match_id": 560713,
@@ -5424,7 +5425,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-30T19:30:00Z",
-      "lastUpdated": "2026-12-30T21:24:32Z"
+      "lastUpdated": "2026-12-30T21:28:48Z"
     },
     {
       "match_id": 560715,
@@ -5454,7 +5455,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-30T19:30:00Z",
-      "lastUpdated": "2026-12-30T21:23:28Z"
+      "lastUpdated": "2026-12-30T21:28:48Z"
     },
     {
       "match_id": 560717,
@@ -5479,12 +5480,13 @@
         "fullTime": {
           "home": 2,
           "away": 0
-        }
+        },
+        "winner": "HOME_TEAM"
       },
-      "status": "IN_PLAY",
-      "status_normalized": "live",
+      "status": "FINISHED",
+      "status_normalized": "finished",
       "utcDate": "2026-12-30T19:30:00Z",
-      "lastUpdated": "2026-12-30T21:23:28Z"
+      "lastUpdated": "2026-12-30T21:27:44Z"
     },
     {
       "match_id": 560721,
@@ -5514,7 +5516,7 @@
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-30T19:30:00Z",
-      "lastUpdated": "2026-12-30T21:24:32Z"
+      "lastUpdated": "2026-12-30T21:27:44Z"
     },
     {
       "match_id": 560714,
@@ -5568,13 +5570,13 @@
       "score": {
         "fullTime": {
           "home": 0,
-          "away": 1
+          "away": 2
         }
       },
       "status": "IN_PLAY",
       "status_normalized": "live",
       "utcDate": "2026-12-30T20:15:00Z",
-      "lastUpdated": "2026-12-30T21:24:32Z"
+      "lastUpdated": "2026-12-30T21:29:20Z"
     },
     {
       "match_id": 560724,
