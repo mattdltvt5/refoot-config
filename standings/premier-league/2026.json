@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:16:53.606692Z",
+  "generated_at": "2026-12-30T22:21:58.106892Z",
   "competition": "Premier League",
   "slug": "premier-league",
   "season": 2026,
@@ -64,6 +64,25 @@
     {
       "position": 4,
       "team": {
+        "id": 64,
+        "name": "Liverpool FC",
+        "shortName": "Liverpool",
+        "tla": "LIV",
+        "crest": "https://crests.football-data.org/64.png"
+      },
+      "playedGames": 18,
+      "form": "W,D,W,D,L",
+      "won": 9,
+      "draw": 6,
+      "lost": 3,
+      "points": 33,
+      "goalsFor": 29,
+      "goalsAgainst": 19,
+      "goalDifference": 10
+    },
+    {
+      "position": 5,
+      "team": {
         "id": 341,
         "name": "Leeds United FC",
         "shortName": "Leeds United",
@@ -79,25 +98,6 @@
       "goalsFor": 27,
       "goalsAgainst": 14,
       "goalDifference": 13
-    },
-    {
-      "position": 5,
-      "team": {
-        "id": 64,
-        "name": "Liverpool FC",
-        "shortName": "Liverpool",
-        "tla": "LIV",
-        "crest": "https://crests.football-data.org/64.png"
-      },
-      "playedGames": 17,
-      "form": "D,W,D,L,W",
-      "won": 8,
-      "draw": 6,
-      "lost": 3,
-      "points": 30,
-      "goalsFor": 24,
-      "goalsAgainst": 17,
-      "goalDifference": 7
     },
     {
       "position": 6,
@@ -146,15 +146,15 @@
         "tla": "AVL",
         "crest": "https://crests.football-data.org/58.png"
       },
-      "playedGames": 17,
-      "form": "W,W,W,D,W",
+      "playedGames": 18,
+      "form": "L,W,W,W,D",
       "won": 7,
       "draw": 7,
-      "lost": 3,
+      "lost": 4,
       "points": 28,
-      "goalsFor": 31,
-      "goalsAgainst": 23,
-      "goalDifference": 8
+      "goalsFor": 33,
+      "goalsAgainst": 28,
+      "goalDifference": 5
     },
     {
       "position": 9,
