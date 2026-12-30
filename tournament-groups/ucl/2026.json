@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-30T11:21:33.087480Z",
+  "generated_at": "2026-12-30T11:26:33.862820Z",
   "slug": "ucl",
   "standings": [
     {
       "stage": "LEAGUE_STAGE",
       "type": "TOTAL",
-      "group": "League phase",
+      "group": null,
       "table": [
         {
           "position": 1,
@@ -409,25 +409,6 @@
         {
           "position": 22,
           "team": {
-            "id": 2016,
-            "name": "LASK Linz",
-            "shortName": "LASK",
-            "tla": "LIN",
-            "crest": "https://crests.football-data.org/2016.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 12,
-          "goalsAgainst": 12,
-          "goalDifference": 0
-        },
-        {
-          "position": 23,
-          "team": {
             "id": 10,
             "name": "VfB Stuttgart",
             "shortName": "Stuttgart",
@@ -442,6 +423,25 @@
           "points": 7,
           "goalsFor": 7,
           "goalsAgainst": 7,
+          "goalDifference": 0
+        },
+        {
+          "position": 22,
+          "team": {
+            "id": 2016,
+            "name": "LASK Linz",
+            "shortName": "LASK",
+            "tla": "LIN",
+            "crest": "https://crests.football-data.org/2016.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 12,
+          "goalsAgainst": 12,
           "goalDifference": 0
         },
         {
@@ -466,25 +466,6 @@
         {
           "position": 25,
           "team": {
-            "id": 113,
-            "name": "SSC Napoli",
-            "shortName": "Napoli",
-            "tla": "NAP",
-            "crest": "https://crests.football-data.org/113.png"
-          },
-          "playedGames": 6,
-          "form": null,
-          "won": 2,
-          "draw": 1,
-          "lost": 3,
-          "points": 7,
-          "goalsFor": 10,
-          "goalsAgainst": 14,
-          "goalDifference": -4
-        },
-        {
-          "position": 26,
-          "team": {
             "id": 721,
             "name": "RB Leipzig",
             "shortName": "RB Leipzig",
@@ -502,7 +483,26 @@
           "goalDifference": -4
         },
         {
-          "position": 27,
+          "position": 25,
+          "team": {
+            "id": 113,
+            "name": "SSC Napoli",
+            "shortName": "Napoli",
+            "tla": "NAP",
+            "crest": "https://crests.football-data.org/113.png"
+          },
+          "playedGames": 6,
+          "form": null,
+          "won": 2,
+          "draw": 1,
+          "lost": 3,
+          "points": 7,
+          "goalsFor": 10,
+          "goalsAgainst": 14,
+          "goalDifference": -4
+        },
+        {
+          "position": 25,
           "team": {
             "id": 521,
             "name": "Lille OSC",
@@ -659,7 +659,7 @@
             "id": 10233,
             "name": "Sabah FK",
             "shortName": "Sabah FK",
-            "tla": "SAB",
+            "tla": null,
             "crest": "https://crests.football-data.org/10233.png"
           },
           "playedGames": 6,
