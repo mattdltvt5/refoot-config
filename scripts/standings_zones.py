@@ -12,8 +12,10 @@ Shape (README "Standings zones")::
         "teams": 20,
         "standings_zones": {"default": [zone, ...], "2026": [zone, ...]}}}}
 
-zone: {"id", "label", "from", "to", "conditional", "note"?}. Season keys are a
-season's start year ("2026" = 2026/27) or "default".
+zone: {"id", "label", "from", "to", "conditional", "note"?, "rules"?}. rules: [{"if",
+"then", "detail"?}, ...], the note as one if / then per row; it needs a note too,
+which older app versions show. Season keys are a season's start year ("2026" =
+2026/27) or "default".
 """
 
 from __future__ import annotations
@@ -37,6 +39,30 @@ def load(path: Path = ZONES_PATH) -> dict:
 def _season_ok(key) -> bool:
     return key == "default" or (isinstance(key, str) and key.isdigit() and len(key) == 4
                                 and 1990 <= int(key) <= 2100)
+
+
+def _rules_problems(z: dict) -> list[str]:
+    """What is wrong with a zone's "rules" (one if / then per row)."""
+    rules = z["rules"]
+    if not isinstance(rules, list) or not rules:
+        return ["rules must be a non-empty list"]
+    out = []
+    if z.get("conditional") is not True:
+        out.append("rules belong to a conditional zone")
+    if not isinstance(z.get("note"), str) or not z["note"].strip():
+        out.append("rules need a note too (older app versions show it)")
+    for i, r in enumerate(rules):
+        if not isinstance(r, dict):
+            out.append(f"rules[{i}] is not an object")
+            continue
+        for k in ("if", "then"):
+            if not isinstance(r.get(k), str) or not r[k].strip():
+                out.append(f"rules[{i}] needs a '{k}' text")
+        if "detail" in r and (not isinstance(r["detail"], str) or not r["detail"].strip()):
+            out.append(f"rules[{i}]: detail must be text")
+        if set(r) - {"if", "then", "detail"}:
+            out.append(f"rules[{i}] has unknown keys {sorted(set(r) - {'if', 'then', 'detail'})}")
+    return out
 
 
 def problems(data: dict) -> list[str]:
@@ -99,6 +125,8 @@ def problems(data: dict) -> list[str]:
                     base.append((a, b, z.get("label")))
                 if "note" in z and not isinstance(z["note"], str):
                     out.append(f"{at}: note must be text")
+                if "rules" in z:
+                    out += [f"{at}: {p}" for p in _rules_problems(z)]
     return out
 
 

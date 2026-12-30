@@ -64,6 +64,7 @@ class FileTests(unittest.TestCase):
                     if z["conditional"]:
                         with self.subTest(slug=slug, season=season, zone=z["label"]):
                             self.assertTrue(z.get("note", "").strip())
+                            self.assertTrue(z.get("rules"), "one if / then per row")
 
     def test_default_is_never_conditional(self):
         # A season without its own list must not present an undecided place.
@@ -104,6 +105,20 @@ class FileTests(unittest.TestCase):
                 [eps] = [z for z in self.zones(slug, "2026") if z["conditional"] and z["id"] == "ucl"]
                 self.assertIn("Europa League and Conference League places also move down one",
                               eps["note"])
+                self.assertEqual([r["then"] for r in eps["rules"]], [
+                    "5th place gets a Champions League place",
+                    "The extra place drops to 6th",
+                    "Europa League and Conference League places move down one"])
+
+    def test_2026_cup_rules_name_the_same_cup_and_competition_as_the_note(self):
+        for slug in LEAGUES:
+            for z in self.zones(slug, "2026"):
+                if not z["conditional"] or z["id"] == "ucl":
+                    continue
+                with self.subTest(slug=slug, zone=z["label"]):
+                    [rule] = z["rules"]
+                    self.assertTrue(z["note"].startswith(rule["if"] + ", its "))
+                    self.assertIn(f"Its {z['label']} place passes", rule["then"])
 
     # ── 2025/26: finished and fully resolved (checked against the 2026/27 entrants) ──
 
@@ -192,6 +207,21 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(any("no 'default'" in p for p in ps))
         self.assertTrue(any("unknown id" in p for p in ps))
         self.assertTrue(any("bad range" in p for p in ps))
+
+    def test_rules_need_if_then_and_a_note(self):
+        d = copy.deepcopy(self.good)
+        z = self.zones(d)[1]
+        z["rules"] = [{"if": "If a", "then": "b", "detail": "c"}, {"if": "If d", "then": "e"}]
+        self.assertEqual(standings_zones.problems(d), [])
+        for bad, says in (([], "non-empty list"), ([{"if": "If a"}], "'then'"), (["x"], "not an object"),
+                          ([{"if": "If a", "then": "b", "detail": ""}], "detail"),
+                          ([{"if": "If a", "then": "b", "than": "c"}], "unknown keys")):
+            with self.subTest(says=says):
+                z["rules"] = bad
+                self.assertTrue(any(says in p for p in standings_zones.problems(d)))
+        z["rules"] = [{"if": "If a", "then": "b"}]
+        del z["note"]
+        self.assertTrue(any("need a note" in p for p in standings_zones.problems(d)))
 
     def test_check_table(self):
         d = copy.deepcopy(self.good)

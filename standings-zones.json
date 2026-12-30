@@ -1,5 +1,5 @@
 {
-  "_comment": "Standings zones per competition, read by the app's Standings (table markers, season chart bands and legend, team-picker shortcuts). standings_zones is keyed by season start year ('2026' = 2026/27) with a 'default' fallback for seasons not listed. Positions are inclusive. conditional: true = a place that depends on something not settled by league position (European Performance Spot, a domestic cup winner already qualifying); note says what. Base (non-conditional) zones never overlap. Schema and the yearly update: README 'Standings zones'. Validated by scripts/standings_zones.py.",
+  "_comment": "Standings zones per competition, read by the app's Standings (table markers, season chart bands and legend, team-picker shortcuts). standings_zones is keyed by season start year ('2026' = 2026/27) with a 'default' fallback for seasons not listed. Positions are inclusive. conditional: true = a place that depends on something not settled by league position (European Performance Spot, a domestic cup winner already qualifying); note says what in one text (older app versions), rules says it as one if / then per row (what the app shows; detail is optional). Keep the two in step. Base (non-conditional) zones never overlap. Schema and the yearly update: README 'Standings zones'. Validated by scripts/standings_zones.py.",
   "version": 2,
   "competitions": {
     "premier-league": {
@@ -18,10 +18,10 @@
         ],
         "2026": [
           {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
-          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If England earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one."},
+          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If England earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one.", "rules": [{"if": "If England earns a European Performance Spot", "detail": "For the top two countries in this season's UEFA club coefficients", "then": "5th place gets a Champions League place"}, {"if": "If the team in 5th also wins the Champions League or Europa League", "then": "The extra place drops to 6th"}, {"if": "If the extra place is earned", "then": "Europa League and Conference League places move down one"}]},
           {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
-          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the FA Cup winner already qualifies through the league, its Europa League place passes to the next team in the table."},
-          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the EFL Cup winner already qualifies through the league, its Conference League place passes to the next team in the table. Enters the play-off round."},
+          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the FA Cup winner already qualifies through the league, its Europa League place passes to the next team in the table.", "rules": [{"if": "If the FA Cup winner already qualifies through the league", "then": "Its Europa League place passes to the next team in the table"}]},
+          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the EFL Cup winner already qualifies through the league, its Conference League place passes to the next team in the table. Enters the play-off round.", "rules": [{"if": "If the EFL Cup winner already qualifies through the league", "then": "Its Conference League place passes to the next team in the table, and enters the play-off round"}]},
           {"id": "relegation", "label": "Relegation", "from": 18, "to": 20, "conditional": false}
         ]
       }
@@ -43,11 +43,11 @@
         ],
         "2026": [
           {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
-          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Spain earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one."},
+          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Spain earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one.", "rules": [{"if": "If Spain earns a European Performance Spot", "detail": "For the top two countries in this season's UEFA club coefficients", "then": "5th place gets a Champions League place"}, {"if": "If the team in 5th also wins the Champions League or Europa League", "then": "The extra place drops to 6th"}, {"if": "If the extra place is earned", "then": "Europa League and Conference League places move down one"}]},
           {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
           {"id": "uecl", "label": "Conference League", "from": 6, "to": 6, "conditional": false},
-          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Copa del Rey winner already qualifies through the league, its Europa League place passes to the next team in the table."},
-          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Copa del Rey winner already qualifies through the league, its Conference League place passes to the next team in the table."},
+          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Copa del Rey winner already qualifies through the league, its Europa League place passes to the next team in the table.", "rules": [{"if": "If the Copa del Rey winner already qualifies through the league", "then": "Its Europa League place passes to the next team in the table"}]},
+          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Copa del Rey winner already qualifies through the league, its Conference League place passes to the next team in the table.", "rules": [{"if": "If the Copa del Rey winner already qualifies through the league", "then": "Its Conference League place passes to the next team in the table"}]},
           {"id": "relegation", "label": "Relegation", "from": 18, "to": 20, "conditional": false}
         ]
       }
@@ -69,11 +69,11 @@
         ],
         "2026": [
           {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
-          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Italy earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one."},
+          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Italy earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one.", "rules": [{"if": "If Italy earns a European Performance Spot", "detail": "For the top two countries in this season's UEFA club coefficients", "then": "5th place gets a Champions League place"}, {"if": "If the team in 5th also wins the Champions League or Europa League", "then": "The extra place drops to 6th"}, {"if": "If the extra place is earned", "then": "Europa League and Conference League places move down one"}]},
           {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
           {"id": "uecl", "label": "Conference League", "from": 6, "to": 6, "conditional": false},
-          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Coppa Italia winner already qualifies through the league, its Europa League place passes to the next team in the table."},
-          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Coppa Italia winner already qualifies through the league, its Conference League place passes to the next team in the table."},
+          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Coppa Italia winner already qualifies through the league, its Europa League place passes to the next team in the table.", "rules": [{"if": "If the Coppa Italia winner already qualifies through the league", "then": "Its Europa League place passes to the next team in the table"}]},
+          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Coppa Italia winner already qualifies through the league, its Conference League place passes to the next team in the table.", "rules": [{"if": "If the Coppa Italia winner already qualifies through the league", "then": "Its Conference League place passes to the next team in the table"}]},
           {"id": "relegation", "label": "Relegation", "from": 18, "to": 20, "conditional": false}
         ]
       }
@@ -97,11 +97,11 @@
         ],
         "2026": [
           {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
-          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Germany earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one."},
+          {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true, "note": "If Germany earns a European Performance Spot (top two associations in this season's UEFA club coefficients). If the team in 5th also wins the Champions League or Europa League, the spot drops one place. If the spot is earned, the Europa League and Conference League places also move down one.", "rules": [{"if": "If Germany earns a European Performance Spot", "detail": "For the top two countries in this season's UEFA club coefficients", "then": "5th place gets a Champions League place"}, {"if": "If the team in 5th also wins the Champions League or Europa League", "then": "The extra place drops to 6th"}, {"if": "If the extra place is earned", "then": "Europa League and Conference League places move down one"}]},
           {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
           {"id": "uecl", "label": "Conference League", "from": 6, "to": 6, "conditional": false},
-          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the DFB-Pokal winner already qualifies through the league, its Europa League place passes to the next team in the table."},
-          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the DFB-Pokal winner already qualifies through the league, its Conference League place passes to the next team in the table."},
+          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the DFB-Pokal winner already qualifies through the league, its Europa League place passes to the next team in the table.", "rules": [{"if": "If the DFB-Pokal winner already qualifies through the league", "then": "Its Europa League place passes to the next team in the table"}]},
+          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the DFB-Pokal winner already qualifies through the league, its Conference League place passes to the next team in the table.", "rules": [{"if": "If the DFB-Pokal winner already qualifies through the league", "then": "Its Conference League place passes to the next team in the table"}]},
           {"id": "relegation_playoff", "label": "Relegation play-off", "from": 16, "to": 16, "conditional": false},
           {"id": "relegation", "label": "Relegation", "from": 17, "to": 18, "conditional": false}
         ]
@@ -129,11 +129,11 @@
         "2026": [
           {"id": "ucl", "label": "Champions League", "from": 1, "to": 3, "conditional": false},
           {"id": "ucl_qual", "label": "Champions League qualifying", "from": 4, "to": 4, "conditional": false},
-          {"id": "ucl", "label": "Champions League", "from": 4, "to": 4, "conditional": true, "note": "If France earns a European Performance Spot, 4th goes straight to the league phase instead of qualifying."},
+          {"id": "ucl", "label": "Champions League", "from": 4, "to": 4, "conditional": true, "note": "If France earns a European Performance Spot, 4th goes straight to the league phase instead of qualifying.", "rules": [{"if": "If France earns a European Performance Spot", "detail": "For the top two countries in this season's UEFA club coefficients", "then": "4th place goes straight to the league phase instead of qualifying"}]},
           {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
           {"id": "uecl", "label": "Conference League", "from": 6, "to": 6, "conditional": false},
-          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Coupe de France winner already qualifies through the league, its Europa League place passes to the next team in the table."},
-          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Coupe de France winner already qualifies through the league, its Conference League place passes to the next team in the table."},
+          {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the Coupe de France winner already qualifies through the league, its Europa League place passes to the next team in the table.", "rules": [{"if": "If the Coupe de France winner already qualifies through the league", "then": "Its Europa League place passes to the next team in the table"}]},
+          {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the Coupe de France winner already qualifies through the league, its Conference League place passes to the next team in the table.", "rules": [{"if": "If the Coupe de France winner already qualifies through the league", "then": "Its Conference League place passes to the next team in the table"}]},
           {"id": "relegation_playoff", "label": "Relegation play-off", "from": 16, "to": 16, "conditional": false},
           {"id": "relegation", "label": "Relegation", "from": 17, "to": 18, "conditional": false}
         ]

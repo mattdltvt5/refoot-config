@@ -4,6 +4,13 @@ Data pipeline and remote configuration for **ReFoot**, the Flutter web app (`ref
 
 ## Recent changes
 
+### Standings zones: each condition as its own rule (2026-12-30)
+
+- Every "possible" place in `standings-zones.json` now also has `rules`: one `{"if", "then", "detail"?}` per
+  condition. The app's explanation panel shows one rule per row. `note` stays, because older app versions show it.
+- `scripts/standings_zones.py` checks the shape; `scripts/tests/test_standings_zones.py` checks that every conditional
+  zone has rules. Schema: "Standings zones" below.
+
 ### Web Admin: second pass over every page after the component swap (2026-12-22)
 
 - **Password fields**: the focus ring is whole again. The show / hide button beside the field covered its right edge.
@@ -1792,7 +1799,9 @@ they always agree. `standings-zones.json` (repo root) holds the lists, keyed by 
     "2026": [
       {"id": "ucl", "label": "Champions League", "from": 1, "to": 4, "conditional": false},
       {"id": "ucl", "label": "Champions League", "from": 5, "to": 5, "conditional": true,
-       "note": "If England earns a European Performance Spot ..."},
+       "note": "If England earns a European Performance Spot ...",
+       "rules": [{"if": "If England earns a European Performance Spot", "detail": "For the top two countries ...",
+                  "then": "5th place gets a Champions League place"}, ...]},
       {"id": "uel", "label": "Europa League", "from": 5, "to": 5, "conditional": false},
       {"id": "uel", "label": "Europa League", "from": 6, "to": 6, "conditional": true, "note": "If the FA Cup winner ..."},
       {"id": "uecl", "label": "Conference League", "from": 7, "to": 7, "conditional": true, "note": "If the EFL Cup winner ..."},
@@ -1806,7 +1815,10 @@ they always agree. `standings-zones.json` (repo root) holds the lists, keyed by 
   (EPS: the two associations with the best club coefficients that season get one more Champions League place;
   if the team in that place also wins the Champions League or Europa League, it drops one place), or a domestic
   cup winner that already qualifies through the league, so its place passes down the table. `note` says which;
-  the app shows it lighter, as "(possible)", with the note on tap. A conditional zone may sit on a base zone's
+  the app shows it lighter, as "(possible)", and explains it on tap. `rules` is the same explanation as one row
+  per condition: `if` (shown in bold), an optional `detail` (smaller, under it) and `then` (what happens). The app
+  shows `rules` when they are there and `note` otherwise; app versions before 2026-12-30 read only `note`, so edit
+  both together. A conditional zone may sit on a base zone's
   place (Premier League 5th: base Europa League, possible Champions League); base zones never overlap.
 - **`teams`**: the competition's table size (18 for the Bundesliga and Ligue 1). The app sizes the chart from the
   table itself; the pipeline checks the two agree.
