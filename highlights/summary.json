@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:46:22Z",
+  "generated_at": "2026-12-31T01:02:08Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1505,7 +1505,7 @@
           "gameweek": "GW18",
           "stem": "gameweek-18",
           "total": 10,
-          "covered": 9,
+          "covered": 10,
           "matches": [
             {
               "match_id": 560716,
@@ -1568,9 +1568,8 @@
               "home": "Crystal Palace FC",
               "away": "AFC Bournemouth",
               "date": "2026-12-30",
-              "covered": false,
-              "status": "finished",
-              "pending": true
+              "covered": true,
+              "status": "finished"
             },
             {
               "match_id": 560718,
