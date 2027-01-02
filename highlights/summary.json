@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:41:20Z",
+  "generated_at": "2027-01-02T01:16:39Z",
   "competitions": [
     {
       "competition": "Premier League",
@@ -1584,6 +1584,22 @@
               "home": "Aston Villa FC",
               "away": "Liverpool FC",
               "date": "2026-12-30",
+              "covered": true,
+              "status": "finished"
+            }
+          ]
+        },
+        {
+          "gameweek": "GW19",
+          "stem": "gameweek-19",
+          "total": 1,
+          "covered": 1,
+          "matches": [
+            {
+              "match_id": 560724,
+              "home": "Leeds United FC",
+              "away": "Everton FC",
+              "date": "2027-01-01",
               "covered": true,
               "status": "finished"
             }

@@ -1,7 +1,7 @@
 {
   "competition": "Premier League",
   "season": 2026,
-  "generated_at": "2027-01-02T00:41:19Z",
+  "generated_at": "2027-01-02T01:16:38Z",
   "results": {
     "560542": {
       "status": "FINISHED",
@@ -2162,6 +2162,18 @@
       },
       "utcDate": "2026-12-30T20:15:00Z",
       "first_finished_at": "2026-12-30T22:26:37Z"
+    },
+    "560724": {
+      "status": "FINISHED",
+      "score": {
+        "fullTime": {
+          "home": 3,
+          "away": 1
+        },
+        "winner": "HOME_TEAM"
+      },
+      "utcDate": "2027-01-01T20:00:00Z",
+      "first_finished_at": "2027-01-02T01:16:38Z"
     }
   }
 }

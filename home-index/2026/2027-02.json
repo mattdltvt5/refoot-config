@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:31:34Z",
+  "generated_at": "2027-01-02T01:16:38Z",
   "month": "2027-02",
   "dates": {
     "2027-02-01": [
@@ -1550,28 +1550,6 @@
             "status_normalized": "time_tbc"
           },
           {
-            "match_id": 559541,
-            "homeTeam": {
-              "id": 1045,
-              "name": "Paris FC",
-              "shortName": "Paris FC",
-              "tla": "PFC",
-              "crest": "https://crests.football-data.org/1045.png"
-            },
-            "awayTeam": {
-              "id": 531,
-              "name": "ES Troyes AC",
-              "shortName": "Troyes",
-              "tla": "ETR",
-              "crest": "https://crests.football-data.org/531.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
             "match_id": 559542,
             "homeTeam": {
               "id": 535,
@@ -1586,72 +1564,6 @@
               "shortName": "PSG",
               "tla": "PSG",
               "crest": "https://crests.football-data.org/524.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 559543,
-            "homeTeam": {
-              "id": 525,
-              "name": "FC Lorient",
-              "shortName": "Lorient",
-              "tla": "FCL",
-              "crest": "https://crests.football-data.org/525.png"
-            },
-            "awayTeam": {
-              "id": 533,
-              "name": "Le Havre AC",
-              "shortName": "Le Havre",
-              "tla": "HAC",
-              "crest": "https://crests.football-data.org/533.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 559544,
-            "homeTeam": {
-              "id": 519,
-              "name": "AJ Auxerre",
-              "shortName": "Auxerre",
-              "tla": "AJA",
-              "crest": "https://crests.football-data.org/519.png"
-            },
-            "awayTeam": {
-              "id": 576,
-              "name": "RC Strasbourg Alsace",
-              "shortName": "Strasbourg",
-              "tla": "RC ",
-              "crest": "https://crests.football-data.org/576.png"
-            },
-            "homeScore": null,
-            "awayScore": null,
-            "status": "SCHEDULED",
-            "utcDate": "2027-02-13T00:00:00Z",
-            "status_normalized": "time_tbc"
-          },
-          {
-            "match_id": 559545,
-            "homeTeam": {
-              "id": 511,
-              "name": "Toulouse FC",
-              "shortName": "Toulouse",
-              "tla": "TOU",
-              "crest": "https://crests.football-data.org/511.png"
-            },
-            "awayTeam": {
-              "id": 548,
-              "name": "AS Monaco FC",
-              "shortName": "Monaco",
-              "tla": "ASM",
-              "crest": "https://crests.football-data.org/548.png"
             },
             "homeScore": null,
             "awayScore": null,
@@ -1724,6 +1636,72 @@
             "status": "SCHEDULED",
             "utcDate": "2027-02-13T00:00:00Z",
             "status_normalized": "time_tbc"
+          },
+          {
+            "match_id": 559541,
+            "homeTeam": {
+              "id": 1045,
+              "name": "Paris FC",
+              "shortName": "Paris FC",
+              "tla": "PFC",
+              "crest": "https://crests.football-data.org/1045.png"
+            },
+            "awayTeam": {
+              "id": 531,
+              "name": "ES Troyes AC",
+              "shortName": "Troyes",
+              "tla": "ETR",
+              "crest": "https://crests.football-data.org/531.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-13T19:45:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 559543,
+            "homeTeam": {
+              "id": 525,
+              "name": "FC Lorient",
+              "shortName": "Lorient",
+              "tla": "FCL",
+              "crest": "https://crests.football-data.org/525.png"
+            },
+            "awayTeam": {
+              "id": 533,
+              "name": "Le Havre AC",
+              "shortName": "Le Havre",
+              "tla": "HAC",
+              "crest": "https://crests.football-data.org/533.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-13T19:45:00Z",
+            "status_normalized": "not_started"
+          },
+          {
+            "match_id": 559544,
+            "homeTeam": {
+              "id": 519,
+              "name": "AJ Auxerre",
+              "shortName": "Auxerre",
+              "tla": "AJA",
+              "crest": "https://crests.football-data.org/519.png"
+            },
+            "awayTeam": {
+              "id": 576,
+              "name": "RC Strasbourg Alsace",
+              "shortName": "Strasbourg",
+              "tla": "RC ",
+              "crest": "https://crests.football-data.org/576.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-13T19:45:00Z",
+            "status_normalized": "not_started"
           }
         ]
       }
@@ -2227,6 +2205,34 @@
             "awayScore": null,
             "status": "TIMED",
             "utcDate": "2027-02-14T16:30:00Z",
+            "status_normalized": "not_started"
+          }
+        ]
+      },
+      {
+        "competition": "ligue-1",
+        "name": "Ligue 1",
+        "matches": [
+          {
+            "match_id": 559545,
+            "homeTeam": {
+              "id": 511,
+              "name": "Toulouse FC",
+              "shortName": "Toulouse",
+              "tla": "TOU",
+              "crest": "https://crests.football-data.org/511.png"
+            },
+            "awayTeam": {
+              "id": 548,
+              "name": "AS Monaco FC",
+              "shortName": "Monaco",
+              "tla": "ASM",
+              "crest": "https://crests.football-data.org/548.png"
+            },
+            "homeScore": null,
+            "awayScore": null,
+            "status": "TIMED",
+            "utcDate": "2027-02-14T14:00:00Z",
             "status_normalized": "not_started"
           }
         ]
